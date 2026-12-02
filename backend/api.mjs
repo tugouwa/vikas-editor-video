@@ -1,0 +1,417 @@
+// The site's API, dispatched by worker.mjs for every /api/* request.
+// Paths are the fixed ones the plan's backend contract names: Google sign-in
+// only (sessions in D1), the Pro-gated 365-day archive, the /api/pay/ routes
+// (Stripe once the owner connects the payment platform — until then every
+// checkout route answers 503 payments_not_connected), the contact form store
+// and the analytics event sink. No second auth method, no second pay path.
+
+const SESSION_COOKIE = "shipsite_session";
+const SESSION_DAYS = 30;
+const ENTRY_TYPES = ["capcut_template", "vn_code", "prompt", "bio"];
+
+function json(body, status = 200, headers = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers },
+  });
+}
+
+function text(value) {
+  return String(value ?? "");
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hmacSha256Hex(key, value) {
+  const cryptoKey = await crypto.subtle.importKey("raw", new TextEncoder().encode(key), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", cryptoKey, new TextEncoder().encode(value));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function randomToken(bytes = 24) {
+  const buf = new Uint8Array(bytes);
+  crypto.getRandomValues(buf);
+  return [...buf].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function parseCookies(request) {
+  const out = {};
+  for (const part of (request.headers.get("Cookie") ?? "").split(";")) {
+    const i = part.indexOf("=");
+    if (i > -1) out[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+  }
+  return out;
+}
+
+const sessionCookie = (token) =>
+  `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_DAYS * 86400}`;
+const clearSessionCookie = () =>
+  `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+
+function googleReady(env) {
+  return Boolean(text(env.GOOGLE_CLIENT_ID) && text(env.GOOGLE_CLIENT_SECRET));
+}
+
+function paymentsConnected(env) {
+  return Boolean(text(env.PAYMENT_SECRET_KEY));
+}
+
+async function dbFirst(env, sql, params = []) {
+  return (await env.DB.prepare(sql).bind(...params).first()) ?? null;
+}
+
+async function dbAll(env, sql, params = []) {
+  return (await env.DB.prepare(sql).bind(...params).all()).results ?? [];
+}
+
+async function dbRun(env, sql, params = []) {
+  return env.DB.prepare(sql).bind(...params).run();
+}
+
+// --- sessions ---------------------------------------------------------------
+
+async function createSession(env, user) {
+  const token = randomToken();
+  const id = await sha256Hex(token);
+  await dbRun(
+    env,
+    `INSERT INTO sessions (id, email, name, picture, google_sub, expires_at)
+     VALUES (?1, ?2, ?3, ?4, ?5, datetime('now', '+${SESSION_DAYS} days'))`,
+    [id, user.email, user.name ?? null, user.picture ?? null, user.sub ?? null]
+  );
+  return token;
+}
+
+async function getSession(request, env) {
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (!token) return null;
+  return dbFirst(
+    env,
+    `SELECT id, email FROM sessions WHERE id = ?1 AND expires_at > datetime('now')`,
+    [await sha256Hex(token)]
+  );
+}
+
+async function activeSubscription(env, email) {
+  return dbFirst(
+    env,
+    `SELECT tier, status, current_period_end FROM subscriptions
+     WHERE email = ?1 AND status = 'active'
+     ORDER BY current_period_end DESC LIMIT 1`,
+    [email]
+  );
+}
+
+// --- auth routes ------------------------------------------------------------
+
+function authConfig(env) {
+  return json({ sign_in_ready: googleReady(env) });
+}
+
+async function googleStart(request, env) {
+  if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+  const state = randomToken(16);
+  await dbRun(env, `INSERT INTO auth_states (state, expires_at) VALUES (?1, datetime('now', '+10 minutes'))`, [state]);
+  const redirectUri = `${requestOrigin(request)}/api/auth/google/callback`;
+  const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  auth.searchParams.set("client_id", text(env.GOOGLE_CLIENT_ID));
+  auth.searchParams.set("redirect_uri", redirectUri);
+  auth.searchParams.set("response_type", "code");
+  auth.searchParams.set("scope", "openid email profile");
+  auth.searchParams.set("state", state);
+  auth.searchParams.set("prompt", "select_account");
+  return new Response(null, { status: 302, headers: { Location: auth.toString(), "Cache-Control": "no-store" } });
+}
+
+async function googleCallback(request, env) {
+  if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const state = url.searchParams.get("state");
+  if (!code || !state) return json({ error: "oauth_invalid_request" }, 400);
+  const stored = await dbFirst(env, `SELECT state FROM auth_states WHERE state = ?1 AND expires_at > datetime('now')`, [state]);
+  if (!stored) return json({ error: "oauth_state_invalid" }, 400);
+  await dbRun(env, `DELETE FROM auth_states WHERE state = ?1`, [state]);
+
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: text(env.GOOGLE_CLIENT_ID),
+      client_secret: text(env.GOOGLE_CLIENT_SECRET),
+      code,
+      grant_type: "authorization_code",
+      redirect_uri: `${requestOrigin(request)}/api/auth/google/callback`,
+    }).toString(),
+  });
+  const tokenData = await tokenRes.json();
+  if (!tokenRes.ok || !tokenData.access_token) return json({ error: "oauth_exchange_failed" }, 502);
+  const profileRes = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+    headers: { Authorization: `Bearer ${tokenData.access_token}` },
+  });
+  const profile = await profileRes.json();
+  if (!profileRes.ok || !profile.email) return json({ error: "oauth_profile_failed" }, 502);
+  const token = await createSession(env, {
+    email: profile.email,
+    name: profile.name,
+    picture: profile.picture,
+    sub: profile.sub,
+  });
+  return new Response(null, {
+    status: 302,
+    headers: { Location: "/account/", "Set-Cookie": sessionCookie(token), "Cache-Control": "no-store" },
+  });
+}
+
+async function authMe(request, env) {
+  const session = await getSession(request, env);
+  if (!session) return json({ signed_in: false });
+  const plan = await activeSubscription(env, session.email);
+  return json({
+    signed_in: true,
+    email: session.email,
+    plan: plan ? { tier: plan.tier, status: plan.status, current_period_end: plan.current_period_end } : null,
+  });
+}
+
+async function authLogout(request, env) {
+  const token = parseCookies(request)[SESSION_COOKIE];
+  if (token) await dbRun(env, `DELETE FROM sessions WHERE id = ?1`, [await sha256Hex(token)]);
+  return json({ ok: true }, 200, { "Set-Cookie": clearSessionCookie() });
+}
+
+// --- the Pro archive ---------------------------------------------------------
+
+const archiveHits = new Map();
+function archiveRateLimited(key) {
+  const now = Date.now();
+  const hits = (archiveHits.get(key) ?? []).filter((t) => now - t < 60000);
+  hits.push(now);
+  archiveHits.set(key, hits);
+  if (archiveHits.size > 5000) archiveHits.clear();
+  return hits.length > 60;
+}
+
+async function archiveEntries(request, env) {
+  const session = await getSession(request, env);
+  if (!session) return json({ error: "auth_required", detail: "sign in to browse the archive" }, 401);
+  if (archiveRateLimited(session.id)) return json({ error: "rate_limited", detail: "too many requests, slow down" }, 429);
+  if (!paymentsConnected(env)) {
+    return json(
+      { error: "payments_not_connected", detail: "checkout and entitlements cannot be checked until the owner connects the payment platform" },
+      503
+    );
+  }
+  const plan = await activeSubscription(env, session.email);
+  if (!plan) return json({ error: "pro_required", detail: "the 365-day archive is part of Pro" }, 402);
+
+  const url = new URL(request.url);
+  const type = url.searchParams.get("type");
+  if (type && !ENTRY_TYPES.includes(type)) return json({ error: "bad_request", detail: `type must be one of ${ENTRY_TYPES.join(", ")}` }, 400);
+  const clamp = (raw, def, lo, hi) => {
+    const n = Number.parseInt(raw ?? "", 10);
+    return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : def;
+  };
+  const olderThanDays = clamp(url.searchParams.get("older_than_days"), 7, 0, 365);
+  const limit = clamp(url.searchParams.get("limit"), 100, 1, 500);
+  const offset = clamp(url.searchParams.get("offset"), 0, 0, 1_000_000);
+
+  const where = [`verified_date <= date('now', ?1)`, `verified_date >= date('now', '-365 days')`];
+  const params = [`-${olderThanDays} days`];
+  if (type) {
+    where.push(`type = ?2`);
+    params.push(type);
+  }
+  const rows = await dbAll(
+    env,
+    `SELECT id, type, title, source_url, verified_date, status, usage_count, duration_seconds, notes
+     FROM verified_entries WHERE ${where.join(" AND ")}
+     ORDER BY verified_date DESC, id ASC LIMIT ${limit + 1} OFFSET ${offset}`,
+    params
+  );
+  const hasMore = rows.length > limit;
+  return json({ entries: rows.slice(0, limit), count: Math.min(rows.length, limit), has_more: hasMore });
+}
+
+// --- payments ----------------------------------------------------------------
+
+function stripePriceEnv(env, plan) {
+  if (plan === "pro") return text(env.PAYMENT_PRICE_PRO_MONTHLY);
+  if (plan === "pro-annual") return text(env.PAYMENT_PRICE_PRO_ANNUAL);
+  return "";
+}
+
+async function stripePost(env, path, params) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${text(env.PAYMENT_SECRET_KEY)}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: new URLSearchParams(params).toString(),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.error?.message ?? `stripe_${res.status}`);
+  return data;
+}
+
+async function payCheckout(request, env) {
+  if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
+  const plan = new URL(request.url).searchParams.get("plan") ?? "";
+  const price = stripePriceEnv(env, plan);
+  if (!price) return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
+  const origin = requestOrigin(request);
+  const session = await stripePost(env, "checkout/sessions", {
+    mode: "subscription",
+    "line_items[0][price]": price,
+    "line_items[0][quantity]": "1",
+    success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/pricing/`,
+    "subscription_data[metadata][shipsite_tier_id]": plan,
+    "metadata[shipsite_tier_id]": plan,
+    allow_promotion_codes: "true",
+  });
+  return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "no-store" } });
+}
+
+async function payReturn(request, env) {
+  // The webhook records the subscription; the return lands the buyer on the
+  // account page, which reads the live plan state. Always a page, never JSON.
+  const target = paymentsConnected(env) ? "/account/" : "/account/?billing=unavailable";
+  return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
+}
+
+async function payWebhook(request, env) {
+  if (!paymentsConnected(env)) return json({ error: "payments_not_connected" }, 503);
+  const payload = await request.text();
+  const header = request.headers.get("stripe-signature") ?? "";
+  const parts = {};
+  for (const piece of header.split(",")) {
+    const i = piece.indexOf("=");
+    if (i > -1) parts[piece.slice(0, i).trim()] = piece.slice(i + 1).trim();
+  }
+  const secret = text(env.PAYMENT_WEBHOOK_SECRET);
+  if (!parts.t || !parts.v1 || !secret) return json({ error: "webhook_invalid_signature" }, 400);
+  const expected = await hmacSha256Hex(secret, `${parts.t}.${payload}`);
+  if (expected !== parts.v1) return json({ error: "webhook_invalid_signature" }, 400);
+
+  const event = JSON.parse(payload);
+  const object = event?.data?.object ?? {};
+  if (event.type === "checkout.session.completed" && object.subscription && object.customer_details?.email) {
+    await dbRun(
+      env,
+      `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd)
+       VALUES (?1, ?2, 'stripe', ?3, ?4, 'active', ?5)
+       ON CONFLICT(provider_subscription_id) DO UPDATE SET email = ?2, tier = ?4, status = 'active', updated_at = datetime('now')`,
+      [randomToken(12), object.customer_details.email, object.subscription, object.metadata?.shipsite_tier_id ?? "pro", (object.amount_total ?? 0) / 100]
+    );
+  }
+  if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
+    const email = object.metadata?.email ?? (await subscriptionEmail(env, object.id));
+    if (email) {
+      await dbRun(
+        env,
+        `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd, current_period_end)
+         VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, ?7)
+         ON CONFLICT(provider_subscription_id) DO UPDATE SET
+           status = ?5, amount_usd = ?6, current_period_end = ?7, updated_at = datetime('now')`,
+        [
+          randomToken(12),
+          email,
+          object.id,
+          object.metadata?.shipsite_tier_id ?? "pro",
+          object.status ?? "canceled",
+          ((object.items?.data?.[0]?.price?.unit_amount ?? 0) || 0) / 100,
+          object.current_period_end ? new Date(object.current_period_end * 1000).toISOString().slice(0, 10) : null,
+        ]
+      );
+    }
+  }
+  return json({ received: true });
+}
+
+async function subscriptionEmail(env, providerSubscriptionId) {
+  const row = await dbFirst(env, `SELECT email FROM subscriptions WHERE provider_subscription_id = ?1`, [providerSubscriptionId]);
+  return row?.email ?? null;
+}
+
+function payPlan(env) {
+  return json({ payments_connected: paymentsConnected(env), plans: PLANS });
+}
+
+async function payPortal(request, env) {
+  if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "the billing portal opens once the owner connects the payment platform" }, 503);
+  const session = await getSession(request, env);
+  if (!session) return json({ error: "auth_required", detail: "sign in to manage your plan" }, 401);
+  const plan = await activeSubscription(env, session.email);
+  if (!plan) return json({ error: "no_subscription", detail: "no active subscription on this account" }, 404);
+  const origin = requestOrigin(request);
+  const portal = await stripePost(env, "billing_portal/sessions", {
+    customer: plan.provider_customer_id ?? session.email,
+    return_url: `${origin}/account/`,
+  });
+  return new Response(null, { status: 302, headers: { Location: portal.url, "Cache-Control": "no-store" } });
+}
+
+// --- contact + events ---------------------------------------------------------
+
+async function siteContact(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_request", detail: "a JSON body with email and message" }, 400);
+  }
+  const email = text(body.email).trim();
+  const message = text(body.message).trim();
+  const subject = text(body.subject).trim().slice(0, 200);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "bad_request", detail: "a valid reply email is required" }, 400);
+  if (!message || message.length > 5000) return json({ error: "bad_request", detail: "a message of 1-5000 characters is required" }, 400);
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  const ipHash = await sha256Hex(`${ip}:${text(env.RATE_LIMIT_SALT)}`);
+  const recent = await dbFirst(
+    env,
+    `SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > datetime('now', '-1 hour')`,
+    [ipHash]
+  );
+  if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited", detail: "too many messages from this address, try again later" }, 429);
+  await dbRun(
+    env,
+    `INSERT INTO shipsite_contact_messages (id, email, subject, message, ip_hash) VALUES (?1, ?2, ?3, ?4, ?5)`,
+    [randomToken(12), email, subject || null, message, ipHash]
+  );
+  return json({ ok: true });
+}
+
+// --- router -------------------------------------------------------------------
+
+export async function handleApiRequest(request, env) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+  const method = request.method.toUpperCase();
+  try {
+    if (path === "/api/auth/config" && method === "GET") return authConfig(env);
+    if (path === "/api/auth/google/start" && method === "GET") return googleStart(request, env);
+    if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
+    if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
+    if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
+    if (path === "/api/archive/entries" && method === "GET") return archiveEntries(request, env);
+    if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
+    if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
+    if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
+    if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
+    if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+    if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
+    if (path === "/api/_site/events" && method === "POST") return new Response(null, { status: 204 });
+    return json({ error: "not_found" }, 404);
+  } catch (err) {
+    console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);
+    return json({ error: "internal_error" }, 500);
+  }
+}
+
+// Imported last so the file reads routes-first; PLANS mirrors the approved
+// pricing copy (content/pricing.json) and must change with it.
+import { PLANS } from "./pricing.mjs";

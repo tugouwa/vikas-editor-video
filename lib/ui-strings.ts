@@ -1,54 +1,187 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own chrome, tool and forms write for a visitor lives
+// here, keyed — pages pass these to client components as props; client code
+// never hard-codes visitor-facing copy and never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
+export type UiStrings = {
+  skip: string;
+  menuOpen: string;
+  menuClose: string;
+  signIn: string;
+  signInSoon: string;
+  checkoutSoon: string;
+  brandTag: string;
+  getPro: string;
 
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
+  grabTitle: string;
+  grabTypeLabel: string;
+  grabSearchLabel: string;
+  grabSearchPlaceholder: string;
+  grabIdle: string;
+  grabAction: string;
+  grabWorking: string;
+  grabValidation: string;
+  grabEmpty: string;
+  grabError: string;
+  grabCountOne: string;
+  grabCountMany: string;
+  grabChecked: string;
+  grabArchiveLine: string;
+  grabArchiveLink: string;
 
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+  copy: string;
+  copied: string;
+  copyPrompt: string;
+  copyBio: string;
+  openCapcut: string;
+  capcutNote: string;
+  source: string;
+  qrShow: string;
+  qrHide: string;
+  qrCaption: string;
+  qrNote: string;
+  openVn: string;
+
+  contactTitle: string;
+  contactIntro: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  subjectLabel: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  send: string;
+  sending: string;
+  sentOk: string;
+  sentFail: string;
+  sentNetwork: string;
+
+  billingMonth: string;
+  billingYear: string;
+  perMonth: string;
+  firstMonth: string;
+  thenLine: string;
+  billedYearly: string;
+  saveYearly: string;
+  freePrice: string;
+  comingSoon: string;
+  managePortal: string;
+  checkoutPro: string;
+
+  accountLoading: string;
+  accountSignedInAs: string;
+  accountPlan: string;
+  accountNoPlan: string;
+  accountRenews: string;
+  accountPortal: string;
+  accountSignedOut: string;
+
+  openList: string;
+  sealChecked: string;
+
+  faqHeading: string;
+  legalUpdated: string;
+  actionHome: string;
+  actionCapcut: string;
+  actionVn: string;
+  actionPrompts: string;
+  actionBios: string;
+  actionNote: string;
+  closingCta: string;
+  planBadge: string;
+  freeCta: string;
+  showPrompt: string;
+  hidePrompt: string;
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
+export const uiStringsEn: UiStrings = {
+  skip: "Skip to content",
+  menuOpen: "Menu",
+  menuClose: "Close menu",
+  signIn: "Sign in",
+  signInSoon: "Sign-in coming soon",
+  checkoutSoon: "Checkout coming soon",
+  brandTag: "Verified templates, codes & prompts",
+  getPro: "Get Pro",
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
+  grabTitle: "Verified entry finder",
+  grabTypeLabel: "Which list?",
+  grabSearchLabel: "Search",
+  grabSearchPlaceholder: "Search a style, occasion or trend",
+  grabIdle: "Every entry below was checked and dated this week — search or just browse.",
+  grabAction: "Show this week's entries",
+  grabWorking: "Reading this week's library…",
+  grabValidation: "Pick what you need first",
+  grabEmpty: "This week's list is being re-checked. Check back in a day, or grab one of the entries below.",
+  grabError: "Something went wrong reading the library. Try that search once more.",
+  grabCountOne: "1 entry shown",
+  grabCountMany: "{n} entries shown",
+  grabChecked: "last checked {date}",
+  grabArchiveLine: "Free covers the last 7 days; the 365-day archive is Pro.",
+  grabArchiveLink: "See what Pro adds",
 
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
+  copy: "Copy",
+  copied: "Copied ✓",
+  copyPrompt: "Copy prompt",
+  copyBio: "Copy bio",
+  openCapcut: "Open in CapCut",
+  capcutNote: "Opens CapCut's official template gallery — search the style's name there and open the template on your phone; template links finish inside the CapCut app.",
+  source: "Source",
+  qrShow: "Show QR",
+  qrHide: "Hide QR",
+  qrCaption: "Scan this inside the VN app",
+  qrNote: "A style's working code is posted by its creator. This QR opens VN's own template page — search the style's name there.",
+  openVn: "Open VN's template page",
 
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  contactTitle: "Send a message",
+  contactIntro: "It reaches the site owner directly — no ticket system in between.",
+  emailLabel: "Your email",
+  emailPlaceholder: "you@example.com",
+  subjectLabel: "What is it about",
+  messageLabel: "Your message",
+  messagePlaceholder: "Which link or code is dead, which page you were on, and anything else that helps.",
+  send: "Send message",
+  sending: "Sending…",
+  sentOk: "Sent — the message is stored and the site owner reads it. A reply normally arrives within three working days.",
+  sentFail: "That did not go through. Please try again in a moment.",
+  sentNetwork: "No connection reached the site. Check your network and try again.",
+
+  billingMonth: "Monthly",
+  billingYear: "Yearly",
+  perMonth: "/month",
+  firstMonth: "first month",
+  thenLine: "then $3.99/mo",
+  billedYearly: "billed $39.99 yearly",
+  saveYearly: "save about 16%",
+  freePrice: "$0",
+  comingSoon: "Sign-in coming soon",
+  managePortal: "Manage or cancel your plan",
+  checkoutPro: "Get Pro",
+
+  accountLoading: "Checking your account…",
+  accountSignedInAs: "Signed in as",
+  accountPlan: "Your plan",
+  accountNoPlan: "No plan yet — Pro starts whenever you want it.",
+  accountRenews: "Renews",
+  accountPortal: "Manage or cancel your plan",
+  accountSignedOut: "You are signed out. Sign in to see your plan, billing and the archive.",
+
+  openList: "Open the list",
+  sealChecked: "Checked {date}",
+
+  faqHeading: "Frequently asked questions",
+  legalUpdated: "Last updated",
+  actionHome: "Grab this week's verified entries",
+  actionCapcut: "Open today's CapCut templates",
+  actionVn: "Scan today's VN codes",
+  actionPrompts: "Copy a photo prompt now",
+  actionBios: "Copy a bio now",
+  actionNote: "The lists stay free — grab what you came for, then go make.",
+  closingCta: "Show this week's entries",
+  planBadge: "Most picked",
+  freeCta: "Start with the free lists",
+  showPrompt: "Show the full prompt",
+  hidePrompt: "Hide the prompt",
+};
+
+export function uiStringsFor(_language: string): UiStrings {
+  return uiStringsEn;
 }

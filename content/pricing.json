@@ -48,6 +48,7 @@
       "table": {
         "caption": "Free vs Pro",
         "columns": [
+          "",
           "Free",
           "Pro monthly",
           "Pro yearly"
@@ -57,7 +58,8 @@
             "cells": [
               "Price",
               "$0",
-              "$3.99/mo (first month $1.99)"
+              "$3.99/mo (first month $1.99)",
+              "$39.99/yr ($3.33/mo)"
             ],
             "status": "working",
             "recordKey": "price",
@@ -67,6 +69,7 @@
             "cells": [
               "Archive access",
               "This week's list",
+              "365 days",
               "365 days"
             ],
             "status": "working",
@@ -77,14 +80,14 @@
             "cells": [
               "Who it suits",
               "A new visitor grabbing this week's template",
-              "Trying Pro without a yearly commitment"
+              "Trying Pro without a yearly commitment",
+              "The cheapest way to keep the archive on tap"
             ],
             "status": "working",
             "recordKey": "who-it-suits",
             "observedAt": "2026-12-01T17:08:24.644Z"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {

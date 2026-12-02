@@ -1,37 +1,25 @@
 {
-  "title": "Cookie Policy - Vikas Editor Video",
-  "description": "The few cookies Vikas Editor Video uses, why, and how to refuse them.",
-  "h1": "Cookies: what this site sets and why",
-  "heroText": "This site uses the smallest set of cookies that a site with a paid plan can run on. No advertising or cross-site tracking cookies are set.",
+  "title": "Cookie Policy — Vikas Editor Video",
+  "description": "Cookie Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Vikas Editor Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "which",
-      "title": "Which cookies",
-      "body": "Three kinds, all listed here.",
-      "items": [
-        {
-          "title": "Essential",
-          "body": "Keep you signed in to a Pro plan and keep checkout working. These cannot be switched off without breaking the plan."
-        },
-        {
-          "title": "Stripe",
-          "body": "Set by Stripe during checkout to run the payment securely, under Stripe's own privacy terms."
-        },
-        {
-          "title": "Anonymous counts",
-          "body": "A simple, non-identifying count of page visits so the owner knows which lists to keep checking."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "control",
-      "title": "Your control",
-      "body": "Refusing non-essential cookies needs no action, because there are none to refuse. Clearing your browser cookies signs you out of a Pro plan; signing in again restores it."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-02"
   }
 }
