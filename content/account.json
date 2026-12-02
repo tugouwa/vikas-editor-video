@@ -4,12 +4,6 @@
   "h1": "Your account",
   "heroText": "Sign in to see your Pro plan, update payment details, or cancel. If you do not have a plan, the free weekly list is always open without an account.",
   "ctas": [
-    {
-      "label": "Sign in with Google",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
   ],
   "sections": [
     {

@@ -7,10 +7,7 @@
     {
       "label": "Get the full bio archive — $3.99/month",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Browse free CapCut templates",
