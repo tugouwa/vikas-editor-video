@@ -4,14 +4,14 @@ import { useState, type ReactNode } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
 /** Checkout call to action. The site launches free first: until the owner
- * connects the payment platform there is nothing to buy, so every paid plan's
- * button keeps its shape, fades, and says so — no checkout link is rendered.
- * When payments turn on, this renders the real checkout anchor again. */
+ * connects the payment platform there is nothing to buy, so the plan card
+ * says so in words — no checkout control is rendered. When payments turn on,
+ * this renders the real checkout anchor again. */
 export function CheckoutLink({ t }: { t: UiStrings }) {
   return (
-    <button type="button" className="btn btn-primary" aria-disabled="true" data-soon="checkout">
+    <p className="soon-note" data-soon="checkout" role="status">
       {t.checkoutSoon}
-    </button>
+    </p>
   );
 }
 

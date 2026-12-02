@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 
 /** Google sign-in call to action. The site launches free first: until the
- * owner's Google client is configured there is no sign-in, so the button
- * keeps its shape, fades, and says so — no sign-in link is rendered. When
- * sign-in turns on, this renders the real /api/auth/google/start anchor. */
+ * owner's Google client is configured there is no sign-in, so the account
+ * page says so in words — no sign-in control is rendered. When sign-in turns
+ * on, this renders the real /api/auth/google/start anchor again. */
 export function AuthButton({ t }: { t: UiStrings }) {
   return (
-    <button type="button" className="btn btn-primary" aria-disabled="true" data-soon="signin">
+    <p className="soon-note" data-soon="signin" role="status">
       {t.signInSoon}
-    </button>
+    </p>
   );
 }
 

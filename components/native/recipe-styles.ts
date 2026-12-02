@@ -89,10 +89,6 @@ main{display:block;padding-bottom:var(--s6)}
 .nav-link:hover{background:var(--cream)}
 .nav-link[aria-current="page"]{background:var(--green);color:#fff}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.header-signin{font-weight:700;font-size:.94rem;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
-.header-signin:hover{background:var(--cream)}
-.header-signin[aria-disabled="true"]{color:var(--ink-soft);cursor:not-allowed}
-.header-signin[aria-disabled="true"]:hover{background:none}
 .menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--ink);background:var(--surface);font-weight:700;cursor:pointer}
 .menu-btn:active{background:var(--cream-deep)}
 .menu-panel{position:absolute;top:calc(100% + 6px);left:var(--pad);right:var(--pad);background:var(--surface);border-radius:var(--radius-panel);box-shadow:0 14px 34px rgba(32,20,9,.22);padding:10px;display:none;flex-direction:column;z-index:70}
@@ -124,6 +120,7 @@ main{display:block;padding-bottom:var(--s6)}
 .btn-primary:hover{background:var(--green-deep)}
 .btn-primary:active{background:var(--green-press);transform:translateY(1px)}
 .btn-primary[aria-disabled="true"]{background:#a9c6ba;color:#3c554b;cursor:not-allowed;transform:none}
+.soon-note{margin:0;display:flex;align-items:center;min-height:48px;color:var(--ink-soft);font-weight:600;font-size:1rem}
 .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--ink)}
 .btn-secondary:hover{background:var(--cream)}
 .btn-secondary:active{background:var(--cream-deep);transform:translateY(1px)}
@@ -336,7 +333,6 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
   .nav-group{display:none}
   .menu-btn{display:inline-flex}
   .header-actions .btn-primary{min-height:42px;padding:8px 16px;font-size:.9rem}
-  .header-actions .header-signin{display:none}
   .hero{padding-block:var(--s3) var(--s4)}
   .display{font-size:1.9rem}
   .hero .lead{font-size:1rem;margin-top:var(--s2)}
