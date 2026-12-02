@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, fmtDate, slimDirectory } from "./bits";
 import { capcutEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
+import { AdSlot } from "./AdSlot";
 
 export default function CapcutTemplatesPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -25,6 +26,7 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
         <section className="section-tight" aria-label="Verified CapCut template finder">
           <div className="container">
             <LibraryGrabber id="library" entries={capcutEntries()} initialType="capcut" t={t} />
+            <AdSlot t={t} id="ad-capcut-templates" />
           </div>
         </section>
 
@@ -43,10 +45,13 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
                         <h3>{row.cells[0]}</h3>
                         <p className="muted">{row.cells[1]}</p>
                         <p className="small muted">{row.cells[2]}</p>
-                        {row.cells[4]?.trim() ? (
-                          <a className="quiet-link" href={row.sourceUrl ?? `https://${row.cells[4]}`}>
-                            {t.source}: {row.cells[4]}
-                          </a>
+                        {row.sourceUrl?.trim() ? (
+                          <div className="card-links">
+                            <a className="quiet-link entry-open" data-action="open" target="_blank" rel="noopener noreferrer" href={row.sourceUrl}>
+                              {t.openCapcut}
+                            </a>
+                            <span className="entry-note">{t.capcutNote}</span>
+                          </div>
                         ) : null}
                       </div>
                     ))}
@@ -105,7 +110,7 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
                       alt: "A finished short video playing full-screen on a phone, cut together from a template.",
                       caption: "What “finished” looks like: the cuts, captions and music already sit in the template — your clips drop in and the video comes out like this.",
                     }}
-                    sealDate="2026-12-01"
+                    sealDate="2026-12-02"
                     sealUid="cg"
                   />
                 </div>

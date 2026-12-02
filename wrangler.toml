@@ -71,3 +71,12 @@ SHIPSITE_ENVIRONMENT = "production"
 binding = "DB"
 database_name = "vikas-editor-production"
 database_id = "ef6a9bd3-22e0-43f0-8aab-9e761e0357d6"
+
+[triggers]
+crons = ["0 13 * * 1"]
+
+[env.preview.triggers]
+crons = ["0 13 * * 1"]
+
+[env.production.triggers]
+crons = ["0 13 * * 1"]

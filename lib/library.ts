@@ -1,12 +1,28 @@
-// Builds the grabber's verified entries from the two site datasets and the
-// bio lines already frozen in the approved copy. Every entry carries a real
-// take-away action: a copyable prompt or bio line, an official CapCut gallery
-// link, or a scannable QR to VN's own template page. No invented numbers:
-// usage counts we have not observed are never shown.
-import capcutList from "@/lib/datasets/capcut-template-list.json";
+// Builds the grabber's verified entries. The CapCut and VN lists come from
+// lib/datasets/verified-entries.json: every entry there was verified by
+// opening its official page (CapCut template-detail deep link; VN template
+// share page) on 2026-12-02, and usage counts are read off the official
+// gallery response — never invented. Entries without a working official
+// link are not listed at all (a checked date with no link is not a
+// verification). Prompts and bios are this site's own copy text.
+import verified from "@/lib/datasets/verified-entries.json";
 import promptLibrary from "@/lib/datasets/prompt-library.json";
-import vnCopy from "@/content/vn-codes.json";
 import biosCopy from "@/content/instagram-bios.json";
+
+type VerifiedRecord = {
+  trendRank?: number;
+  id: string;
+  type: "capcut" | "vn";
+  trend: string;
+  name: string;
+  href: string;
+  blurb: string;
+  bestFor: string;
+  author?: string;
+  uses?: number;
+  likes?: number;
+  checkedAt?: string;
+};
 
 type DatasetRecord = { name: string; fields: Record<string, string>; sourceUrl?: string };
 type Dataset = { collection: string; observedAt: string; recordCount: number; records: DatasetRecord[] };
@@ -18,6 +34,8 @@ export type GrabEntry = {
   blurb: string;
   stats: string[];
   checkedAt: string; // YYYY-MM-DD
+  trend?: string;
+  trendRank?: number;
   sourceUrl?: string;
   action:
     | { kind: "copy"; label: "prompt" | "bio"; text: string }
@@ -34,70 +52,57 @@ export const ENTRY_TYPES: { value: GrabEntry["type"]; label: string }[] = [
 ];
 
 export const LIB_LAST_CHECKED = "2026-12-02";
-export const CAPCUT_GALLERY = "https://www.capcut.com/templates/";
-export const VN_OFFICIAL = "https://www.vlognow.me/";
 
 function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-const capcutData = capcutList as unknown as Dataset;
-const promptData = promptLibrary as unknown as Dataset;
+function fmtInt(n: number): string {
+  return n.toLocaleString("en-US");
+}
+
+const verifiedData = verified as { observedAt: string; entries: VerifiedRecord[] };
+
+function verifiedEntries(type: VerifiedRecord["type"]): VerifiedRecord[] {
+  return verifiedData.entries
+    .filter((e) => e.type === type)
+    .sort((a, b) => (a.trendRank ?? 99) - (b.trendRank ?? 99));
+}
 
 export function capcutEntries(): GrabEntry[] {
-  const entries: GrabEntry[] = [];
-  for (const rec of capcutData.records) {
-    const f = rec.fields;
-    if (f["type"] === "CapCut template") {
-      entries.push({
-        id: "capcut-bengali",
-        type: "capcut",
-        name: rec.name,
-        blurb: cap(f["trend-description"] ?? ""),
-        stats: ["Free download", f["output-formats"] ?? "", f["skill-required"] ?? ""].filter(Boolean),
-        checkedAt: "2026-12-02",
-        sourceUrl: rec.sourceUrl,
-        action: { kind: "capcut-link", href: CAPCUT_GALLERY },
-        featured: true,
-      });
-    } else if (f["what-it-looks-like"]) {
-      entries.push({
-        id: `capcut-style-${rec.name.toLowerCase().replace(/[^a-z]+/g, "-")}`,
-        type: "capcut",
-        name: `${rec.name} CapCut template style`,
-        blurb: cap(f["what-it-looks-like"]),
-        stats: [`Best photos: ${f["best-photos-to-use"] ?? ""}`].filter((s) => s.length > 12),
-        checkedAt: "2026-12-01",
-        sourceUrl: rec.sourceUrl,
-        action: { kind: "capcut-link", href: CAPCUT_GALLERY },
-      });
-    } else if (f["mood"]) {
-      entries.push({
-        id: `capcut-mood-${rec.name.toLowerCase().replace(/[^a-z]+/g, "-")}`,
-        type: "capcut",
-        name: `${rec.name} colour look`,
-        blurb: cap(f["mood"]),
-        stats: [`Works well for: ${f["works-well-for"] ?? ""}`].filter((s) => s.length > 15),
-        checkedAt: "2026-12-01",
-        sourceUrl: rec.sourceUrl,
-        action: { kind: "capcut-link", href: CAPCUT_GALLERY },
-      });
-    }
-  }
-  return entries;
+  return verifiedEntries("capcut").map((rec, i) => ({
+    id: rec.id,
+    type: "capcut" as const,
+    name: rec.name,
+    blurb: rec.blurb,
+    stats: [
+      rec.uses ? `${fmtInt(rec.uses)} uses` : "",
+      rec.likes ? `${fmtInt(rec.likes)} likes` : "",
+      rec.author ? `by ${rec.author}` : "",
+      rec.bestFor ? `Best for: ${rec.bestFor}` : "",
+    ].filter(Boolean),
+    checkedAt: rec.checkedAt ?? LIB_LAST_CHECKED,
+    trend: rec.trend,
+    trendRank: i + 1,
+    action: { kind: "capcut-link" as const, href: rec.href },
+    featured: i === 0,
+  }));
 }
 
 export function vnEntries(): GrabEntry[] {
-  const section = vnCopy.sections.find((s) => s.id === "code-list");
-  const rows = section?.table?.rows ?? [];
-  return rows.map((row, i) => ({
-    id: `vn-${i}-${row.cells[0].toLowerCase().replace(/[^a-z]+/g, "-")}`,
+  return verifiedEntries("vn").map((rec, i) => ({
+    id: rec.id,
     type: "vn" as const,
-    name: `${row.cells[0]} VN code`,
-    blurb: row.cells[1] ?? "",
-    stats: [row.cells[2] ?? "", row.cells[3] ?? ""].filter(Boolean),
-    checkedAt: "2026-12-01",
-    action: { kind: "vn-qr" as const, href: VN_OFFICIAL },
+    name: rec.name,
+    blurb: rec.blurb,
+    stats: [
+      "Official VN template page",
+      rec.bestFor ? `Best for: ${rec.bestFor}` : "",
+    ].filter(Boolean),
+    checkedAt: rec.checkedAt ?? LIB_LAST_CHECKED,
+    trend: rec.trend,
+    trendRank: i + 1,
+    action: { kind: "vn-qr" as const, href: rec.href },
     featured: i === 0,
   }));
 }
@@ -124,6 +129,7 @@ export function buildPromptText(f: Record<string, string>): string {
 }
 
 export function promptEntries(): GrabEntry[] {
+  const promptData = promptLibrary as unknown as Dataset;
   const entries: GrabEntry[] = [];
   let i = 0;
   for (const rec of promptData.records) {
@@ -135,8 +141,10 @@ export function promptEntries(): GrabEntry[] {
       name: rec.name,
       blurb: `${cap(f["setting"] ?? "")}${f["lighting"] ? ` — ${f["lighting"]}` : ""}`,
       stats: ["Gemini or ChatGPT", "Keeps your face"],
-      checkedAt: "2026-12-01",
-      sourceUrl: rec.sourceUrl,
+      checkedAt: LIB_LAST_CHECKED,
+      trend: f["style"] ?? f["type"] ?? "AI photo prompts",
+      // prompts are one stable library: keep insertion order after the dated lists
+      trendRank: 100 + i,
       action: { kind: "copy", label: "prompt", text: buildPromptText(f) },
       featured: i === 0,
     });
@@ -168,7 +176,8 @@ export function bioEntries(): GrabEntry[] {
         name: `${group.group} bio`,
         blurb: line,
         stats: ["Copy-paste", "Instagram profile"],
-        checkedAt: "2026-12-02",
+        checkedAt: LIB_LAST_CHECKED,
+        trend: group.group,
         action: { kind: "copy", label: "bio", text: line },
         featured: entries.length === 0,
       });
@@ -195,7 +204,7 @@ export function toDatasetRows(entries: GrabEntry[]): {
       cells: [e.name, [e.blurb, ...e.stats].filter(Boolean).join(" · "), e.checkedAt],
       status: "working" as const,
       recordKey: e.id,
-      observedAt: `${e.checkedAt}T07:00:00Z`,
+      observedAt: `${e.checkedAt}T08:00:00Z`,
     })),
   };
 }

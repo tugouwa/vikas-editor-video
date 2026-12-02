@@ -31,6 +31,7 @@ export type UiStrings = {
   grabChecked: string;
   grabArchiveLine: string;
   grabArchiveLink: string;
+  grabArchiveBrowse: string;
 
   copy: string;
   copied: string;
@@ -38,12 +39,58 @@ export type UiStrings = {
   copyBio: string;
   openCapcut: string;
   capcutNote: string;
+  adPlansLink: string;
+  copyAllPlansLink: string;
+  copyAllError: string;
+  trendFilterLabel: string;
+  trendFilterAll: string;
+  archiveLink: string;
+  vnNote: string;
+  archiveUnlockTitle: string;
+  archiveUnlockBody: string;
+  archiveUnlockCta: string;
+  archiveLockTitle: string;
+  archiveLockBody: string;
+  archiveLockFreeLine: string;
+  archiveLockCta: string;
+  archiveLockSecondary: string;
+  archiveLockSignInNote: string;
+  archiveIntroLine: string;
   source: string;
   qrShow: string;
   qrHide: string;
   qrCaption: string;
   qrNote: string;
   openVn: string;
+  trendLabel: string;
+  newThisWeek: string;
+  trendAll: string;
+  copyAllPro: string;
+  copyAllLocked: string;
+  copyAllDone: string;
+  copyAllCheck: string;
+  copyAllSignIn: string;
+  proLink: string;
+  weeklyGrabs: string;
+
+  adLabel: string;
+  adLine: string;
+
+  archiveTitle: string;
+  archiveBody: string;
+  archiveFreeLine: string;
+  archiveWhat: string;
+  archiveSignIn: string;
+  archivePricing: string;
+
+  signInNotReadyTitle: string;
+  signInNotReadyBody: string;
+  signInNotReadyBody2: string;
+  signInNotReadyHome: string;
+
+  digestHeading: string;
+  digestNotConnected: string;
+  digestConnected: string;
 
   contactTitle: string;
   contactIntro: string;
@@ -125,19 +172,66 @@ export const uiStringsEn: UiStrings = {
   grabChecked: "last checked {date}",
   grabArchiveLine: "Free covers the last 7 days; the 365-day archive is Pro.",
   grabArchiveLink: "See what Pro adds",
+  grabArchiveBrowse: "Browse the archive",
 
   copy: "Copy",
   copied: "Copied ✓",
   copyPrompt: "Copy prompt",
   copyBio: "Copy bio",
   openCapcut: "Open in CapCut",
-  capcutNote: "Opens CapCut's official template gallery — search the style's name there and open the template on your phone; template links finish inside the CapCut app.",
+  capcutNote: "Opens this template's official CapCut page. Template pages open in the CapCut mobile app — not on desktop.",
+  adPlansLink: "See Pro plans",
+  copyAllPlansLink: "See Pro plans",
+  copyAllError: "Could not copy the pack — try again.",
+  trendFilterLabel: "Filter by trend",
+  trendFilterAll: "All trends",
+  archiveLink: "Browse the archive",
+  vnNote: "Opens VN’s official template page — tap Use template and the edit drops straight into your VN app.",
+  archiveUnlockTitle: "You are a Pro member",
+  archiveUnlockBody: "The full archive is open on your plan: every verified entry since the site started, not only this week’s list.",
+  archiveUnlockCta: "Open the archive",
+  archiveLockTitle: "Locked — the archive opens with Pro",
+  archiveLockBody: "This archive section sits outside the free window. Free always covers the last 7 days of verified entries; the full 365-day archive is part of Pro.",
+  archiveLockFreeLine: "This week’s entries stay free on the library pages — no account needed.",
+  archiveLockCta: "See Pro plans",
+  archiveLockSecondary: "Back to this week’s free list",
+  archiveLockSignInNote: "Already have Pro? Sign in on the account page and this page opens up.",
+  archiveIntroLine: "Out-of-window entries live here: free keeps the last 7 days, Pro opens all 365 days.",
   source: "Source",
   qrShow: "Show QR",
   qrHide: "Hide QR",
-  qrCaption: "Scan this inside the VN app",
-  qrNote: "A style's working code is posted by its creator. This QR opens VN's own template page — search the style's name there.",
+  qrCaption: "Scan to open this exact template in VN",
+  qrNote: "This QR carries the template's own official VN share page — scan it with your phone camera and the template opens; tap “Use template” to drop it into your VN edit.",
   openVn: "Open VN's template page",
+  trendLabel: "Trend",
+  newThisWeek: "New this week",
+  trendAll: "All trends",
+  copyAllPro: "Copy all {n} prompts (Pro)",
+  copyAllLocked: "Full-pack copy unlocks with Pro",
+  copyAllDone: "Pack copied — {n} prompts",
+  copyAllCheck: "Checking your plan…",
+  copyAllSignIn: "Sign in first — full-pack copy is a Pro feature",
+  proLink: "See Pro plans",
+  weeklyGrabs: "{n} grabs this week",
+
+  adLabel: "Ad",
+  adLine: "Pro turns these library pages ad-free.",
+
+  archiveTitle: "Locked — the archive opens with Pro",
+  archiveBody: "The entry you asked for sits outside the free 7-day window. Free always covers everything verified in the last 7 days; the full 365-day verified archive is part of Pro.",
+  archiveFreeLine: "Free always covers the last 7 days of verified entries.",
+  archiveWhat: "What the archive holds",
+  archiveSignIn: "Sign in",
+  archivePricing: "See Pro plans",
+
+  signInNotReadyTitle: "Sign-in is not set up yet",
+  signInNotReadyBody: "This site's Google sign-in has not been connected yet, so nobody can sign in at the moment — the button you pressed leads here until it is.",
+  signInNotReadyBody2: "Nothing on the free lists needs an account: grab what you came for and go make.",
+  signInNotReadyHome: "Back to the free lists",
+
+  digestHeading: "Weekly verified digest",
+  digestNotConnected: "Not connected yet — the digest starts sending once the site owner connects a mail provider: the MAIL_API_KEY, MAIL_API_URL and MAIL_FROM settings.",
+  digestConnected: "Connected — active Pro subscribers receive the digest every Monday.",
 
   contactTitle: "Send a message",
   contactIntro: "It reaches the site owner directly — no ticket system in between.",

@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, CtaRow, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
 import { bioEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
+import { AdSlot } from "./AdSlot";
 
 export default function InstagramBiosPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -25,6 +26,7 @@ export default function InstagramBiosPage({ route, content, config }: NativeRout
         <section className="section-tight" aria-label="Verified bio finder">
           <div className="container">
             <LibraryGrabber id="library" entries={bioEntries()} initialType="bio" t={t} />
+            <AdSlot t={t} id="ad-instagram-bios" />
           </div>
         </section>
 
@@ -63,7 +65,7 @@ export default function InstagramBiosPage({ route, content, config }: NativeRout
                       alt: "A hand holding a phone showing a social profile page with the bio text under the display name.",
                       caption: "Where the bio lives: under your display name, in the one field visitors read before they decide to follow.",
                     }}
-                    sealDate="2026-12-01"
+                    sealDate="2026-12-02"
                     sealUid="bp"
                   />
                 </div>

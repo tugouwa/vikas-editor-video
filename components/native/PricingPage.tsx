@@ -3,6 +3,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { DataTable, Faq, Hero, RichText, SectionHead } from "./bits";
 import { BillingSwitch, CheckoutLink } from "./PricingBits";
+import { DigestStatus } from "./DigestStatus";
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -90,6 +91,12 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           );
         })}
 
+        <section id="digest-status" className="section-tight" aria-label={t.digestHeading}>
+          <div className="container">
+            <h2 className="title">{t.digestHeading}</h2>
+            <DigestStatus />
+          </div>
+        </section>
         <Faq items={content.faq ?? []} heading={t.faqHeading} />
         </article>
       </main>

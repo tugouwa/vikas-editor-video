@@ -111,8 +111,23 @@ function authConfig(env) {
   return json({ sign_in_ready: googleReady(env) });
 }
 
+function wantsHtml(request) {
+  const accept = request.headers.get("Accept") ?? "";
+  return accept.includes("text/html");
+}
+
 async function googleStart(request, env) {
-  if (!googleReady(env)) return json({ error: "google_auth_not_configured" }, 409);
+  if (!googleReady(env)) {
+    // A browser never gets a raw error body: send it to the site's own
+    // "sign-in is not set up yet" page. API callers keep the JSON answer.
+    if (wantsHtml(request)) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: "/sign-in-required/", "Cache-Control": "no-store" },
+      });
+    }
+    return json({ error: "google_auth_not_configured" }, 409);
+  }
   const state = randomToken(16);
   await dbRun(env, `INSERT INTO auth_states (state, expires_at) VALUES (?1, datetime('now', '+10 minutes'))`, [state]);
   const redirectUri = `${requestOrigin(request)}/api/auth/google/callback`;
@@ -264,16 +279,24 @@ async function payCheckout(request, env) {
   const price = stripePriceEnv(env, plan);
   if (!price) return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
   const origin = requestOrigin(request);
-  const session = await stripePost(env, "checkout/sessions", {
-    mode: "subscription",
-    "line_items[0][price]": price,
-    "line_items[0][quantity]": "1",
-    success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${origin}/pricing/`,
-    "subscription_data[metadata][shipsite_tier_id]": plan,
-    "metadata[shipsite_tier_id]": plan,
-    allow_promotion_codes: "true",
-  });
+  let session;
+  try {
+    session = await stripePost(env, "checkout/sessions", {
+      mode: "subscription",
+      "line_items[0][price]": price,
+      "line_items[0][quantity]": "1",
+      success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/pricing/`,
+      "subscription_data[metadata][shipsite_tier_id]": plan,
+      "metadata[shipsite_tier_id]": plan,
+      allow_promotion_codes: "true",
+    });
+  } catch (err) {
+    return json(
+      { error: "checkout_upstream_failed", detail: String(err?.message ?? err) },
+      502
+    );
+  }
   return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "no-store" } });
 }
 
@@ -298,7 +321,12 @@ async function payWebhook(request, env) {
   const expected = await hmacSha256Hex(secret, `${parts.t}.${payload}`);
   if (expected !== parts.v1) return json({ error: "webhook_invalid_signature" }, 400);
 
-  const event = JSON.parse(payload);
+  let event;
+  try {
+    event = JSON.parse(payload);
+  } catch {
+    return json({ error: "webhook_invalid_payload", detail: "body must be JSON" }, 400);
+  }
   const object = event?.data?.object ?? {};
   if (event.type === "checkout.session.completed" && object.subscription && object.customer_details?.email) {
     await dbRun(
@@ -349,10 +377,18 @@ async function payPortal(request, env) {
   const plan = await activeSubscription(env, session.email);
   if (!plan) return json({ error: "no_subscription", detail: "no active subscription on this account" }, 404);
   const origin = requestOrigin(request);
-  const portal = await stripePost(env, "billing_portal/sessions", {
-    customer: plan.provider_customer_id ?? session.email,
-    return_url: `${origin}/account/`,
-  });
+  let portal;
+  try {
+    portal = await stripePost(env, "billing_portal/sessions", {
+      customer: plan.provider_customer_id ?? session.email,
+      return_url: `${origin}/account/`,
+    });
+  } catch (err) {
+    return json(
+      { error: "portal_upstream_failed", detail: String(err?.message ?? err) },
+      502
+    );
+  }
   return new Response(null, { status: 302, headers: { Location: portal.url, "Cache-Control": "no-store" } });
 }
 
@@ -386,6 +422,34 @@ async function siteContact(request, env) {
   return json({ ok: true });
 }
 
+// --- Pro entitlements: full-pack copy + digest status ------------------------
+
+import { fullPackText, promptPackCount } from "./fullpack.mjs";
+import { digestStatus } from "./digest.mjs";
+
+// Full-pack copy: grab every prompt of a trend in one tap. The server checks
+// the session and the active Pro subscription before it hands out the pack.
+async function fullPackRoute(request, env) {
+  const session = await getSession(request, env);
+  if (!session) return json({ error: "auth_required", detail: "sign in to use full-pack copy" }, 401);
+  const plan = await activeSubscription(env, session.email);
+  if (!plan) return json({ error: "pro_required", detail: "full-pack copy is part of Pro" }, 402);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_request", detail: "body must be JSON" }, 400);
+  }
+  const type = text(body?.type) || "prompt";
+  const pack = fullPackText(type);
+  if (!pack) return json({ error: "bad_request", detail: "type must be \"prompt\"" }, 422);
+  return json({ granted: true, count: promptPackCount(), pack });
+}
+
+async function digestStatusRoute(request, env) {
+  return json(await digestStatus(env));
+}
+
 // --- router -------------------------------------------------------------------
 
 export async function handleApiRequest(request, env) {
@@ -403,6 +467,8 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
+    if (path === "/api/pro/full-pack" && method === "POST") return fullPackRoute(request, env);
+    if (path === "/api/digest/status" && method === "GET") return digestStatusRoute(request, env);
     if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
     if (path === "/api/_site/events" && method === "POST") return new Response(null, { status: 204 });
     return json({ error: "not_found" }, 404);

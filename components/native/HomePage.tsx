@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, Faq, MediaCard, RichText, SectionHead, Seal, Steps, fmtDate } from "./bits";
 import { ENTRY_TYPES, LIB_LAST_CHECKED, allEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
+import { AdSlot } from "./AdSlot";
 
 const LIST_ROUTES: Record<string, string> = {
   capcut: "/capcut-templates/",
@@ -11,6 +12,15 @@ const LIST_ROUTES: Record<string, string> = {
   prompt: "/ai-photo-prompts/",
   bio: "/instagram-bios/",
 };
+
+function routeFor(row: { recordKey?: string; cells: string[] }): string {
+  const key = `${row.recordKey ?? ""} ${row.cells.join(" ")}`.toLowerCase();
+  if (key.includes("capcut")) return LIST_ROUTES.capcut;
+  if (key.includes("vn ") || key.includes("vn code") || key.includes("template code")) return LIST_ROUTES.vn;
+  if (key.includes("prompt")) return LIST_ROUTES.prompt;
+  if (key.includes("bio")) return LIST_ROUTES.bio;
+  return "#";
+}
 
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -37,6 +47,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="section-tight" aria-label="Verified entry finder">
             <div className="container">
               <LibraryGrabber id="library" entries={entries} initialType="capcut" t={t} />
+              <AdSlot t={t} id="ad-home" />
             </div>
           </section>
 
@@ -79,7 +90,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                             </span>
                           </p>
                           <div className="card-actions">
-                            <a className="quiet-link" href={LIST_ROUTES[row.recordKey?.replace("home-", "") ?? ""] ?? "#"}>
+                            <a className="quiet-link" href={routeFor(row)}>
                               Open the list
                             </a>
                           </div>
@@ -108,6 +119,17 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       <figcaption>
                         Every entry in this week's lists carries this check date; the ones that fail are removed.
                       </figcaption>
+                      <p className="ratings-line">
+                        App-store standing, checked 2 December 2026:{" "}
+                        <a href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">
+                          VN Video Editor 4.7★
+                        </a>{" "}
+                        and{" "}
+                        <a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" target="_blank" rel="noopener noreferrer">
+                          CapCut 3.6★
+                        </a>{" "}
+                        on Google Play.
+                      </p>
                     </figure>
                   </div>
                 </section>

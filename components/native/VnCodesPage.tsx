@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
 import { vnEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
+import { AdSlot } from "./AdSlot";
 
 export default function VnCodesPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -27,6 +28,7 @@ export default function VnCodesPage({ route, content, config }: NativeRouteProps
         <section className="section-tight" aria-label="Verified VN code finder">
           <div className="container">
             <LibraryGrabber id="library" entries={vnEntries()} initialType="vn" qrInline t={t} />
+            <AdSlot t={t} id="ad-vn-codes" />
           </div>
         </section>
 
@@ -49,7 +51,7 @@ export default function VnCodesPage({ route, content, config }: NativeRouteProps
                     <SectionHead section={sec} />
                     <Steps steps={sec.steps ?? []} />
                   </div>
-                  <MediaCard image={{ src: "/images/vn-scan.png", alt: "A smartphone scanning a printed QR code on a green wall display; the camera app frames the code.", caption: "Scanning works exactly like this: VN's scanner reads the code, and the edit opens in the app." }} sealDate="2026-12-01" sealUid="mc" />
+                  <MediaCard image={{ src: "/images/vn-scan.png", alt: "A smartphone scanning a printed QR code on a green wall display; the camera app frames the code.", caption: "Scanning works exactly like this: VN's scanner reads the code, and the edit opens in the app." }} sealDate="2026-12-02" sealUid="mc" />
                 </div>
               </section>
             );

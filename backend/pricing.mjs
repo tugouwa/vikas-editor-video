@@ -24,6 +24,8 @@ export const PLANS = [
     archive_days: 365,
     benefits: [
       "The full 365-day verified archive",
+      "Full-pack copy: grab every prompt of a trend in one tap",
+      "Weekly verified digest email",
       "Library pages with no ads",
       "Cancel anytime",
     ],
@@ -37,6 +39,8 @@ export const PLANS = [
     archive_days: 365,
     benefits: [
       "The full 365-day verified archive",
+      "Full-pack copy: grab every prompt of a trend in one tap",
+      "Weekly verified digest email",
       "Library pages with no ads",
       "Two months free against the monthly plan",
     ],

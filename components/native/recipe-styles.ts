@@ -386,5 +386,31 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 
 @media (max-width:760px){.grabber{margin-inline:0;padding:var(--s4) var(--s3)}}
 
+/* Pro-gated surfaces: house ad slot, full-pack copy, trend chips, lock pages */
+.card-links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.trend-chip{display:inline-block;background:#fff7e0;border:1px solid #e2c98f;color:#7a5a00;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.trend-filter{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.trend-filter .chip{cursor:pointer}
+.entry{transition:transform .2s ease}
+.btn{transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.entry:active{transform:scale(.992)}
+.btn:active{transform:translateY(1px)}
+.copyall-btn{margin-top:var(--s4)}
+.copyall-note{margin-top:8px;font-size:.95rem;color:var(--ink-soft)}
+.copyall-note a{color:var(--green);font-weight:700}
+.ad-slot{margin-top:var(--s4);border:1px dashed #d8c9a5;background:#fffdf6;border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:baseline}
+.ad-label{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#6e5a2e;border:1px solid #d8c9a5;border-radius:6px;padding:2px 8px;flex:none}
+.ad-line{margin:0;color:var(--ink-soft);font-size:.95rem}
+.ad-line a{color:var(--green);font-weight:700}
+.ratings-line{margin:10px 0 0;font-size:.95rem;color:var(--ink-soft)}
+.ratings-line a{color:var(--green);font-weight:700}
+.lock-panel{max-width:640px;margin:var(--s5) auto;background:#ffffff;border:1px solid #ecd9ac;border-radius:16px;padding:var(--s5);text-align:center;box-shadow:0 1px 0 rgba(32,20,9,.06)}
+.lock-panel .lock-icon{font-size:2rem;margin:0 0 8px}
+.lock-panel h2{margin:0 0 10px}
+.lock-actions{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:var(--s4)}
+.lock-signin{font-size:.9rem;margin-top:var(--s3)}
+.digest-status{display:inline-flex;gap:8px;align-items:center;border:1px solid #d8c9a5;border-radius:999px;padding:4px 12px;font-size:.9rem;color:var(--ink-soft);background:#fffdf6}
+.digest-status[data-connected="true"]{border-color:var(--green);color:var(--green)}
+
 `;
 

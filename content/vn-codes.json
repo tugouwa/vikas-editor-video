@@ -2,7 +2,7 @@
   "title": "VN Code by Vikas Editing — Free VN QR Codes, Checked Weekly",
   "description": "Free vn code by Vikas Editing: weekly-checked VN template codes by style, scan steps and export settings for clean 1080p reels without a watermark.",
   "h1": "VN Code by Vikas Editing — Free QR Codes, Checked Weekly",
-  "heroText": "A vn template code is a QR code that carries a whole video edit — cuts, transitions, text and music timing — into the VN Video Editor app. You scan it, add your own clips, and export a finished reel. This page keeps a weekly-checked list of codes by style, shows exactly how to scan one, and how to export at full quality. The free list covers this week's picks; the Pro plan opens the full 365-day archive.",
+  "heroText": "A vn template code is a QR code that carries a whole video edit — cuts, transitions, text and music timing — into the VN Video Editor app. You scan it, add your own clips, and export a finished reel. This page keeps a weekly-checked list of real VN templates by style: every entry was opened on its check date, carries its own QR and its official template page, and shows how to export at full quality. The free list covers this week's picks; the Pro plan opens the full 365-day archive.",
   "ctas": [
     {
       "label": "Unlock the full archive",
@@ -11,7 +11,7 @@
     },
     {
       "label": "See this week's verified picks",
-      "href": "/",
+      "href": "#library",
       "primary": false
     }
   ],
@@ -19,111 +19,132 @@
     {
       "id": "code-list",
       "title": "This week's code list",
-      "body": "Each row is a style, not a single link: codes for these styles are posted by their original creators on Instagram and inside VN's own Discover tab, so the freshest working version always comes from the person who made it. We check which styles still have active, creator-posted codes every week and refresh this list. Free readers see the current week; [Pro members browse the full archive](/pricing/).",
+      "body": "Every row below is a real template page on VN's official template centre, opened by hand on the date in its Status cell — no more hunting creator posts for a QR that may be gone by tonight. The QR this page draws for an entry encodes that same official page, so scanning it in VN opens that exact edit. Free readers see this week's picks; [Pro members browse the full archive](/pricing/).",
       "table": {
-        "caption": "VN code styles, what each edit gives you, and where the working codes are posted",
+        "caption": "This week's verified VN templates — each with its official page and check date",
         "columns": [
-          "Style",
+          "Template",
           "What the edit gives you",
-          "Where the working code is posted",
+          "Official page",
           "Status"
         ],
         "rows": [
           {
             "cells": [
-              "Cinematic",
-              "Smooth zoom and fade transitions, teal-orange tone, cuts synced to the beat",
-              "Creator QR codes tagged #vncode, checked weekly",
-              ""
+              "Christmas Collage — Gift Box",
+              "Gift-box collage layout for holiday photos, straight from VN's template centre",
+              "vlognow.me/templates/detail/christmas-collage-gift-box/956425",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-cinematic",
-            "evidenceRefs": [
-              "ev_017"
-            ],
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://editingbyvikas.com/vn-cinematic-code/"
+            "recordKey": "vn-christmas-collage",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/christmas-collage-gift-box/956425"
           },
           {
             "cells": [
-              "Birthday",
-              "Photo slideshow with the name and wish typed in, built for cake and party clips",
-              "#vntemplate birthday posts by the original creator",
-              ""
+              "Countdown 2026",
+              "2026 countdown opener: numbers flip to midnight with room for your own clips",
+              "vlognow.me/templates/detail/countdown-2026/952565",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-birthday",
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+            "recordKey": "vn-countdown-2026",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/countdown-2026/952565"
           },
           {
             "cells": [
-              "Slow motion",
-              "Speed ramps on walking and outfit clips",
-              "Search \"slowmo vn code\" on Instagram",
-              ""
+              "2026 Recap",
+              "Year-in-review reel: twelve photo slots, one per month, cut to the beat",
+              "vlognow.me/templates/detail/2026-recap/951489",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-slowmo",
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+            "recordKey": "vn-2026-recap",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/2026-recap/951489"
           },
           {
             "cells": [
-              "Wedding",
-              "Ceremony and couple edits with soft transitions",
-              "Search \"wedding vn template\"",
-              ""
+              "30 Days Transformation",
+              "Before-and-after frame that flips day 1 into day 30 — the progress-reel standard",
+              "vlognow.me/templates/detail/30-days-transformation/908508",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-wedding",
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+            "recordKey": "vn-30-days-transformation",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/30-days-transformation/908508"
           },
           {
             "cells": [
-              "Lyrics",
-              "Song text timed line by line over your clips",
-              "Search \"lyrics vn template\"",
-              ""
+              "Family Moments",
+              "Warm family reel with soft transitions and name captions for each photo",
+              "vlognow.me/templates/detail/family-moments/852338",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-lyrics",
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+            "recordKey": "vn-family-moments",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/family-moments/852338"
           },
           {
             "cells": [
-              "Mini vlog",
-              "Day-in-my-life structure with beat markers",
-              "Search \"mini vlog vn template\"",
-              ""
+              "Happy Birthday 🎂",
+              "Birthday template with a cake-shot landing and confetti text",
+              "vlognow.me/templates/detail/happy-birthday/811280",
+              "Verified 2 Dec 2026"
             ],
             "status": "working",
-            "recordKey": "vn-style-minivlog",
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+            "recordKey": "vn-happy-birthday",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/happy-birthday/811280"
+          },
+          {
+            "cells": [
+              "Film Reel Style Vlog",
+              "Film-strip border look for vlog clips, with grain and letterboxing",
+              "vlognow.me/templates/detail/film-reel-style-vlog/711352",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "vn-film-reel-vlog",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/film-reel-style-vlog/711352"
+          },
+          {
+            "cells": [
+              "Aesthetic",
+              "The classic VN aesthetic edit: slow zooms, clean text, lo-fi grade",
+              "vlognow.me/templates/detail/aesthetic/606854",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "vn-aesthetic",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/aesthetic/606854"
           }
         ],
-        "lastCheckedAt": "2026-12-01"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
       "id": "how-to-scan",
       "title": "How to scan a code",
-      "body": "You need the free VN Video Editor app installed first; the code only opens inside VN, never in a browser. Save the QR image from the creator's post, then follow these steps — the same route [Template By Vikas Editing's six-step guide](https://templatebyvikasediting.com/vn-template-code/) describes (read 2 Dec 2026).",
+      "body": "You need the free VN Video Editor app installed first; a code only opens inside VN, never in a browser. The good news: this page draws each entry's QR right on its card, and every card links to the template's official page — nothing to save from a third-party post.",
       "steps": [
         {
-          "title": "Save the QR image",
-          "body": "Keep the original image from the creator's post, not a screenshot of a screenshot. Blurred or cropped images fail to scan."
+          "title": "Open the official link (on your phone)",
+          "body": "Tap the entry's official page link. VN's template page opens in your browser and hands the edit to the VN app with one tap."
         },
         {
-          "title": "Open the scanner",
-          "body": "In VN, tap the Scan icon at the top of the home screen, then tap the image icon to pick the QR code from your gallery."
+          "title": "Or scan the QR (desktop to phone)",
+          "body": "Show the card's QR to your phone camera — it opens the same template page. VN's own scanner (the Scan icon on the home screen) reads a QR from an image too."
         },
         {
           "title": "Download the template",
-          "body": "VN opens a preview of the edit. Tap Download and the template lands in your app, where it stays even if the original post is later deleted."
+          "body": "VN opens a preview of the edit. Tap Download and the template lands in your app, where it stays even if the page changes later."
         },
         {
           "title": "Add your clips",
@@ -134,7 +155,7 @@
     {
       "id": "export-steps",
       "title": "Export without watermark",
-      "body": "VN exports your reel without a forced watermark and keeps full quality, which is why creators who need clean exports pick it over one-tap template apps ([Vikas Editing's cinematic guide](https://editingbyvikas.com/vn-cinematic-code/), read 2 Dec 2026). These settings protect that quality through Instagram's compression.",
+      "body": "VN exports your reel without a forced watermark and keeps full quality, which is why creators who need clean exports pick it over one-tap template apps. These settings protect that quality through Instagram's compression.",
       "steps": [
         {
           "title": "Choose Manual export",
@@ -153,7 +174,7 @@
     {
       "id": "birthday-vn-codes",
       "title": "Birthday edits",
-      "body": "Birthday is the most requested style on this page, and it pairs with a still photo made from a [birthday photo prompt](/ai-photo-prompts/): generate the portrait with Gemini or ChatGPT, then drop it into a birthday VN code's photo slots with the name typed in. One prompt plus one code gives you a matching photo post and reel in under ten minutes."
+      "body": "Birthday is the most requested style on this page, and it pairs with a still photo made from a [birthday photo prompt](/ai-photo-prompts/): generate the portrait with Gemini or ChatGPT, then drop it into the birthday template's photo slots with the name typed in. One prompt plus one code gives you a matching photo post and reel in under ten minutes."
     },
     {
       "id": "keep-going",
@@ -163,17 +184,17 @@
     {
       "id": "closing",
       "title": "Scan your first code today",
-      "body": "Pick a style from the list, scan, and export clean."
+      "body": "Pick a template from the list, scan or tap its official link, and export clean."
     }
   ],
   "faq": [
     {
-      "question": "Why does the list show styles instead of QR images?",
-      "answer": "QR images copied from site to site often break or open a template nothing like the preview. A style route points you to the code the original creator is posting right now, which is the version that matches what you saw. If a creator has removed theirs, VN's Discover tab holds a similar template one tap away."
+      "question": "Is every entry on this list a real, working template?",
+      "answer": "Yes. Each one is a template page on VN's own template centre, opened by hand on the date stamped on its row. The QR on this page encodes that exact page, so scanning it in VN opens that edit, not a look-alike. If a link dies at a weekly check, the entry comes off the list instead of staying up broken."
     },
     {
       "question": "Why did a code that worked yesterday stop working?",
-      "answer": "Creators sometimes delete a template or change who can use it. Check the creator's latest post for an updated code first. Templates you already downloaded inside VN keep working, so saving a template as soon as you scan it protects you from later deletions."
+      "answer": "Template pages get taken down or made private. If the weekly check finds one dead, its row is removed and its date goes with it. Templates you already downloaded inside VN keep working, so saving a template as soon as you scan it protects you from later deletions."
     },
     {
       "question": "Do I need to install anything to use a vn template code?",
@@ -181,7 +202,7 @@
     },
     {
       "question": "Is this site run by VN or the template creators?",
-      "answer": "No. Vikas Editor Video is an independent site run by its owner. It is not affiliated with VlogNow (VN) or with the creators whose codes it tracks, and it does not speak for them. Codes belong to their original creators."
+      "answer": "No. Vikas Editor Video is an independent site run by its owner. It is not affiliated with VlogNow (VN) or with the creators whose work it tracks, and it does not speak for them. Templates belong to their original creators."
     },
     {
       "question": "How much does the paid plan cost?",
@@ -196,7 +217,7 @@
         "name": "Vikas Editor Video VN Codes",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
-        "description": "Weekly-checked list of VN template codes by style, with scan and export guides.",
+        "description": "Weekly-checked list of real VN templates with their official pages, QR codes, scan and export guides.",
         "publisher": {
           "@type": "Organization",
           "name": "Vikas Editor Video"

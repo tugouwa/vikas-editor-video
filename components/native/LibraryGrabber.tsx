@@ -2,7 +2,10 @@
 
 // The verified-library grabber: this site's one tool. It serves this week's
 // dated entries through the platform's dataset-query capability runner —
-// pick a list, search, and each row carries its own copy / open / scan action.
+// pick a list, search, filter by trend, and each row carries its own copy /
+// open / scan action. The primary action (data-jtbd-action) shows the week's
+// entries in one press; full-pack copying of a prompt trend is a Pro action
+// checked server-side against the signed-in plan.
 import { useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { capabilityRunners } from "@/lib/capabilities";
@@ -13,6 +16,8 @@ import type { UiStrings } from "@/lib/ui-strings";
 type RunnerResult =
   | { status: "success"; table: { columns: string[]; rows: { recordKey?: string }[] } }
   | { status: "empty" | "error"; message?: string };
+
+type CopyAllState = { state: "idle" | "working" | "done" | "locked" | "error"; n?: number };
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -66,15 +71,26 @@ export function LibraryGrabber({
   const [result, setResult] = useState<RunnerResult | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openQr, setOpenQr] = useState<string | null>(null);
+  const [trendFilter, setTrendFilter] = useState<string>("");
+  const [copyAll, setCopyAll] = useState<CopyAllState>({ state: "idle" });
   const started = useRef(false);
+  const resultsRef = useRef<HTMLDivElement | null>(null);
 
   const byId = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
   const rowsById = result?.status === "success" ? result.table.rows : [];
-  const shown = rowsById.map((r) => byId.get(r.recordKey ?? "")).filter((e): e is GrabEntry => Boolean(e));
+  const matched = rowsById.map((r) => byId.get(r.recordKey ?? "")).filter((e): e is GrabEntry => Boolean(e));
+  const shown = trendFilter ? matched.filter((e) => e.trend === trendFilter) : matched;
   const lastChecked = shown.length ? shown.map((e) => e.checkedAt).sort().at(-1)! : "";
+  const trends = useMemo(() => {
+    const seen: string[] = [];
+    for (const e of matched) if (e.trend && !seen.includes(e.trend)) seen.push(e.trend);
+    return seen;
+  }, [matched]);
 
-  async function run(nextType: GrabEntry["type"], nextQuery: string) {
+  async function run(nextType: GrabEntry["type"], nextQuery: string, scrollTo = false) {
     setTouched(true);
+    setTrendFilter("");
+    setCopyAll({ state: "idle" });
     if (!started.current) {
       started.current = true;
       logEvent("task-start", { type: nextType });
@@ -91,6 +107,9 @@ export function LibraryGrabber({
       setResult(res);
       if (res.status === "success") {
         logEvent("task-complete", { type: nextType, rows: res.table.rows.length });
+        if (scrollTo) {
+          requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
+        }
       }
     } catch {
       setResult({ status: "error" });
@@ -112,6 +131,28 @@ export function LibraryGrabber({
     if (ok) {
       setCopiedId(entry.id);
       window.setTimeout(() => setCopiedId((v) => (v === entry.id ? null : v)), 1800);
+    }
+  }
+
+  async function onCopyAll() {
+    setCopyAll({ state: "working" });
+    try {
+      const res = await fetch("/api/pro/full-pack", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "prompt" }),
+      });
+      if (res.status === 200) {
+        const data = (await res.json()) as { pack?: string };
+        const ok = await copyText(data.pack ?? "");
+        setCopyAll(ok ? { state: "done", n: shown.length } : { state: "error" });
+      } else if (res.status === 401 || res.status === 402) {
+        setCopyAll({ state: "locked" });
+      } else {
+        setCopyAll({ state: "error" });
+      }
+    } catch {
+      setCopyAll({ state: "error" });
     }
   }
 
@@ -164,7 +205,13 @@ export function LibraryGrabber({
 
       {!touched ? (
         <>
-          <button type="button" className="btn btn-primary grab-start" data-action="run" onClick={() => void run(type, query)}>
+          <button
+            type="button"
+            className="btn btn-primary grab-start"
+            data-action="run"
+            data-jtbd-action="show-this-weeks-entries"
+            onClick={() => void run(type, query, true)}
+          >
             {t.grabAction}
           </button>
           <p className="grab-hint" data-state="idle">
@@ -180,11 +227,60 @@ export function LibraryGrabber({
           {t.grabError}
         </p>
       ) : result?.status === "success" ? (
-        <div data-state="success" data-result-role="table">
+        <div data-state="success" data-result-role="table" ref={resultsRef}>
           <p className="grab-meta">
             <span>{shown.length === 1 ? t.grabCountOne : t.grabCountMany.replace("{n}", String(shown.length))}</span>
             {lastChecked ? <span>{t.grabChecked.replace("{date}", fmtDate(lastChecked))}</span> : null}
           </p>
+          {matched.length > 1 && matched[0]?.type === "prompt" ? (
+            <div className="copyall-row">
+              <button type="button" className="btn btn-secondary copyall" data-action="copy-all" onClick={() => void onCopyAll()}>
+                {copyAll.state === "done" && copyAll.n
+                  ? t.copyAllDone.replace("{n}", String(copyAll.n))
+                  : copyAll.state === "working"
+                    ? t.copyAllCheck
+                    : t.copyAllPro.replace("{n}", String(matched.length))}
+              </button>
+              {copyAll.state === "locked" ? (
+                <p className="copyall-note" role="status">
+                  {t.copyAllLocked}{" "}
+                  <a className="quiet-link" href="/pricing/">
+                    {t.copyAllPlansLink}
+                  </a>
+                </p>
+              ) : null}
+              {copyAll.state === "error" ? (
+                <p className="copyall-note" role="status">
+                  {t.copyAllError}
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          {trends.length > 1 ? (
+            <div className="trend-filter" role="group" aria-label={t.trendFilterLabel}>
+              <button
+                type="button"
+                className={`trend-chip${trendFilter === "" ? " trend-chip-on" : ""}`}
+                data-action="filter-trend"
+                aria-pressed={trendFilter === ""}
+                onClick={() => setTrendFilter("")}
+              >
+                {t.trendFilterAll}
+              </button>
+              {trends.map((tr) => (
+                <button
+                  key={tr}
+                  type="button"
+                  className={`trend-chip${trendFilter === tr ? " trend-chip-on" : ""}`}
+                  data-action="filter-trend"
+                  aria-pressed={trendFilter === tr}
+                  onClick={() => setTrendFilter(tr)}
+                >
+                  {tr}
+                </button>
+              ))}
+            </div>
+          ) : null}
           <div className="entries">
             {shown.map((entry, i) => (
               <GrabRow
@@ -210,6 +306,10 @@ export function LibraryGrabber({
         {t.grabArchiveLine}{" "}
         <a className="quiet-link" href="/pricing/">
           {t.grabArchiveLink}
+        </a>{" "}
+        ·{" "}
+        <a className="quiet-link" href="/archive/capcut-templates/">
+          {t.archiveLink}
         </a>
       </p>
     </div>
@@ -242,15 +342,16 @@ function GrabRow({
       <div className="entry-main">
         <p className="entry-name">{entry.name}</p>
         <p className="entry-blurb">{entry.blurb}</p>
-        {entry.stats.length ? (
-          <div className="entry-stats">
-            {entry.stats.map((s, i) => (
-              <span className="chip" key={i}>
-                {s}
-              </span>
-            ))}
-          </div>
-        ) : null}
+        <div className="entry-stats">
+          {entry.trend ? (
+            <span className="chip chip-trend">{`${t.trendLabel}: ${entry.trend}`}</span>
+          ) : null}
+          {entry.stats.map((s, i) => (
+            <span className="chip" key={i}>
+              {s}
+            </span>
+          ))}
+        </div>
         {entry.action.kind === "copy" ? (
           <details className="entry-details">
             <summary>{t.showPrompt}</summary>
@@ -286,6 +387,7 @@ function GrabRow({
           </>
         )}
         {entry.action.kind === "capcut-link" ? <span className="entry-note">{t.capcutNote}</span> : null}
+        {entry.action.kind === "vn-qr" ? <span className="entry-note">{t.vnNote}</span> : null}
         {entry.sourceUrl ? (
           <a className="quiet-link entry-source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             {t.source}

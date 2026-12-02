@@ -23,22 +23,22 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. This week's verified list: new CapCut templates, VN codes, ChatGPT photo prompt and Gemini prompt picks, and Instagram bios. Nothing to sign up for."
+          "body": "$0. This week's verified list: new CapCut templates, VN codes, ChatGPT photo prompt and Gemini prompt picks, and Instagram bios. Nothing to sign up for. Free pages carry one small house ad for Pro."
         },
         {
           "title": "Pro",
-          "body": "$3.99 a month. First month $1.99 for new customers, then $3.99/mo. The full 365-day archive of checked links, not only this week's list. Cancel anytime."
+          "body": "$3.99 a month. First month $1.99 for new customers, then $3.99/mo. The full 365-day archive of checked links, not only this week's list. Pro also copies every prompt of a trend in one tap, sends a weekly verified digest email, and turns the library pages ad-free. Cancel anytime."
         },
         {
           "title": "Pro",
-          "body": "$39.99 a year, billed yearly. Works out to $3.33 a month, a saving of about 16 percent against paying monthly. Same full 365-day archive. Cancel anytime."
+          "body": "$39.99 a year, billed yearly. Works out to $3.33 a month, a saving of about 16 percent against paying monthly. Same full 365-day archive, full-pack prompt copying, weekly digest and ad-free library pages. Cancel anytime."
         }
       ]
     },
     {
       "id": "compare",
       "title": "What separates the plans",
-      "body": "One difference decides it: how far back you can reach.",
+      "body": "One difference decides it: how far back you can reach. Pro also copies prompt packs in one tap, sends the weekly digest and turns the library pages ad-free.",
       "table": {
         "caption": "Free vs Pro",
         "columns": [
@@ -57,7 +57,7 @@
             ],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-01T17:08:24.644Z"
+            "observedAt": "2026-12-02T08:00:00.000Z"
           },
           {
             "cells": [
@@ -68,7 +68,40 @@
             ],
             "status": "working",
             "recordKey": "archive-access",
-            "observedAt": "2026-12-01T17:08:24.644Z"
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Full-pack prompt copying",
+              "One prompt at a time",
+              "Every prompt of a trend in one tap",
+              "Every prompt of a trend in one tap"
+            ],
+            "status": "working",
+            "recordKey": "full-pack-copy",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Weekly verified digest email",
+              "—",
+              "Every Monday",
+              "Every Monday"
+            ],
+            "status": "working",
+            "recordKey": "weekly-digest",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Ad-free library pages",
+              "One house ad per page",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "ad-free-pages",
+            "observedAt": "2026-12-02T08:00:00.000Z"
           },
           {
             "cells": [
@@ -79,7 +112,7 @@
             ],
             "status": "working",
             "recordKey": "who-it-suits",
-            "observedAt": "2026-12-01T17:08:24.644Z"
+            "observedAt": "2026-12-02T08:00:00.000Z"
           }
         ]
       }
@@ -93,7 +126,19 @@
   "faq": [
     {
       "question": "What exactly does Pro give me that the free list does not?",
-      "answer": "The free list holds only the links checked this week. Pro opens the whole archive: every CapCut template, VN code, AI photo prompt and Instagram bio on the site, however old. If a trending reel template you want was verified three weeks ago, Pro gets you its working link today."
+      "answer": "The free list holds only the links checked this week. Pro opens the whole archive: every CapCut template, VN code, AI photo prompt and Instagram bio on the site, however old. Pro also copies every prompt of a trend in one tap (full-pack copy), sends a weekly verified digest email each Monday, and turns the library pages ad-free. If a trending reel template you want was verified three weeks ago, Pro gets you its working link today."
+    },
+    {
+      "question": "When does the weekly digest email arrive, and is it sending yet?",
+      "answer": "Pro sends a verified digest every Monday: the entries added and re-checked that week, with their official links. Mail delivery starts once the site's mail provider is connected — the status line on this page shows live whether it is connected or not connected yet."
+    },
+    {
+      "question": "What is full-pack copy?",
+      "answer": "Instead of copying one AI photo prompt at a time, Pro copies every prompt of a trend in one tap. The entitlement is checked on the server against your signed-in plan, so the pack button simply works on Pro and points to the plans page when you are on the free tier."
+    },
+    {
+      "question": "Why does a free page show an ad?",
+      "answer": "Free library pages carry one small, clearly labelled house ad for Pro — it never sits on top of the tool or the results. Pro removes it, so paid browsing is ad-free."
     },
     {
       "question": "How does the $1.99 first month work?",

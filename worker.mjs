@@ -17,6 +17,7 @@
 // scripts plus the sanctioned external script hosts. A missing manifest or an
 // unmapped route fails open: no script-src is sent for that response.
 import { handleApiRequest } from "./backend/api.mjs";
+import { sendWeeklyDigest } from "./backend/digest.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -138,7 +139,7 @@ export default {
     // keeps the 404 diagnosable (run_2873ca24-9c0-infra, 2026-08-12).
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
     const preview = env.SHIPSITE_ENVIRONMENT === "preview";
-    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
+    headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
@@ -165,5 +166,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+  // The Pro weekly verified digest: Monday 13:00 UTC (wrangler.toml triggers).
+  // Without the owner's mail settings (MAIL_API_KEY, MAIL_API_URL, MAIL_FROM)
+  // it answers "not connected" and sends nothing.
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(sendWeeklyDigest(env));
   },
 };

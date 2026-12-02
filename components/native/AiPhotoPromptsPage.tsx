@@ -4,6 +4,7 @@ import type { NativeRouteProps } from "./registry";
 import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, slimDirectory } from "./bits";
 import { promptEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
+import { AdSlot } from "./AdSlot";
 
 export default function AiPhotoPromptsPage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
@@ -25,6 +26,7 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
         <section className="section-tight" aria-label="Verified prompt finder">
           <div className="container">
             <LibraryGrabber id="library" entries={promptEntries()} initialType="prompt" t={t} />
+            <AdSlot t={t} id="ad-ai-photo-prompts" />
           </div>
         </section>
 
@@ -48,7 +50,7 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
                         </div>
                       ) : null}
                     </div>
-                    <MediaCard image={{ src: "/images/prompt-portrait.png", alt: "A close-up portrait lit by warm orange light at golden hour, one eye in sharp focus against a blurred sky.", caption: "What the prompts aim at: your face, real skin texture, one clear kind of light — never a filter over a stranger." }} sealDate="2026-12-01" sealUid="mc" />
+                    <MediaCard image={{ src: "/images/prompt-portrait.png", alt: "A close-up portrait lit by warm orange light at golden hour, one eye in sharp focus against a blurred sky.", caption: "What the prompts aim at: your face, real skin texture, one clear kind of light — never a filter over a stranger." }} sealDate="2026-12-02" sealUid="mc" />
                   </div>
                 </div>
               </section>
