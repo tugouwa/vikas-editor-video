@@ -10,6 +10,10 @@ export type UiStrings = {
   signInSoon: string;
   checkoutSoon: string;
   brandTag: string;
+  tableChecked: string;
+  statusWorking: string;
+  statusExpired: string;
+  statusUnconfirmed: string;
   getPro: string;
 
   grabTitle: string;
@@ -100,6 +104,10 @@ export const uiStringsEn: UiStrings = {
   signInSoon: "Sign-in coming soon",
   checkoutSoon: "Checkout coming soon",
   brandTag: "Verified templates, codes & prompts",
+  tableChecked: "Table last checked",
+  statusWorking: "Working",
+  statusExpired: "Expired",
+  statusUnconfirmed: "Unconfirmed",
   getPro: "Get Pro",
 
   grabTitle: "Verified entry finder",

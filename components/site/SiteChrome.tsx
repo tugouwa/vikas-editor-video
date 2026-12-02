@@ -5,7 +5,7 @@
 // The header takes the site config itself: it renders config.nav as the
 // visible strip (with the four library pages from config.routes), paints
 // config.brandLogo as <img className="brand-logo">, and takes aria-current
-// from usePathname — no page passes its own path in.
+// from usePathname, or from the optional currentPath a page may pass in.
 import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
@@ -29,8 +29,17 @@ function headerNav(config: SiteConfig): NavLink[] {
   return [...home, ...library, ...rest];
 }
 
-export function SiteHeader({ config, t }: { config: SiteConfig; t: UiStrings }) {
-  const pathname = usePathname() ?? "/";
+export function SiteHeader({
+  config,
+  t,
+  currentPath,
+}: {
+  config: SiteConfig;
+  t: UiStrings;
+  currentPath?: string;
+}) {
+  const routePath = usePathname() ?? "/";
+  const pathname = currentPath ?? routePath;
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const nav = headerNav(config);

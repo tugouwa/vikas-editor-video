@@ -90,9 +90,17 @@ export function Steps({ steps }: { steps: NonNullable<PageSection["steps"]> }) {
   );
 }
 
-const STATUS_TEXT: Record<string, string> = { working: "Working", expired: "Expired", unconfirmed: "Unconfirmed" };
-
-export function DataTable({ table, compact = false }: { table: PageTable; compact?: boolean }) {
+export function DataTable({
+  table,
+  compact = false,
+  t,
+  dated = true,
+}: {
+  table: PageTable;
+  compact?: boolean;
+  t: UiStrings;
+  dated?: boolean;
+}) {
   const nCols = table.columns.length;
   const flat = table.rows.every((r) => r.cells.length === nCols);
   return (
@@ -127,9 +135,13 @@ export function DataTable({ table, compact = false }: { table: PageTable; compac
                     </th>
                   ) : (
                     <td key={ci} style={compact ? { padding: "6px 10px" } : undefined}>
-                      {row.status && STATUS_TEXT[row.status] && cell.trim() === "" ? (
+                      {row.status && cell.trim() === "" ? (
                         <span className={row.status === "working" ? "status-working" : "status-removed"}>
-                          {STATUS_TEXT[row.status]}
+                          {row.status === "working"
+                            ? t.statusWorking
+                            : row.status === "expired"
+                              ? t.statusExpired
+                              : t.statusUnconfirmed}
                         </span>
                       ) : null}
                       {cellContent}
@@ -142,10 +154,9 @@ export function DataTable({ table, compact = false }: { table: PageTable; compac
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
+      {dated && table.lastCheckedAt ? (
         <p className="table-note">
-          Table last checked <time dateTime={table.lastCheckedAt}>{fmtDate(table.lastCheckedAt)}</time>. Links and codes
-          are re-verified weekly; dead ones are removed, not left to waste your evening.
+          {t.tableChecked} <time dateTime={table.lastCheckedAt}>{fmtDate(table.lastCheckedAt)}</time>.
         </p>
       ) : null}
     </div>

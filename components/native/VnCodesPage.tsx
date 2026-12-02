@@ -36,7 +36,7 @@ export default function VnCodesPage({ route, content, config }: NativeRouteProps
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
                   <SectionHead section={sec} />
-                  {sec.table ? <DataTable table={sec.table} /> : null}
+                  {sec.table ? <DataTable table={sec.table} t={t} /> : null}
                 </div>
               </section>
             );

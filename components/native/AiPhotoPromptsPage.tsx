@@ -36,7 +36,7 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
                   <SectionHead section={sec} />
                   <div className="split">
                     <div>
-                      {sec.table ? <DataTable table={sec.table} compact /> : null}
+                      {sec.table ? <DataTable table={sec.table} compact t={t} /> : null}
                       {sec.items?.length ? (
                         <div className="panel-grid" style={{ marginTop: "var(--s4)" }}>
                           {sec.items.map((it) => (
@@ -86,7 +86,7 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
                   <SectionHead section={sec} />
-                  <DataTable table={sec.table!} compact />
+                  <DataTable table={sec.table!} compact t={t} />
                 </div>
               </section>
             );

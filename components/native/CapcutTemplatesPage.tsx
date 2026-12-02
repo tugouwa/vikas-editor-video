@@ -117,7 +117,7 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
                   <SectionHead section={sec} />
-                  <DataTable table={sec.table!} compact />
+                  <DataTable table={sec.table!} compact t={t} />
                 </div>
               </section>
             );
