@@ -170,7 +170,7 @@ export const uiStringsEn: UiStrings = {
   accountNoPlan: "No plan yet — Pro starts whenever you want it.",
   accountRenews: "Renews",
   accountPortal: "Manage or cancel your plan",
-  accountSignedOut: "You are signed out. Sign in to see your plan, billing and the archive.",
+  accountSignedOut: "Nothing here needs an account yet: every list, code and prompt on this site works without one. Your plan and billing will appear here once sign-in arrives.",
 
   openList: "Open the list",
   sealChecked: "Checked {date}",
