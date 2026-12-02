@@ -67,6 +67,7 @@ export function LibraryGrabber({
 }) {
   const [type, setType] = useState<GrabEntry["type"]>(initialType);
   const [query, setQuery] = useState("");
+  const [noList, setNoList] = useState(false);
   const [touched, setTouched] = useState(false);
   const [result, setResult] = useState<RunnerResult | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -91,6 +92,11 @@ export function LibraryGrabber({
     setTouched(true);
     setTrendFilter("");
     setCopyAll({ state: "idle" });
+    setNoList(!nextType);
+    if (!nextType) {
+      setResult(null);
+      return;
+    }
     if (!started.current) {
       started.current = true;
       logEvent("task-start", { type: nextType });
@@ -203,24 +209,22 @@ export function LibraryGrabber({
         </div>
       </div>
 
+      <button
+        type="button"
+        className="btn btn-primary grab-start"
+        data-action="run"
+        data-jtbd-action="show-this-weeks-entries"
+        onClick={() => void run(type, query, true)}
+      >
+        {t.grabAction}
+      </button>
       {!touched ? (
-        <>
-          <button
-            type="button"
-            className="btn btn-primary grab-start"
-            data-action="run"
-            data-jtbd-action="show-this-weeks-entries"
-            onClick={() => void run(type, query, true)}
-          >
-            {t.grabAction}
-          </button>
-          <p className="grab-hint" data-state="idle">
-            {t.grabIdle}
-          </p>
-        </>
+        <p className="grab-hint" data-state="idle">
+          {t.grabIdle}
+        </p>
       ) : result?.status === "empty" ? (
         <p className="grab-hint" data-state="empty">
-          {t.grabEmpty}
+          {noList ? t.grabNoList : t.grabEmpty}
         </p>
       ) : result?.status === "error" ? (
         <p className="grab-error" data-state="error" role="alert">
@@ -386,7 +390,6 @@ function GrabRow({
             </a>
           </>
         )}
-        {entry.action.kind === "capcut-link" ? <span className="entry-note">{t.capcutNote}</span> : null}
         {entry.action.kind === "vn-qr" ? <span className="entry-note">{t.vnNote}</span> : null}
         {entry.sourceUrl ? (
           <a className="quiet-link entry-source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">

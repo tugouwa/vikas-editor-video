@@ -25,6 +25,8 @@ export type UiStrings = {
   grabWorking: string;
   grabValidation: string;
   grabEmpty: string;
+  grabNoList: string;
+  grabChooseList: string;
   grabError: string;
   grabCountOne: string;
   grabCountMany: string;
@@ -166,6 +168,8 @@ export const uiStringsEn: UiStrings = {
   grabWorking: "Reading this week's library…",
   grabValidation: "Pick what you need first",
   grabEmpty: "This week's list is being re-checked. Check back in a day, or grab one of the entries below.",
+  grabNoList: "No list chosen — pick one above, then press Show to see the checked entries.",
+  grabChooseList: "Choose a list…",
   grabError: "Something went wrong reading the library. Try that search once more.",
   grabCountOne: "1 entry shown",
   grabCountMany: "{n} entries shown",
@@ -179,7 +183,7 @@ export const uiStringsEn: UiStrings = {
   copyPrompt: "Copy prompt",
   copyBio: "Copy bio",
   openCapcut: "Open in CapCut",
-  capcutNote: "Opens this template's official CapCut page. Template pages open in the CapCut mobile app — not on desktop.",
+  capcutNote: "Every CapCut link on this page opens that template's official page in the CapCut mobile app — not on desktop.",
   adPlansLink: "See Pro plans",
   copyAllPlansLink: "See Pro plans",
   copyAllError: "Could not copy the pack — try again.",

@@ -239,6 +239,7 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.8125rem;font-weight:700;color:var(--ink)}
 .entry-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .entry-note{font-size:.8125rem;line-height:1.45;color:var(--ink-soft);max-width:210px;text-align:right;margin:0}
+.entries-note{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin:0 0 14px;max-width:72ch}
 .entry-source{font-size:.82rem}
 .qr-panel,.qr-wrap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--surface);border-radius:var(--radius-panel);padding:12px 14px;animation:stamp-in .3s ease both}
 .qr-wrap svg{flex:none;background:#fff;padding:6px;border-radius:8px}

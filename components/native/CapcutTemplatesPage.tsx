@@ -25,6 +25,7 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
 
         <section className="section-tight" aria-label="Verified CapCut template finder">
           <div className="container">
+            <p className="entries-note">{t.capcutNote}</p>
             <LibraryGrabber id="library" entries={capcutEntries()} initialType="capcut" t={t} />
             <AdSlot t={t} id="ad-capcut-templates" />
           </div>
@@ -50,7 +51,6 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
                             <a className="quiet-link entry-open" data-action="open" target="_blank" rel="noopener noreferrer" href={row.sourceUrl}>
                               {t.openCapcut}
                             </a>
-                            <span className="entry-note">{t.capcutNote}</span>
                           </div>
                         ) : null}
                       </div>
