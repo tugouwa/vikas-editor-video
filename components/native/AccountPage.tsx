@@ -14,10 +14,12 @@ export default function AccountPage({ route, content, config }: NativeRouteProps
       <main id="main" className="page-main">
         <article>
         <Hero h1={content.h1} lead={content.heroText}>
-          <CtaRow ctas={content.ctas ?? []} t={t} />
+          {/* Free-first launch: the sign-in CTA in content.ctas is not rendered
+              while sign-in is deferred — the band below is the one place that
+              says the account state. Restore this CtaRow when sign-in launches. */}
         </Hero>
 
-        <section className="section-tight">
+        <section className="band-soft" aria-label="Account status">
           <div className="container">
             <AccountLive t={t} />
           </div>

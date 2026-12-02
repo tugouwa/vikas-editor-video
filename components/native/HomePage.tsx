@@ -95,7 +95,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 <section id={sec.id} className="section band" key={sec.id}>
                   <div className="container split">
                     <div>
-                      <SectionHead section={sec} />
+                      <SectionHead section={sec} prose />
                     </div>
                     <figure className="stamp-board">
                       <p className="stamp-board-title">Checked {fmtDate(LIB_LAST_CHECKED)}</p>

@@ -24,7 +24,7 @@ function headerNav(config: SiteConfig): NavLink[] {
   const home = nav.filter((item) => norm(item.href) === "/");
   const rest = nav.filter((item) => norm(item.href) !== "/");
   const library = (config.routes ?? [])
-    .filter((route) => LIBRARY_PATHS.includes(norm(route.path)))
+    .filter((route) => LIBRARY_PATHS.map(norm).includes(norm(route.path)))
     .map((route) => ({ label: route.navLabel, href: route.path }));
   return [...home, ...library, ...rest];
 }

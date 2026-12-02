@@ -20,11 +20,11 @@ export function AuthButton({ t }: { t: UiStrings }) {
  * endpoints at all. */
 export function AccountLive({ t }: { t: UiStrings }) {
   return (
-    <div className="panel" data-soon="signin">
+    <div data-soon="signin">
       <p className="soon-note" role="status" style={{ margin: 0 }}>
         {t.signInSoon}
       </p>
-      <p className="small muted" style={{ margin: "8px 0 0" }}>
+      <p className="small muted" style={{ margin: "8px 0 0", maxWidth: "62ch" }}>
         {t.accountSignedOut}
       </p>
     </div>

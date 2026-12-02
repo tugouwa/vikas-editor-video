@@ -66,11 +66,33 @@ export function RichText({ text, className, as: Tag = "p" }: { text: string; cla
   );
 }
 
-export function SectionHead({ section, leadClass = "lead muted" }: { section: PageSection; leadClass?: string }) {
+/** A long body (the disclaimer, 100+ words) set as sentence-grouped paragraphs a visitor can scan. */
+export function Prose({ text, className = "lead muted" }: { text: string; className?: string }) {
+  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z["])/);
+  const paras: string[] = [];
+  for (let i = 0; i < sentences.length; i += 2) {
+    paras.push(sentences.slice(i, i + 2).join(" "));
+  }
+  return (
+    <>
+      {paras.map((para, i) => (
+        <RichText key={i} text={para} className={className} />
+      ))}
+    </>
+  );
+}
+
+export function SectionHead({ section, leadClass = "lead muted", prose = false }: { section: PageSection; leadClass?: string; prose?: boolean }) {
   return (
     <div className="section-head">
       <h2 className="title">{section.title}</h2>
-      {section.body ? <RichText text={section.body} className={leadClass} /> : null}
+      {section.body ? (
+        prose ? (
+          <Prose text={section.body} className={leadClass} />
+        ) : (
+          <RichText text={section.body} className={leadClass} />
+        )
+      ) : null}
     </div>
   );
 }
