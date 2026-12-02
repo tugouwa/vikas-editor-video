@@ -1,0 +1,37 @@
+{
+  "title": "Privacy Policy - Vikas Editor Video",
+  "description": "What Vikas Editor Video stores, what it does not, and how to have your data deleted.",
+  "h1": "Privacy policy",
+  "heroText": "Vikas Editor Video collects as little as possible. The tools and lists work without an account, and the only personal data the site holds is what you give it on purpose.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "Short by design.",
+      "items": [
+        {
+          "title": "Contact messages",
+          "body": "If you write through the contact form, we keep your message and email address to answer it, then keep them only as long as useful."
+        },
+        {
+          "title": "Plan accounts",
+          "body": "A Pro plan stores your sign-in identity and subscription status, handled by Stripe for payments. We never see or store your card number."
+        },
+        {
+          "title": "Usage data",
+          "body": "Basic, anonymous traffic counts. No advertising trackers are placed on the site."
+        }
+      ]
+    },
+    {
+      "id": "your-rights",
+      "title": "Your choices",
+      "body": "Write through the contact form to see or delete anything held about you, or to cancel a plan. Deletion requests are carried out within 30 days."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

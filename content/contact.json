@@ -1,0 +1,53 @@
+{
+  "title": "Contact Vikas Editor Video - Report a Dead Link",
+  "description": "Report a dead template or VN code link, ask about your plan, or ask us to delete your data. Every message reaches the site owner through the form on this page.",
+  "h1": "Contact us - report a dead link",
+  "heroText": "The fastest way to reach Vikas Editor Video is the message form on this page. The site is run by one person, and every message is read by that person. Most messages are about a [CapCut template link](/capcut-templates/) or a [VN code](/vn-codes/) that stopped working, a question about the [Pro plan](/pricing/), or a request to delete data. If your message is about a prompt page, say which [AI photo prompt](/ai-photo-prompts/) list you were on. Use the form for all three; you will normally get a reply within three working days.",
+  "ctas": [
+    {
+      "label": "Open the message form",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Pick the subject that fits so your message lands in the right place.",
+      "items": [
+        {
+          "title": "A dead or wrong link",
+          "body": "A CapCut template link, VN code or prompt that no longer opens, gives an error, or leads to something other than what the page says. Tell us which page you were on."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "A question about the Pro plan, a payment that went through twice, or a charge you did not expect. Include the date of the charge."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "A request to see or delete anything stored about you. Say which email or account the request covers."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "Two details make almost every message answerable in one round.",
+      "items": [
+        {
+          "title": "For a dead link",
+          "body": "The page address you were on and what happened instead: an error screen, a blank editor, or a template that no longer exists. A screenshot is welcome."
+        },
+        {
+          "title": "For anything else",
+          "body": "What you did, what you expected, and what you got. For billing, add the date and amount of the charge."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

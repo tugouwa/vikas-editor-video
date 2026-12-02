@@ -1,0 +1,229 @@
+{
+  "title": "VN Code by Vikas Editing — Free VN QR Codes, Checked Weekly",
+  "description": "Free vn code by Vikas Editing: weekly-checked VN template codes by style, scan steps and export settings for clean 1080p reels without a watermark.",
+  "h1": "VN Code by Vikas Editing — Free QR Codes, Checked Weekly",
+  "heroText": "A vn template code is a QR code that carries a whole video edit — cuts, transitions, text and music timing — into the VN Video Editor app. You scan it, add your own clips, and export a finished reel. This page keeps a weekly-checked list of codes by style, shows exactly how to scan one, and how to export at full quality. The free list covers this week's picks; the Pro plan opens the full 365-day archive.",
+  "ctas": [
+    {
+      "label": "Unlock the full archive",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "See this week's verified picks",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "code-list",
+      "title": "This week's code list",
+      "body": "Each row is a style, not a single link: codes for these styles are posted by their original creators on Instagram and inside VN's own Discover tab, so the freshest working version always comes from the person who made it. We check which styles still have active, creator-posted codes every week and refresh this list. Free readers see the current week; [Pro members browse the full archive](/pricing/).",
+      "table": {
+        "caption": "VN code styles, what each edit gives you, and where the working codes are posted",
+        "columns": [
+          "Style",
+          "What the edit gives you",
+          "Where the working code is posted",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cinematic",
+              "Smooth zoom and fade transitions, teal-orange tone, cuts synced to the beat",
+              "Creator QR codes tagged #vncode, checked weekly",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-cinematic",
+            "evidenceRefs": [
+              "ev_017"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://editingbyvikas.com/vn-cinematic-code/"
+          },
+          {
+            "cells": [
+              "Birthday",
+              "Photo slideshow with the name and wish typed in, built for cake and party clips",
+              "#vntemplate birthday posts by the original creator",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-birthday",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+          },
+          {
+            "cells": [
+              "Slow motion",
+              "Speed ramps on walking and outfit clips",
+              "Search \"slowmo vn code\" on Instagram",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-slowmo",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+          },
+          {
+            "cells": [
+              "Wedding",
+              "Ceremony and couple edits with soft transitions",
+              "Search \"wedding vn template\"",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-wedding",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+          },
+          {
+            "cells": [
+              "Lyrics",
+              "Song text timed line by line over your clips",
+              "Search \"lyrics vn template\"",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-lyrics",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+          },
+          {
+            "cells": [
+              "Mini vlog",
+              "Day-in-my-life structure with beat markers",
+              "Search \"mini vlog vn template\"",
+              ""
+            ],
+            "status": "working",
+            "recordKey": "vn-style-minivlog",
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://templatebyvikasediting.com/vn-template-code/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "how-to-scan",
+      "title": "How to scan a code",
+      "body": "You need the free VN Video Editor app installed first; the code only opens inside VN, never in a browser. Save the QR image from the creator's post, then follow these steps — the same route [Template By Vikas Editing's six-step guide](https://templatebyvikasediting.com/vn-template-code/) describes (read 2 Dec 2026).",
+      "steps": [
+        {
+          "title": "Save the QR image",
+          "body": "Keep the original image from the creator's post, not a screenshot of a screenshot. Blurred or cropped images fail to scan."
+        },
+        {
+          "title": "Open the scanner",
+          "body": "In VN, tap the Scan icon at the top of the home screen, then tap the image icon to pick the QR code from your gallery."
+        },
+        {
+          "title": "Download the template",
+          "body": "VN opens a preview of the edit. Tap Download and the template lands in your app, where it stays even if the original post is later deleted."
+        },
+        {
+          "title": "Add your clips",
+          "body": "Tap Use and select your photos or clips in the order the template shows. Prepare exactly the number of slots it asks for."
+        }
+      ]
+    },
+    {
+      "id": "export-steps",
+      "title": "Export without watermark",
+      "body": "VN exports your reel without a forced watermark and keeps full quality, which is why creators who need clean exports pick it over one-tap template apps ([Vikas Editing's cinematic guide](https://editingbyvikas.com/vn-cinematic-code/), read 2 Dec 2026). These settings protect that quality through Instagram's compression.",
+      "steps": [
+        {
+          "title": "Choose Manual export",
+          "body": "On the export screen pick Manual instead of Auto so you control the numbers."
+        },
+        {
+          "title": "Set 1080p at 30 fps",
+          "body": "Use 1080p resolution at 30 fps, or 60 fps if your clips were filmed at 60. Nine-by-sixteen keeps the reel uncropped."
+        },
+        {
+          "title": "Upload the file directly",
+          "body": "Save to your gallery and upload that file straight to Instagram. Sending it through WhatsApp first recompresses and softens it."
+        }
+      ]
+    },
+    {
+      "id": "birthday-vn-codes",
+      "title": "Birthday edits",
+      "body": "Birthday is the most requested style on this page, and it pairs with a still photo made from a [birthday photo prompt](/ai-photo-prompts/): generate the portrait with Gemini or ChatGPT, then drop it into a birthday VN code's photo slots with the name typed in. One prompt plus one code gives you a matching photo post and reel in under ten minutes."
+    },
+    {
+      "id": "keep-going",
+      "title": "More ways to edit",
+      "body": "If a style needs no timeline at all, a [trending CapCut template](/capcut-templates/) opens with one tap instead of a scan, and an [Instagram bio](/instagram-bios/) finishes the profile your new reel points to. A dead code, a wrong result or a missing style goes to [the contact page](/contact/) — include the style name so the weekly check can replace it."
+    },
+    {
+      "id": "closing",
+      "title": "Scan your first code today",
+      "body": "Pick a style from the list, scan, and export clean."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does the list show styles instead of QR images?",
+      "answer": "QR images copied from site to site often break or open a template nothing like the preview. A style route points you to the code the original creator is posting right now, which is the version that matches what you saw. If a creator has removed theirs, VN's Discover tab holds a similar template one tap away."
+    },
+    {
+      "question": "Why did a code that worked yesterday stop working?",
+      "answer": "Creators sometimes delete a template or change who can use it. Check the creator's latest post for an updated code first. Templates you already downloaded inside VN keep working, so saving a template as soon as you scan it protects you from later deletions."
+    },
+    {
+      "question": "Do I need to install anything to use a vn template code?",
+      "answer": "Yes — the free VN Video Editor app from the Play Store or App Store. A VN code is a QR code the app itself scans; no website can open one in a browser. Never install a so-called VN code app or a modded APK: the official app is all you need."
+    },
+    {
+      "question": "Is this site run by VN or the template creators?",
+      "answer": "No. Vikas Editor Video is an independent site run by its owner. It is not affiliated with VlogNow (VN) or with the creators whose codes it tracks, and it does not speak for them. Codes belong to their original creators."
+    },
+    {
+      "question": "How much does the paid plan cost?",
+      "answer": "Pro pricing, its first-month offer and the refund terms all live on [the pricing page](/pricing/), so this page never shows a stale price. The weekly list you are reading stays free either way."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Video VN Codes",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "Weekly-checked list of VN template codes by style, with scan and export guides.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vikas Editor Video",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "VN Codes",
+            "item": "https://site.example/vn-codes/"
+          }
+        ]
+      }
+    ]
+  }
+}

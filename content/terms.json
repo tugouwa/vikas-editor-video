@@ -1,0 +1,23 @@
+{
+  "title": "Terms of Use - Vikas Editor Video",
+  "description": "The rules for using Vikas Editor Video, and the note that the site is independent and not affiliated with CapCut, VN or Google.",
+  "h1": "Terms of use and non-affiliation",
+  "heroText": "By using Vikas Editor Video you agree to these terms. Read the last section carefully: it explains what this site is not.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the site",
+      "body": "The lists, codes and prompts here are free to use for your own projects. You may not resell the site's content, scrape it in bulk, or present it as your own service. The site is provided as is, without a promise that every third-party link stays alive; CapCut removes templates and creators retire codes, and archived links can die at any time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Independent, not affiliated",
+      "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by, or connected to CapCut, VN Video Editor (VlogNow), Google, Gemini, ChatGPT or Instagram. Product names belong to their owners and appear here only to describe what the links and prompts are for."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

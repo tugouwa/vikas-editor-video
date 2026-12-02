@@ -1,0 +1,188 @@
+{
+  "title": "Vikas Editor Video — Verified CapCut Templates, VN Codes & Prompts",
+  "description": "Working CapCut templates, VN codes and AI photo prompts, each with a checked date. Dead links are removed, not left behind. Free weekly list, full archive on Pro.",
+  "h1": "Vikas editor video: templates, VN codes and AI photo prompts that work today",
+  "heroText": "You came here to grab a working result, not to read a brand page. Every entry in this library — a CapCut template link, a VN code to scan, a copy-paste AI photo editing prompt, an Instagram bio — carries the date it was last checked, and entries that stop working are removed. The list you see free is what was verified in the last 7 days; Pro opens the full archive.",
+  "ctas": [
+    {
+      "label": "Browse free CapCut templates",
+      "href": "/capcut-templates/",
+      "primary": true
+    },
+    {
+      "label": "See what Pro adds",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How this library stays usable",
+      "body": "Most free template sites add links and leave them until visitors complain. This site works the other way round: checking comes first, publishing comes second.",
+      "steps": [
+        {
+          "title": "Collect from real sources",
+          "body": "Templates and codes are gathered from public creator pages and the official editors themselves, so each entry names where it came from."
+        },
+        {
+          "title": "Verify before it ships",
+          "body": "Every CapCut template link is opened, every VN code is imported, every prompt is pasted into Gemini or ChatGPT before it joins the list."
+        },
+        {
+          "title": "Re-check every week",
+          "body": "Links go dead when creators delete or platforms move. Once a week every entry is re-tested, and a dead one is removed the same day."
+        },
+        {
+          "title": "Show the checked date",
+          "body": "Each entry carries the date it was last confirmed working, so you know before you tap whether it is fresh."
+        }
+      ]
+    },
+    {
+      "id": "latest-additions",
+      "title": "What was verified this week",
+      "body": "The four lists were re-checked on 2 December 2026. These are the lists a free visitor can open today, each with the date it was last confirmed.",
+      "items": [
+        {
+          "title": "Pick your list",
+          "body": "Four lists, one job each: CapCut templates for a ready edit, VN codes for a ready cut in VN, prompts for AI photo editing, bios for your profile."
+        }
+      ],
+      "table": {
+        "caption": "Entry lists and their last verification date",
+        "columns": [
+          "List",
+          "What you take away",
+          "Last checked"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "CapCut templates",
+              "Template links you open in CapCut and fill with your photos or clips",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-capcut-list",
+            "evidenceRefs": [
+              "ev_024"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://templatebyvikasediting.com/"
+          },
+          {
+            "cells": [
+              "VN codes",
+              "QR codes you scan inside VN Video Editor to load a ready edit",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-vn-list",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates"
+          },
+          {
+            "cells": [
+              "AI photo prompts",
+              "Prompts you paste into Gemini or ChatGPT to edit a photo",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-prompt-list",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "Instagram bios",
+              "Bio ideas you copy straight into your profile",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-bio-list",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://templatebyvikasediting.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "disclaimer",
+      "title": "Independent library, stated plainly",
+      "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, to CapCut or ByteDance, to VN Video Editor, or to Google or OpenAI. Templates, codes and prompts belong to their original creators; this site only links to publicly shared material and says where each entry came from. CapCut's own plans are listed on [CapCut's official pricing page](https://www.capcut.com/pricing), and VN's template sharing lives on [vlognow.me](https://www.vlognow.me/templates); nothing on either page was written by this site. Found a dead link? [Tell us through the contact form](/contact/) with the list and the entry name, and it gets removed or fixed."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a link or code sometimes disappear from the free list?",
+      "answer": "One reason only: a check found it broken. A creator deleted the template or the platform moved it, so it no longer opens. If a link you saved earlier stops working, it was swept out in a later pass — look for a newer entry covering the same trend instead of re-trying the old one."
+    },
+    {
+      "question": "Do I need to install anything or create an account?",
+      "answer": "No. The lists are ordinary web pages: a CapCut template opens in the CapCut app you already have, a VN code is scanned inside VN Video Editor, and prompts are copied and pasted into Gemini or ChatGPT. There is no download on this site and no sign-in needed to use the free list."
+    },
+    {
+      "question": "What does Pro actually add?",
+      "answer": "Beyond the free weekly list, Pro opens the full archive, including festival and older-trend entries that are checked weekly and still work, sends a weekly email digest of new entries, and removes ads. Prices and the exact limits are on the pricing page."
+    },
+    {
+      "question": "What is a VN code?",
+      "answer": "A VN code is a QR code shared by VN Video Editor users. Scanning it inside the VN app loads a complete edit — clips, transitions, music and effects already placed — so you only swap in your own footage. It is the fastest way to reproduce a trend edit without building the timeline yourself."
+    },
+    {
+      "question": "A prompt I copied didn't give the result shown. Why?",
+      "answer": "AI photo editing results differ with the photo you upload: lighting, face angle and image quality all change what Gemini or ChatGPT returns. The prompts are written to keep your face unchanged while applying one clear change; if a result is far off, add the light and finish lines from the prompt, or report the entry through the contact form so it can be re-tested."
+    },
+    {
+      "question": "How do I use a CapCut template from the list?",
+      "answer": "Open the template link on your phone; CapCut takes over and shows the edit with its placeholder photos. Tap the button to use the template, pick your own photos or clips for each slot, and export. Watermark and export settings follow your CapCut app, not this site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Video",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "description": "A verified library of CapCut template links, VN codes, AI photo prompts and Instagram bios, each entry dated when last confirmed working. Free weekly list; Pro opens the full archive.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro (yearly)",
+            "price": "39.99",
+            "priceCurrency": "USD"
+          }
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        }
+      }
+    ]
+  }
+}

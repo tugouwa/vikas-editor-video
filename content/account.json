@@ -1,0 +1,44 @@
+{
+  "title": "Your Account - Vikas Editor Video",
+  "description": "Sign in to manage your Pro plan: see your subscription, change billing details, or cancel.",
+  "h1": "Your account",
+  "heroText": "Sign in to see your Pro plan, update payment details, or cancel. If you do not have a plan, the free weekly list is always open without an account.",
+  "ctas": [
+    {
+      "label": "Sign in with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-see",
+      "title": "What you can do here",
+      "body": "One page, three jobs.",
+      "items": [
+        {
+          "title": "Your plan",
+          "body": "Which Pro plan you are on, when it renews, and what you are paying."
+        },
+        {
+          "title": "Billing",
+          "body": "Change the card on file through the secure Stripe customer portal."
+        },
+        {
+          "title": "Cancel",
+          "body": "Cancel in one step. The plan runs until the end of the period you paid for, then stops."
+        }
+      ]
+    },
+    {
+      "id": "no-plan",
+      "title": "Without a plan",
+      "body": "You do not need an account to use the free weekly list of CapCut templates, VN codes and prompts. An account exists only to manage a paid plan."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

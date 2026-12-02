@@ -1,0 +1,2547 @@
+{
+  "title": "Vikas Editor Video — Verified Templates, VN Codes & AI Prompts",
+  "description": "This week's working CapCut template links, VN codes and copy-paste Gemini photo prompts, every entry checked and dated. Free to grab, no sign-up needed.",
+  "brandName": "Vikas Editor Video",
+  "domain": "vikas-editor-video.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vikas Editor Video — Verified CapCut Templates, VN Codes & Prompts",
+    "description": "Working CapCut templates, VN codes and AI photo prompts, each with a checked date. Dead links are removed, not left behind. Free weekly list, full archive on Pro.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Home",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:186b9fdd3f34de49bbf775cd43445bc3c4698b7e28df584faa3854cf47ec051f",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/capcut-templates/",
+    "contentKey": "capcut-templates",
+    "title": "Template by Vikas Editing — Free CapCut Template Links",
+    "description": "Template by Vikas editing: free CapCut template links by style — slow motion, beat sync, birthday, festival — each opened and dated, plus VN codes and prompts.",
+    "index": true,
+    "canonical": "/capcut-templates/",
+    "navLabel": "CapCut Templates",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/capcut-templates/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9c460ce588999b164a28f4b9c9d7569f1db1ea9ab94b1b4e12e228e63a8cb2a0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:86abe51ed5ae7666e4d4531fd11860c9b8e4b85f8699795257b4e27e1f85e573",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/vn-codes/",
+    "contentKey": "vn-codes",
+    "title": "VN Code by Vikas Editing — Free VN QR Codes, Checked Weekly",
+    "description": "Free vn code by Vikas Editing: weekly-checked VN template codes by style, scan steps and export settings for clean 1080p reels without a watermark.",
+    "index": true,
+    "canonical": "/vn-codes/",
+    "navLabel": "VN Codes",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/vn-codes/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "cdbde47b8e4dacf6c2164775592a9c23a8ef400607acc9e56c7026e0f1f7e07b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:8ee7f01a80a4ece856594e24e260a5dba8642f55b484079c6f1d9bf51bc1eee4",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/ai-photo-prompts/",
+    "contentKey": "ai-photo-prompts",
+    "title": "Vikas Editor Prompt — Copy-Paste Gemini & ChatGPT Prompts",
+    "description": "Vikas editor prompt library: copy-paste Gemini and ChatGPT prompts that change backgrounds, outfits and style while keeping your face the same. Free, checked weekly.",
+    "index": true,
+    "canonical": "/ai-photo-prompts/",
+    "navLabel": "AI Photo Prompts",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/ai-photo-prompts/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "eb660bcfcc54da5b5bf8f3128b454cb52f1fd54dc536060055a0da2a8fb2af10",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c4e2a87aeb01210043a9351bfea97f98c95183153a3030065d6783cb39c75a35",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/instagram-bios/",
+    "contentKey": "instagram-bios",
+    "title": "Vikas editing instagram bio — Copy-Paste Bio Ideas",
+    "description": "Vikas editing instagram bio ideas: short copy-paste bios sorted by profile — best friend, partner, parents, siblings. Tap to copy, paste into Instagram, done in a minute.",
+    "index": true,
+    "canonical": "/instagram-bios/",
+    "navLabel": "Instagram Bios",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/instagram-bios/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "364ff1febb93bc9daa534c408310919f994aebc93c9dc200f4c76787f1bf7e17",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:41cff1610c1727c8a38de2f406006197947b255a92c1845e51540e4a570a5bd8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Vikas Editor Video - Report a Dead Link",
+    "description": "Report a dead template or VN code link, ask about your plan, or ask us to delete your data. Every message reaches the site owner through the form on this page.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b1b5386fa52dd4b496821dd2dfe36b414de8c66e5847272ac5d5796c5cfb3a16",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c4e800dedbeec28c426edf4c7258cc9317a0f195ec6f504dd45c2e3b78c00950",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing - Vikas Editor Video",
+    "description": "Use the free weekly list of checked CapCut templates, VN codes and prompts, or go Pro for the full 365-day archive. $3.99 a month, $39.99 a year, cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "80b3f1729eab234c016fc6f1779e1671a8bd7e9e6891393a0c19db8554b2bf04",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:8498bdf423fa055977cef789afef9167f642ca6705e055ad07a612474e0bf539",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/account/",
+    "contentKey": "account",
+    "title": "Your Account - Vikas Editor Video",
+    "description": "Sign in to manage your Pro plan: see your subscription, change billing details, or cancel.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "detail",
+    "routeArchetype": "account",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/account/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "cad576f5329abaad018835ff947c62aa75adbf82b63322c1288e4b851650c8b1",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:77f1f8ec3cca9333f1c520532989afb7ae8a1126f70ace7f77c633b8c1361fb6",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy - Vikas Editor Video",
+    "description": "What Vikas Editor Video stores, what it does not, and how to have your data deleted.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "76ac2fe61d377cf57054a42cd3a9c3cee4569db30561fd17e246d5fcf76285f5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:5eb0c111a69068724a4b2275b5c61148a4b9446b926d505a5d0c400eeb14f852",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use - Vikas Editor Video",
+    "description": "The rules for using Vikas Editor Video, and the note that the site is independent and not affiliated with CapCut, VN or Google.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "342887cc2737a41f03cf3a14d02b9c3eb2effecaca87ea278bcc22254cbfc80b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:10767788fb01023a594da03c7c50fd30a35d629d70b43e0494dc8eb70e0057de",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy - Vikas Editor Video",
+    "description": "The few cookies Vikas Editor Video uses, why, and how to refuse them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "4dd50c0925a0ca89973217d2d3e6a026d340b34e63d764a3ce34598f217d4e8d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:e374be08c06d0f93ea3fd562f64cfa59813fa44edb0025bfba6e510a0f9f490c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy - Vikas Editor Video",
+    "description": "How refunds work for the Pro plan: 14 days to change your mind, one message through the contact form.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b75d26a3c5f21cdd047a3bb8258e5234251a69d61e1f51ad5940e829ec0ec6c5",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:9bf044079821a83854895d1eded674dce52f640ec914f34245c9e94a3cb49c9b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-02"
+  }
+],
+  "nav": [
+  {
+    "label": "Home",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "CapCut Templates",
+        "href": "/capcut-templates/"
+      },
+      {
+        "label": "VN Codes",
+        "href": "/vn-codes/"
+      },
+      {
+        "label": "AI Photo Prompts",
+        "href": "/ai-photo-prompts/"
+      }
+    ]
+  }
+],
+  "navMore": [],
+  "design": {
+  "background": "#ffb300",
+  "surface": "#ffffff",
+  "text": "#201409",
+  "accent": "#0b6e4f",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A notice board: one committed colour field per page, one whi",
+  "navigationModel": "Header with the wordmark left, four task links grouped besid",
+  "heroComposition": "Left-aligned display headline over one sentence; the grabber",
+  "radiusFamily": "Cards 16px, inner inputs 12px, buttons and seals fully round",
+  "buttonGeometry": "One primary: deep-green pill, 48px tall, white label. Second",
+  "surfaceTreatment": "White cards sit directly on the marigold ground with no shad",
+  "backgroundTexture": "None: the flat committed marigold field is the texture; the",
+  "dataDisplay": "Entries as stamped cards — name, usage count, duration, veri",
+  "iconLanguage": "2px rounded-line icons drawn in ink; seals are the only fill",
+  "sectionSequence": [
+    "headline-grabber-tool",
+    "verified-entry-cards",
+    "how-it-works-steps",
+    "quiet-guidance-prose",
+    "back-to-tool-action",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "a result row stamps in with a small rotate-settle when it ap",
+    "press deepens the primary's green one step",
+    "the seal's date line writes itself once on load"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#ffb300",
+    "surface": "#ffffff",
+    "text": "#201409",
+    "accent": "#0b6e4f",
+    "secondary": "#8a1c2e",
+    "gradient": {
+      "angle": 150,
+      "from": "#e2ab09",
+      "to": "#b69e18"
+    },
+    "font": "'Nunito Sans','Segoe UI',sans-serif",
+    "headingFont": "'Baloo 2','Arial Rounded MT Bold',sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "two-line display headline, one sentence, seal at the headlin",
+    "cards": "white stamped cards: seal top-right, name, one stat row, one",
+    "tool": "one white grabber card holding the whole loop"
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.1
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Dead links never make the list.",
+    "lede": "Grab working CapCut templates, VN codes and AI photo prompts — every entry tested and dated."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "left-aligned two-line display headline with one sentence ben",
+        "source": "how-it-works",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "white library-grabber card: type select and search on one li",
+        "source": "latest-additions",
+        "capability": "verified-library"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "cards",
+            "variant": "stamped entry cards with usage count, duration, verified-dat",
+            "source": "latest-additions",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "variant": "one rounded photo card with a stamp seal overlapping its cor",
+            "source": "how-it-works",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "four steps on one marigold band, numbered plainly at text si",
+        "source": "how-it-works"
+      },
+      {
+        "type": "prose",
+        "source": "disclaimer",
+        "emphasis": "quiet"
+      },
+      {
+        "type": "actions",
+        "source": "disclaimer",
+        "label": "Grab this week's verified entries",
+        "motion": "the button's label is the tool's own verb and scrolls to the"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/capcut-templates/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "same grabber card preset to CapCut templates, placeholder te",
+          "source": "template-list",
+          "capability": "verified-library"
+        },
+        {
+          "type": "cards",
+          "variant": "stamped template cards with usage count, suited-clip note an",
+          "source": "template-list"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-use"
+        },
+        {
+          "type": "prose",
+          "source": "troubleshooting",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "go-beyond",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "actions",
+          "source": "go-beyond",
+          "label": "Open today's CapCut templates"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/vn-codes/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "grabber card preset to VN codes; each result row draws its Q",
+          "source": "code-list",
+          "capability": "verified-library"
+        },
+        {
+          "type": "cards",
+          "variant": "stamped VN code cards, QR drawn in-page",
+          "source": "code-list"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-scan"
+        },
+        {
+          "type": "steps",
+          "variant": "three export steps to a clean 1080p reel",
+          "source": "export-steps"
+        },
+        {
+          "type": "cards",
+          "variant": "birthday code cards in a compact two-column band",
+          "source": "birthday-vn-codes"
+        },
+        {
+          "type": "prose",
+          "source": "keep-going",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "prose",
+          "source": "closing",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "actions",
+          "source": "closing",
+          "label": "Scan today's VN codes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/ai-photo-prompts/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "grabber card preset to AI photo prompts; each result is a on",
+          "source": "prompt-library",
+          "capability": "verified-library"
+        },
+        {
+          "type": "media",
+          "variant": "one rounded photo card showing the kind of portrait these pr",
+          "source": "prompt-library"
+        },
+        {
+          "type": "cards",
+          "variant": "prompt cards with mood, best-photos note and copy button",
+          "source": "prompt-library"
+        },
+        {
+          "type": "steps",
+          "source": "how-to-use"
+        },
+        {
+          "type": "prose",
+          "source": "fixes",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "actions",
+          "source": "fixes",
+          "label": "Copy a photo prompt now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/instagram-bios/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "variant": "grabber card preset to Instagram bios, filter by profile typ",
+          "source": "bio-list",
+          "capability": "verified-library"
+        },
+        {
+          "type": "cards",
+          "variant": "bio cards grouped by profile — best friend, partner, parents",
+          "source": "bio-list"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-choose",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "actions",
+          "source": "how-to-choose",
+          "label": "Copy a bio now"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-write"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short headline with the monthly/annual toggle beside it",
+          "source": "plans"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side — Free, Pro (highlighted, $1.9",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "one feature comparison table",
+          "source": "compare"
+        },
+        {
+          "type": "prose",
+          "source": "trust",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "plan facts as labelled rows: plan, price, renewal, cancel",
+          "source": "what-you-see"
+        },
+        {
+          "type": "prose",
+          "source": "no-plan",
+          "emphasis": "quiet"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-store"
+        },
+        {
+          "type": "prose",
+          "source": "your-rights"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "use"
+        },
+        {
+          "type": "prose",
+          "source": "non-affiliation"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "which"
+        },
+        {
+          "type": "prose",
+          "source": "control"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "prose",
+          "source": "rules"
+        },
+        {
+          "type": "prose",
+          "source": "cancel-vs-refund"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "verified-library",
+    "title": "Verified entry finder",
+    "summary": "Query this week's verified CapCut templates, VN codes, AI photo prompts and bios by type, style and occasion; return dated entry rows with copy / open-link / scan-QR actions.",
+    "operation": "dataset-query",
+    "params": {
+      "source": "latest-additions",
+      "pageSize": 25,
+      "searchColumns": [
+        "0",
+        "1",
+        "2"
+      ],
+      "statusFilter": true
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Runs entirely in the visitor's browser; nothing is uploaded.",
+    "inputs": [
+      {
+        "id": "search",
+        "kind": "text",
+        "label": "Search a style, occasion or trend"
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "table",
+        "label": "Verified entries"
+      }
+    ],
+    "states": {
+      "idle": "The select sits ready on CapCut templates; no result rows are drawn before the v",
+      "working": "Rows render as they are matched; a count line names how many entries are shown.",
+      "success": "Stamped entry rows with verified date, usage count and one grab action each.",
+      "error": "A plain warning line that no entries match, with the select still enabled.",
+      "empty": "A one-line note that this week's list is being re-checked, never a fake row."
+    },
+    "validation": [
+      {
+        "id": "type-required",
+        "rule": "entry-type must have a chosen option",
+        "message": "Pick what you need first"
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 2000,
+      "notes": "Free shows entries verified in the last 7 days; the 365-day archive is Pro. One line, never a counter."
+    },
+    "telemetry": [
+      "task-start",
+      "task-complete"
+    ]
+  }
+],
+  "toolSpecs": [],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "edf069fe6ad7966783ccb86d3f6e0353e94be57cce054ff4f0e74bdc4c7144a1",
+  "assetPlan": [
+  {
+    "path": "/images/hero-creator.png",
+    "subject": "A young creator filming a short video of themselves on a phone held at arm's length, ring light beside them",
+    "purpose": "",
+    "alt": "A creator filming a short video on a phone",
+    "source": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
+    "license": "pexels-license",
+    "attribution": "Anna Shvets via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a rounded card at the right of the grabber card with the date-stamp seal overlapping its top corner, so the photo reads as one more stamped entry on the"
+  },
+  {
+    "path": "/images/how-it-works.png",
+    "subject": "Hands holding a phone showing a short-video editing app",
+    "purpose": "",
+    "alt": "Hands using a video editing app on a phone",
+    "source": "https://images.pexels.com/photos/5081405/pexels-photo-5081405.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "One rounded photo card beside the steps column, seal on its corner, with a caption naming the three steps"
+  },
+  {
+    "path": "/images/latest-list.png",
+    "subject": "A phone screen showing a short-video feed with thumbnails, thumb mid-scroll",
+    "purpose": "",
+    "alt": "A thumb scrolling a short-video feed on a phone",
+    "source": "https://images.pexels.com/photos/12376016/pexels-photo-12376016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-mobile-phone-12376016/",
+    "license": "pexels-license",
+    "attribution": "I'm Zion via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "latest-additions",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded photo card inside the latest-additions band, seal on the corner, captioned as this week's list heading to the feed"
+  },
+  {
+    "path": "/images/creator-gallery.png",
+    "subject": "A phone on a desk playing a finished vertical short video, creator's hand reaching for it",
+    "purpose": "",
+    "alt": "A finished short video playing on a phone",
+    "source": "https://images.pexels.com/photos/11809800/pexels-photo-11809800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/smart-phone-displaying-a-video-11809800/",
+    "license": "pexels-license",
+    "attribution": "Deybson Mallony via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "One gallery tile in the latest-additions band, rounded with the seal, captioned as a finished reel"
+  },
+  {
+    "path": "/images/vn-scan.png",
+    "subject": "A phone camera scanning a printed QR code",
+    "purpose": "",
+    "alt": "A phone scanning a QR code",
+    "source": "https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-taking-photos-of-a-qr-code-with-a-smartphone-16345589/",
+    "license": "pexels-license",
+    "attribution": "Julio Lopez via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/vn-codes/",
+    "sectionId": "how-to-scan",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded photo card beside the scan steps, seal on the corner, captioned with the first scan step"
+  },
+  {
+    "path": "/images/prompt-portrait.png",
+    "subject": "A portrait photo taken at golden hour, warm light on the face",
+    "purpose": "",
+    "alt": "A portrait photo in warm golden-hour light",
+    "source": "https://images.pexels.com/photos/12883633/pexels-photo-12883633.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-girl-12883633/",
+    "license": "pexels-license",
+    "attribution": "Amine İspir via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/ai-photo-prompts/",
+    "sectionId": "prompt-library",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded portrait card beside the prompt cards, seal on the corner, captioned with the light line from the prompt structure"
+  },
+  {
+    "path": "/images/bio-phone.png",
+    "subject": "A phone held in one hand showing a social profile screen",
+    "purpose": "",
+    "alt": "A hand holding a phone showing a social profile",
+    "source": "https://images.pexels.com/photos/9391894/pexels-photo-9391894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/person-holding-a-smartphone-9391894/",
+    "license": "pexels-license",
+    "attribution": "Erik Mclean via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/instagram-bios/",
+    "sectionId": "bio-list",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Rounded photo card beside the grouped bio cards, seal on the corner, captioned with the one-minute promise"
+  },
+  {
+    "path": "/images/entities/home-capcut-list.svg",
+    "subject": "CapCut templates",
+    "purpose": "",
+    "alt": "CapCut templates",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-capcut-list",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-vn-list.svg",
+    "subject": "VN codes",
+    "purpose": "",
+    "alt": "VN codes",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-vn-list",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-prompt-list.svg",
+    "subject": "AI photo prompts",
+    "purpose": "",
+    "alt": "AI photo prompts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-prompt-list",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-bio-list.svg",
+    "subject": "Instagram bios",
+    "purpose": "",
+    "alt": "Instagram bios",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-bio-list",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-slow-motion.svg",
+    "subject": "Slow motion",
+    "purpose": "",
+    "alt": "Slow motion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-slow-motion",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-beat-sync.svg",
+    "subject": "Beat sync",
+    "purpose": "",
+    "alt": "Beat sync",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-beat-sync",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-before-after.svg",
+    "subject": "Before and after",
+    "purpose": "",
+    "alt": "Before and after",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-before-after",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-couple.svg",
+    "subject": "Couple",
+    "purpose": "",
+    "alt": "Couple",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-couple",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-festival.svg",
+    "subject": "Festival",
+    "purpose": "",
+    "alt": "Festival",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-festival",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/tpl-birthday.svg",
+    "subject": "Birthday",
+    "purpose": "",
+    "alt": "Birthday",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "tpl-birthday",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-trending-bengali-edit-capcut-template.svg",
+    "subject": "Trending Bengali Edit CapCut Template",
+    "purpose": "",
+    "alt": "Trending Bengali Edit CapCut Template",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_trending-bengali-edit-capcut-template",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-ai-photo-prompts.svg",
+    "subject": "AI photo prompts",
+    "purpose": "",
+    "alt": "AI photo prompts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_ai-photo-prompts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-capcut-templates.svg",
+    "subject": "CapCut templates",
+    "purpose": "",
+    "alt": "CapCut templates",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_capcut-templates",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-filters-and-colour-looks.svg",
+    "subject": "Filters and colour looks",
+    "purpose": "",
+    "alt": "Filters and colour looks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_filters-and-colour-looks",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-birthday-vn-code-guides.svg",
+    "subject": "Birthday VN code guides",
+    "purpose": "",
+    "alt": "Birthday VN code guides",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_birthday-vn-code-guides",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-viral-edit-guides.svg",
+    "subject": "Viral edit guides",
+    "purpose": "",
+    "alt": "Viral edit guides",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_viral-edit-guides",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-source.svg",
+    "subject": "Source",
+    "purpose": "",
+    "alt": "Source",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_source",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-one-change.svg",
+    "subject": "One change",
+    "purpose": "",
+    "alt": "One change",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_one-change",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-what-stays.svg",
+    "subject": "What stays",
+    "purpose": "",
+    "alt": "What stays",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_what-stays",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-light.svg",
+    "subject": "Light",
+    "purpose": "",
+    "alt": "Light",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_light",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-finish.svg",
+    "subject": "Finish",
+    "purpose": "",
+    "alt": "Finish",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_finish",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-keep-your-face-the-same.svg",
+    "subject": "Keep your face the same",
+    "purpose": "",
+    "alt": "Keep your face the same",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_keep-your-face-the-same",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-add-a-name-or-text-to-the-photo.svg",
+    "subject": "Add a name or text to the photo",
+    "purpose": "",
+    "alt": "Add a name or text to the photo",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_add-a-name-or-text-to-the-photo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-change-the-background.svg",
+    "subject": "Change the background",
+    "purpose": "",
+    "alt": "Change the background",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_change-the-background",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-photo-with-two-or-more-people.svg",
+    "subject": "Photo with two or more people",
+    "purpose": "",
+    "alt": "Photo with two or more people",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_photo-with-two-or-more-people",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-product-photo.svg",
+    "subject": "Product photo",
+    "purpose": "",
+    "alt": "Product photo",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_product-photo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-slow-motion.svg",
+    "subject": "Slow motion",
+    "purpose": "",
+    "alt": "Slow motion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_slow-motion",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-beat-sync.svg",
+    "subject": "Beat sync",
+    "purpose": "",
+    "alt": "Beat sync",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_beat-sync",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-before-and-after.svg",
+    "subject": "Before and after",
+    "purpose": "",
+    "alt": "Before and after",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_before-and-after",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-couple.svg",
+    "subject": "Couple",
+    "purpose": "",
+    "alt": "Couple",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_couple",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-festival.svg",
+    "subject": "Festival",
+    "purpose": "",
+    "alt": "Festival",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_festival",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-birthday.svg",
+    "subject": "Birthday",
+    "purpose": "",
+    "alt": "Birthday",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_birthday",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-warm-cinematic.svg",
+    "subject": "Warm cinematic",
+    "purpose": "",
+    "alt": "Warm cinematic",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_warm-cinematic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-moody-dark.svg",
+    "subject": "Moody dark",
+    "purpose": "",
+    "alt": "Moody dark",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_moody-dark",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-clean-bright.svg",
+    "subject": "Clean bright",
+    "purpose": "",
+    "alt": "Clean bright",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_clean-bright",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-vintage.svg",
+    "subject": "Vintage",
+    "purpose": "",
+    "alt": "Vintage",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_vintage",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-how-it-works.svg",
+    "subject": "How it works",
+    "purpose": "",
+    "alt": "How it works",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_how-it-works",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-speed.svg",
+    "subject": "Speed",
+    "purpose": "",
+    "alt": "Speed",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_speed",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-control.svg",
+    "subject": "Control",
+    "purpose": "",
+    "alt": "Control",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_control",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-watermark.svg",
+    "subject": "Watermark",
+    "purpose": "",
+    "alt": "Watermark",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_watermark",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-best-for.svg",
+    "subject": "Best for",
+    "purpose": "",
+    "alt": "Best for",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_best-for",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-best-friend.svg",
+    "subject": "Best friend",
+    "purpose": "",
+    "alt": "Best friend",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_best-friend",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-partner.svg",
+    "subject": "Partner",
+    "purpose": "",
+    "alt": "Partner",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_partner",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-mom-or-dad.svg",
+    "subject": "Mom or Dad",
+    "purpose": "",
+    "alt": "Mom or Dad",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_mom-or-dad",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-brother-or-sister.svg",
+    "subject": "Brother or sister",
+    "purpose": "",
+    "alt": "Brother or sister",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_brother-or-sister",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-child.svg",
+    "subject": "Child",
+    "purpose": "",
+    "alt": "Child",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_child",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-grandparents.svg",
+    "subject": "Grandparents",
+    "purpose": "",
+    "alt": "Grandparents",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_grandparents",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-the-code-won-t-open.svg",
+    "subject": "The code won’t open",
+    "purpose": "",
+    "alt": "The code won’t open",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_the-code-won-t-open",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-project-fails-to-load.svg",
+    "subject": "Project fails to load",
+    "purpose": "",
+    "alt": "Project fails to load",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_project-fails-to-load",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-photos-look-blurry.svg",
+    "subject": "Photos look blurry",
+    "purpose": "",
+    "alt": "Photos look blurry",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_photos-look-blurry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-timing-looks-wrong.svg",
+    "subject": "Timing looks wrong",
+    "purpose": "",
+    "alt": "Timing looks wrong",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_timing-looks-wrong",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-music-is-missing-after-posting.svg",
+    "subject": "Music is missing after posting",
+    "purpose": "",
+    "alt": "Music is missing after posting",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_music-is-missing-after-posting",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-text-is-cut-off.svg",
+    "subject": "Text is cut off",
+    "purpose": "",
+    "alt": "Text is cut off",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_text-is-cut-off",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-strong-start.svg",
+    "subject": "Strong start",
+    "purpose": "",
+    "alt": "Strong start",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_strong-start",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-trending-sound.svg",
+    "subject": "Trending sound",
+    "purpose": "",
+    "alt": "Trending sound",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_trending-sound",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-beat-synced-cuts.svg",
+    "subject": "Beat-synced cuts",
+    "purpose": "",
+    "alt": "Beat-synced cuts",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_beat-synced-cuts",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-clean-colour.svg",
+    "subject": "Clean colour",
+    "purpose": "",
+    "alt": "Clean colour",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_clean-colour",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-short-length.svg",
+    "subject": "Short length",
+    "purpose": "",
+    "alt": "Short length",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_short-length",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-cinematic.svg",
+    "subject": "Cinematic",
+    "purpose": "",
+    "alt": "Cinematic",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-cinematic",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-birthday.svg",
+    "subject": "Birthday",
+    "purpose": "",
+    "alt": "Birthday",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-birthday",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-slowmo.svg",
+    "subject": "Slow motion",
+    "purpose": "",
+    "alt": "Slow motion",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-slowmo",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-wedding.svg",
+    "subject": "Wedding",
+    "purpose": "",
+    "alt": "Wedding",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-wedding",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-lyrics.svg",
+    "subject": "Lyrics",
+    "purpose": "",
+    "alt": "Lyrics",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-lyrics",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/vn-style-minivlog.svg",
+    "subject": "Mini vlog",
+    "purpose": "",
+    "alt": "Mini vlog",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "vn-style-minivlog",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-source.svg",
+    "subject": "Source",
+    "purpose": "",
+    "alt": "Source",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-source",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-one-change.svg",
+    "subject": "One change",
+    "purpose": "",
+    "alt": "One change",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-one-change",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-what-stays.svg",
+    "subject": "What stays",
+    "purpose": "",
+    "alt": "What stays",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-what-stays",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-light.svg",
+    "subject": "Light",
+    "purpose": "",
+    "alt": "Light",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-light",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-finish.svg",
+    "subject": "Finish",
+    "purpose": "",
+    "alt": "Finish",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-finish",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-morning-chai-on-the-balcony.svg",
+    "subject": "Morning Chai on the Balcony",
+    "purpose": "",
+    "alt": "Morning Chai on the Balcony",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_morning-chai-on-the-balcony",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-monsoon-window-seat.svg",
+    "subject": "Monsoon Window Seat",
+    "purpose": "",
+    "alt": "Monsoon Window Seat",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_monsoon-window-seat",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-festival-courtyard-portrait.svg",
+    "subject": "Festival Courtyard Portrait",
+    "purpose": "",
+    "alt": "Festival Courtyard Portrait",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_festival-courtyard-portrait",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-studio-spotlight-headshot.svg",
+    "subject": "Studio Spotlight Headshot",
+    "purpose": "",
+    "alt": "Studio Spotlight Headshot",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_studio-spotlight-headshot",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-old-city-rooftop-with-kites.svg",
+    "subject": "Old City Rooftop With Kites",
+    "purpose": "",
+    "alt": "Old City Rooftop With Kites",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_old-city-rooftop-with-kites",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/rec-bookstore-ladder-portrait.svg",
+    "subject": "Bookstore Ladder Portrait",
+    "purpose": "",
+    "alt": "Bookstore Ladder Portrait",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "rec_bookstore-ladder-portrait",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/archive-access.svg",
+    "subject": "Archive access",
+    "purpose": "",
+    "alt": "Archive access",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "archive-access",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/who-it-suits.svg",
+    "subject": "Who it suits",
+    "purpose": "",
+    "alt": "Who it suits",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "who-it-suits",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#FFB300;--surface:#FFFFFF;--text:#201409;--accent:#0B6E4F;--secondary:#8A1C2E;--radius:16px;--radius-inner:12px;--font-display:'Baloo 2','Arial Rounded MT Bold',sans-serif;--font-body:'Nunito Sans','Segoe UI',sans-serif;}html{background:var(--background);}body{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;}h1,h2,h3{font-family:var(--font-display);font-weight:700;letter-spacing:-0.01em;text-wrap:balance;line-height:1.15;}p,li,figcaption{text-wrap:pretty;}.container{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px);}.card{background:var(--surface);border-radius:var(--radius);padding:24px;}a,button{font-family:var(--font-body);}.btn-primary{background:var(--accent);color:#FFFFFF;border:none;border-radius:999px;padding:14px 28px;min-height:48px;font-weight:700;cursor:pointer;}.btn-primary:hover{background:#0A5F45;}.btn-primary:active{background:#084F39;}.btn-primary[aria-disabled='true']{opacity:.55;cursor:not-allowed;}.btn-primary:focus-visible,.btn-secondary:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--text);outline-offset:2px;}.btn-secondary{background:var(--surface);color:var(--text);border:2px solid var(--text);border-radius:999px;padding:12px 26px;min-height:48px;font-weight:700;cursor:pointer;}.btn-secondary:hover{background:#FFF3D6;}.stamp{display:inline-flex;align-items:center;justify-content:center;border:3px solid var(--secondary);color:var(--secondary);border-radius:999px;font-family:var(--font-display);transform:rotate(-8deg);}.tool-card{background:var(--surface);border-radius:var(--radius);padding:24px;}input,select,textarea{border:2px solid var(--text);border-radius:var(--radius-inner);padding:12px;font-family:var(--font-body);font-size:16px;background:var(--surface);color:var(--text);}.removed-badge{background:var(--secondary);color:#FFFFFF;border-radius:999px;padding:2px 10px;font-size:13px;}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "verified-library"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap"],
+  "ogImage": "/images/hero-creator.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "The library",
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "CapCut Templates",
+        "href": "/capcut-templates/"
+      },
+      {
+        "label": "VN Codes",
+        "href": "/vn-codes/"
+      },
+      {
+        "label": "AI Photo Prompts",
+        "href": "/ai-photo-prompts/"
+      },
+      {
+        "label": "Instagram Bios",
+        "href": "/instagram-bios/"
+      }
+    ]
+  },
+  {
+    "title": "Your plan",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Account",
+        "href": "/account/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "The small print",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      }
+    ]
+  }
+],
+  "footerNote": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with CapCut, VN Video Editor, Google or OpenAI, and trend songs stay in those apps. Plan prices are what checkout charges; cancel anytime."
+}

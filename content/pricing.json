@@ -1,0 +1,122 @@
+{
+  "title": "Pricing - Vikas Editor Video",
+  "description": "Use the free weekly list of checked CapCut templates, VN codes and prompts, or go Pro for the full 365-day archive. $3.99 a month, $39.99 a year, cancel anytime.",
+  "h1": "Pricing",
+  "heroText": "Vikas Editor Video checks every trending reel template, VN code and AI photo prompt on the site before it is listed. The free list covers this week; the [Pro plan](/pricing/) opens the whole archive for as long as you keep the plan. Read how cancelling and refunds work on the [refund policy](/refund-policy/), and manage a plan any time from [your account](/account/).",
+  "ctas": [
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-yearly",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Pick your plan",
+      "body": "Start free. Upgrade when you need a link from an older week.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. This week's verified list: new CapCut templates, VN codes, ChatGPT photo prompt and Gemini prompt picks, and Instagram bios. Nothing to sign up for."
+        },
+        {
+          "title": "Pro",
+          "body": "$3.99 a month. First month $1.99 for new customers, then $3.99/mo. The full 365-day archive of checked links, not only this week's list. Cancel anytime."
+        },
+        {
+          "title": "Pro",
+          "body": "$39.99 a year, billed yearly. Works out to $3.33 a month, a saving of about 16 percent against paying monthly. Same full 365-day archive. Cancel anytime."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "One difference decides it: how far back you can reach.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro monthly",
+          "Pro yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$3.99/mo (first month $1.99)"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-01T17:08:24.644Z"
+          },
+          {
+            "cells": [
+              "Archive access",
+              "This week's list",
+              "365 days"
+            ],
+            "status": "working",
+            "recordKey": "archive-access",
+            "observedAt": "2026-12-01T17:08:24.644Z"
+          },
+          {
+            "cells": [
+              "Who it suits",
+              "A new visitor grabbing this week's template",
+              "Trying Pro without a yearly commitment"
+            ],
+            "status": "working",
+            "recordKey": "who-it-suits",
+            "observedAt": "2026-12-01T17:08:24.644Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "A note before you pay",
+      "body": "Checkout runs on Stripe. Your plan renews at the price shown unless you cancel first, and cancelling is one step from your account page. The full terms are on the refund policy page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly does Pro give me that the free list does not?",
+      "answer": "The free list holds only the links checked this week. Pro opens the whole archive: every CapCut template, VN code, AI photo prompt and Instagram bio on the site, however old. If a trending reel template you want was verified three weeks ago, Pro gets you its working link today."
+    },
+    {
+      "question": "How does the $1.99 first month work?",
+      "answer": "New customers pay $1.99 for the first month of Pro monthly, then $3.99 a month from month two. One offer per customer. The charge on your statement for month one is $1.99; if it shows anything else, write to us through the contact page."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account page at any time. The plan stays active until the end of the period you have paid for, and it does not renew after that. No email or phone call is needed."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the refund policy page. In short: if a Pro plan is not working for you, contact us within 14 days of the charge and we will make it right. Yearly plans can be refunded in the same window, counted from the yearly charge."
+    },
+    {
+      "question": "Do links in the archive stay working forever?",
+      "answer": "No, and no honest template site can promise that. CapCut removes templates and creators take codes down. Every archived link is checked before listing and re-checked while it stays in the archive; if one dies, it is marked, not silently left up."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
