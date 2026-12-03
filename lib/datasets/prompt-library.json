@@ -1,0 +1,447 @@
+{
+ "collection": "prompt-library",
+ "observedAt": "2026-12-02T07:12:23.745Z",
+ "recordCount": 53,
+ "records": [
+  {
+   "name": "Morning Chai on the Balcony",
+   "fields": {
+    "type": "realistic photo",
+    "setting": "small balcony at sunrise",
+    "action": "holding a cup of chai",
+    "outfit": "soft cotton kurta",
+    "surroundings": "potted plants around me",
+    "lighting": "warm golden light on my face",
+    "background": "the city waking up behind",
+    "style": "natural skin texture, candid feel"
+   }
+  },
+  {
+   "name": "Monsoon Window Seat",
+   "fields": {
+    "type": "realistic photo",
+    "setting": "sitting by a large window on a rainy afternoon",
+    "clothing": "wrapped in a light shawl",
+    "weather-detail": "raindrops on the glass",
+    "background": "blurred green trees outside",
+    "lighting": "soft grey light with a warm lamp beside me",
+    "mood": "calm, cinematic and realistic"
+   }
+  },
+  {
+   "name": "Festival Courtyard Portrait",
+   "fields": {
+    "type": "festive portrait, realistic photo",
+    "setting": "courtyard decorated with marigold garlands and diyas",
+    "outfit": "traditional clothes in deep red and gold",
+    "lighting": "warm evening light",
+    "expression": "gentle smile"
+   }
+  },
+  {
+   "name": "Studio Spotlight Headshot",
+   "fields": {
+    "type": "clean studio headshot",
+    "background": "dark grey background",
+    "lighting": "one soft spotlight from the side",
+    "clothing": "black shirt",
+    "style": "sharp eyes, natural skin, professional and modern"
+   }
+  },
+  {
+   "name": "Old City Rooftop With Kites",
+   "fields": {
+    "setting": "old city rooftop on a bright winter afternoon",
+    "action": "holding a kite spool",
+    "background": "colourful kites in the sky behind me",
+    "lighting": "warm sunlight",
+    "expression": "candid laughter",
+    "style": "realistic colours"
+   }
+  },
+  {
+   "name": "Bookstore Ladder Portrait",
+   "fields": {
+    "setting": "cosy bookstore",
+    "action": "standing on a wooden ladder holding an open book",
+    "surroundings": "warm lamps and tall shelves"
+   }
+  },
+  {
+   "name": "AI photo prompts",
+   "fields": {
+    "what-it-does": "Change a background, outfit, hairstyle or style with Gemini or ChatGPT",
+    "best-for": "Profile photos, portraits, couple photos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "CapCut templates",
+   "fields": {
+    "what-it-does": "Ready-made video edits where you just add your photos",
+    "best-for": "Reels, Shorts, status videos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Filters and colour looks",
+   "fields": {
+    "what-it-does": "Give your photos and videos one clean, matching style",
+    "best-for": "A good-looking Instagram feed"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Birthday VN code guides",
+   "fields": {
+    "what-it-does": "Step-by-step help to make a birthday video in VN Video Editor",
+    "best-for": "Birthday wishes for friends and family"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Viral edit guides",
+   "fields": {
+    "what-it-does": "Explain popular trends and how to make them yourself",
+    "best-for": "Trend posts and festival edits"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Source",
+   "fields": {
+    "what-to-write": "Tell the AI to edit your photo",
+    "example": "“Edit the uploaded photo.”"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "One change",
+   "fields": {
+    "what-to-write": "Say the main thing to change",
+    "example": "“Change the background to a beach at sunset.”"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "What stays",
+   "fields": {
+    "what-to-write": "Protect your face and pose",
+    "example": "“Keep my face, smile and skin tone exactly the same.”"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Light",
+   "fields": {
+    "what-to-write": "Describe the light so it looks real",
+    "example": "“Warm sunset light from behind, soft shadow on the sand.”"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Finish",
+   "fields": {
+    "what-to-write": "Size and natural look",
+    "example": "“Natural skin texture, 4:5 vertical.”"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Keep your face the same",
+   "fields": {
+    "better-choice": "Gemini",
+    "why": "Usually keeps faces closer to the original"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Add a name or text to the photo",
+   "fields": {
+    "better-choice": "ChatGPT",
+    "why": "Writes clearer text on images"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Change the background",
+   "fields": {
+    "better-choice": "Gemini",
+    "why": "Cleaner edges around hair"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Photo with two or more people",
+   "fields": {
+    "better-choice": "Gemini",
+    "why": "Keeps each face separate"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Product photo",
+   "fields": {
+    "better-choice": "Either",
+    "why": "Both handle objects well"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Slow motion",
+   "fields": {
+    "what-it-looks-like": "Smooth, dreamy movement with soft music",
+    "best-photos-to-use": "Walking, hair flips, nature clips"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Beat sync",
+   "fields": {
+    "what-it-looks-like": "Cuts change exactly on the beat of the song",
+    "best-photos-to-use": "Many short photos or clips"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Before and after",
+   "fields": {
+    "what-it-looks-like": "Shows a change, like a glow-up or a room makeover",
+    "best-photos-to-use": "Two matching photos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Couple",
+   "fields": {
+    "what-it-looks-like": "Soft colours and romantic music",
+    "best-photos-to-use": "Couple photos and selfies"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Festival",
+   "fields": {
+    "what-it-looks-like": "Bright colours, lights and festive music",
+    "best-photos-to-use": "Diwali, Navratri, Holi photos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Birthday",
+   "fields": {
+    "what-it-looks-like": "Balloons, text with the name and happy music",
+    "best-photos-to-use": "Photos of the birthday person"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Warm cinematic",
+   "fields": {
+    "mood": "Golden, soft, filmy",
+    "works-well-for": "Travel, couples, sunsets"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Moody dark",
+   "fields": {
+    "mood": "Deep shadows, calm colours",
+    "works-well-for": "Attitude edits, night shots"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Clean bright",
+   "fields": {
+    "mood": "Fresh and light",
+    "works-well-for": "Daily vlogs, food, products"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Vintage",
+   "fields": {
+    "mood": "Faded colour, a little grain",
+    "works-well-for": "Old memories, retro edits"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "How it works",
+   "fields": {
+    "vn-birthday-template": "Import a code or QR, then edit",
+    "capcut-birthday-template": "Tap a link and add photos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Speed",
+   "fields": {
+    "vn-birthday-template": "A few minutes",
+    "capcut-birthday-template": "Fastest, often under two minutes"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Control",
+   "fields": {
+    "vn-birthday-template": "You can change text, timing and effects",
+    "capcut-birthday-template": "Fewer changes allowed"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Watermark",
+   "fields": {
+    "vn-birthday-template": "VN lets you export without a watermark",
+    "capcut-birthday-template": "Check the export options before saving"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Best for",
+   "fields": {
+    "vn-birthday-template": "A personal video you want to adjust",
+    "capcut-birthday-template": "A quick trending Reel"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Best friend",
+   "fields": {
+    "style-that-works-best": "Fun, fast cuts, funny photos",
+    "music-mood": "Upbeat, trending song"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Partner",
+   "fields": {
+    "style-that-works-best": "Slow motion, soft colours",
+    "music-mood": "Romantic song"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Mom or Dad",
+   "fields": {
+    "style-that-works-best": "Photo story from old to new",
+    "music-mood": "Emotional, gentle music"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Brother or sister",
+   "fields": {
+    "style-that-works-best": "Playful with inside jokes",
+    "music-mood": "Happy, energetic"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Child",
+   "fields": {
+    "style-that-works-best": "Bright colours, balloons, cartoons",
+    "music-mood": "Cheerful kids’ song"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Grandparents",
+   "fields": {
+    "style-that-works-best": "Simple slideshow, big clear text",
+    "music-mood": "Soft, classic music"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "The code won’t open",
+   "fields": {
+    "why-it-happens": "Old version of VN",
+    "how-to-fix-it": "Update VN and try again"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Project fails to load",
+   "fields": {
+    "why-it-happens": "Phone storage is full",
+    "how-to-fix-it": "Free up some space, then import again"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Photos look blurry",
+   "fields": {
+    "why-it-happens": "Low-quality or forwarded photos",
+    "how-to-fix-it": "Use original photos from your gallery"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Timing looks wrong",
+   "fields": {
+    "why-it-happens": "Added more or fewer photos than needed",
+    "how-to-fix-it": "Use the exact number of photo slots"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Music is missing after posting",
+   "fields": {
+    "why-it-happens": "Song blocked for copyright on the app",
+    "how-to-fix-it": "Add the same song from Instagram’s music library"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Text is cut off",
+   "fields": {
+    "why-it-happens": "Name or message is too long",
+    "how-to-fix-it": "Use a shorter wish or a smaller font"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Strong start",
+   "fields": {
+    "what-it-means": "The first two seconds grab attention",
+    "simple-tip": "Open with your best clip, not a slow intro"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Trending sound",
+   "fields": {
+    "what-it-means": "A song people already know",
+    "simple-tip": "Pick it while it’s rising, not after it peaks"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Beat-synced cuts",
+   "fields": {
+    "what-it-means": "Clips change on the beat",
+    "simple-tip": "Use the beat marker option in your app"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Clean colour",
+   "fields": {
+    "what-it-means": "One matching filter across all clips",
+    "simple-tip": "Don’t mix five different filters"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Short length",
+   "fields": {
+    "what-it-means": "Easy to watch more than once",
+    "simple-tip": "10–20 seconds is often enough"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  }
+ ]
+}

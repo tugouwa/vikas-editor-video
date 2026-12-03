@@ -1,0 +1,430 @@
+{
+  "title": "Template by Vikas Editing — Free CapCut Template Links",
+  "description": "Template by Vikas editing: free CapCut template links by style — slow motion, beat sync, birthday, festival — each opened and dated, plus VN codes and prompts.",
+  "h1": "Template by Vikas editing: free CapCut template links, opened and dated",
+  "heroText": "A CapCut template is a ready-made edit: you add your photos, the cuts, colour and music are already set. This page by Vikas Editor Video lists the styles people actually search for, with a working link for each and a check date, so you do not open a dead end. Every link here is free to use. If you want the full archive of 365 days of picks instead of the latest ones, the Pro plan keeps it open — see [what the plans include](/pricing/).",
+  "ctas": [
+    {
+      "label": "Browse the free list",
+      "href": "#library",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "template-list",
+      "title": "Pick your style",
+      "body": "Each row is a template style, what it looks like finished, and the photos that fit it best. All six were checked on 2 December 2026.",
+      "items": [
+        {
+          "title": "What makes a template look trending",
+          "body": "Five things the strongest edits share: a strong start, a trending sound, beat-synced cuts, clean colour and a short length. When a pick on this page misses one, it does not make the list."
+        },
+        {
+          "title": "Who each style suits",
+          "body": "Festival and birthday suit family posts. Couple and slow motion suit reels of people. Before and after works for transformations, and beat sync carries almost any set of short clips."
+        }
+      ],
+      "table": {
+        "caption": "Template styles and where each one fits",
+        "columns": [
+          "Style",
+          "What the finished edit looks like",
+          "Best photos to use",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Slow motion",
+              "Smooth, dreamy movement with soft music",
+              "Walking, hair flips, nature clips",
+              "working"
+            ],
+            "recordKey": "tpl-slow-motion",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/new-trending-Slowmo/7647783159286746384"
+          },
+          {
+            "cells": [
+              "Beat sync",
+              "Cuts change exactly on the beat of the song",
+              "Many short photos or clips",
+              "working"
+            ],
+            "recordKey": "tpl-beat-sync",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/foryou-trend/7495650284719328565"
+          },
+          {
+            "cells": [
+              "Before and after",
+              "Shows a change, like a glow-up or a room makeover",
+              "Two matching photos",
+              "working"
+            ],
+            "recordKey": "tpl-before-after",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/before-after-gym-workout-fitness/7590755332595404085"
+          },
+          {
+            "cells": [
+              "Couple",
+              "Soft colours and romantic music",
+              "Couple photos and selfies",
+              "working"
+            ],
+            "recordKey": "tpl-couple",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/CapCutTopCreator-couplemoments-foryou-trend/7612893113736072464"
+          },
+          {
+            "cells": [
+              "Festival",
+              "Bright colours, lights and festive music",
+              "Diwali, Navratri, Holi photos",
+              "working"
+            ],
+            "recordKey": "tpl-festival",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/ProChallenge-festival-music-fyp-festivaldump/7540684329089846589"
+          },
+          {
+            "cells": [
+              "Birthday",
+              "Balloons, text with the name and happy music",
+              "Photos of the birthday person",
+              "working"
+            ],
+            "recordKey": "tpl-birthday",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/template-detail/Happy-Birthday/7376302532030778630"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use a template",
+      "body": "A template needs nothing but your photos. The whole job takes about two minutes on a phone.",
+      "steps": [
+        {
+          "title": "Open the template link",
+          "body": "Tap the link for the style you picked. CapCut opens with the edit already built."
+        },
+        {
+          "title": "Add your photos",
+          "body": "Choose the photos the row above suggests. Match the count the template asks for, or the timing drifts."
+        },
+        {
+          "title": "Export without the watermark",
+          "body": "Free exports carry the CapCut watermark; a CapCut Pro subscription removes it, and its premium templates sit behind the same plan. Their own pricing page, read on 2 December 2026, lists Pro and Ultra tiers for that."
+        },
+        {
+          "title": "Posting somewhere else?",
+          "body": "Music picked inside CapCut can drop out after you post to another app. Re-adding the sound in the app you post to keeps it."
+        },
+        {
+          "title": "Using VN instead",
+          "body": "Our [VN codes](/vn-codes/) work the same way for VN Video Editor: a VN code is a shared preset or project, and its QR code import drops the whole edit into your VN app in one scan."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When a template will not load",
+      "body": "Most template problems are the link, the app version or the photos, in that order. Fix them here before you give up on a pick.",
+      "items": [
+        {
+          "title": "The link opens a blank page",
+          "body": "CapCut links expire when a creator removes a template. Each row above carries the date it last opened. If you hit a dead one, [report the dead link](/contact/) and tell us the style name."
+        },
+        {
+          "title": "The project fails to load",
+          "body": "Update CapCut first, then reopen the link. Very old app versions cannot read newer templates."
+        },
+        {
+          "title": "Photos look blurry or timing drifts",
+          "body": "Use photos straight from your camera, not screenshots, and match the photo count the template asks for."
+        },
+        {
+          "title": "Text is cut off",
+          "body": "Long names overflow short templates. Pick a slower style like birthday, which holds longer text."
+        }
+      ]
+    },
+    {
+      "id": "go-beyond",
+      "title": "Finish the rest of the post",
+      "body": "A reel is one part of the post. Two prompts and a bio complete it: [photo editing prompts](/ai-photo-prompts/) clean up the photos before they go into a template, and [ready-made Instagram bios](/instagram-bios/) give the profile something new to say when the reel brings people in."
+    },
+    {
+      "id": "capcut-template-list-directory",
+      "title": "CapCut Templates",
+      "body": "The full working list behind the finder above: every entry was opened by hand on its check date and carries its own official template link. Usage counts are the numbers CapCut showed on the check date.",
+      "table": {
+        "caption": "This week's verified CapCut templates, with their official pages",
+        "columns": [
+          "Template",
+          "Trend",
+          "Best photos for",
+          "Uses on check date",
+          "Status"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "new trending Slowmo",
+              "Slow motion",
+              "Sports clips, walks, reaction shots",
+              "606.55K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-slowmo-new",
+            "sourceUrl": "https://www.capcut.com/template-detail/new-trending-Slowmo/7647783159286746384",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Viral SlowMo Video",
+              "Slow motion",
+              "Outfit reveals, travel shots",
+              "641.17K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-slowmo-viral",
+            "sourceUrl": "https://www.capcut.com/template-detail/foryou-viral-trend-slowmo-capcut/7621933394729012485",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Memories",
+              "Couple",
+              "Couple photos, anniversaries",
+              "540.08K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-couple-memories",
+            "sourceUrl": "https://www.capcut.com/template-detail/CapCutTopCreator-couplemoments-foryou-trend/7612893113736072464",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Before vs after Gym",
+              "Before and after",
+              "Progress photos, glow-ups",
+              "23.02K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-before-after-gym",
+            "sourceUrl": "https://www.capcut.com/template-detail/before-after-gym-workout-fitness/7590755332595404085",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "FESTIVAL RECAP",
+              "Festival",
+              "Festival vlogs, crowd shots",
+              "27.85K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-festival-recap",
+            "sourceUrl": "https://www.capcut.com/template-detail/ProChallenge-festival-music-fyp-festivaldump/7540684329089846589",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Like a G6 festival",
+              "Festival",
+              "Group clips, night markets",
+              "19.26K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-festival-g6",
+            "sourceUrl": "https://www.capcut.com/template-detail/FestivalSeason-likeag6-multigrid-strongbeat/7522304535495216445",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Happy birthday — first-year flashbacks",
+              "Birthday",
+              "Birthday posts, baby-photo reels",
+              "12.11K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-birthday-flashbacks",
+            "sourceUrl": "https://www.capcut.com/template-detail/Flashbacks-of-first-year-of-life/7517458534976589117",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "all of me — B&W vers",
+              "Beat sync",
+              "Photo dumps, couple edits",
+              "145.05K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-allofme",
+            "sourceUrl": "https://www.capcut.com/template-detail/allofme-bwfilter-bw-couple-coupletrend/7509206201821973813",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Love",
+              "Couple",
+              "Couple photos, date-night shots",
+              "18.66K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-couple-love",
+            "sourceUrl": "https://www.capcut.com/template-detail/aesthetic-love-couple-moments-foryou/7506471785303444797",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "TREND EDIT",
+              "Beat sync",
+              "Photo dumps, 5–10 photos",
+              "88.56K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-trend-edit",
+            "sourceUrl": "https://www.capcut.com/template-detail/foryou-trend/7495650284719328565",
+            "observedAt": "2026-12-02"
+          },
+          {
+            "cells": [
+              "Happy Birthday",
+              "Birthday",
+              "Birthday stories",
+              "26.8K",
+              "Verified 2 Dec 2026"
+            ],
+            "status": "working",
+            "recordKey": "capcut-birthday-happy",
+            "sourceUrl": "https://www.capcut.com/template-detail/Happy-Birthday/7376302532030778630",
+            "observedAt": "2026-12-02"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is a CapCut template?",
+      "answer": "A ready-made video edit: someone else set the cuts, transitions, colour and music. You only add your photos or clips and export. It is the fastest way to get a reel that looks edited, without learning the editor first."
+    },
+    {
+      "question": "Are the CapCut template links free?",
+      "answer": "Yes. Every style listed on this page opens a free template in CapCut. CapCut itself keeps its premium templates and watermark-free export behind its own paid plans, so the finished video may carry a watermark unless you subscribe there."
+    },
+    {
+      "question": "Which links actually work?",
+      "answer": "Every link was opened and verified on the check date shown with its row, and dead ones are marked or replaced when the page is rebuilt. If you open one that fails, the contact page takes a report with the style name."
+    },
+    {
+      "question": "What is the difference between a CapCut template and a VN code?",
+      "answer": "Both hand you a finished edit. A CapCut template opens in CapCut from a link; a VN code is a code or QR code you scan in VN Video Editor. If your phone runs VN, our VN codes page is the faster path."
+    },
+    {
+      "question": "Do I need to install anything extra?",
+      "answer": "Only the CapCut app itself, free in your app store. No modified versions, no extra files. Everything on this page runs inside the official app."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Video — CapCut template finder",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Android, iOS",
+        "description": "A list of free CapCut template styles with working links, what each finished edit looks like, and the photos that fit.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "CapCut Templates",
+            "item": "https://site.example/capcut-templates/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a CapCut template?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A ready-made video edit: someone else set the cuts, transitions, colour and music. You only add your photos or clips and export."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the CapCut template links free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every style listed on this page opens a free template in CapCut."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which links actually work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every link was opened and verified on the check date shown with its row."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between a CapCut template and a VN code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Both hand you a finished edit. A CapCut template opens in CapCut from a link; a VN code is a code or QR code you scan in VN Video Editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything extra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the CapCut app itself, free in your app store. Everything on this page runs inside the official app."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

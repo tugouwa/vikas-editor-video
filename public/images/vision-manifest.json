@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02T07:08:07.908Z",
+  "assets": {
+    "/images/bio-phone.png": {
+      "path": "/images/bio-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A hand holding a Samsung phone displaying a photographer profile webpage with avatar, name, buttons, and statistics, against a blurred steering wheel background.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "profile-page",
+        "ui",
+        "website",
+        "app"
+      ],
+      "composition": "ui-screenshot",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "reference-only",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "b13bfde475797eb67e3d77651afab7af"
+    },
+    "/images/creator-gallery.png": {
+      "path": "/images/creator-gallery.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "A phone on a small tripod on a desk displaying an Instagram feed with a concert video, lit by red and blue neon lighting next to a keyboard.",
+      "subjectTags": [
+        "smartphone",
+        "tripod",
+        "desk",
+        "neon",
+        "social-feed",
+        "video"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "gallery-media",
+        "section-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "17ee7174c6a41350f100e8fa8f7cd375"
+    },
+    "/images/hero-creator.png": {
+      "path": "/images/hero-creator.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman with long dark hair sitting on a couch reaching toward a phone mounted inside a ring light, filming herself in a home room.",
+      "subjectTags": [
+        "creator",
+        "ring-light",
+        "smartphone",
+        "video",
+        "woman",
+        "indoors"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "b1336914c0c4c776f2f36ace66b863aa"
+    },
+    "/images/how-it-works.png": {
+      "path": "/images/how-it-works.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Top-down view of hands holding a phone over a wooden table; the screen shows a video app search results list for the query Ocean.",
+      "subjectTags": [
+        "smartphone",
+        "app",
+        "search",
+        "hands",
+        "video-app",
+        "ui"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "83923fbcb09f72431cc18ca933bde3cd"
+    },
+    "/images/latest-list.png": {
+      "path": "/images/latest-list.png",
+      "width": 1880,
+      "height": 991,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Close-up of a hand holding a smartphone showing a lock screen clock reading 06:14, thumb touching the screen, blurred warm background.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "lock-screen",
+        "close-up",
+        "bokeh"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "e91dd27a0d8a921ccb293ada67d4b834"
+    },
+    "/images/prompt-portrait.png": {
+      "path": "/images/prompt-portrait.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close-up portrait of a child's face lit by warm orange light at golden hour, showing one brown eye, hair strands, and a blurred sky background.",
+      "subjectTags": [
+        "portrait",
+        "child",
+        "golden-hour",
+        "close-up",
+        "warm-light",
+        "outdoor"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "gallery-media",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "b14745a757f86b70e475316462497a7b"
+    },
+    "/images/vn-scan.png": {
+      "path": "/images/vn-scan.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A woman seen from behind holds a smartphone scanning a large printed QR code on a green wall display; the phone screen shows the camera app framing the code.",
+      "subjectTags": [
+        "qr-code",
+        "smartphone",
+        "camera",
+        "scanning",
+        "green",
+        "advertisement"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-02T07:08:07.908Z",
+      "sourceEtag": "dbc8970ecf7fcb6742327fc69d299072"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-02T07:08:07.908Z"
+  }
+}

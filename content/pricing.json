@@ -1,0 +1,164 @@
+{
+  "title": "Pricing - Vikas Editor Video",
+  "description": "This week's checked CapCut templates, VN codes and AI prompts, free to grab. Pro 365-day archive coming soon: $3.99/mo or $39.99/yr.",
+  "h1": "Pricing",
+  "heroText": "Vikas Editor Video checks every trending reel template, VN code and AI photo prompt on the site before it is listed. The free list covers this week; the [Pro plan](/pricing/) opens the whole archive for as long as you keep the plan. Read how cancelling and refunds work on the [refund policy](/refund-policy/), and manage a plan any time from [your account](/account/).",
+  "ctas": [
+    {
+      "label": "Get Pro monthly",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Get Pro yearly",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Pick your plan",
+      "body": "Start free. Upgrade when you need a link from an older week.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. This week's verified list: new CapCut templates, VN codes, ChatGPT photo prompt and Gemini prompt picks, and Instagram bios. Nothing to sign up for. Free pages carry one small house ad for Pro."
+        },
+        {
+          "title": "Pro",
+          "body": "$3.99 a month. First month $1.99 for new customers, then $3.99/mo. The full 365-day archive of checked links, not only this week's list. Pro also copies every prompt of a trend in one tap, sends a weekly verified digest email, and turns the library pages ad-free. Cancel anytime."
+        },
+        {
+          "title": "Pro",
+          "body": "$39.99 a year, billed yearly. Works out to $3.33 a month, a saving of about 16 percent against paying monthly. Every entitlement on the monthly card, for twelve months, at the lower rate. Cancel anytime."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "Read the Free column first: it is not a trial. This week's full list, every export action, no sign-up — and that never shrinks. Each row where the columns differ is something Pro adds on top; nothing in the free column is ever taken away.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "",
+          "Free",
+          "Pro monthly",
+          "Pro yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$3.99/mo (first month $1.99)",
+              "$39.99/yr ($3.33/mo)"
+            ],
+            "status": "working",
+            "recordKey": "price",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Archive access",
+              "This week's list",
+              "365 days",
+              "365 days"
+            ],
+            "status": "working",
+            "recordKey": "archive-access",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Full-pack prompt copying",
+              "One prompt at a time",
+              "Every prompt of a trend in one tap",
+              "Every prompt of a trend in one tap"
+            ],
+            "status": "working",
+            "recordKey": "full-pack-copy",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Weekly verified digest email",
+              "—",
+              "Every Monday",
+              "Every Monday"
+            ],
+            "status": "working",
+            "recordKey": "weekly-digest",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Ad-free library pages",
+              "One house ad per page",
+              "None",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "ad-free-pages",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          },
+          {
+            "cells": [
+              "Who it suits",
+              "A new visitor grabbing this week's template",
+              "Trying Pro without a yearly commitment",
+              "The cheapest way to keep the archive on tap"
+            ],
+            "status": "working",
+            "recordKey": "who-it-suits",
+            "observedAt": "2026-12-02T08:00:00.000Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "trust",
+      "title": "A note before you pay",
+      "body": "Checkout runs on Stripe. Your plan renews at the price shown unless you cancel first, and cancelling is one step from your account page. The full terms are on the refund policy page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What exactly does Pro give me that the free list does not?",
+      "answer": "Reach and convenience — never this week's list. The free list already holds every entry Pro sees for the current week, with the same checked links, stats and copy actions. Pro stretches the same library 365 days back and adds the extras the Pro card above lists. If every link you need went up in the last seven days, free covers you completely."
+    },
+    {
+      "question": "When does the weekly digest email arrive, and is it sending yet?",
+      "answer": "Pro sends a verified digest every Monday: the entries added and re-checked that week, with their official links. Mail delivery starts once the site's mail provider is connected — the status line on this page shows live whether it is connected or not connected yet."
+    },
+    {
+      "question": "What is full-pack copy?",
+      "answer": "It is the pack button on a prompt trend: one press puts the whole group's prompts on your clipboard, instead of copying card by card. The entitlement is checked on the server against your signed-in plan — the button simply works on Pro and points to the plans page when you are on the free tier."
+    },
+    {
+      "question": "Why does a free page show an ad?",
+      "answer": "Free library pages carry one small, clearly labelled house ad for Pro — it never sits on top of the tool or the results. Pro removes it, so paid browsing is ad-free."
+    },
+    {
+      "question": "How does the $1.99 first month work?",
+      "answer": "New customers pay $1.99 for the first month of Pro monthly, then $3.99 a month from month two. One offer per customer. The charge on your statement for month one is $1.99; if it shows anything else, write to us through the contact page."
+    },
+    {
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account page at any time. The plan stays active until the end of the period you have paid for, and it does not renew after that. No email or phone call is needed."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds follow the refund policy page. In short: if a Pro plan is not working for you, contact us within 14 days of the charge and we will make it right. Yearly plans can be refunded in the same window, counted from the yearly charge."
+    },
+    {
+      "question": "Do links in the archive stay working forever?",
+      "answer": "No, and no honest template site can promise that. CapCut removes templates and creators take codes down. Every archived link is checked before listing and re-checked while it stays in the archive; if one dies, it is marked, not silently left up."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

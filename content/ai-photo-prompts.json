@@ -1,0 +1,1037 @@
+{
+  "title": "Vikas Editor Prompt — Copy-Paste Gemini & ChatGPT Prompts",
+  "description": "Vikas editor prompt library: copy-paste Gemini and ChatGPT prompts that change backgrounds, outfits and style while keeping your face the same. Free, checked weekly.",
+  "h1": "Vikas editor prompt: AI photo prompts that keep your face the same",
+  "heroText": "Vikas editor prompt is a copy-paste library of AI photo prompts for Gemini and ChatGPT. Pick a look from the five-line pattern below, and the AI changes the background, outfit or style while keeping your face the same. Every prompt is free to copy and the list is checked weekly. When the photo is done, the same site covers [Instagram bios](/instagram-bios/), [free CapCut templates](/capcut-templates/) and [VN codes](/vn-codes/) so one post comes together.",
+  "ctas": [
+    {
+      "label": "Get the full prompt archive — $3.99/month",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Browse free CapCut templates",
+      "href": "/capcut-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "prompt-library",
+      "title": "The five lines every prompt needs",
+      "body": "Every strong photo editing prompt is built from five short lines. Copy the pattern, swap the example for your own idea, and the AI has everything it needs — a Gemini photo prompt written this way keeps your face closest to the original.",
+      "items": [
+        {
+          "title": "Keep your face the same",
+          "body": "Choose Gemini. It usually keeps faces closer to the original, so selfies and portraits still look like you."
+        },
+        {
+          "title": "Write a name or caption in the image",
+          "body": "Choose ChatGPT. It renders text more reliably, useful for a birthday photo prompt with a name on it."
+        },
+        {
+          "title": "Swap only the background",
+          "body": "Choose Gemini. Edges around hair and shoulders come out cleaner."
+        },
+        {
+          "title": "Edit a photo with two people",
+          "body": "Choose Gemini. It keeps each face separate instead of blending them."
+        }
+      ],
+      "table": {
+        "caption": "The five lines, with one worked example",
+        "columns": [
+          "Line",
+          "What to write",
+          "Example"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Source",
+              "One sentence: what kind of photo you are starting from",
+              "A single portrait of me, taken indoors"
+            ],
+            "status": "working",
+            "recordKey": "prompt-source",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "One change",
+              "The single thing to change: background, outfit, hairstyle or style",
+              "Change the background to a neon-lit street at night"
+            ],
+            "status": "working",
+            "recordKey": "prompt-one-change",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "What stays",
+              "The line that protects your face and anything else that must not move",
+              "Keep my face, hair and expression exactly the same"
+            ],
+            "status": "working",
+            "recordKey": "prompt-what-stays",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "Light",
+              "How the light should fall so the edit looks real",
+              "Soft warm light from the left, matching my face"
+            ],
+            "status": "working",
+            "recordKey": "prompt-light",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "Finish",
+              "Quality words that cut the plastic look",
+              "Natural skin texture, sharp focus, realistic photo"
+            ],
+            "status": "working",
+            "recordKey": "prompt-finish",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://vikasediting.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use a prompt",
+      "body": "You need three things: one clear photo, the free Gemini or ChatGPT website or app, and five copied lines. The whole job takes under two minutes.",
+      "steps": [
+        {
+          "title": "Pick a clear photo",
+          "body": "One well-lit photo of one person works best. Avoid group shots and dark images — the AI has less to hold on to."
+        },
+        {
+          "title": "Open Gemini or ChatGPT",
+          "body": "Both run in your phone or desktop browser. They ask you to sign in to your own Google or OpenAI account; this site is never involved and your photo is not sent to us."
+        },
+        {
+          "title": "Paste the five lines and add your photo",
+          "body": "Paste the lines, attach the photo, send. Replace the example words with your own background or outfit before you send."
+        },
+        {
+          "title": "Check, then re-run",
+          "body": "If the face drifted, re-send with the \"What stays\" line repeated word for word at the end. One extra run usually fixes it."
+        }
+      ]
+    },
+    {
+      "id": "fixes",
+      "title": "Fixes when a result looks wrong",
+      "body": "Most bad results come from one missing line, not a broken prompt. Match the problem below to its one-line fix and send the same prompt again.",
+      "items": [
+        {
+          "title": "Face changed too much",
+          "body": "Repeat \"keep my face exactly the same\" as the last line. This is the fix that works most often."
+        },
+        {
+          "title": "Hair edges look cut out",
+          "body": "Add \"clean edges around my hair\" to the Light line."
+        },
+        {
+          "title": "Text in the image looks wrong",
+          "body": "Run that prompt through ChatGPT instead — it writes text more reliably."
+        },
+        {
+          "title": "Two faces blend together",
+          "body": "Add \"keep each face separate\" and send one clearer photo."
+        },
+        {
+          "title": "Skin looks plastic or blurry",
+          "body": "Add \"natural skin texture\" and start from a sharper original photo."
+        }
+      ]
+    },
+    {
+      "id": "prompt-library-directory",
+      "title": "AI Photo Prompts",
+      "body": "",
+      "table": {
+        "columns": [
+          "Name",
+          "what-it-looks-like",
+          "best-photos-to-use",
+          "style-that-works-best",
+          "music-mood"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Morning Chai on the Balcony",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_morning-chai-on-the-balcony",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Monsoon Window Seat",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_monsoon-window-seat",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Festival Courtyard Portrait",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_festival-courtyard-portrait",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Studio Spotlight Headshot",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_studio-spotlight-headshot",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Old City Rooftop With Kites",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_old-city-rooftop-with-kites",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Bookstore Ladder Portrait",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_bookstore-ladder-portrait",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "AI photo prompts",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_ai-photo-prompts",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "CapCut templates",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_capcut-templates",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Filters and colour looks",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_filters-and-colour-looks",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Birthday VN code guides",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_birthday-vn-code-guides",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Viral edit guides",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_viral-edit-guides",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Source",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_source",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "One change",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_one-change",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "What stays",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_what-stays",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Light",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_light",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Finish",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_finish",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Keep your face the same",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_keep-your-face-the-same",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Add a name or text to the photo",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_add-a-name-or-text-to-the-photo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Change the background",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_change-the-background",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Photo with two or more people",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_photo-with-two-or-more-people",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Product photo",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_product-photo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Slow motion",
+              "Smooth, dreamy movement with soft music",
+              "Walking, hair flips, nature clips",
+              "",
+              ""
+            ],
+            "recordKey": "rec_slow-motion",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Beat sync",
+              "Cuts change exactly on the beat of the song",
+              "Many short photos or clips",
+              "",
+              ""
+            ],
+            "recordKey": "rec_beat-sync",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Before and after",
+              "Shows a change, like a glow-up or a room makeover",
+              "Two matching photos",
+              "",
+              ""
+            ],
+            "recordKey": "rec_before-and-after",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Couple",
+              "Soft colours and romantic music",
+              "Couple photos and selfies",
+              "",
+              ""
+            ],
+            "recordKey": "rec_couple",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Festival",
+              "Bright colours, lights and festive music",
+              "Diwali, Navratri, Holi photos",
+              "",
+              ""
+            ],
+            "recordKey": "rec_festival",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Birthday",
+              "Balloons, text with the name and happy music",
+              "Photos of the birthday person",
+              "",
+              ""
+            ],
+            "recordKey": "rec_birthday",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Warm cinematic",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_warm-cinematic",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Moody dark",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_moody-dark",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Clean bright",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_clean-bright",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Vintage",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_vintage",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "How it works",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_how-it-works",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Speed",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_speed",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Control",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_control",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_watermark",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Best for",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_best-for",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Best friend",
+              "",
+              "",
+              "Fun, fast cuts, funny photos",
+              "Upbeat, trending song"
+            ],
+            "recordKey": "rec_best-friend",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Partner",
+              "",
+              "",
+              "Slow motion, soft colours",
+              "Romantic song"
+            ],
+            "recordKey": "rec_partner",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Mom or Dad",
+              "",
+              "",
+              "Photo story from old to new",
+              "Emotional, gentle music"
+            ],
+            "recordKey": "rec_mom-or-dad",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Brother or sister",
+              "",
+              "",
+              "Playful with inside jokes",
+              "Happy, energetic"
+            ],
+            "recordKey": "rec_brother-or-sister",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Child",
+              "",
+              "",
+              "Bright colours, balloons, cartoons",
+              "Cheerful kids’ song"
+            ],
+            "recordKey": "rec_child",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Grandparents",
+              "",
+              "",
+              "Simple slideshow, big clear text",
+              "Soft, classic music"
+            ],
+            "recordKey": "rec_grandparents",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "The code won’t open",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_the-code-won-t-open",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Project fails to load",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_project-fails-to-load",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Photos look blurry",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_photos-look-blurry",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Timing looks wrong",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_timing-looks-wrong",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Music is missing after posting",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_music-is-missing-after-posting",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Text is cut off",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_text-is-cut-off",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Strong start",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_strong-start",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Trending sound",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_trending-sound",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Beat-synced cuts",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_beat-synced-cuts",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Clean colour",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_clean-colour",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          },
+          {
+            "cells": [
+              "Short length",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_short-length",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:23.745Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02T07:12:23.745Z"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the Vikas editor prompt library free?",
+      "answer": "Yes. Every prompt on this page is free to copy with no sign-up. The paid Pro plan ($3.99 a month) adds the full 365-day archive of older prompts and looks, kept on [the pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I post the edited photos on Instagram?",
+      "answer": "Yes. You edited your own photo, so the result is yours to post. The library only supplies the words; the photo stays yours the whole time."
+    },
+    {
+      "question": "A listed look stopped working — what now?",
+      "answer": "AI tools change their models often, so a look can drift. First try the fixes in the section above. If a prompt on this page no longer gives the result it shows, tell us through the [contact form](/contact/) and we re-check it."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. The prompts are plain text you copy, and Gemini or ChatGPT runs in your browser. Everything else on the site — [bios](/instagram-bios/), [CapCut templates](/capcut-templates/) — is also copy-and-paste."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Prompt",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "description": "A copy-paste library of Gemini and ChatGPT photo prompts that keep your face the same.",
+        "offers": {
+          "@type": "Offer",
+          "price": "3.99",
+          "priceCurrency": "USD",
+          "description": "Pro monthly plan"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "AI Photo Prompts",
+            "item": "https://site.example/ai-photo-prompts/"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "title": "Vikas editing instagram bio — Copy-Paste Bio Ideas",
+  "description": "Vikas editing instagram bio ideas: short copy-paste bios sorted by profile — best friend, partner, parents, siblings. Tap to copy, paste into Instagram, done in a minute.",
+  "h1": "Vikas editing Instagram bio: copy-paste ideas for every profile",
+  "heroText": "Instagram bios by Vikas Editing are short, copy-paste lines sorted by whose profile you are writing: best friend, partner, mom or dad, siblings, or your own. Copy one, paste it into Instagram, and the page reads new in a minute. For the profile picture that goes with it, use an [AI photo prompt](/ai-photo-prompts/) from the same site.",
+  "ctas": [
+    {
+      "label": "Get the full bio archive — $3.99/month",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Browse free CapCut templates",
+      "href": "/capcut-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "bio-list",
+      "title": "Copy a bio",
+      "body": "Pick the group that matches the profile, tap the line you like, and paste it straight into Instagram.",
+      "items": [
+        {
+          "title": "Best friend",
+          "body": "\"Partner in crime since day 1 🤝 Same jokes, same chaos\", or \"Warning: drags friends into reels at 2 AM.\""
+        },
+        {
+          "title": "Partner",
+          "body": "\"Found my favourite person 💙 It's him in every photo\", or \"His laugh is my favourite song 🎶\"."
+        },
+        {
+          "title": "Mom or Dad",
+          "body": "\"Mom's whole world 🌍 Everything I am is because of her\", or \"Dad's biggest fan, still asking for advice.\""
+        },
+        {
+          "title": "Brother or sister",
+          "body": "\"First bully, first best friend 😂\", or \"Built-in best friend, no returns accepted.\""
+        },
+        {
+          "title": "Child",
+          "body": "\"My whole heart, walking around outside 🧸\", or \"Teaching me more than I ever teach her.\""
+        },
+        {
+          "title": "Grandparents",
+          "body": "\"Grandma's shadow, grandpa's pride 🌻\", or \"Raised right, by the best.\""
+        },
+        {
+          "title": "Your own profile",
+          "body": "\"Low profile, high standards ☕\", or \"Making reels, minding my business.\""
+        }
+      ]
+    },
+    {
+      "id": "how-to-choose",
+      "title": "How to choose",
+      "body": "A bio works when it says one thing and stops. These four rules keep any line, copied here or your own, inside Instagram's limit.",
+      "steps": [
+        {
+          "title": "Stay under 150 characters",
+          "body": "Instagram cuts a longer bio mid-word. All the lines above fit; if you add to one, count before you paste."
+        },
+        {
+          "title": "One idea only",
+          "body": "A bio is a label, not a description. If your feed is all reels made from one instagram reel template, say that: it tells a visitor more than three hobbies would."
+        },
+        {
+          "title": "One emoji at most",
+          "body": "Two is the line between styled and cluttered. Put it at the start or the end, not in the middle of a sentence."
+        },
+        {
+          "title": "Match the picture",
+          "body": "The bio and profile photo should agree: a [Gemini prompt](/ai-photo-prompts/) portrait plus a bio in the same mood reads like one person made the page."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How long can an Instagram bio be?",
+      "answer": "Count every character, spaces and emoji included. If your line runs long, cut the middle words first: short bios read better than full sentences."
+    },
+    {
+      "question": "What should a creator bio say?",
+      "answer": "Name what you make, not that you make content. A feed of reels cut with one vn editor preset can say just that; [free CapCut templates](/capcut-templates/) and [VN codes](/vn-codes/) on this site keep the feed consistent enough to back the claim."
+    },
+    {
+      "question": "How often should I change my bio?",
+      "answer": "When the page changes direction: a new job, a new feed style, a relationship status you want public. A bio that no longer matches the grid reads as neglect, so check it whenever you rework the profile."
+    },
+    {
+      "question": "There is no bio group for my case — what now?",
+      "answer": "Take the closest group and swap one word for the person's name or role. If a whole group is missing, tell us through the [contact form](/contact/) and we add it; Pro readers can also request lines for [the full archive](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Instagram Bios by Vikas Editing — Copy-Paste Bio Ideas",
+        "author": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "description": "Copy-paste Instagram bio ideas sorted by whose profile you are writing, each inside the 150-character limit."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://site.example/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Instagram Bios",
+            "item": "https://site.example/instagram-bios/"
+          }
+        ]
+      }
+    ]
+  }
+}

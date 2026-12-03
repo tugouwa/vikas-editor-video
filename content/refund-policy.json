@@ -1,0 +1,47 @@
+{
+  "title": "Refund Policy - Vikas Editor Video",
+  "description": "How refunds work for the Pro plan: 14 days to change your mind, one message through the contact form.",
+  "h1": "Refund policy",
+  "heroText": "If a Pro plan is not working for you, write through the contact form within 14 days of the charge. Refunds go back to the original payment method through Stripe.",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "rules",
+      "title": "The terms in short",
+      "body": "Four rules cover every case we have seen.",
+      "items": [
+        {
+          "title": "14 days",
+          "body": "Any Pro charge, monthly or yearly, can be refunded within 14 days of it. Write what went wrong; you do not have to prove a fault."
+        },
+        {
+          "title": "After 14 days",
+          "body": "A later month can be refunded if the site failed you: archive links dead for days, a billing error, or a double charge. Say what happened and when."
+        },
+        {
+          "title": "One offer per customer",
+          "body": "The $1.99 first month applies once. A refund does not reset it."
+        },
+        {
+          "title": "How it arrives",
+          "body": "Approved refunds are issued through Stripe to the card you paid with, usually within 5 to 10 working days."
+        }
+      ]
+    },
+    {
+      "id": "cancel-vs-refund",
+      "title": "Cancelling is not refunding",
+      "body": "Cancelling from your account page stops the next charge; it does not return money already paid, and the plan runs to the end of the paid period. To get money back, use the contact form instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
