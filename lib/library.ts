@@ -1,8 +1,10 @@
 // Builds the grabber's verified entries. The CapCut and VN lists come from
 // lib/datasets/verified-entries.json: every entry there was verified by
 // opening its official page (CapCut template-detail deep link; VN template
-// share page) on 2026-12-02, and usage counts are read off the official
-// gallery response — never invented. Entries without a working official
+// share page) on 2026-12-02. Each usage figure is the exact figure the
+// entry's own official page displays, kept in the page's rounded form
+// (e.g. "606.55K uses") — a figure the page does not display is not
+// printed. Entries without a working official
 // link are not listed at all (a checked date with no link is not a
 // verification). Prompts and bios are this site's own copy text.
 import verified from "@/lib/datasets/verified-entries.json";
@@ -19,8 +21,7 @@ type VerifiedRecord = {
   blurb: string;
   bestFor: string;
   author?: string;
-  uses?: number;
-  likes?: number;
+  usesLabel?: string;
   checkedAt?: string;
 };
 
@@ -57,10 +58,6 @@ function cap(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-function fmtInt(n: number): string {
-  return n.toLocaleString("en-US");
-}
-
 const verifiedData = verified as { observedAt: string; entries: VerifiedRecord[] };
 
 function verifiedEntries(type: VerifiedRecord["type"]): VerifiedRecord[] {
@@ -76,8 +73,7 @@ export function capcutEntries(): GrabEntry[] {
     name: rec.name,
     blurb: rec.blurb,
     stats: [
-      rec.uses ? `${fmtInt(rec.uses)} uses` : "",
-      rec.likes ? `${fmtInt(rec.likes)} likes` : "",
+      rec.usesLabel ? `${rec.usesLabel} uses` : "",
       rec.author ? `by ${rec.author}` : "",
       rec.bestFor ? `Best for: ${rec.bestFor}` : "",
     ].filter(Boolean),

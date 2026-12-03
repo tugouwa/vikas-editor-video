@@ -188,7 +188,7 @@
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing - Vikas Editor Video",
-      "description": "Use the free weekly list of checked CapCut templates, VN codes and prompts, or go Pro for the full 365-day archive. $3.99 a month, $39.99 a year, cancel anytime.",
+      "description": "This week's checked CapCut templates, VN codes and AI prompts, free to grab. Pro 365-day archive coming soon: $3.99/mo or $39.99/yr.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -217,7 +217,7 @@
       "path": "/account/",
       "contentKey": "account",
       "title": "Your Account - Vikas Editor Video",
-      "description": "Sign in to manage your Pro plan: see your subscription, change billing details, or cancel.",
+      "description": "Sign in to manage your Pro plan: see your subscription, change billing details, or cancel. The Pro archive is coming soon — $3.99 a month, $39.99 a year at launch.",
       "index": false,
       "canonical": "/account/",
       "navLabel": "Account",
@@ -882,7 +882,7 @@
       },
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Runs entirely in the visitor's browser; nothing is uploaded.",
+      "privacyNote": "The search runs on the site's own server and reads only this week's public list of checked entries; nothing about the visitor is stored.",
       "inputs": [
         {
           "id": "search",

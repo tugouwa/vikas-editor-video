@@ -1,21 +1,27 @@
 "use client";
 
-// The verified-library grabber: this site's one tool. It serves this week's
-// dated entries through the platform's dataset-query capability runner —
-// pick a list, search, filter by trend, and each row carries its own copy /
-// open / scan action. The primary action (data-jtbd-action) shows the week's
-// entries in one press; full-pack copying of a prompt trend is a Pro action
-// checked server-side against the signed-in plan.
+// The verified-library grabber: this site's one tool. Its primary action
+// (data-jtbd-action) runs a real server query — it fetches
+// /api/library/entries, which the Worker answers from the same checked
+// datasets the library pages publish — and lands on a terminal state on
+// any response: rows on success, an honest error line otherwise. Pick a
+// list, search, filter by trend; each row carries its own copy / open /
+// scan action. Full-pack copying of a prompt trend is a Pro action checked
+// server-side against the signed-in plan.
 import { useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { capabilityRunners } from "@/lib/capabilities";
-import { ENTRY_TYPES, toDatasetRows, type GrabEntry } from "@/lib/library";
+import { ENTRY_TYPES, type GrabEntry } from "@/lib/library";
 import { Seal, fmtDate } from "./bits";
 import type { UiStrings } from "@/lib/ui-strings";
 
 type RunnerResult =
-  | { status: "success"; table: { columns: string[]; rows: { recordKey?: string }[] } }
-  | { status: "empty" | "error"; message?: string };
+  | {
+      status: "success";
+      table: { columns: string[]; rows: { recordKey?: string }[] };
+      entries: GrabEntry[];
+      week?: string;
+    }
+  | { status: "error"; message?: string };
 
 type CopyAllState = { state: "idle" | "working" | "done" | "locked" | "error"; n?: number };
 
@@ -53,7 +59,6 @@ function logEvent(name: string, detail: Record<string, unknown>) {
 }
 
 export function LibraryGrabber({
-  entries,
   initialType,
   qrInline = false,
   id = "library",
@@ -67,7 +72,6 @@ export function LibraryGrabber({
 }) {
   const [type, setType] = useState<GrabEntry["type"]>(initialType);
   const [query, setQuery] = useState("");
-  const [noList, setNoList] = useState(false);
   const [touched, setTouched] = useState(false);
   const [result, setResult] = useState<RunnerResult | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -77,9 +81,7 @@ export function LibraryGrabber({
   const started = useRef(false);
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
-  const byId = useMemo(() => new Map(entries.map((e) => [e.id, e])), [entries]);
-  const rowsById = result?.status === "success" ? result.table.rows : [];
-  const matched = rowsById.map((r) => byId.get(r.recordKey ?? "")).filter((e): e is GrabEntry => Boolean(e));
+  const matched = result?.status === "success" ? result.entries : [];
   const shown = trendFilter ? matched.filter((e) => e.trend === trendFilter) : matched;
   const lastChecked = shown.length ? shown.map((e) => e.checkedAt).sort().at(-1)! : "";
   const trends = useMemo(() => {
@@ -92,33 +94,47 @@ export function LibraryGrabber({
     setTouched(true);
     setTrendFilter("");
     setCopyAll({ state: "idle" });
-    setNoList(!nextType);
     if (!nextType) {
-      setResult(null);
+      setResult({ status: "error", message: t.grabNoList });
+      return;
+    }
+    if (!nextQuery.trim()) {
+      setResult({ status: "error", message: t.grabNoQuery });
       return;
     }
     if (!started.current) {
       started.current = true;
       logEvent("task-start", { type: nextType });
     }
+    setResult(null);
     try {
-      const dataset = toDatasetRows(entries.filter((e) => e.type === nextType));
-      const res = (await capabilityRunners["verified-library"](
-        { search: nextQuery },
-        {
-          params: { source: "latest-additions", pageSize: 25, searchColumns: ["0", "1", "2"], statusFilter: true },
-          dataset,
+      const res = await fetch(
+        `/api/library/entries?type=${encodeURIComponent(nextType)}&q=${encodeURIComponent(nextQuery)}`,
+      );
+      const data = res.ok
+        ? ((await res.json().catch(() => null)) as { week?: string; entries?: unknown } | null)
+        : null;
+      const found = Array.isArray(data?.entries) ? (data!.entries as GrabEntry[]) : null;
+      if (!res.ok || !found) {
+        setResult({ status: "error", message: t.grabError });
+        return;
+      }
+      const next: RunnerResult = {
+        status: "success",
+        table: {
+          columns: ["Entry", "What you take away", "Last checked"],
+          rows: found.map((e) => ({ recordKey: e.id })),
         },
-      )) as RunnerResult;
-      setResult(res);
-      if (res.status === "success") {
-        logEvent("task-complete", { type: nextType, rows: res.table.rows.length });
-        if (scrollTo) {
-          requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
-        }
+        entries: found,
+        week: data?.week,
+      };
+      setResult(next);
+      logEvent("task-complete", { type: nextType, rows: found.length });
+      if (scrollTo) {
+        requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
       }
     } catch {
-      setResult({ status: "error" });
+      setResult({ status: "error", message: t.grabError });
     }
   }
 
@@ -169,7 +185,7 @@ export function LibraryGrabber({
       data-tool="verified-library"
       data-capability="verified-library"
       data-operation="dataset-query"
-      data-state={touched ? (result?.status === "success" ? "success" : result?.status === "empty" ? "empty" : result?.status === "error" ? "error" : "working") : "idle"}
+      data-state={touched ? (result === null ? "working" : result.status) : "idle"}
     >
       <div className="grab-top">
         <h2 className="grab-title">{t.grabTitle}</h2>
@@ -222,20 +238,21 @@ export function LibraryGrabber({
         <p className="grab-hint" data-state="idle">
           {t.grabIdle}
         </p>
-      ) : result?.status === "empty" ? (
-        <p className="grab-hint" data-state="empty">
-          {noList ? t.grabNoList : t.grabEmpty}
-        </p>
       ) : result?.status === "error" ? (
-        <p className="grab-error" data-state="error" role="alert">
-          {t.grabError}
+        <p className="grab-error" data-state="error" data-tool-output role="alert">
+          {result.message || t.grabError}
         </p>
       ) : result?.status === "success" ? (
-        <div data-state="success" data-result-role="table" ref={resultsRef}>
+        <div data-state="success" data-result-role="table" data-tool-output ref={resultsRef}>
           <p className="grab-meta">
             <span>{shown.length === 1 ? t.grabCountOne : t.grabCountMany.replace("{n}", String(shown.length))}</span>
             {lastChecked ? <span>{t.grabChecked.replace("{date}", fmtDate(lastChecked))}</span> : null}
           </p>
+          {result.entries.length === 0 ? (
+            <p className="grab-hint" data-state="success">
+              {t.grabNoMatch.replace("{q}", query.trim())}
+            </p>
+          ) : null}
           {matched.length > 1 && matched[0]?.type === "prompt" ? (
             <div className="copyall-row">
               <button type="button" className="btn btn-secondary copyall" data-action="copy-all" onClick={() => void onCopyAll()}>

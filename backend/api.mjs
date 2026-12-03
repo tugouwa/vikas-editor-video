@@ -462,6 +462,7 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
     if (path === "/api/archive/entries" && method === "GET") return archiveEntries(request, env);
+    if (path === "/api/library/entries" && method === "GET") return libraryEntriesRoute(request);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
@@ -481,3 +482,27 @@ export async function handleApiRequest(request, env) {
 // Imported last so the file reads routes-first; PLANS mirrors the approved
 // pricing copy (content/pricing.json) and must change with it.
 import { PLANS } from "./pricing.mjs";
+import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
+
+// The grabber's primary action ("Show this week's entries"): a public,
+// sessionless query over the same checked entries the library pages
+// publish. This is the free list the pages promise, so no plan gate.
+// Every response is terminal for the client: 200 with entries, 400 on a
+// bad type, and any thrown failure surfaces as the Worker's error path.
+function libraryEntriesRoute(request) {
+  const url = new URL(request.url);
+  const type = url.searchParams.get("type") ?? "";
+  if (!["capcut", "vn", "prompt", "bio"].includes(type)) {
+    return json({ error: "bad_request", detail: "type must be one of capcut, vn, prompt, bio" }, 400);
+  }
+  const q = (url.searchParams.get("q") ?? "").trim();
+  let entries = libraryEntries(type);
+  if (q) {
+    const fold = (s) => String(s).toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
+    const needle = fold(q);
+    entries = entries.filter((e) =>
+      fold([e.name, e.blurb, ...e.stats, String(e.checkedAt)].join(" ")).includes(needle)
+    );
+  }
+  return json({ week: LIB_LAST_CHECKED, type, count: entries.length, entries });
+}

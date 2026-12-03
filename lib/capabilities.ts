@@ -20,7 +20,7 @@ export const capabilityContracts: CapabilityContract[] = [
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "Runs entirely in the visitor's browser; nothing is uploaded.",
+    "privacyNote": "The search runs on the site's own server and reads only this week's public list of checked entries; nothing about the visitor is stored.",
     "inputs": [
       {
         "id": "search",
