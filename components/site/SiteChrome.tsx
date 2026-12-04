@@ -13,7 +13,7 @@ import type { SiteConfig } from "@/lib/site-config";
 
 type NavLink = { label: string; href: string };
 
-const LIBRARY_PATHS = ["/capcut-templates/", "/vn-codes/", "/ai-photo-prompts/", "/instagram-bios/"];
+const LIBRARY_PATHS = ["/capcut-templates/", "/new-trend/", "/vn-codes/", "/ai-photo-prompts/", "/instagram-bios/"];
 
 function norm(p: string): string {
   return p.replace(/\/+$/, "") || "/";

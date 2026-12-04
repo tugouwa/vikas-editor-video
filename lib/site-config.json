@@ -335,6 +335,17 @@
       "navLabel": "Gemini photo editing prompts",
       "lastModified": "2026-12-04",
       "canonical": "/ai-photo-prompts/gemini-photo-editing-prompt/"
+    },
+    {
+      "path": "/new-trend/",
+      "contentKey": "new-trend",
+      "role": "guide",
+      "title": "CapCut Template New Trend — This Week's Verified Picks",
+      "description": "This week's trending CapCut templates, each link checked and dated, with a three-step mobile guide and real before/after results so you can post the same day.",
+      "index": true,
+      "navLabel": "New Trend",
+      "lastModified": "2026-12-04",
+      "canonical": "/new-trend/"
     }
   ],
   "nav": [
@@ -354,6 +365,10 @@
         {
           "label": "CapCut Templates",
           "href": "/capcut-templates/"
+        },
+        {
+          "label": "New Trend",
+          "href": "/new-trend/"
         },
         {
           "label": "VN Codes",
@@ -2456,6 +2471,10 @@
         {
           "label": "CapCut Templates",
           "href": "/capcut-templates/"
+        },
+        {
+          "label": "New Trend",
+          "href": "/new-trend/"
         },
         {
           "label": "VN Codes",

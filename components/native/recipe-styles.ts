@@ -105,7 +105,7 @@ main{display:block;padding-bottom:var(--s6)}
 .footer-brand img{width:38px;height:38px}
 .footer-note{margin:var(--s5) 0 0;font-size:.9rem;color:#cbb894;max-width:var(--measure);line-height:1.6}
 .footer-base{margin-top:var(--s4);font-size:.85rem;color:#cbb894}
-.footer-base a{color:#ffd699}
+.footer-base a{color:#ffd699;text-decoration:underline}
 
 /* ---------- buttons ---------- */
 .btn{
