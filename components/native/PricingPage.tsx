@@ -40,9 +40,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
                         <p className="price-big">
                           $1.99<span className="price-per">{t.perMonth}</span>
                         </p>
-                        <p className="price-note muted">
-                          <span className="price-was">$3.99</span> $1.99 {t.firstMonth}, {t.thenLine}
-                        </p>
+                        <p className="price-note muted">$3.99/mo (first month $1.99)</p>
                         <RichText text={proMonth?.body ?? ""} className="plan-body" />
                         <CheckoutLink t={t} />
                       </div>

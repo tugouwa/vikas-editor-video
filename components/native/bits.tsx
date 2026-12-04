@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import type { PageContent, PageCta, PageSection, PageTable } from "@/lib/content";
 import type { UiStrings } from "@/lib/ui-strings";
 import { CheckoutLink } from "./PricingBits";
-import { AuthButton } from "./AccountBits";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -232,9 +231,7 @@ export function CtaRow({ ctas, t, quietAll = false }: { ctas: PageCta[]; t: UiSt
         if (cta.action === "checkout" && cta.product) {
           return <CheckoutLink key={i} t={t} />;
         }
-        if (cta.action === "google_login") {
-          return <AuthButton key={i} t={t} />;
-        }
+        
         return (
           <a key={i} className={cta.primary && !quietAll ? "btn btn-primary" : "quiet-link"} href={cta.href}>
             {cta.label}

@@ -6,8 +6,6 @@ export type UiStrings = {
   skip: string;
   menuOpen: string;
   menuClose: string;
-  signIn: string;
-  signInSoon: string;
   checkoutSoon: string;
   brandTag: string;
   tableChecked: string;
@@ -50,15 +48,11 @@ export type UiStrings = {
   trendFilterAll: string;
   archiveLink: string;
   vnNote: string;
-  archiveUnlockTitle: string;
-  archiveUnlockBody: string;
-  archiveUnlockCta: string;
   archiveLockTitle: string;
   archiveLockBody: string;
   archiveLockFreeLine: string;
   archiveLockCta: string;
   archiveLockSecondary: string;
-  archiveLockSignInNote: string;
   archiveIntroLine: string;
   source: string;
   qrShow: string;
@@ -73,7 +67,6 @@ export type UiStrings = {
   copyAllLocked: string;
   copyAllDone: string;
   copyAllCheck: string;
-  copyAllSignIn: string;
   proLink: string;
   weeklyGrabs: string;
 
@@ -84,7 +77,6 @@ export type UiStrings = {
   archiveBody: string;
   archiveFreeLine: string;
   archiveWhat: string;
-  archiveSignIn: string;
   archivePricing: string;
 
   signInNotReadyTitle: string;
@@ -112,22 +104,11 @@ export type UiStrings = {
   billingMonth: string;
   billingYear: string;
   perMonth: string;
-  firstMonth: string;
-  thenLine: string;
   billedYearly: string;
   saveYearly: string;
   freePrice: string;
-  comingSoon: string;
   managePortal: string;
   checkoutPro: string;
-
-  accountLoading: string;
-  accountSignedInAs: string;
-  accountPlan: string;
-  accountNoPlan: string;
-  accountRenews: string;
-  accountPortal: string;
-  accountSignedOut: string;
 
   openList: string;
   sealChecked: string;
@@ -151,8 +132,6 @@ export const uiStringsEn: UiStrings = {
   skip: "Skip to content",
   menuOpen: "Menu",
   menuClose: "Close menu",
-  signIn: "Sign in",
-  signInSoon: "Sign-in coming soon",
   checkoutSoon: "Checkout coming soon",
   brandTag: "Verified templates, codes & prompts",
   tableChecked: "Table last checked",
@@ -195,15 +174,11 @@ export const uiStringsEn: UiStrings = {
   trendFilterAll: "All trends",
   archiveLink: "Browse the archive",
   vnNote: "Opens VN’s official template page — tap Use template and the edit drops straight into your VN app.",
-  archiveUnlockTitle: "You are a Pro member",
-  archiveUnlockBody: "The full archive is open on your plan: every verified entry since the site started, not only this week’s list.",
-  archiveUnlockCta: "Open the archive",
   archiveLockTitle: "Locked — the archive opens with Pro",
   archiveLockBody: "This archive section sits outside the free window. Free always covers the last 7 days of verified entries; the full 365-day archive is part of Pro.",
   archiveLockFreeLine: "This week’s entries stay free on the library pages — no account needed.",
   archiveLockCta: "See Pro plans",
   archiveLockSecondary: "Back to this week’s free list",
-  archiveLockSignInNote: "Already have Pro? Sign in on the account page and this page opens up.",
   archiveIntroLine: "Out-of-window entries live here: free keeps the last 7 days, Pro opens all 365 days.",
   source: "Source",
   qrShow: "Show QR",
@@ -218,7 +193,6 @@ export const uiStringsEn: UiStrings = {
   copyAllLocked: "Full-pack copy unlocks with Pro",
   copyAllDone: "Pack copied — {n} prompts",
   copyAllCheck: "Checking your plan…",
-  copyAllSignIn: "Sign in first — full-pack copy is a Pro feature",
   proLink: "See Pro plans",
   weeklyGrabs: "{n} grabs this week",
 
@@ -229,7 +203,6 @@ export const uiStringsEn: UiStrings = {
   archiveBody: "The entry you asked for sits outside the free 7-day window. Free always covers everything verified in the last 7 days; the full 365-day verified archive is part of Pro.",
   archiveFreeLine: "Free always covers the last 7 days of verified entries.",
   archiveWhat: "What the archive holds",
-  archiveSignIn: "Sign in",
   archivePricing: "See Pro plans",
 
   signInNotReadyTitle: "Sign-in is not set up yet",
@@ -257,22 +230,11 @@ export const uiStringsEn: UiStrings = {
   billingMonth: "Monthly",
   billingYear: "Yearly",
   perMonth: "/month",
-  firstMonth: "first month",
-  thenLine: "then $3.99/mo",
   billedYearly: "billed $39.99 yearly",
   saveYearly: "save about 16%",
   freePrice: "$0",
-  comingSoon: "Sign-in coming soon",
   managePortal: "Manage or cancel your plan",
   checkoutPro: "Get Pro",
-
-  accountLoading: "Checking your account…",
-  accountSignedInAs: "Signed in as",
-  accountPlan: "Your plan",
-  accountNoPlan: "No plan yet — Pro starts whenever you want it.",
-  accountRenews: "Renews",
-  accountPortal: "Manage or cancel your plan",
-  accountSignedOut: "Nothing here needs an account yet: every list, code and prompt on this site works without one. Your plan and billing will appear here once sign-in arrives.",
 
   openList: "Open the list",
   sealChecked: "Checked {date}",

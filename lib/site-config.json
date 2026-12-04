@@ -214,39 +214,6 @@
       "lastModified": "2026-12-02"
     },
     {
-      "path": "/account/",
-      "contentKey": "account",
-      "title": "Your Account - Vikas Editor Video",
-      "description": "Sign in to manage your Pro plan: see your subscription, change billing details, or cancel. The Pro archive is coming soon — $3.99 a month, $39.99 a year at launch.",
-      "index": false,
-      "canonical": "/account/",
-      "navLabel": "Account",
-      "role": "detail",
-      "routeArchetype": "account",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/account/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "cad576f5329abaad018835ff947c62aa75adbf82b63322c1288e4b851650c8b1",
-      "requiredStates": [
-        "unauthenticated_redirect",
-        "loading",
-        "ready",
-        "error",
-        "session_expired"
-      ],
-      "requiredActions": [
-        "load_session_identity",
-        "navigate_account_sections",
-        "logout"
-      ],
-      "copyContractRef": "copy:77f1f8ec3cca9333f1c520532989afb7ae8a1126f70ace7f77c633b8c1361fb6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-02"
-    },
-    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy - Vikas Editor Video",
@@ -748,29 +715,6 @@
           {
             "type": "prose",
             "source": "trust",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/account/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "dataGrid",
-            "variant": "plan facts as labelled rows: plan, price, renewal, cancel",
-            "source": "what-you-see"
-          },
-          {
-            "type": "prose",
-            "source": "no-plan",
             "emphasis": "quiet"
           },
           {
@@ -2522,10 +2466,6 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
-        },
-        {
-          "label": "Account",
-          "href": "/account/"
         },
         {
           "label": "Contact",
