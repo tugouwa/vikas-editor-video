@@ -1,0 +1,135 @@
+{
+  "title": "Gemini Photo Editing Prompt — Copy-Paste Prompts",
+  "description": "Copy-ready Gemini photo editing prompts for trending edits — 3D figurine, retro saree, cinematic portrait — plus how to write your own and fix bad results.",
+  "h1": "Gemini Photo Editing Prompt: Copy-Ready Prompts & How to Write Your Own",
+  "heroText": "A Gemini photo editing prompt is a short instruction you paste into Gemini along with your photo, and it returns the edited picture — no editing app, no layers, no timeline. Below are copy-ready prompts for the trends people are searching right now, a three-step mobile walkthrough, and the recipe for writing your own.",
+  "ctas": [
+    {
+      "label": "Browse all AI photo prompts",
+      "href": "/ai-photo-prompts/",
+      "primary": true
+    },
+    {
+      "label": "Turn the photo into a reel",
+      "href": "/capcut-templates/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "prompt-vs-template",
+      "title": "When a prompt beats a preset",
+      "body": "A CapCut preset or template applies fixed effects to your clip inside one app. A Gemini prompt works differently: you describe the exact picture you want, Gemini generates it from your photo, and the result is a finished image — not a video with effects stacked on it. Choose a prompt when the trend is a look that has to be generated (a 3D figurine version of you, a retro saree portrait) rather than a filter laid over footage. Choose a template when the trend is motion — transitions, beats, text timing. Most creators use both: the prompt makes the photo, a template makes the reel."
+    },
+    {
+      "id": "copy-ready-prompts",
+      "title": "Copy-ready prompts",
+      "body": "Paste the whole prompt into Gemini with your photo attached. Every box carries the date we last verified it, and anything that stops producing the trend look is removed from the list at the weekly check — the same rule our /ai-photo-prompts/ pages follow.",
+      "items": [
+        {
+          "title": "3D figurine",
+          "body": "Turn this photo into a collectible 3D figurine of the person, standing on a round acrylic base, placed on a desk beside a product-style box printed with the person's face. Glossy PVC-toy finish, soft studio lighting from the front left, shallow depth of field, realistic hands and proportions, 1:1 square output."
+        },
+        {
+          "title": "Retro saree",
+          "body": "Edit this photo so the person wears a sheer chiffon saree in a deep retro tone, styled like a 1990s Bollywood film still. Warm golden-hour backlight, soft grain, faded film colour palette, gentle vignette, hair moving slightly in the breeze, square portrait output."
+        },
+        {
+          "title": "Cinematic portrait",
+          "body": "Keep this person's face exactly as it is and place them in a moody cinematic scene: low-key lighting with one strong rim light from behind, teal-and-orange colour grade, rain-wet street background blurred with bokeh, 35mm lens look, vertical 9:16 output."
+        },
+        {
+          "title": "Product photo cleanup",
+          "body": "Clean up this product photo: remove the cluttered background and replace it with a smooth gradient studio backdrop, keep the product's shape, colour and labels exactly as they are, add a soft shadow beneath it, even out the lighting, and output a square image suitable for a shop listing."
+        }
+      ]
+    },
+    {
+      "id": "how-to-mobile",
+      "title": "Three steps on your phone",
+      "body": "The whole edit runs on a phone, no computer needed.",
+      "items": [
+        {
+          "title": "Open Gemini",
+          "body": "Open the Gemini app, or Gemini on the web in your browser, and start a new chat."
+        },
+        {
+          "title": "Paste the prompt with your photo",
+          "body": "Attach a clear, well-lit photo of yourself or your product, then paste the prompt exactly as written and send."
+        },
+        {
+          "title": "Save the result",
+          "body": "Wait for the image, check the face and details, and save it to your gallery. If it looks off, send the prompt again or tweak one line — see the fixes below."
+        }
+      ]
+    },
+    {
+      "id": "write-your-own",
+      "title": "Write your own prompt",
+      "body": "Every good Gemini photo editing prompt answers five things, in this order. Miss one and Gemini fills the gap with its own guess.",
+      "items": [
+        {
+          "title": "Subject",
+          "body": "Who or what stays in the picture, and what must not change — usually the face, the product shape or the labels."
+        },
+        {
+          "title": "Style",
+          "body": "The look you want named plainly: 3D toy, retro film still, cinematic, product catalogue."
+        },
+        {
+          "title": "Lighting",
+          "body": "Where the light comes from and how it feels — golden-hour backlight, soft studio light, one rim light in a dark scene."
+        },
+        {
+          "title": "Camera",
+          "body": "The lens feel and framing: shallow depth of field, 35mm look, tight portrait crop, wide product shot."
+        },
+        {
+          "title": "Output format",
+          "body": "The shape of the final image — 1:1 square for feed posts, 9:16 vertical for reels and shorts covers."
+        }
+      ]
+    },
+    {
+      "id": "fixes",
+      "title": "Common mistakes and quick fixes",
+      "body": "Most bad Gemini edits come from one of these. Fix the line, send the prompt again.",
+      "items": [
+        {
+          "title": "The face changed",
+          "body": "Add an explicit keep-line at the start: \"Keep this person's face exactly as it is.\" Gemini alters faces unless you forbid it."
+        },
+        {
+          "title": "The result is too busy",
+          "body": "Cut extra requests from the prompt. One subject, one style, one lighting direction — each added effect lowers how faithfully the rest lands."
+        },
+        {
+          "title": "The photo looks blurry or low quality",
+          "body": "Start from a sharp, well-lit original. A prompt cannot recover detail a dark or shaky photo never had."
+        },
+        {
+          "title": "The output is the wrong shape",
+          "body": "State the format in the prompt itself — \"vertical 9:16 output\" or \"1:1 square output\" — instead of cropping afterwards."
+        }
+      ]
+    },
+    {
+      "id": "pair-with-reel",
+      "title": "Pair the photo with a reel",
+      "body": "A generated photo becomes a reel in one move: open a verified template from our /capcut-templates/ list, drop the photo into the placeholder, and the transitions and beats are done for you. VN users can scan a VN code for the same effect. For the rest of this week's AI photo trends, the /ai-photo-prompts/ page keeps every prompt under the same verified-and-removed-if-broken rule."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it free?",
+      "answer": "Yes. Every prompt on this page is free to copy, with no account and no paywall, and Gemini's own photo editing runs on the free tier of the Gemini app."
+    },
+    {
+      "question": "Where do I open the prompts?",
+      "answer": "Inside Gemini itself — the Gemini app on your phone or Gemini on the web. Open a new chat, attach your photo, paste the prompt, and send."
+    },
+    {
+      "question": "Can the same prompt be reused?",
+      "answer": "Yes. A prompt is reusable for any photo — swap the attached picture, keep the text, and the same look applies to the next person or product."
+    }
+  ]
+}

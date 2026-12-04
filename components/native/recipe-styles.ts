@@ -413,5 +413,10 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .digest-status{display:inline-flex;gap:8px;align-items:center;border:1px solid #d8c9a5;border-radius:999px;padding:4px 12px;font-size:.9rem;color:var(--ink-soft);background:#fffdf6}
 .digest-status[data-connected="true"]{border-color:var(--green);color:var(--green)}
 
+/* Gemini prompt detail page: copy-ready prompt cards reuse .panel,
+   .entry-prompt and the standard copy button; only spacing and wrap are new. */
+.prompt-card h3{margin:0}
+.prompt-card pre{margin:var(--s3) 0;white-space:pre-wrap}
+
 `;
 
