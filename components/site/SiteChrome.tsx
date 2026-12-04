@@ -45,7 +45,11 @@ export function SiteHeader({
   const nav = headerNav(config);
   const isActive = (href: string) => norm(pathname) === norm(href);
   return (
-    <header className="site-header">
+    <>
+      <a className="skip-link" href="#main">
+        {t.skip}
+      </a>
+      <header className="site-header">
       <div className="container header-inner">
         <a className="brand" href="/" aria-label={`${config.brandName} — home`}>
           {config.brandLogo ? (
@@ -93,6 +97,7 @@ export function SiteHeader({
         </div>
       </div>
     </header>
+    </>
   );
 }
 
@@ -131,7 +136,8 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
           ))}
         </div>
         <p className="footer-base">
-          © {new Date().getFullYear()} {config.brandName}
+          © {new Date().getFullYear()} {config.brandName} · Made with{" "}
+          <a href="https://shipsite.ai">ShipSite.ai</a>
         </p>
       </div>
     </footer>
