@@ -5,8 +5,8 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
-import AccountPage from "./AccountPage";
 import AiPhotoPromptsPage from "./AiPhotoPromptsPage";
+import GeminiPhotoEditingPromptPage from "./GeminiPhotoEditingPromptPage";
 import CapcutTemplatesPage from "./CapcutTemplatesPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -29,8 +29,8 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/account/": AccountPage,
   "/ai-photo-prompts/": AiPhotoPromptsPage,
+  "/ai-photo-prompts/gemini-photo-editing-prompt/": GeminiPhotoEditingPromptPage,
   "/capcut-templates/": CapcutTemplatesPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

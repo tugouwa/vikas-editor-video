@@ -1,37 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { UiStrings } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
-// Shared panel for the two Pro-wall pages: the archive route outside the free
-// 7-day window and the account's locked areas. Server-rendered text always
-// shows the lock; a signed-in Pro visitor gets the unlock state after the
-// session check.
+// Shared panel for the Pro-walled archive routes, outside the free 7-day
+// window. Free first: with no sign-in there is no session to check, so the
+// lock is the only state this panel renders. The signed-in unlock state
+// (plan from /api/auth/me, CTA to the account page) returns with the change
+// that turns sign-in and billing on.
 function LockPanel({ t }: { t: UiStrings }) {
-  const [plan, setPlan] = useState<string | null | undefined>(undefined);
-  useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => setPlan(d?.plan?.tier ?? null))
-      .catch(() => setPlan(null));
-  }, []);
-  if (plan === "pro" || plan === "pro-annual") {
-    return (
-      <div className="lock-panel unlock" data-shipsite-plan={plan}>
-        <p className="lock-icon" aria-hidden="true">🔓</p>
-        <h2>{t.archiveUnlockTitle}</h2>
-        <p className="muted">{t.archiveUnlockBody}</p>
-        <div className="lock-actions">
-          <a className="btn btn-primary" href="/account/">
-            {t.archiveUnlockCta}
-          </a>
-        </div>
-      </div>
-    );
-  }
   return (
     <div className="lock-panel" data-testid="archive-locked">
       <p className="lock-icon" aria-hidden="true">🔒</p>
@@ -46,7 +25,6 @@ function LockPanel({ t }: { t: UiStrings }) {
           {t.archiveLockSecondary}
         </a>
       </div>
-      <p className="lock-signin muted">{t.archiveLockSignInNote}</p>
     </div>
   );
 }

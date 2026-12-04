@@ -175,9 +175,12 @@ async function googleCallback(request, env) {
     picture: profile.picture,
     sub: profile.sub,
   });
+  // Free first: the account page is not on the site yet, so a fresh session
+  // lands on the home page. It returns to the account page when sign-in and
+  // that page turn on together.
   return new Response(null, {
     status: 302,
-    headers: { Location: "/account/", "Set-Cookie": sessionCookie(token), "Cache-Control": "no-store" },
+    headers: { Location: "/", "Set-Cookie": sessionCookie(token), "Cache-Control": "no-store" },
   });
 }
 
@@ -302,8 +305,9 @@ async function payCheckout(request, env) {
 
 async function payReturn(request, env) {
   // The webhook records the subscription; the return lands the buyer on the
-  // account page, which reads the live plan state. Always a page, never JSON.
-  const target = paymentsConnected(env) ? "/account/" : "/account/?billing=unavailable";
+  // home page — always a page, never JSON. The account page (which reads the
+  // live plan state) returns together with billing.
+  const target = paymentsConnected(env) ? "/" : "/?billing=unavailable";
   return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
 }
 
@@ -381,7 +385,7 @@ async function payPortal(request, env) {
   try {
     portal = await stripePost(env, "billing_portal/sessions", {
       customer: plan.provider_customer_id ?? session.email,
-      return_url: `${origin}/account/`,
+      return_url: `${origin}/`,
     });
   } catch (err) {
     return json(
