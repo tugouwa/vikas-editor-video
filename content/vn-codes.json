@@ -2,17 +2,12 @@
   "title": "VN Code by Vikas Editing — Free VN QR Codes, Checked Weekly",
   "description": "Free vn code by Vikas Editing: weekly-checked VN template codes by style, scan steps and export settings for clean 1080p reels without a watermark.",
   "h1": "VN Code by Vikas Editing — Free QR Codes, Checked Weekly",
-  "heroText": "A vn template code is a QR code that carries a whole video edit — cuts, transitions, text and music timing — into the VN Video Editor app. You scan it, add your own clips, and export a finished reel. This page keeps a weekly-checked list of real VN templates by style: every entry was opened on its check date, carries its own QR and its official template page, and shows how to export at full quality. The free list covers this week's picks; the Pro plan opens the full 365-day archive.",
+  "heroText": "A vn template code is a QR code that carries a whole video edit into the VN app — scan it, add your clips, export a finished reel. Every code below is free and checked weekly.",
   "ctas": [
     {
       "label": "Unlock the full archive",
       "href": "/pricing/",
       "primary": true
-    },
-    {
-      "label": "See this week's verified picks",
-      "href": "#library",
-      "primary": false
     }
   ],
   "sections": [
