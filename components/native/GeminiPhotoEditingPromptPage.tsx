@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { CtaRow, Faq, Hero, RichText, SectionHead, Steps } from "./bits";
+import { CtaRow, Faq, fmtDate, Hero, RichText, SectionHead, Steps } from "./bits";
 import { PromptCopyCard } from "./PromptCopyCard";
 
 /** The entity-detail lane under /ai-photo-prompts/: the trending Gemini
@@ -19,6 +19,11 @@ export default function GeminiPhotoEditingPromptPage({ route, content, config }:
       <main id="main" className="page-main">
         <article>
           <Hero h1={content.h1} lead={content.heroText}>
+            {route.lastModified ? (
+              <p className="small muted" style={{ marginTop: "var(--s3)" }}>
+                {t.legalUpdated}: <time dateTime={route.lastModified}>{fmtDate(route.lastModified)}</time>
+              </p>
+            ) : null}
             <CtaRow ctas={content.ctas ?? []} t={t} />
           </Hero>
 
