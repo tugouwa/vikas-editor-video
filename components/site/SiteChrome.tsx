@@ -6,7 +6,6 @@
 // visible strip (with the four library pages from config.routes), paints
 // config.brandLogo as <img className="brand-logo">, and takes aria-current
 // from usePathname, or from the optional currentPath a page may pass in.
-import { useId, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { UiStrings } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
@@ -40,8 +39,6 @@ export function SiteHeader({
 }) {
   const routePath = usePathname() ?? "/";
   const pathname = currentPath ?? routePath;
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
   const nav = headerNav(config);
   const isActive = (href: string) => norm(pathname) === norm(href);
   return (
@@ -67,29 +64,23 @@ export function SiteHeader({
           <a className="btn btn-primary btn-sm" href="/pricing/">
             {t.getPro}
           </a>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
-              {open ? (
-                <path d="M2 2l14 10M16 2L2 12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-              ) : (
-                <path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-              )}
-            </svg>
-            {open ? t.menuClose : t.menuOpen}
-          </button>
-        </div>
-        <div id={panelId} className="menu-panel" data-open={open} onClick={() => setOpen(false)}>
-          {nav.map((item) => (
-            <a key={item.href} className="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
-          ))}
+          <details className="menu-wrap">
+            <summary className="menu-btn">
+              <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
+                <path className="ic-open" d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+                <path className="ic-close" d="M2 2l14 10M16 2L2 12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+              </svg>
+              <span className="menu-lbl menu-lbl-open">{t.menuOpen}</span>
+              <span className="menu-lbl menu-lbl-close">{t.menuClose}</span>
+            </summary>
+            <nav className="menu-panel" aria-label="Menu">
+              {nav.map((item) => (
+                <a key={item.href} className="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </details>
         </div>
       </div>
     </header>
