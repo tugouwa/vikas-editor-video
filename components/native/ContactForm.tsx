@@ -22,6 +22,8 @@ export function ContactForm({ t }: { t: UiStrings }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          path: window.location.pathname,
+          name: String(data.get("name") ?? ""),
           email: String(data.get("email") ?? ""),
           subject: String(data.get("subject") ?? ""),
           message: String(data.get("message") ?? ""),

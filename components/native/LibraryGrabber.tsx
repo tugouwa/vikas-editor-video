@@ -82,6 +82,9 @@ export function LibraryGrabber({
   const resultsRef = useRef<HTMLDivElement | null>(null);
 
   const matched = result?.status === "success" ? result.entries : [];
+  // True while the server query is in flight: the button shows it and the
+  // status line below spells it out.
+  const working = touched && result === null;
   const shown = trendFilter ? matched.filter((e) => e.trend === trendFilter) : matched;
   const lastChecked = shown.length ? shown.map((e) => e.checkedAt).sort().at(-1)! : "";
   const trends = useMemo(() => {
@@ -227,9 +230,11 @@ export function LibraryGrabber({
 
       <button
         type="button"
-        className="btn btn-primary grab-start"
+        className={`btn btn-primary grab-start${working ? " grab-start-busy" : ""}`}
         data-action="run"
         data-jtbd-action="show-this-weeks-entries"
+        aria-busy={working}
+        data-busy={working ? "true" : "false"}
         onClick={() => void run(type, query, true)}
       >
         {t.grabAction}

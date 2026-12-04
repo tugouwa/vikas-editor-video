@@ -418,10 +418,20 @@ async function siteContact(request, env) {
     [ipHash]
   );
   if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited", detail: "too many messages from this address, try again later" }, 429);
+  let path = text(body.path).trim();
+  if (!path.startsWith("/")) {
+    try {
+      path = new URL(request.headers.get("Referer") ?? "").pathname;
+    } catch {
+      path = "";
+    }
+  }
+  const name = text(body.name).trim().slice(0, 200);
+  const payload = JSON.stringify({ name, email, message });
   await dbRun(
     env,
-    `INSERT INTO shipsite_contact_messages (id, email, subject, message, ip_hash) VALUES (?1, ?2, ?3, ?4, ?5)`,
-    [randomToken(12), email, subject || null, message, ipHash]
+    `INSERT INTO shipsite_contact_messages (id, path, email, subject, message, ip_hash, payload) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)`,
+    ["msg_" + randomToken(8), path || null, email, subject || null, message, ipHash, payload]
   );
   return json({ ok: true });
 }
