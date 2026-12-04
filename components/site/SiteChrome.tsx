@@ -88,7 +88,7 @@ export function SiteHeader({
             {open ? t.menuClose : t.menuOpen}
           </button>
         </div>
-        <div id={panelId} className="menu-panel" data-open={open} onClick={() => setOpen(false)}>
+        <div id={panelId} className="menu-panel mobile-nav" data-open={open} onClick={() => setOpen(false)}>
           {nav.map((item) => (
             <a key={item.href} className="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
               {item.label}
