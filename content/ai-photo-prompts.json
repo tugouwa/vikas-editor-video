@@ -2,17 +2,12 @@
   "title": "Vikas Editor Prompt — Copy-Paste Gemini & ChatGPT Prompts",
   "description": "Vikas editor prompt library: copy-paste Gemini and ChatGPT prompts that change backgrounds, outfits and style while keeping your face the same. Free, checked weekly.",
   "h1": "Vikas editor prompt: AI photo prompts that keep your face the same",
-  "heroText": "Vikas editor prompt is a copy-paste library of AI photo prompts for Gemini and ChatGPT. Pick a look from the five-line pattern below, and the AI changes the background, outfit or style while keeping your face the same. Every prompt is free to copy and the list is checked weekly. When the photo is done, the same site covers [Instagram bios](/instagram-bios/), [free CapCut templates](/capcut-templates/) and [VN codes](/vn-codes/) so one post comes together.",
+  "heroText": "Copy-paste AI photo prompts for Gemini and ChatGPT: change the background, outfit or style while keeping your face the same. Every prompt is free and checked weekly.",
   "ctas": [
     {
       "label": "Get the full prompt archive — $3.99/month",
       "href": "/pricing/",
       "primary": true
-    },
-    {
-      "label": "Browse free CapCut templates",
-      "href": "/capcut-templates/",
-      "primary": false
     }
   ],
   "sections": [
