@@ -133,6 +133,14 @@ export default {
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(url.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
+    // HTML is never edge-cached: a cached page carries the previous deploy's
+    // version header and content (run found "expected version marker" after a
+    // deploy while the CDN still served the old HTML), so visitors and checks
+    // would read a stale page until the cache revalidated. Immutable build
+    // files keep their year-long cache above.
+    else if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      headers.set("Cache-Control", "no-store");
+    }
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
     // reports any such script/style miss as a MIME mismatch; an honest type
