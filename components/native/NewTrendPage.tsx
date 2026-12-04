@@ -51,13 +51,15 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
                   <div className="container">
                     <SectionHead section={sec} prose />
                     <div className="grid-auto">
-                      {trending.map((entry) => (
+                      {trending.map((entry, i) => (
                         <div className="stamped-card" key={entry.id}>
                           <p className="stamp-row">
                             <span className="stamp-tag">
                               <time dateTime={entry.checkedAt}>Checked {fmtDate(entry.checkedAt)}</time>
                             </span>
-                            {entry.trend ? <span className="chip">{entry.trend}</span> : null}
+                            {entry.trend && entry.trend !== trending[i - 1]?.trend ? (
+                              <span className="chip">{entry.trend}</span>
+                            ) : null}
                           </p>
                           <h3>{entry.name}</h3>
                           <p className="muted">{entry.blurb}</p>
