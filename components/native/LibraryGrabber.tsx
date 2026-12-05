@@ -498,6 +498,15 @@ export function LibraryGrabber({
               </ol>
             </aside>
           ) : null}
+          {/* The app-note is a fact about the list, not about one row: it is
+              said once here instead of being printed on every card (the same
+              sentence 11× reads as filler). The honest per-entry note stays
+              with each link as its title. */}
+          {shown.some((e) => e.action.kind === "capcut-link" || e.action.kind === "vn-qr") ? (
+            <p className="grab-hint grab-appnote" data-state="success">
+              {shown.some((e) => e.action.kind === "capcut-link") ? t.capcutNote : t.vnNote}
+            </p>
+          ) : null}
           <div className="entries">
             {shown.map((entry, i) => (
               <GrabRow
@@ -591,6 +600,7 @@ function GrabRow({
             href={entry.action.href}
             target="_blank"
             rel="noopener noreferrer"
+            title={t.capcutNote}
             onClick={() => onGrab("open")}
           >
             {t.openCapcut}
@@ -617,14 +627,13 @@ function GrabRow({
               href={entry.action.href}
               target="_blank"
               rel="noopener noreferrer"
+              title={t.vnNote}
               onClick={() => onGrab("open")}
             >
               {t.openVn}
             </a>
           </>
         )}
-        {entry.action.kind === "vn-qr" ? <span className="entry-note">{t.vnNote}</span> : null}
-        {entry.action.kind === "capcut-link" ? <span className="entry-note">{t.capcutNote}</span> : null}
         {entry.sourceUrl ? (
           <a className="quiet-link entry-source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             {t.source}
