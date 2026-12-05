@@ -499,6 +499,7 @@ export async function handleApiRequest(request, env) {
 // pricing copy (content/pricing.json) and must change with it.
 import { PLANS } from "./pricing.mjs";
 import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
+import { matchEntries } from "../lib/grabber-html.mjs";
 
 // The grabber's primary action ("Show this week's entries"): a public,
 // sessionless query over the same checked entries the library pages
@@ -513,52 +514,10 @@ import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
 // trends for romantic). Matching stays inside the entry's own text —
 // name, blurb, stat lines, trend, official link slug, check date — so a
 // card is only ever found by words it really carries.
-const SEARCH_SYNONYMS = new Map([
-  ["diwali", ["festival", "festive", "deepavali", "celebration"]],
-  ["deepavali", ["diwali", "festival", "festive"]],
-  ["romantic", ["romance", "love", "couple"]],
-  ["romance", ["romantic", "love", "couple"]],
-  ["love", ["couple"]],
-  ["couple", ["love", "romantic"]],
-  ["wedding", ["couple", "love"]],
-  ["anniversary", ["couple", "love"]],
-  ["christmas", ["holiday", "festival", "festive"]],
-  ["gym", ["fitness", "workout", "transformation"]],
-  ["fitness", ["gym", "workout"]],
-  ["workout", ["gym", "fitness"]],
-  ["slowmo", ["slow-mo", "slow motion"]],
-  ["glowup", ["glow-up", "glow ups"]],
-  ["holi", ["festival", "festive", "colours"]],
-]);
-
-function foldText(s) {
-  return String(s).toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
-}
-
-function entryHaystack(entry) {
-  return foldText(
-    [entry.name, entry.blurb, entry.trend, entry.checkedAt, ...(entry.stats ?? []), entry.action?.href]
-      .filter(Boolean)
-      .join(" "),
-  );
-}
-
-function tokenMatches(haystack, token) {
-  if (haystack.includes(token)) return true;
-  const extra = SEARCH_SYNONYMS.get(token);
-  return Array.isArray(extra) && extra.some((word) => haystack.includes(word));
-}
-
-function matchEntries(entries, q) {
-  const tokens = foldText(q)
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-  if (!tokens.length) return entries;
-  return entries.filter((entry) => {
-    const haystack = entryHaystack(entry);
-    return tokens.every((token) => tokenMatches(haystack, token));
-  });
-}
+// The matcher itself lives in lib/grabber-html.mjs and is shared with the
+// home finder's server-rendered round trip (backend/home-query.mjs), so a
+// visitor's task word returns the same cards through the page and through
+// this route — one keyword map, never two.
 
 function libraryEntriesRoute(request) {
   const url = new URL(request.url);

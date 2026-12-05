@@ -46,7 +46,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
           <section className="section-tight" aria-label="Verified entry finder">
             <div className="container">
-              <LibraryGrabber id="library" entries={entries} initialType="capcut" t={t} />
+              <LibraryGrabber id="library" entries={entries} initialType="capcut" />
               <AdSlot t={t} id="ad-home" />
             </div>
           </section>

@@ -11,6 +11,15 @@ import biosCopy from "../content/instagram-bios.json";
 
 export const LIB_LAST_CHECKED = "2026-12-02";
 
+// Mirrors lib/library.ts ENTRY_TYPES — the finder's list picker (the Worker
+// renders the same options as the built page). Keep the two in step.
+export const ENTRY_TYPES = [
+  { value: "capcut", label: "CapCut templates" },
+  { value: "vn", label: "VN codes" },
+  { value: "prompt", label: "AI photo prompts" },
+  { value: "bio", label: "Instagram bios" },
+];
+
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function verifiedEntries(type) {
@@ -134,4 +143,10 @@ export function libraryEntries(type) {
   if (type === "prompt") return promptEntries();
   if (type === "bio") return bioEntries();
   return [];
+}
+
+// Every verified entry across all four lists — what the finder's query
+// state filters from (renderGrabber picks the chosen type itself).
+export function allLibraryEntries() {
+  return [...capcutEntries(), ...vnEntries(), ...promptEntries(), ...bioEntries()];
 }

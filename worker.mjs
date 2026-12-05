@@ -17,7 +17,34 @@
 // scripts plus the sanctioned external script hosts. A missing manifest or an
 // unmapped route fails open: no script-src is sent for that response.
 import { handleApiRequest } from "./backend/api.mjs";
+import { applyHomeQuery, homeQueryParams } from "./backend/home-query.mjs";
 import { sendWeeklyDigest } from "./backend/digest.mjs";
+
+// GET /?type=…&q=…&trend=… is the home finder's server-side round trip (the
+// finder on the home page is a plain GET form, so this is how a visitor's
+// task word — "Diwali", "romantic" — or a trend chip reaches the week's
+// entries with no client-side matching anywhere). The baked home page
+// already carries the browse state; this swaps the grabber <form> inside it
+// for the query state rendered from the same template
+// (backend/home-query.mjs). Every other request goes straight to the
+// assets layer.
+async function withHomeQuery(request, env, asset) {
+  const homeQuery = homeQueryParams(new URL(request.url));
+  if (!homeQuery) return asset;
+  const method = request.method;
+  if (method !== "GET" && method !== "HEAD") return asset;
+  const contentType = (asset.headers.get("Content-Type") ?? "").toLowerCase();
+  if (!asset.ok || !contentType.includes("text/html")) return asset;
+  const baked = await asset.text();
+  const swapped = applyHomeQuery(baked, homeQuery);
+  if (swapped === null) return asset;
+  const headers = new Headers(asset.headers);
+  headers.delete("Content-Length");
+  headers.delete("ETag");
+  headers.delete("Last-Modified");
+  headers.set("Content-Type", "text/html; charset=utf-8");
+  return new Response(method === "HEAD" ? null : swapped, { status: 200, headers });
+}
 
 const cspManifestCache = new WeakMap();
 
@@ -129,7 +156,8 @@ export default {
 
     const url = new URL(request.url);
     const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
-    const response = isApi ? await handleApiRequest(request, env) : await env.ASSETS.fetch(request);
+    let response = isApi ? await handleApiRequest(request, env) : await env.ASSETS.fetch(request);
+    if (!isApi) response = await withHomeQuery(request, env, response);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(url.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
