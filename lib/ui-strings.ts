@@ -29,6 +29,7 @@ export type UiStrings = {
   grabChooseList: string;
   grabError: string;
   grabNoMatch: string;
+  grabNoMatchFallback: string;
   grabCountOne: string;
   grabCountMany: string;
   grabChecked: string;
@@ -201,6 +202,7 @@ export const uiStringsEn: UiStrings = {
   grabChooseList: "Choose a list…",
   grabError: "Something went wrong reading the library. Try that search once more.",
   grabNoMatch: "No entry matches “{q}” in this week's list. Try another style or name.",
+  grabNoMatchFallback: "No entry matches “{q}” — here is this week's full list; try another word or browse.",
   grabCountOne: "1 entry shown",
   grabCountMany: "{n} entries shown",
   grabChecked: "last checked {date}",

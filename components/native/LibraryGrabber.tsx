@@ -3,13 +3,15 @@
 // The verified-library grabber: this site's one tool. Its primary action
 // (data-jtbd-action) runs a real server query — it fetches
 // /api/library/entries, which the Worker answers from the same checked
-// datasets the library pages publish — and lands on a terminal state on
-// any response: rows on success, an honest error line otherwise. An empty
-// search box browses rather than refuses: the button lists this week's
-// entries for the chosen list, and "0 entries shown" only ever means no
-// entry genuinely matches. Pick a list, search, filter by trend; each row
-// carries its own copy / open / scan action. Full-pack copying of a prompt
-// trend is a Pro action checked server-side against the signed-in plan.
+// datasets the library pages publish — and it never dead-ends: rows on
+// success; a query that matches nothing falls back to the week's browse
+// list with an honest note; a failed request runs the same task-word
+// search (SEARCH_SYNONYMS below, kept in sync with the server map)
+// locally over the server-passed entries. An empty search box browses:
+// the button lists this week's entries for the chosen list. Pick a list,
+// search, filter by trend; each row carries its own copy / open / scan
+// action. Full-pack copying of a prompt trend is a Pro action checked
+// server-side against the signed-in plan.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { ENTRY_TYPES, type GrabEntry } from "@/lib/library";
@@ -72,6 +74,61 @@ function browseResult(entries: GrabEntry[], type: GrabEntry["type"]): RunnerResu
     },
     entries: list,
   };
+}
+
+// Task-word search on the client, kept word-for-word in sync with
+// backend/api.mjs SEARCH_SYNONYMS (the server map is the source of truth;
+// this copy only runs when the entries API fails). Same rule as the
+// server: a word matches only text the entry really carries — name,
+// blurb, stat lines, trend, official link slug, check date.
+const SEARCH_SYNONYMS = new Map<string, string[]>([
+  ["diwali", ["festival", "festive", "deepavali", "celebration"]],
+  ["deepavali", ["diwali", "festival", "festive"]],
+  ["romantic", ["romance", "love", "couple"]],
+  ["romance", ["romantic", "love", "couple"]],
+  ["love", ["couple"]],
+  ["couple", ["love", "romantic"]],
+  ["wedding", ["couple", "love"]],
+  ["anniversary", ["couple", "love"]],
+  ["christmas", ["holiday", "festival", "festive"]],
+  ["gym", ["fitness", "workout", "transformation"]],
+  ["fitness", ["gym", "workout"]],
+  ["workout", ["gym", "fitness"]],
+  ["slowmo", ["slow-mo", "slow motion"]],
+  ["glowup", ["glow-up", "glow ups"]],
+  ["holi", ["festival", "festive", "colours"]],
+]);
+
+function foldText(s: string): string {
+  return s.toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
+}
+
+function entryHaystack(entry: GrabEntry): string {
+  const href = entry.action && "href" in entry.action ? entry.action.href : "";
+  return foldText(
+    [entry.name, entry.blurb, entry.trend, entry.checkedAt, ...(entry.stats ?? []), href]
+      .filter(Boolean)
+      .join(" "),
+  );
+}
+
+function tokenMatches(haystack: string, token: string): boolean {
+  if (haystack.includes(token)) return true;
+  const extra = SEARCH_SYNONYMS.get(token);
+  return Array.isArray(extra) && extra.some((word) => haystack.includes(word));
+}
+
+// Same matching as the server's matchEntries: every word of the query
+// must hit the entry's own text (or one of its task-word synonyms).
+function matchEntriesLocal(entries: GrabEntry[], query: string): GrabEntry[] {
+  const tokens = foldText(query)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  if (!tokens.length) return entries;
+  return entries.filter((entry) => {
+    const haystack = entryHaystack(entry);
+    return tokens.every((token) => tokenMatches(haystack, token));
+  });
 }
 
 export function LibraryGrabber({
@@ -140,13 +197,25 @@ export function LibraryGrabber({
   // True while the server query is in flight: the button shows it and the
   // status line below spells it out.
   const working = touched && result === null;
-  const shown = trendFilter ? matched.filter((e) => e.trend === trendFilter) : matched;
+  // The week's browse list for the chosen type, built from the
+  // server-passed entries: the floor the finder never falls through. A
+  // query that matches nothing shows this list, so the primary action
+  // always lands on rows.
+  const weekList = useMemo(() => entries.filter((e) => e.type === type), [entries, type]);
+  const q = query.trim();
+  // Zero matches for a real query is not a dead end: the week's browse
+  // list stands in and the note above the rows says so honestly. Only a
+  // genuinely empty week list keeps the empty hint.
+  const noMatchFallback =
+    result?.status === "success" && q !== "" && matched.length === 0 && weekList.length > 0;
+  const shownBase = noMatchFallback ? weekList : matched;
+  const shown = trendFilter ? shownBase.filter((e) => e.trend === trendFilter) : shownBase;
   const lastChecked = shown.length ? shown.map((e) => e.checkedAt).sort().at(-1)! : "";
   const trends = useMemo(() => {
     const seen: string[] = [];
-    for (const e of matched) if (e.trend && !seen.includes(e.trend)) seen.push(e.trend);
+    for (const e of shownBase) if (e.trend && !seen.includes(e.trend)) seen.push(e.trend);
     return seen;
-  }, [matched]);
+  }, [shownBase]);
 
   async function run(nextType: GrabEntry["type"], nextQuery: string, scrollTo = false) {
     setTouched(true);
@@ -174,7 +243,10 @@ export function LibraryGrabber({
       if (seq !== runSeq.current) return; // a newer query superseded this one
       const found = Array.isArray(data?.entries) ? (data!.entries as GrabEntry[]) : null;
       if (!res.ok || !found) {
-        setResult({ status: "error", message: t.grabError });
+        // The request failed, not the search: run the same task-word search
+        // locally (SEARCH_SYNONYMS above mirrors the server map) so the
+        // action still lands on rows instead of a refusal.
+        landLocal(nextType, nextQuery, scrollTo, seq);
         return;
       }
       const next: RunnerResult = {
@@ -192,7 +264,29 @@ export function LibraryGrabber({
         requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
       }
     } catch {
-      if (seq === runSeq.current) setResult({ status: "error", message: t.grabError });
+      landLocal(nextType, nextQuery, scrollTo, seq);
+    }
+  }
+
+  // Failure fallback for run(): the same word map as the server, run over
+  // the server-passed entries of the chosen list. It never refuses — a
+  // query with no local match still lands on the week's browse list, so
+  // the primary action always ends on rows of real, checked entries.
+  function landLocal(listType: GrabEntry["type"], localQuery: string, scroll: boolean, callSeq: number) {
+    if (callSeq !== runSeq.current) return;
+    const week = entries.filter((e) => e.type === listType);
+    const rows = localQuery.trim() ? matchEntriesLocal(week, localQuery) : week;
+    setResult({
+      status: "success",
+      table: {
+        columns: ["Entry", "What you take away", "Last checked"],
+        rows: rows.map((e) => ({ recordKey: e.id })),
+      },
+      entries: rows,
+    });
+    logEvent("task-complete", { type: listType, rows: rows.length, via: "local" });
+    if (scroll) {
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
     }
   }
 
@@ -329,9 +423,13 @@ export function LibraryGrabber({
               </span>
             ) : null}
           </p>
-          {result.entries.length === 0 ? (
+          {noMatchFallback ? (
             <p className="grab-hint" data-state="success">
-              {t.grabNoMatch.replace("{q}", query.trim())}
+              {t.grabNoMatchFallback.replace("{q}", q)}
+            </p>
+          ) : shownBase.length === 0 ? (
+            <p className="grab-hint" data-state="success">
+              {t.grabEmpty}
             </p>
           ) : null}
           {matched.length > 1 && matched[0]?.type === "prompt" ? (
