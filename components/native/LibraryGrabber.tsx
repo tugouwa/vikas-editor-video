@@ -4,11 +4,13 @@
 // (data-jtbd-action) runs a real server query — it fetches
 // /api/library/entries, which the Worker answers from the same checked
 // datasets the library pages publish — and lands on a terminal state on
-// any response: rows on success, an honest error line otherwise. Pick a
-// list, search, filter by trend; each row carries its own copy / open /
-// scan action. Full-pack copying of a prompt trend is a Pro action checked
-// server-side against the signed-in plan.
-import { useMemo, useRef, useState } from "react";
+// any response: rows on success, an honest error line otherwise. An empty
+// search box browses rather than refuses: the button lists this week's
+// entries for the chosen list, and "0 entries shown" only ever means no
+// entry genuinely matches. Pick a list, search, filter by trend; each row
+// carries its own copy / open / scan action. Full-pack copying of a prompt
+// trend is a Pro action checked server-side against the signed-in plan.
+import { useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { ENTRY_TYPES, type GrabEntry } from "@/lib/library";
 import { Seal, fmtDate } from "./bits";
@@ -58,7 +60,22 @@ function logEvent(name: string, detail: Record<string, unknown>) {
   }
 }
 
+// The browse list for the initial type, built from the server-passed entries
+// so the very first render already shows the week's cards with no fetch.
+function browseResult(entries: GrabEntry[], type: GrabEntry["type"]): RunnerResult {
+  const list = entries.filter((e) => e.type === type);
+  return {
+    status: "success",
+    table: {
+      columns: ["Entry", "What you take away", "Last checked"],
+      rows: list.map((e) => ({ recordKey: e.id })),
+    },
+    entries: list,
+  };
+}
+
 export function LibraryGrabber({
+  entries,
   initialType,
   qrInline = false,
   id = "library",
@@ -72,14 +89,52 @@ export function LibraryGrabber({
 }) {
   const [type, setType] = useState<GrabEntry["type"]>(initialType);
   const [query, setQuery] = useState("");
-  const [touched, setTouched] = useState(false);
-  const [result, setResult] = useState<RunnerResult | null>(null);
+  // Browse is the default state: the week's list for the initial type renders
+  // straight from the server-passed entries, so the first paint (SSR included)
+  // already carries the cards and data-state is "success" before any click.
+  const [touched, setTouched] = useState(true);
+  const [result, setResult] = useState<RunnerResult | null>(() => browseResult(entries, initialType));
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [openQr, setOpenQr] = useState<string | null>(null);
   const [trendFilter, setTrendFilter] = useState<string>("");
   const [copyAll, setCopyAll] = useState<CopyAllState>({ state: "idle" });
   const started = useRef(false);
   const resultsRef = useRef<HTMLDivElement | null>(null);
+  // Guards out-of-order responses when the visitor types fast: only the
+  // newest query may write its result.
+  const runSeq = useRef(0);
+  const debounceRef = useRef<number | null>(null);
+  // The weekly take-away count (S1): the site's own real number of completed
+  // copy / open / scan actions in the last 7 days. Read once on mount; each
+  // action's response keeps it current. A failed read simply leaves the line
+  // out — telemetry never blocks the tool.
+  const [grabs, setGrabs] = useState<number | null>(null);
+  useEffect(() => {
+    let dead = false;
+    fetch("/api/library/stats")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { week?: unknown } | null) => {
+        if (!dead && d && typeof d.week === "number") setGrabs(d.week);
+      })
+      .catch(() => {});
+    return () => {
+      dead = true;
+    };
+  }, []);
+
+  function countGrab(kind: "copy" | "open" | "scan") {
+    fetch("/api/library/grab", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind }),
+      keepalive: true,
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { week?: unknown } | null) => {
+        if (d && typeof d.week === "number") setGrabs(d.week);
+      })
+      .catch(() => {});
+  }
 
   const matched = result?.status === "success" ? result.entries : [];
   // True while the server query is in flight: the button shows it and the
@@ -101,10 +156,9 @@ export function LibraryGrabber({
       setResult({ status: "error", message: t.grabNoList });
       return;
     }
-    if (!nextQuery.trim()) {
-      setResult({ status: "error", message: t.grabNoQuery });
-      return;
-    }
+    // An empty search box is the browse state, not a refusal: the server
+    // answers with the week's full list for the chosen type.
+    const seq = ++runSeq.current;
     if (!started.current) {
       started.current = true;
       logEvent("task-start", { type: nextType });
@@ -117,6 +171,7 @@ export function LibraryGrabber({
       const data = res.ok
         ? ((await res.json().catch(() => null)) as { week?: string; entries?: unknown } | null)
         : null;
+      if (seq !== runSeq.current) return; // a newer query superseded this one
       const found = Array.isArray(data?.entries) ? (data!.entries as GrabEntry[]) : null;
       if (!res.ok || !found) {
         setResult({ status: "error", message: t.grabError });
@@ -137,17 +192,32 @@ export function LibraryGrabber({
         requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
       }
     } catch {
-      setResult({ status: "error", message: t.grabError });
+      if (seq === runSeq.current) setResult({ status: "error", message: t.grabError });
+    }
+  }
+
+  function cancelScheduled() {
+    if (debounceRef.current !== null) {
+      window.clearTimeout(debounceRef.current);
+      debounceRef.current = null;
     }
   }
 
   function onTypeChange(value: GrabEntry["type"]) {
+    cancelScheduled();
     setType(value);
     void run(value, query);
   }
+  // Live search: debounce the server query while the visitor types so a
+  // fast typist fires one request, not one per keystroke; the button and
+  // the list picker always run at once.
   function onQueryChange(value: string) {
     setQuery(value);
-    void run(type, value);
+    cancelScheduled();
+    debounceRef.current = window.setTimeout(() => {
+      debounceRef.current = null;
+      void run(type, value);
+    }, 350);
   }
 
   async function onCopy(entry: GrabEntry) {
@@ -155,6 +225,7 @@ export function LibraryGrabber({
     const ok = await copyText(entry.action.text);
     if (ok) {
       setCopiedId(entry.id);
+      countGrab("copy");
       window.setTimeout(() => setCopiedId((v) => (v === entry.id ? null : v)), 1800);
     }
   }
@@ -235,23 +306,28 @@ export function LibraryGrabber({
         data-jtbd-action="show-this-weeks-entries"
         aria-busy={working}
         data-busy={working ? "true" : "false"}
-        onClick={() => void run(type, query, true)}
+        onClick={() => {
+          cancelScheduled();
+          void run(type, query, true);
+        }}
       >
         {t.grabAction}
       </button>
-      {!touched ? (
-        <p className="grab-hint" data-state="idle">
-          {t.grabIdle}
-        </p>
-      ) : result?.status === "error" ? (
+      {result?.status === "error" ? (
         <p className="grab-error" data-state="error" data-tool-output role="alert">
           {result.message || t.grabError}
         </p>
       ) : result?.status === "success" ? (
         <div data-state="success" data-result-role="table" data-tool-output ref={resultsRef}>
           <p className="grab-meta">
+            {!query.trim() ? <span className="grab-browse-note">{t.grabIdle}</span> : null}
             <span>{shown.length === 1 ? t.grabCountOne : t.grabCountMany.replace("{n}", String(shown.length))}</span>
             {lastChecked ? <span>{t.grabChecked.replace("{date}", fmtDate(lastChecked))}</span> : null}
+            {grabs !== null ? (
+              <span className="grab-weekly" data-grab-count>
+                {t.grabWeekly.replace("{n}", String(grabs))}
+              </span>
+            ) : null}
           </p>
           {result.entries.length === 0 ? (
             <p className="grab-hint" data-state="success">
@@ -318,6 +394,7 @@ export function LibraryGrabber({
                 copied={copiedId === entry.id}
                 onCopy={() => void onCopy(entry)}
                 onToggleQr={() => setOpenQr((v) => (v === entry.id ? null : entry.id))}
+                onGrab={countGrab}
                 t={t}
               />
             ))}
@@ -350,6 +427,7 @@ function GrabRow({
   copied,
   onCopy,
   onToggleQr,
+  onGrab,
   t,
 }: {
   entry: GrabEntry;
@@ -359,6 +437,7 @@ function GrabRow({
   copied: boolean;
   onCopy: () => void;
   onToggleQr: () => void;
+  onGrab: (kind: "open" | "scan") => void;
   t: UiStrings;
 }) {
   const qrVisible = qrInline || qrOpen;
@@ -378,6 +457,21 @@ function GrabRow({
             </span>
           ))}
         </div>
+        <details className="entry-details entry-steps">
+          <summary>{t.stepsGuide}</summary>
+          <ol className="entry-steps-list">
+            {(entry.type === "capcut"
+              ? t.stepsCapcut
+              : entry.type === "vn"
+                ? t.stepsVn
+                : entry.type === "prompt"
+                  ? t.stepsPrompt
+                  : t.stepsBio
+            ).map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </details>
         {entry.action.kind === "copy" ? (
           <details className="entry-details">
             <summary>{t.showPrompt}</summary>
@@ -397,22 +491,40 @@ function GrabRow({
             href={entry.action.href}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => onGrab("open")}
           >
             {t.openCapcut}
           </a>
         ) : (
           <>
             {!qrInline ? (
-              <button type="button" className="btn btn-secondary btn-sm" data-action="scan" aria-expanded={qrOpen} onClick={onToggleQr}>
+              <button
+                type="button"
+                className="btn btn-secondary btn-sm"
+                data-action="scan"
+                aria-expanded={qrOpen}
+                onClick={() => {
+                  onToggleQr();
+                  if (!qrOpen) onGrab("scan");
+                }}
+              >
                 {qrOpen ? t.qrHide : t.qrShow}
               </button>
             ) : null}
-            <a className="quiet-link" data-action="open" href={entry.action.href} target="_blank" rel="noopener noreferrer">
+            <a
+              className="quiet-link"
+              data-action="open"
+              href={entry.action.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => onGrab("open")}
+            >
               {t.openVn}
             </a>
           </>
         )}
         {entry.action.kind === "vn-qr" ? <span className="entry-note">{t.vnNote}</span> : null}
+        {entry.action.kind === "capcut-link" ? <span className="entry-note">{t.capcutNote}</span> : null}
         {entry.sourceUrl ? (
           <a className="quiet-link entry-source" href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
             {t.source}

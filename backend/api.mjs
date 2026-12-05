@@ -477,6 +477,8 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
     if (path === "/api/archive/entries" && method === "GET") return archiveEntries(request, env);
     if (path === "/api/library/entries" && method === "GET") return libraryEntriesRoute(request);
+    if (path === "/api/library/stats" && method === "GET") return grabStatsRoute(env);
+    if (path === "/api/library/grab" && method === "POST") return grabEventRoute(request, env);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
@@ -503,6 +505,61 @@ import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
 // publish. This is the free list the pages promise, so no plan gate.
 // Every response is terminal for the client: 200 with entries, 400 on a
 // bad type, and any thrown failure surfaces as the Worker's error path.
+//
+// Task-word search. Visitors arrive with the word on their mind —
+// "Diwali", "romantic", a trend name — which the entry text may spell
+// differently, so each query token also accepts the words that trend is
+// actually written in (the festival trend for Diwali, the couple/love
+// trends for romantic). Matching stays inside the entry's own text —
+// name, blurb, stat lines, trend, official link slug, check date — so a
+// card is only ever found by words it really carries.
+const SEARCH_SYNONYMS = new Map([
+  ["diwali", ["festival", "festive", "deepavali", "celebration"]],
+  ["deepavali", ["diwali", "festival", "festive"]],
+  ["romantic", ["romance", "love", "couple"]],
+  ["romance", ["romantic", "love", "couple"]],
+  ["love", ["couple"]],
+  ["couple", ["love", "romantic"]],
+  ["wedding", ["couple", "love"]],
+  ["anniversary", ["couple", "love"]],
+  ["christmas", ["holiday", "festival", "festive"]],
+  ["gym", ["fitness", "workout", "transformation"]],
+  ["fitness", ["gym", "workout"]],
+  ["workout", ["gym", "fitness"]],
+  ["slowmo", ["slow-mo", "slow motion"]],
+  ["glowup", ["glow-up", "glow ups"]],
+  ["holi", ["festival", "festive", "colours"]],
+]);
+
+function foldText(s) {
+  return String(s).toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
+}
+
+function entryHaystack(entry) {
+  return foldText(
+    [entry.name, entry.blurb, entry.trend, entry.checkedAt, ...(entry.stats ?? []), entry.action?.href]
+      .filter(Boolean)
+      .join(" "),
+  );
+}
+
+function tokenMatches(haystack, token) {
+  if (haystack.includes(token)) return true;
+  const extra = SEARCH_SYNONYMS.get(token);
+  return Array.isArray(extra) && extra.some((word) => haystack.includes(word));
+}
+
+function matchEntries(entries, q) {
+  const tokens = foldText(q)
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  if (!tokens.length) return entries;
+  return entries.filter((entry) => {
+    const haystack = entryHaystack(entry);
+    return tokens.every((token) => tokenMatches(haystack, token));
+  });
+}
+
 function libraryEntriesRoute(request) {
   const url = new URL(request.url);
   const type = url.searchParams.get("type") ?? "";
@@ -511,12 +568,57 @@ function libraryEntriesRoute(request) {
   }
   const q = (url.searchParams.get("q") ?? "").trim();
   let entries = libraryEntries(type);
-  if (q) {
-    const fold = (s) => String(s).toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
-    const needle = fold(q);
-    entries = entries.filter((e) =>
-      fold([e.name, e.blurb, ...e.stats, String(e.checkedAt)].join(" ")).includes(needle)
-    );
-  }
+  if (q) entries = matchEntries(entries, q);
   return json({ week: LIB_LAST_CHECKED, type, count: entries.length, entries });
+}
+
+// --- weekly take-away counter (PRD S1: site-self-held real numbers) ----------
+// The finder counts completed take-away actions — a prompt copied, an
+// official deep link opened, a VN QR shown — and displays the last-7-days
+// total beside the check date. Rows only ever come from real visitor
+// actions, never a made-up number (memory m9j0en).
+const GRAB_KINDS = ["copy", "open", "scan"];
+const grabHits = new Map();
+function grabRateLimited(key) {
+  const now = Date.now();
+  const hits = (grabHits.get(key) ?? []).filter((t) => now - t < 60000);
+  hits.push(now);
+  grabHits.set(key, hits);
+  if (grabHits.size > 5000) grabHits.clear();
+  return hits.length > 60;
+}
+async function weeklyGrabs(env) {
+  const row = await dbFirst(env, `SELECT COUNT(*) AS n FROM grab_events WHERE created_at >= datetime('now', '-7 days')`, []);
+  return row ? Number(row.n) : 0;
+}
+async function grabStatsRoute(env) {
+  if (!env.DB) return json({ week: null });
+  try {
+    return json({ week: await weeklyGrabs(env) });
+  } catch {
+    return json({ week: null });
+  }
+}
+async function grabEventRoute(request, env) {
+  if (!env.DB) return json({ error: "unavailable", detail: "the take-away counter needs the D1 binding" }, 503);
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    body = null;
+  }
+  const kind = body && typeof body.kind === "string" ? body.kind : "";
+  if (!GRAB_KINDS.includes(kind)) {
+    return json({ error: "bad_kind", detail: `kind must be one of ${GRAB_KINDS.join(", ")}` }, 400);
+  }
+  const ip = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (grabRateLimited(`grab:${ip}`)) {
+    return json({ error: "rate_limited", detail: "too many events from one address, slow down" }, 429);
+  }
+  try {
+    await dbRun(env, `INSERT INTO grab_events (kind, day) VALUES (?1, ?2)`, [kind, new Date().toISOString().slice(0, 10)]);
+    return json({ ok: true, week: await weeklyGrabs(env) });
+  } catch {
+    return json({ error: "unavailable", detail: "the take-away counter is not writable right now" }, 503);
+  }
 }

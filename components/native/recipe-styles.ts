@@ -239,6 +239,9 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.8125rem;font-weight:700;color:var(--ink)}
 .entry-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .entry-note{font-size:.8125rem;line-height:1.45;color:var(--ink-soft);max-width:210px;text-align:right;margin:0}
+.entry-steps summary{cursor:pointer}
+.entry-steps-list{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
+.grab-weekly{font-weight:700}
 .entries-note{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin:0 0 14px;max-width:72ch}
 .entry-source{font-size:.82rem}
 .qr-panel,.qr-wrap{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--surface);border-radius:var(--radius-panel);padding:12px 14px;animation:stamp-in .3s ease both}
@@ -390,7 +393,8 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 
 /* Pro-gated surfaces: house ad slot, full-pack copy, trend chips, lock pages */
 .card-links{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.trend-chip{display:inline-block;background:#fff7e0;border:1px solid #e2c98f;color:#7a5a00;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700}
+.trend-chip{display:inline-flex;align-items:center;justify-content:center;background:#fff7e0;border:1px solid #e2c98f;color:#7a5a00;border-radius:999px;padding:7px 14px;min-height:36px;font-size:.78rem;font-weight:700;cursor:pointer}
+.trend-chip-on{background:#ffe9b3;border-color:#7a5a00;color:#4a3400;box-shadow:inset 0 0 0 2px #7a5a00}
 .trend-filter{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .trend-filter .chip{cursor:pointer}
 .entry{transition:transform .2s ease}

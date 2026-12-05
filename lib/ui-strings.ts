@@ -29,10 +29,15 @@ export type UiStrings = {
   grabChooseList: string;
   grabError: string;
   grabNoMatch: string;
-  grabNoQuery: string;
   grabCountOne: string;
   grabCountMany: string;
   grabChecked: string;
+  grabWeekly: string;
+  stepsGuide: string;
+  stepsCapcut: string[];
+  stepsVn: string[];
+  stepsPrompt: string[];
+  stepsBio: string[];
   grabArchiveLine: string;
   grabArchiveLink: string;
   grabArchiveBrowse: string;
@@ -166,6 +171,28 @@ export const uiStringsEn: UiStrings = {
   grabSearchLabel: "Search",
   grabSearchPlaceholder: "Search a style, occasion or trend",
   grabIdle: "Every entry below was checked and dated this week — search or just browse.",
+  grabWeekly: "{n} grabs this week",
+  stepsGuide: "Follow the 3-step export guide",
+  stepsCapcut: [
+    "Open the link on your phone — the CapCut app takes over",
+    "Tap “Use template” and pick your own photos or clips for each slot",
+    "Export from CapCut — watermark and export settings follow your app, not this site",
+  ],
+  stepsVn: [
+    "Scan the QR with your phone camera or inside the VN app",
+    "The template opens in VN with placeholder clips",
+    "Swap in your clips and export — VN adds no forced watermark and keeps full quality",
+  ],
+  stepsPrompt: [
+    "Copy the prompt with the Copy button",
+    "Paste it into Gemini with your photo attached",
+    "Save the image Gemini returns and post it",
+  ],
+  stepsBio: [
+    "Copy the bio with the Copy button",
+    "Open your Instagram profile and paste it into the bio field",
+    "Save — your new bio is live",
+  ],
   grabAction: "Show this week's entries",
   grabWorking: "Reading this week's library…",
   grabValidation: "Pick what you need first",
@@ -174,7 +201,6 @@ export const uiStringsEn: UiStrings = {
   grabChooseList: "Choose a list…",
   grabError: "Something went wrong reading the library. Try that search once more.",
   grabNoMatch: "No entry matches “{q}” in this week's list. Try another style or name.",
-  grabNoQuery: "The search box is empty — type a style or a name, then press again to see this week's matches.",
   grabCountOne: "1 entry shown",
   grabCountMany: "{n} entries shown",
   grabChecked: "last checked {date}",
