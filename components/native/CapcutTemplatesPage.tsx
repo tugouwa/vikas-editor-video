@@ -1,9 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, fmtDate, slimDirectory } from "./bits";
-import { capcutEntries } from "@/lib/library";
-import { LibraryGrabber } from "./LibraryGrabber";
+import { Closing, FinderLink, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, fmtDate, slimDirectory } from "./bits";
 import { AdSlot } from "./AdSlot";
 
 export default function CapcutTemplatesPage({ route, content, config }: NativeRouteProps) {
@@ -23,13 +21,12 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
           </div>
         </section>
 
-        <section className="section-tight" aria-label="Verified CapCut template finder">
-          <div className="container">
-            <LibraryGrabber id="library" entries={capcutEntries()} initialType="capcut" t={t} />
-            <p className="entries-note">{t.capcutNote}</p>
-            <AdSlot t={t} id="ad-capcut-templates" />
-          </div>
-        </section>
+        <FinderLink
+          title="Verified CapCut template finder"
+          line="The finder lives on the home page — pick a list, search, grab this week's entries."
+          cta="Open the entry finder"
+        />
+        <AdSlot t={t} id="ad-capcut-templates" />
 
         {sections.map((sec) => {
           if (sec.id === "template-list") {

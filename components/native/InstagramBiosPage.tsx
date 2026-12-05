@@ -1,9 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, CtaRow, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
-import { bioEntries } from "@/lib/library";
-import { LibraryGrabber } from "./LibraryGrabber";
+import { Closing, FinderLink, CtaRow, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
 import { AdSlot } from "./AdSlot";
 
 export default function InstagramBiosPage({ route, content, config }: NativeRouteProps) {
@@ -23,12 +21,12 @@ export default function InstagramBiosPage({ route, content, config }: NativeRout
           </div>
         </section>
 
-        <section className="section-tight" aria-label="Verified bio finder">
-          <div className="container">
-            <LibraryGrabber id="library" entries={bioEntries()} initialType="bio" t={t} />
-            <AdSlot t={t} id="ad-instagram-bios" />
-          </div>
-        </section>
+        <FinderLink
+          title="Verified bio finder"
+          line="The finder lives on the home page — pick a list, search, grab this week's entries."
+          cta="Open the entry finder"
+        />
+        <AdSlot t={t} id="ad-instagram-bios" />
 
         {sections.map((sec) => {
           if (sec.id === "bio-list") {
