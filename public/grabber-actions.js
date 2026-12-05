@@ -171,6 +171,35 @@
       });
   }
 
+  // The header's menu on pages the Worker rendered without the framework
+  // runtime (the finder's round trips): the markup is there but React is
+  // not, so this wiring opens the panel, flips the state and swaps the
+  // label. On pages the runtime hydrates, React owns the button and this
+  // stays idle — __next_f only exists when the runtime is loaded.
+  if (!window.__next_f) {
+    var menuBtn = document.querySelector(".menu-btn");
+    var menuPanel = document.querySelector(".menu-panel.mobile-nav");
+    if (menuBtn && menuPanel) {
+      var openLabel = menuBtn.getAttribute("data-menu-open") || (menuBtn.textContent || "").trim() || "Menu";
+      var closeLabel = menuBtn.getAttribute("data-menu-close") || "Close";
+      var setMenu = function (open) {
+        menuPanel.setAttribute("data-open", String(open));
+        menuBtn.setAttribute("aria-expanded", String(open));
+        var labels = Array.prototype.filter.call(menuBtn.childNodes, function (node) {
+          return node.nodeType === 3;
+        });
+        var label = labels[labels.length - 1];
+        if (label) label.nodeValue = open ? closeLabel : openLabel;
+      };
+      menuBtn.addEventListener("click", function () {
+        setMenu(menuPanel.getAttribute("data-open") !== "true");
+      });
+      menuPanel.addEventListener("click", function () {
+        setMenu(false);
+      });
+    }
+  }
+
   // The finder's round trip, answered in place. The form is a plain GET form
   // and the server does all the matching (backend/home-query.mjs re-renders
   // the matched cards); with JavaScript the same GET request is fetched and

@@ -1,5 +1,6 @@
-// Types for the shared grabber template (lib/grabber-html.mjs), imported by
-// components/native/LibraryGrabber.tsx and by the Worker's backend modules.
+// Types for the shared grabber template (lib/grabber-html.mjs), used by the
+// Worker's backend modules. The built home page renders the same markup as
+// JSX children (components/native/LibraryGrabber.tsx).
 
 export interface GrabberEntry {
   id: string;

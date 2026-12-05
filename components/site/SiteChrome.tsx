@@ -76,6 +76,8 @@ export function SiteHeader({
             className="menu-btn"
             aria-expanded={open}
             aria-controls={panelId}
+            data-menu-open={t.menuOpen}
+            data-menu-close={t.menuClose}
             onClick={() => setOpen((v) => !v)}
           >
             <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">

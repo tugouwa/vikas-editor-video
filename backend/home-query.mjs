@@ -31,9 +31,32 @@ export function homeQueryParams(url) {
 // swap — e.g. a 404 page has no grabber). The form is the page's only
 // top-level <form> and the template never nests one, so the first
 // `</form>` after the anchor closes it.
+// The query page ships as a plain document, without the framework runtime:
+// React never sees it, so hydration cannot re-render the swapped form back
+// to the baked browse state and wipe a visitor's server-rendered results on
+// a reload or a shared link. Everything interactive on this page stays
+// progressive enhancement (public/grabber-actions.js — copy, the QR toggle,
+// the weekly count, the in-place finder swap and the header's menu). Only
+// the round-trip response is stripped; the baked page keeps its runtime and
+// hydrates as usual.
+const RUNTIME_SCRIPT = /<script\b[^>]*src="\/_next\/[^"]*"[^>]*>\s*<\/script>/g;
+const RUNTIME_FLIGHT = /<script\b[^>]*>\s*\(?\s*self\.__next_f[\s\S]*?<\/script>/g;
+const RUNTIME_BOOT = /<script\b[^>]*>\s*\(?\s*globalThis\["TURBOPACK"\][\s\S]*?<\/script>/g;
+const RUNTIME_PRELOAD = /<link\b(?=[^>]*rel="preload")[^>]*\bas="script"[^>]*>/g;
+
+function withoutFrameworkRuntime(html) {
+  return html.replace(RUNTIME_SCRIPT, "").replace(RUNTIME_FLIGHT, "").replace(RUNTIME_BOOT, "").replace(RUNTIME_PRELOAD, "");
+}
+
 export function applyHomeQuery(html, query) {
-  const start = html.indexOf('<form class="grabber"');
-  if (start < 0) return null;
+  // The built page renders the form as JSX (LibraryGrabber.tsx) while the
+  // template renders it as a string, so anchor on the form's class wherever
+  // React puts its other attributes. The form is the page's only top-level
+  // <form> and the template never nests one, so the first `</form>` after
+  // the anchor closes it.
+  const opening = /<form\b[^>]*class="grabber"[^>]*>/.exec(html);
+  if (!opening) return null;
+  const start = opening.index;
   const close = html.indexOf("</form>", start);
   if (close < 0) return null;
   const form = renderGrabber({
@@ -47,5 +70,5 @@ export function applyHomeQuery(html, query) {
     s: GRABBER_STRINGS_EN,
     entryTypes: ENTRY_TYPES,
   });
-  return html.slice(0, start) + form + html.slice(close + "</form>".length);
+  return withoutFrameworkRuntime(html.slice(0, start) + form + html.slice(close + "</form>".length));
 }
