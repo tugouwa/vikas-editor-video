@@ -144,7 +144,7 @@
     },
     {
       "question": "How do I use a CapCut template from the list?",
-      "answer": "Open the template link on your phone; CapCut takes over and shows the edit with its placeholder photos. Tap the button to use the template, pick your own photos or clips for each slot, and export. Watermark and export settings follow your CapCut app, not this site."
+      "answer": "You never start from an empty timeline: a CapCut template arrives as a finished edit — pacing, transitions and music already placed — and the app asks only for your own media where its placeholders sit. The three steps in the finder above carry you from link to export; what varies between entries is the shape, and the template's own preview shows whether it wants one photo per frame or a clip per scene before you commit."
     }
   ],
   "schema": {

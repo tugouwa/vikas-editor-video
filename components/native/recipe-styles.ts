@@ -239,8 +239,9 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.8125rem;font-weight:700;color:var(--ink)}
 .entry-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .entry-note{font-size:.8125rem;line-height:1.45;color:var(--ink-soft);max-width:210px;text-align:right;margin:0}
-.entry-steps summary{cursor:pointer}
-.entry-steps-list{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
+.grab-guide{margin:10px 0 0;border:1px solid var(--line,#e3d3a6);border-radius:var(--radius-panel);background:var(--surface);padding:10px 14px}
+.grab-guide-title{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green-deep);margin:0}
+.grab-guide-list{margin:6px 0 0;padding-left:18px;display:grid;gap:4px;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
 .grab-weekly{font-weight:700}
 .entries-note{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin:0 0 14px;max-width:72ch}
 .entry-source{font-size:.82rem}

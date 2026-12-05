@@ -383,6 +383,23 @@ export function LibraryGrabber({
               ))}
             </div>
           ) : null}
+          {shown.length > 0 ? (
+            <aside className="grab-guide" aria-label={t.stepsGuide}>
+              <p className="grab-guide-title">{t.stepsGuide}</p>
+              <ol className="grab-guide-list">
+                {(type === "capcut"
+                  ? t.stepsCapcut
+                  : type === "vn"
+                    ? t.stepsVn
+                    : type === "prompt"
+                      ? t.stepsPrompt
+                      : t.stepsBio
+                ).map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </aside>
+          ) : null}
           <div className="entries">
             {shown.map((entry, i) => (
               <GrabRow
@@ -457,21 +474,6 @@ function GrabRow({
             </span>
           ))}
         </div>
-        <details className="entry-details entry-steps">
-          <summary>{t.stepsGuide}</summary>
-          <ol className="entry-steps-list">
-            {(entry.type === "capcut"
-              ? t.stepsCapcut
-              : entry.type === "vn"
-                ? t.stepsVn
-                : entry.type === "prompt"
-                  ? t.stepsPrompt
-                  : t.stepsBio
-            ).map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </details>
         {entry.action.kind === "copy" ? (
           <details className="entry-details">
             <summary>{t.showPrompt}</summary>
