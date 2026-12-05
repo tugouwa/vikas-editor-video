@@ -1,9 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, slimDirectory } from "./bits";
-import { promptEntries } from "@/lib/library";
-import { LibraryGrabber } from "./LibraryGrabber";
+import { Closing, FinderLink, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps, slimDirectory } from "./bits";
 import { AdSlot } from "./AdSlot";
 
 export default function AiPhotoPromptsPage({ route, content, config }: NativeRouteProps) {
@@ -23,12 +21,12 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
           </div>
         </section>
 
-        <section className="section-tight" aria-label="Verified prompt finder">
-          <div className="container">
-            <LibraryGrabber id="library" entries={promptEntries()} initialType="prompt" t={t} />
-            <AdSlot t={t} id="ad-ai-photo-prompts" />
-          </div>
-        </section>
+        <FinderLink
+          title="Verified prompt finder"
+          line="The finder lives on the home page — pick a list, search, grab this week's entries."
+          cta="Open the entry finder"
+        />
+        <AdSlot t={t} id="ad-ai-photo-prompts" />
 
         {sections.map((sec) => {
           if (sec.id === "prompt-library") {

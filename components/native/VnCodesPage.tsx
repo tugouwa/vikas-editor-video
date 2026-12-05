@@ -1,9 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
-import { vnEntries } from "@/lib/library";
-import { LibraryGrabber } from "./LibraryGrabber";
+import { Closing, FinderLink, CtaRow, DataTable, Faq, MediaCard, RichText, SectionHead, Steps } from "./bits";
 import { AdSlot } from "./AdSlot";
 
 export default function VnCodesPage({ route, content, config }: NativeRouteProps) {
@@ -25,12 +23,12 @@ export default function VnCodesPage({ route, content, config }: NativeRouteProps
           </div>
         </section>
 
-        <section className="section-tight" aria-label="Verified VN code finder">
-          <div className="container">
-            <LibraryGrabber id="library" entries={vnEntries()} initialType="vn" qrInline t={t} />
-            <AdSlot t={t} id="ad-vn-codes" />
-          </div>
-        </section>
+        <FinderLink
+          title="Verified VN code finder"
+          line="The finder lives on the home page — pick a list, search, grab this week's entries."
+          cta="Open the entry finder"
+        />
+        <AdSlot t={t} id="ad-vn-codes" />
 
         {bodySecs.map((sec) => {
           if (sec.id === "code-list") {

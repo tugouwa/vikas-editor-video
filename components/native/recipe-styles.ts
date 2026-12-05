@@ -316,6 +316,7 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .closing{
   display:flex;flex-wrap:wrap;gap:var(--s3) var(--s4);align-items:center;justify-content:space-between;
 }
+.closing .btn{min-width:240px;text-align:center}
 .closing h2{font-size:1.3rem;max-width:30ch}
 .closing p{margin:6px 0 0;color:var(--ink-soft);max-width:52ch}
 

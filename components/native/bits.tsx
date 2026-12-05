@@ -241,6 +241,36 @@ export function CtaRow({ ctas, t, quietAll = false }: { ctas: PageCta[]; t: UiSt
   );
 }
 
+/** The finder lives on the home page; a guide page hands the reader there
+ * with one short card instead of embedding the whole tool again. */
+export function FinderLink({
+  title,
+  line,
+  cta,
+  id = "library",
+}: {
+  title: string;
+  line: string;
+  cta: string;
+  id?: string;
+}) {
+  return (
+    <section id={id} className="section-tight" aria-label={title}>
+      <div className="container">
+        <div className="closing">
+          <div>
+            <h2>{title}</h2>
+            <p className="muted">{line}</p>
+          </div>
+          <a className="btn btn-primary" href="/">
+            {cta}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Closing({
   title,
   body,
