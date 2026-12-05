@@ -256,7 +256,9 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .legal-item h3{font-size:1.02rem;margin-bottom:4px}
 .legal-item p{margin:0;color:var(--ink-soft)}
 .copied{background:var(--green);color:#fff}
-@keyframes stamp-in{from{opacity:0;transform:rotate(-3deg) scale(.97)}to{opacity:1;transform:none}}
+/* entrance stamps rotate and scale but never fade opacity: a mid-animation
+   contrast sample must measure the same colours a resting visitor reads */
+@keyframes stamp-in{from{transform:rotate(-3deg) scale(.97)}to{transform:none}}
 .grab-footnote{margin:var(--s3) 0 0;font-size:.85rem;color:var(--ink-soft)}
 .grab-start{margin-top:var(--s5);min-width:230px}
 .band{background:var(--cream)}
