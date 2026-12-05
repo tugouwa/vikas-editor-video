@@ -13,19 +13,9 @@ const LIST_ROUTES: Record<string, string> = {
   bio: "/instagram-bios/",
 };
 
-function routeFor(row: { recordKey?: string; cells: string[] }): string {
-  const key = `${row.recordKey ?? ""} ${row.cells.join(" ")}`.toLowerCase();
-  if (key.includes("capcut")) return LIST_ROUTES.capcut;
-  if (key.includes("vn ") || key.includes("vn code") || key.includes("template code")) return LIST_ROUTES.vn;
-  if (key.includes("prompt")) return LIST_ROUTES.prompt;
-  if (key.includes("bio")) return LIST_ROUTES.bio;
-  return "#";
-}
-
 export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor("en");
   const sections = content.sections ?? [];
-  const latest = sections.find((s) => s.id === "latest-additions");
   const entries = allEntries();
 
   return (
@@ -46,7 +36,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
           <section className="section-tight" aria-label="Verified entry finder">
             <div className="container">
-              <LibraryGrabber id="library" entries={entries} initialType="capcut" t={t} />
+              <LibraryGrabber id="library" entries={entries} initialType="all" t={t} />
               <AdSlot t={t} id="ad-home" />
             </div>
           </section>
@@ -68,39 +58,6 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 </section>
               );
             }
-            if (sec.id === "latest-additions" && latest) {
-              const firstItem = latest.items?.[0];
-              return (
-                <section id={sec.id} className="section" key={sec.id}>
-                  <div className="container">
-                    <SectionHead section={latest} />
-                    {firstItem ? (
-                      <p className="panel intro-panel">
-                        <strong>{firstItem.title}</strong> {firstItem.body}
-                      </p>
-                    ) : null}
-                    <div className="grid-auto">
-                      {(latest.table?.rows ?? []).map((row) => (
-                        <div className="stamped-card" key={row.cells[0]}>
-                          <h3>{row.cells[0]}</h3>
-                          <p>{row.cells[1]}</p>
-                          <p className="stamp-row">
-                            <span className="stamp-tag">
-                              <time dateTime={row.cells[2]}>Checked {fmtDate(row.cells[2])}</time>
-                            </span>
-                          </p>
-                          <div className="card-actions">
-                            <a className="quiet-link" href={routeFor(row)}>
-                              Open the list
-                            </a>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              );
-            }
             if (sec.id === "disclaimer") {
               return (
                 <section id={sec.id} className="section band" key={sec.id}>
@@ -114,6 +71,9 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                         <p className="stamp-board-row" key={tp.value}>
                           <strong>{tp.label}</strong>
                           <span>{entries.filter((e) => e.type === tp.value).length} entries re-verified</span>
+                          <a className="quiet-link" href={LIST_ROUTES[tp.value]}>
+                            Open the list
+                          </a>
                         </p>
                       ))}
                       <figcaption>

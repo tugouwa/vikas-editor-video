@@ -133,6 +133,7 @@ main{display:block;padding-bottom:var(--s6)}
   display:inline-block;color:#074a34;font-weight:700;
   text-decoration:underline;text-underline-offset:3px;
   padding:6px 2px;min-height:24px;
+  max-width:100%;overflow-wrap:anywhere;
 }
 .quiet-link:hover{color:#063f2c}
 .cta-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
@@ -237,7 +238,8 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .entry-blurb{font-size:.92rem;color:var(--ink-soft);margin:2px 0 0;overflow-wrap:anywhere}
 .entry-stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.8125rem;font-weight:700;color:var(--ink)}
-.entry-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.entry-action{display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
+.entry-action .quiet-link{max-width:100%;overflow-wrap:anywhere}
 .entry-note{font-size:.8125rem;line-height:1.45;color:var(--ink-soft);max-width:210px;text-align:right;margin:0}
 .grab-guide{margin:10px 0 0;border:1px solid var(--line,#e3d3a6);border-radius:var(--radius-panel);background:var(--surface);padding:10px 14px}
 .grab-guide-title{font-size:.8125rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--green-deep);margin:0}
@@ -392,7 +394,31 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .site-footer nav{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .footer-link{display:block}
 
-@media (max-width:760px){.grabber{margin-inline:0;padding:var(--s4) var(--s3)}}
+@media (max-width:760px){.grabber{margin-inline:0;padding:var(--s3)}}
+
+/* D16 (parity T9): a real entry must be visible on the 390px first screen
+   without scrolling. On phones the finder lists the entries before the
+   list-wide app notes (the notes follow the cards; each card keeps its own
+   per-entry note), and the hero and start button give back spare room.
+   Desktop keeps the notes above the list. */
+@media (max-width:760px){
+  .display{font-size:1.7rem}
+  .hero{padding-block:var(--s2) var(--s3)}
+  .grab-start{margin-top:var(--s2)}
+  .grabber{display:flex;flex-direction:column;align-items:stretch}
+  .grabber>.grab-controls{order:0}
+  .grabber>.grab-start{order:1}
+  .grabber>[data-result-role="table"]{order:2;display:flex;flex-direction:column}
+  .grabber>.grab-error{order:3}
+  .grabber>.grab-footnote{order:4}
+  [data-result-role="table"]>.grab-meta{order:0}
+  [data-result-role="table"]>.grab-hint{order:1}
+  [data-result-role="table"]>.copyall-row{order:2}
+  [data-result-role="table"]>.trend-filter{order:3}
+  [data-result-role="table"]>.grab-guide{order:4}
+  [data-result-role="table"]>.entries{order:5}
+  [data-result-role="table"]>.grab-appnote{order:6;margin-top:var(--s2)}
+}
 
 /* Pro-gated surfaces: house ad slot, full-pack copy, trend chips, lock pages */
 .card-links{display:flex;flex-direction:column;gap:6px;margin-top:8px}

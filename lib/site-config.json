@@ -867,7 +867,7 @@
         }
       ],
       "states": {
-        "idle": "The select sits ready on CapCut templates; no result rows are drawn before the v",
+        "idle": "The select sits ready on All four lists; the week's six mixed picks (a CapCut link, a VN code, a prompt and a bio first) are already drawn.",
         "working": "Rows render as they are matched; a count line names how many entries are shown.",
         "success": "Stamped entry rows with verified date, usage count and one grab action each.",
         "error": "A plain warning line that no entries match, with the select still enabled.",

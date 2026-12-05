@@ -190,6 +190,30 @@ export function entriesForType(type: GrabEntry["type"]): GrabEntry[] {
   return allEntries().filter((e) => e.type === type);
 }
 
+export type GrabListType = GrabEntry["type"] | "all";
+
+// The week's picks across all four lists — the finder's default view on
+// the home page. It keeps the week's core take-away (copy a prompt or
+// bio, open an official CapCut link, scan a VN QR) on one free screen,
+// so no visitor has to switch lists to reach any one action.
+export function weekPicks(): GrabEntry[] {
+  // One working take-away of each kind leads (open a CapCut link, scan a VN
+  // code, copy a prompt, copy a bio), then a second CapCut and VN entry:
+  // six rows keep the finder's result inside the home page's length budget
+  // while all three free actions sit at the top of the result.
+  const caps = capcutEntries();
+  const vns = vnEntries();
+  const prompts = promptEntries();
+  const bios = bioEntries();
+  return [caps[0], vns[0], prompts[0], bios[0], caps[1], vns[1]].filter(
+    (e): e is GrabEntry => Boolean(e),
+  );
+}
+
+export function entriesForList(type: GrabListType): GrabEntry[] {
+  return type === "all" ? weekPicks() : entriesForType(type);
+}
+
 export function toDatasetRows(entries: GrabEntry[]): {
   columns: string[];
   rows: { cells: string[]; status: "working"; recordKey: string; observedAt: string }[];

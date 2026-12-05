@@ -128,7 +128,19 @@ function bioEntries() {
   return entries;
 }
 
+// Mirror of lib/library.ts weekPicks(): the finder's default "all" view —
+// one working take-away of each kind first (open a CapCut link, scan a VN
+// code, copy a prompt, copy a bio), then a second CapCut and VN entry.
+function weekPicks() {
+  const caps = capcutEntries();
+  const vns = vnEntries();
+  const prompts = promptEntries();
+  const bios = bioEntries();
+  return [caps[0], vns[0], prompts[0], bios[0], caps[1], vns[1]].filter(Boolean);
+}
+
 export function libraryEntries(type) {
+  if (type === "all") return weekPicks();
   if (type === "capcut") return capcutEntries();
   if (type === "vn") return vnEntries();
   if (type === "prompt") return promptEntries();

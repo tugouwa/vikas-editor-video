@@ -18,6 +18,7 @@ export type UiStrings = {
 
   grabTitle: string;
   grabTypeLabel: string;
+  grabAllLists: string;
   grabSearchLabel: string;
   grabSearchPlaceholder: string;
   grabIdle: string;
@@ -169,6 +170,7 @@ export const uiStringsEn: UiStrings = {
 
   grabTitle: "Verified entry finder",
   grabTypeLabel: "Which list?",
+  grabAllLists: "All four lists",
   grabSearchLabel: "Search",
   grabSearchPlaceholder: "Search a style, occasion or trend",
   grabIdle: "Every entry below was checked and dated this week — search or just browse.",

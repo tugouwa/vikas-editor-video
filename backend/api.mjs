@@ -563,8 +563,8 @@ function matchEntries(entries, q) {
 function libraryEntriesRoute(request) {
   const url = new URL(request.url);
   const type = url.searchParams.get("type") ?? "";
-  if (!["capcut", "vn", "prompt", "bio"].includes(type)) {
-    return json({ error: "bad_request", detail: "type must be one of capcut, vn, prompt, bio" }, 400);
+  if (!["all", "capcut", "vn", "prompt", "bio"].includes(type)) {
+    return json({ error: "bad_request", detail: "type must be one of all, capcut, vn, prompt, bio" }, 400);
   }
   const q = (url.searchParams.get("q") ?? "").trim();
   let entries = libraryEntries(type);

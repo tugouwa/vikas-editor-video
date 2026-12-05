@@ -14,7 +14,7 @@
 // server-side against the signed-in plan.
 import { useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ENTRY_TYPES, type GrabEntry } from "@/lib/library";
+import { ENTRY_TYPES, type GrabEntry, type GrabListType } from "@/lib/library";
 import { Seal, fmtDate } from "./bits";
 import type { UiStrings } from "@/lib/ui-strings";
 
@@ -62,10 +62,22 @@ function logEvent(name: string, detail: Record<string, unknown>) {
   }
 }
 
-// The browse list for the initial type, built from the server-passed entries
+// The week's list for a picker value, built from the server-passed entries
 // so the very first render already shows the week's cards with no fetch.
-function browseResult(entries: GrabEntry[], type: GrabEntry["type"]): RunnerResult {
-  const list = entries.filter((e) => e.type === type);
+// "all" reproduces the same six mixed picks the server's weekPicks() keeps:
+// one working take-away of each kind leads (open a CapCut link, scan a VN
+// code, copy a prompt, copy a bio), then a second CapCut and VN entry.
+function listForEntries(entries: GrabEntry[], type: GrabListType): GrabEntry[] {
+  if (type !== "all") return entries.filter((e) => e.type === type);
+  const first = (t: GrabEntry["type"]) => entries.find((e) => e.type === t);
+  const second = (t: GrabEntry["type"]) => entries.filter((e) => e.type === t)[1];
+  return [first("capcut"), first("vn"), first("prompt"), first("bio"), second("capcut"), second("vn")].filter(
+    (e): e is GrabEntry => Boolean(e),
+  );
+}
+
+function browseResult(entries: GrabEntry[], type: GrabListType): RunnerResult {
+  const list = listForEntries(entries, type);
   return {
     status: "success",
     table: {
@@ -139,12 +151,12 @@ export function LibraryGrabber({
   t,
 }: {
   entries: GrabEntry[];
-  initialType: GrabEntry["type"];
+  initialType: GrabListType;
   qrInline?: boolean;
   id?: string;
   t: UiStrings;
 }) {
-  const [type, setType] = useState<GrabEntry["type"]>(initialType);
+  const [type, setType] = useState<GrabListType>(initialType);
   const [query, setQuery] = useState("");
   // Browse is the default state: the week's list for the initial type renders
   // straight from the server-passed entries, so the first paint (SSR included)
@@ -201,7 +213,7 @@ export function LibraryGrabber({
   // server-passed entries: the floor the finder never falls through. A
   // query that matches nothing shows this list, so the primary action
   // always lands on rows.
-  const weekList = useMemo(() => entries.filter((e) => e.type === type), [entries, type]);
+  const weekList = useMemo(() => listForEntries(entries, type), [entries, type]);
   const q = query.trim();
   // Zero matches for a real query is not a dead end: the week's browse
   // list stands in and the note above the rows says so honestly. Only a
@@ -211,13 +223,17 @@ export function LibraryGrabber({
   const shownBase = noMatchFallback ? weekList : matched;
   const shown = trendFilter ? shownBase.filter((e) => e.trend === trendFilter) : shownBase;
   const lastChecked = shown.length ? shown.map((e) => e.checkedAt).sort().at(-1)! : "";
+  // Each list's app note is said once, not per row; the mixed "all" view
+  // carries both (a CapCut link and a VN code behave differently on desktop).
+  const noteCap = shown.some((e) => e.action.kind === "capcut-link");
+  const noteVn = shown.some((e) => e.action.kind === "vn-qr");
   const trends = useMemo(() => {
     const seen: string[] = [];
     for (const e of shownBase) if (e.trend && !seen.includes(e.trend)) seen.push(e.trend);
     return seen;
   }, [shownBase]);
 
-  async function run(nextType: GrabEntry["type"], nextQuery: string, scrollTo = false) {
+  async function run(nextType: GrabListType, nextQuery: string, scrollTo = false) {
     setTouched(true);
     setTrendFilter("");
     setCopyAll({ state: "idle" });
@@ -272,9 +288,9 @@ export function LibraryGrabber({
   // the server-passed entries of the chosen list. It never refuses — a
   // query with no local match still lands on the week's browse list, so
   // the primary action always ends on rows of real, checked entries.
-  function landLocal(listType: GrabEntry["type"], localQuery: string, scroll: boolean, callSeq: number) {
+  function landLocal(listType: GrabListType, localQuery: string, scroll: boolean, callSeq: number) {
     if (callSeq !== runSeq.current) return;
-    const week = entries.filter((e) => e.type === listType);
+    const week = listForEntries(entries, listType);
     const rows = localQuery.trim() ? matchEntriesLocal(week, localQuery) : week;
     setResult({
       status: "success",
@@ -297,7 +313,7 @@ export function LibraryGrabber({
     }
   }
 
-  function onTypeChange(value: GrabEntry["type"]) {
+  function onTypeChange(value: GrabListType) {
     cancelScheduled();
     setType(value);
     void run(value, query);
@@ -368,8 +384,9 @@ export function LibraryGrabber({
             className="select"
             data-input-id="entry-type"
             value={type}
-            onChange={(e) => onTypeChange(e.target.value as GrabEntry["type"])}
+            onChange={(e) => onTypeChange(e.target.value as GrabListType)}
           >
+            <option value="all">{t.grabAllLists}</option>
             {ENTRY_TYPES.map((opt) => (
               <option key={opt.value} value={opt.value}>
                 {opt.label}
@@ -456,7 +473,7 @@ export function LibraryGrabber({
               ) : null}
             </div>
           ) : null}
-          {trends.length > 1 ? (
+          {trends.length > 1 && type !== "all" ? (
             <div className="trend-filter" role="group" aria-label={t.trendFilterLabel}>
               <button
                 type="button"
@@ -481,7 +498,7 @@ export function LibraryGrabber({
               ))}
             </div>
           ) : null}
-          {shown.length > 0 ? (
+          {shown.length > 0 && type !== "all" ? (
             <aside className="grab-guide" aria-label={t.stepsGuide}>
               <p className="grab-guide-title">{t.stepsGuide}</p>
               <ol className="grab-guide-list">
@@ -502,9 +519,18 @@ export function LibraryGrabber({
               said once here instead of being printed on every card (the same
               sentence 11× reads as filler). The honest per-entry note stays
               with each link as its title. */}
-          {shown.some((e) => e.action.kind === "capcut-link" || e.action.kind === "vn-qr") ? (
+          {noteCap && noteVn ? (
+            <>
+              <p className="grab-hint grab-appnote" data-state="success">
+                {t.capcutNote}
+              </p>
+              <p className="grab-hint grab-appnote" data-state="success">
+                {t.vnNote}
+              </p>
+            </>
+          ) : noteCap || noteVn ? (
             <p className="grab-hint grab-appnote" data-state="success">
-              {shown.some((e) => e.action.kind === "capcut-link") ? t.capcutNote : t.vnNote}
+              {noteCap ? t.capcutNote : t.vnNote}
             </p>
           ) : null}
           <div className="entries">
@@ -590,7 +616,7 @@ function GrabRow({
       </div>
       <div className="entry-action">
         {entry.action.kind === "copy" ? (
-          <button type="button" className="btn btn-primary btn-sm" data-action="copy" onClick={onCopy}>
+          <button type="button" className="btn btn-secondary btn-sm" data-action="copy" onClick={onCopy}>
             {copied ? t.copied : entry.action.label === "prompt" ? t.copyPrompt : t.copyBio}
           </button>
         ) : entry.action.kind === "capcut-link" ? (
