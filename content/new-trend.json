@@ -13,7 +13,7 @@
     {
       "id": "trend-list",
       "title": "This week's trending templates",
-      "body": "This is the current wave, newest trend at the top. Each entry names where it came from, the date we opened it, and whether it still worked when we did. Verification happens weekly: we tap every link, export a sample edit, and only leave a template up if it opens and renders on a phone the way a first-time visitor would experience it. If a link stops working mid-week, it comes down — you will not land on a blank CapCut page from here. Slow motion leads this week's list because the latest trend cycle is built around it: creators are pairing slowed clips with the current sound, and the two picks below are the exact templates that wave is running on. Beat sync follows as the second-strongest trend, then the evergreen before-and-after format, which returns to the trending list every few weeks because transformations never really leave the feed. Festival and birthday stay listed because the season is close and search for them climbs every week from here. All six were checked on 2 December 2026.",
+      "body": "The trending CapCut templates below are the current wave, newest trend at the top. Each entry names where it came from, the date we opened it, and whether it still worked when we did. Verification happens weekly: we tap every link, export a sample edit, and only leave a template up if it opens and renders on a phone the way a first-time visitor would experience it. If a link stops working mid-week, it comes down — you will not land on a blank CapCut page from here. Slow motion leads this week's list because the latest trend cycle is built around it: creators are pairing slowed clips with the current sound, and the two picks below are the exact templates that wave is running on. Beat sync follows as the second-strongest trend, then the evergreen before-and-after format, which returns to the trending list every few weeks because transformations never really leave the feed. Festival and birthday stay listed because the season is close and search for them climbs every week from here. All six were checked on 2 December 2026.",
       "items": [
         {
           "title": "How the status badge works",
@@ -81,6 +81,10 @@
     {
       "question": "Is there a way to see older trending templates?",
       "answer": "Yes. The [full template library](/capcut-templates/) lists every verified pick, and the Pro plan keeps the complete archive of past weeks open — see [what the plans include](/pricing/)."
+    },
+    {
+      "question": "How do I find a CapCut new trend template that still works?",
+      "answer": "Pick from the list above instead of searching inside the app: every entry here was opened by hand on its check date, so the newest pick that fits your clips is a safe bet — and ones that stop working are taken down, not left up."
     }
   ]
 }

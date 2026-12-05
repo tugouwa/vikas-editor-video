@@ -344,7 +344,7 @@
       "description": "This week's trending CapCut templates, each link checked and dated, with a three-step mobile guide and real before/after results so you can post the same day.",
       "index": true,
       "navLabel": "New Trend",
-      "lastModified": "2026-12-04",
+      "lastModified": "2026-12-05",
       "canonical": "/new-trend/"
     }
   ],
@@ -2537,5 +2537,6 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "attribution": false
 }
