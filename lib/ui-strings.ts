@@ -238,7 +238,7 @@ export const uiStringsEn: UiStrings = {
   signInNotReadyHome: "Back to the free lists",
 
   digestHeading: "Weekly verified digest",
-  digestNotConnected: "Not connected yet — the digest starts sending once the site owner connects a mail provider: the MAIL_API_KEY, MAIL_API_URL and MAIL_FROM settings.",
+  digestNotConnected: "Not connected yet — the digest starts sending once mail delivery is switched on.",
   digestConnected: "Connected — active Pro subscribers receive the digest every Monday.",
 
   contactTitle: "Send a message",

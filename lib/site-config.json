@@ -2530,6 +2530,7 @@
     }
   ],
   "footerNote": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with CapCut, VN Video Editor, Google or OpenAI, and trend songs stay in those apps. Plan prices are what checkout charges; cancel anytime.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -2537,6 +2538,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
