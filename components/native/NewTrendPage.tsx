@@ -57,7 +57,12 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
                             <span className="stamp-tag">
                               <time dateTime={entry.checkedAt}>Checked {fmtDate(entry.checkedAt)}</time>
                             </span>
-                            {entry.trend ? <span className="chip">{entry.trend}</span> : null}
+                            {entry.trend ? (
+                              <span className="chip">
+                                {entry.trend}
+                                {entry.trendRank ? ` · No. ${entry.trendRank}` : ""}
+                              </span>
+                            ) : null}
                           </p>
                           <h3>{entry.name}</h3>
                           <p className="muted">{entry.blurb}</p>
