@@ -27,11 +27,11 @@
         },
         {
           "title": "Choose a festival template",
-          "body": "New Year countdown, fireworks or party overlays set the pace and the mood of the reel for you."
+          "body": "Three are loaded and waiting: New Year Countdown (3-2-1 numbers into a pulsing greeting), Fireworks (particle bursts over your shots) and Party (falling confetti). Each one previews live in the 9:16 frame as soon as your photos are in."
         },
         {
-          "title": "Export the MP4",
-          "body": "The reel renders on a 720x1280, 30 fps, 9:16 canvas and downloads as an MP4 you can post directly to Instagram."
+          "title": "Make and download",
+          "body": "Press Make reel. The frame renders your reel in real time with a progress bar and stage label, then hands you a 9:16 MP4 to download straight from the page. Start another with one click."
         }
       ],
       "image": {
@@ -43,27 +43,27 @@
     },
     {
       "id": "which-clips-fit",
-      "title": "Which clips fit each template",
-      "body": "Match your photos to the template's rhythm and the reel feels cut by an editor, not an app.",
+      "title": "Which photos fit which template",
+      "body": "The templates draw their overlays on top of your own shots, so the photo you lead with sets the mood.",
       "items": [
         {
-          "title": "Countdown templates",
-          "body": "Best with a clock, candles or a crowd shot at 12. Save your brightest photo for the last frame, where the overlays peak."
+          "title": "New Year Countdown",
+          "body": "Best with a clear final photo — the group at midnight, the cake, the toast. The countdown numbers run over your earlier shots and the pulsing greeting lands on the last one, which holds 1.6 seconds."
         },
         {
-          "title": "Fireworks templates",
-          "body": "Night shots, sparklers and skyline photos carry them. Bright daylight pictures look washed out against dark overlays."
+          "title": "Fireworks",
+          "body": "Any photo works, but darker shots read best: the amber, coral and cream bursts need sky or dim backgrounds to glow against. A wide shot first, a close-up last."
         },
         {
-          "title": "Party templates",
-          "body": "Fast cuts suit dance-floor clips, group photos and outfit shots. Keep 6 or more photos so each cut lands before the beat changes."
+          "title": "Party",
+          "body": "Bright, busy photos — confetti, dancing, the buffet. The falling confetti overlay suits already-festive frames; on sparse photos it carries the whole celebration."
         }
       ]
     },
     {
       "id": "browser-vs-capcut",
-      "title": "Why make it here instead of the CapCut app",
-      "body": "CapCut's free plan covers basic editing; its paid Pro plans are listed on [CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026. If you only want one New Year reel, installing an app and learning a timeline is more than the job needs. This page renders one reel from your photos in the browser, free, and the export carries no watermark added by us. If you edit in VN instead, our verified [VN codes](/vn-codes/) give you a QR import that works the same way as the app.",
+      "title": "In the browser vs a CapCut template",
+      "body": "A CapCut template gives you a specific trending edit but asks for an app install, an account and a watermark on free exports. This maker gives you a finished reel with none of that.",
       "image": {
         "src": "/images/bio-phone.png",
         "alt": "A hand holding a smartphone",
@@ -73,20 +73,20 @@
     },
     {
       "id": "reel-tips",
-      "title": "Tips for a reel that gets watched",
-      "body": "Small choices in your photos change how long people stay.",
+      "title": "Getting the most out of your export",
+      "body": "The tool renders at 720×1280 (9:16) at 30fps — Instagram Reels' native shape — and encodes about 1.1 seconds per photo plus a longer hold on the final frame, so the runtime is set by how many photos you bring.",
       "items": [
         {
-          "title": "Start on a face",
-          "body": "Reels that open on a person hold attention longer than ones that open on a scene."
+          "title": "Order matters",
+          "body": "Photos play in the order you added them. Put your weakest shot first and your strongest last — the greeting lands there."
         },
         {
-          "title": "Keep the order steady",
-          "body": "Put photos in the order they happened. A countdown reel reads backwards if the midnight shot comes first."
+          "title": "Keep faces centred",
+          "body": "Photos are cover-fitted with a slow push-in, so edges get cropped. Faces near the centre survive every crop."
         },
         {
-          "title": "Post before the 31st",
-          "body": "Countdown reels peak in the last three days of December; fireworks and party templates keep working into the first week of January."
+          "title": "Export format",
+          "body": "You get MP4 when your browser can encode it, WebM otherwise — both upload directly to Reels and Shorts. The download link sits under the finished reel, and Make another clears the frame for the next set."
         }
       ]
     }
@@ -156,6 +156,7 @@
           }
         ]
       }
-    ]
+    ],
+    "dateModified": "2026-12-06"
   }
 }

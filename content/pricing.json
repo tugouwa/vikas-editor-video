@@ -8,14 +8,6 @@
       "label": "Start free",
       "href": "/reel-maker/",
       "primary": false
-    },
-    {
-      "label": "Get Pro — $1.99 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -97,7 +89,7 @@
     {
       "id": "trust",
       "title": "Secure checkout",
-      "body": "Payments run through Stripe. Cancel anytime; refunds follow our refund policy."
+      "body": "Refunds: ask within 14 days of a first payment and we return it in full — the details are on our refund policy page."
     }
   ],
   "faq": [

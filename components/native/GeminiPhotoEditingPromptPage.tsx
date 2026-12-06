@@ -28,54 +28,40 @@ export default function GeminiPhotoEditingPromptPage({ route, content, config }:
           </Hero>
 
           {sections.map((sec) => {
-            if (sec.id === "copy-ready-prompts") {
+            if (sec.id === "prompt-examples") {
               return (
                 <section id={sec.id} className="section" key={sec.id}>
                   <div className="container">
                     <SectionHead section={sec} />
                     <div className="panel-grid">
-                      {(sec.items ?? []).map((it) => (
-                        <PromptCopyCard key={it.title} title={it.title} prompt={it.body} t={t} />
+                      {(sec.table?.rows ?? []).map((row, i) => (
+                        <PromptCopyCard
+                          key={i}
+                          title={row.cells[0]}
+                          prompt={row.cells[1]}
+                          t={t}
+                        />
                       ))}
                     </div>
                   </div>
                 </section>
               );
             }
-            if (sec.id === "how-to-mobile") {
+            if (sec.id === "how-it-works") {
               return (
                 <section id={sec.id} className="section" key={sec.id}>
                   <div className="container">
                     <SectionHead section={sec} />
-                    <Steps steps={sec.items ?? []} />
+                    <Steps steps={sec.steps ?? []} />
                   </div>
                 </section>
               );
             }
-            if (sec.id === "write-your-own") {
+            if (sec.id === "prompts-vs-templates") {
               return (
                 <section id={sec.id} className="section" key={sec.id}>
                   <div className="container">
-                    <SectionHead section={sec} />
-                    <dl className="data-list">
-                      {(sec.items ?? []).map((it) => (
-                        <div className="data-row" key={it.title}>
-                          <dt>{it.title}</dt>
-                          <dd>
-                            <RichText text={it.body} as="span" />
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
-                </section>
-              );
-            }
-            if (sec.id === "fixes") {
-              return (
-                <section id={sec.id} className="section" key={sec.id}>
-                  <div className="container">
-                    <SectionHead section={sec} />
+                    <SectionHead section={sec} prose />
                     <div className="panel-grid">
                       {(sec.items ?? []).map((it) => (
                         <div className="panel" key={it.title}>
@@ -88,11 +74,11 @@ export default function GeminiPhotoEditingPromptPage({ route, content, config }:
                 </section>
               );
             }
-            // "prompt-vs-template" and "pair-with-reel": quiet prose sections.
+            // Any quiet prose section.
             return (
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
-                  <SectionHead section={sec} />
+                  <SectionHead section={sec} prose />
                 </div>
               </section>
             );

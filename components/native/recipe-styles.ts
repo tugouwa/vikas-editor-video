@@ -39,6 +39,10 @@ export const recipeStyles = `
   --pad:clamp(16px,4vw,32px);
   --measure:72ch;
   --s1:6px;--s2:10px;--s3:16px;--s4:24px;--s5:36px;--s6:56px;--s7:84px;
+  /* aliases the control sheet reads */
+  --accent:var(--green);--accent-deep:var(--green-deep);--accent-press:var(--green-press);
+  --secondary:var(--maroon);--edge:var(--line);--radius:var(--radius-panel);--radius-small:8px;
+  --surface-2:var(--cream);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -72,7 +76,13 @@ main{display:block;padding-bottom:var(--s6)}
 
 /* ---------- type scale (five steps) ---------- */
 .display{font-size:clamp(2rem,1.1rem + 2.9vw,3.75rem);letter-spacing:-.01em}
-.tagline{margin-top:var(--s2);color:var(--accent);font-family:var(--font-display)}
+.tagline{margin-top:var(--s2);color:var(--accent);font-size:1.3rem;font-family:var(--font-display);text-wrap:balance}
+@media (max-width:640px){
+  .hero{padding-block:var(--s3) var(--s1)}
+  .display{font-size:clamp(1.55rem,1.1rem+3.4vw,2.35rem)}
+  .tagline{margin-top:var(--s1);font-size:1.05rem}
+  .section-tight{padding-block:var(--s2)}
+}
 .title{font-size:clamp(1.5rem,1.05rem + 1.4vw,2.1rem)}
 .heading{font-size:1.32rem}
 .subhead{font-size:1.05rem;font-weight:700}
@@ -119,7 +129,7 @@ main{display:block;padding-bottom:var(--s6)}
 .btn-primary{background:var(--green);color:#3a1f07}
 .btn-primary:hover{background:var(--green-deep)}
 .btn-primary:active{background:var(--green-press);transform:translateY(1px)}
-.btn-primary[aria-disabled="true"]{background:#5c4a3e;color:#e6d9cb;cursor:not-allowed;transform:none}
+.btn-primary[aria-disabled="true"]{background:#8a5a1c;color:#fdeed4;cursor:not-allowed;transform:none}
 .soon-note{margin:0;display:flex;align-items:center;min-height:48px;color:var(--ink-soft);font-weight:600;font-size:1rem}
 .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--ink)}
 .btn-secondary:hover{background:var(--cream)}
@@ -276,7 +286,7 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .billing-toggle button{min-height:44px;padding:8px 22px;border-radius:var(--radius-pill);border:none;background:transparent;font-weight:700;font-size:.95rem;color:var(--ink);cursor:pointer}
 .billing-toggle button[aria-pressed="true"]{background:var(--green);color:#3a1f07}
 .billing-toggle button:active{transform:translateY(1px)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);margin-top:var(--s4)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,380px));justify-content:center;gap:var(--s3);margin-top:var(--s4)}
 .plan{background:var(--surface);border-radius:var(--radius-card);padding:var(--s4);display:flex;flex-direction:column;gap:12px;min-width:0}
 .plan h3{font-size:1.15rem;margin:0}
 .plan-featured{box-shadow:none;outline:3px solid var(--green);outline-offset:-3px}
@@ -374,6 +384,11 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 .hero-stamp{justify-self:end;padding-top:6px}
 @media (max-width:1000px){.hero-stamp{display:none}}
 .split{display:grid;grid-template-columns:minmax(0,var(--measure)) minmax(0,1fr);gap:var(--s5);align-items:start}
+.aside-facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--s4)}
+.aside-facts-title{font-family:var(--font-display);font-weight:700;margin:0 0 var(--s2)}
+.aside-facts ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--s2)}
+.aside-facts li{margin:0}
+.aside-facts a{color:var(--accent);font-weight:600}
 .split>*{min-width:0}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
 img,video,canvas{max-width:100%}
@@ -387,6 +402,8 @@ img,video,canvas{max-width:100%}
 .price-per{font-size:1rem;font-weight:700;color:var(--ink-soft);margin-left:6px}
 .pricing-main .hero-grid{grid-template-columns:1fr}
 .pricing-main .hero-grid>div{max-width:72ch;margin-inline:auto}
+.pricing-main .prose{margin-inline:auto}
+.pricing-main .section-head{max-width:72ch;margin-inline:auto}
 .plan-body p{font-size:.95rem;color:var(--ink-soft)}
 .contact-guides{display:flex;flex-direction:column;gap:var(--s3)}
 .guide-panel h2{margin-bottom:8px}
@@ -431,7 +448,7 @@ img,video,canvas{max-width:100%}
 /* Reel Maker tool: one bounded panel, two columns on desktop —
    controls left, 9:16 frame right; chips, drop zone, primary, progress,
    result in the approved dark palette. */
-.reel-stage{display:grid;gap:var(--s3);align-items:start}
+.reel-stage{display:grid;gap:var(--s3);align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--s4)}
 @media (min-width:860px){.reel-stage{grid-template-columns:minmax(0,1fr) 300px}}
 .reel-card{background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s3);display:grid;gap:var(--s2)}
 .reel-tabs{border:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -441,7 +458,9 @@ img,video,canvas{max-width:100%}
 .reel-chip input{appearance:none;width:16px;height:16px;margin:0;border:2px solid var(--ink-soft);border-radius:50%;display:grid;place-content:center;cursor:pointer;accent-color:var(--accent)}
 .reel-chip input:checked{border-color:var(--accent)}
 .reel-chip input:checked::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.reel-chip:has(input:checked){border-color:var(--accent);background:rgba(245,169,60,.12)}
+.reel-chip:has(input:checked){border-color:var(--accent);background:var(--accent);color:#3a1f07}
+.reel-chip:has(input:checked) input{border-color:#3a1f07}
+.reel-chip:has(input:checked) input:checked::before{background:#3a1f07}
 .reel-drop{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;border:2px dashed var(--edge);border-radius:var(--radius-small);padding:var(--s2);transition:border-color .15s ease,background .15s ease}
 .reel-drop.reel-dragover{border-color:var(--accent);background:rgba(245,169,60,.08)}
 .reel-choose{flex:none}

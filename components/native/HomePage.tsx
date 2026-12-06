@@ -37,7 +37,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           <section className="hero">
             <div className="container">
               <h1 className="display">{content.h1}</h1>
-              <p className="display tagline">{t.homeTagline}</p>
+              <p className="tagline">{t.homeTagline}</p>
             </div>
           </section>
 
@@ -89,8 +89,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                           <p>{row.cells[1]}</p>
                           <p className="stamp-row">
                             <span className="stamp-tag">
+                            {row.cells[2] ? (
                               <time dateTime={row.cells[2]}>Checked {fmtDate(row.cells[2])}</time>
-                            </span>
+                            ) : null}
+                          </span>
                           </p>
                           <div className="card-actions">
                             <a className="quiet-link" href={routeFor(row)}>
@@ -122,18 +124,55 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                       <figcaption>
                         Every entry in this week's lists carries this check date; the ones that fail are removed.
                       </figcaption>
-                      <p className="ratings-line">
-                        App-store standing, checked 2 December 2026:{" "}
-                        <a href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">
-                          VN Video Editor 4.7★
-                        </a>{" "}
-                        and{" "}
-                        <a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" target="_blank" rel="noopener noreferrer">
-                          CapCut 3.6★
-                        </a>{" "}
-                        on Google Play.
-                      </p>
                     </figure>
+                  </div>
+                </section>
+              );
+            }
+            if (sec.id === "new-year-reel") {
+              return (
+                <section id={sec.id} className="section" key={sec.id}>
+                  <div className="container split">
+                    <div>
+                      <SectionHead section={sec} prose />
+                    </div>
+                    <aside className="aside-facts" aria-label="What the reel maker gives you">
+                      <p className="aside-facts-title">The reel you get</p>
+                      <ul>
+                        <li>9:16 MP4, 720 × 1280, 30 fps</li>
+                        <li>4 to 12 of your own photos</li>
+                        <li>Renders in your browser — nothing is uploaded</li>
+                        <li>No watermark, no sign-in to export</li>
+                      </ul>
+                    </aside>
+                  </div>
+                </section>
+              );
+            }
+            if (sec.id === "why-here") {
+              return (
+                <section id={sec.id} className="section" key={sec.id}>
+                  <div className="container split">
+                    <div>
+                      <SectionHead section={sec} prose />
+                    </div>
+                    <aside className="aside-facts" aria-label="App-store standing">
+                      <p className="aside-facts-title">App-store standing, checked 2 December 2026</p>
+                      <ul>
+                        <li>
+                          <a href="https://play.google.com/store/apps/details?id=com.frontrow.vlog" target="_blank" rel="noopener noreferrer">
+                            VN Video Editor 4.7★
+                          </a>{" "}
+                          on Google Play
+                        </li>
+                        <li>
+                          <a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas" target="_blank" rel="noopener noreferrer">
+                            CapCut 3.6★
+                          </a>{" "}
+                          on Google Play
+                        </li>
+                      </ul>
+                    </aside>
                   </div>
                 </section>
               );
@@ -142,6 +181,16 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
                   <SectionHead section={sec} />
+                  {sec.items?.length ? (
+                    <div className="grid-auto">
+                      {sec.items.map((it) => (
+                        <div className="card" key={it.title}>
+                          <h3>{it.title}</h3>
+                          <RichText text={it.body} className="muted" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );

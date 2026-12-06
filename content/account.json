@@ -3,14 +3,7 @@
   "description": "Sign in to manage your Vikas Editor Video plan and keep your saved template links in the Pro archive.",
   "h1": "Your account",
   "heroText": "Sign in to see your plan, your saved links and your billing. Free visitors do not need an account: the library and the reel maker work without one.",
-  "ctas": [
-    {
-      "label": "Sign in with Google",
-      "href": "/account/",
-      "primary": true,
-      "action": "google_login"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "manage",

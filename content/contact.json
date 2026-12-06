@@ -35,5 +35,8 @@
       "title": "What we cannot help with",
       "body": "We do not run the CapCut or VN apps, so problems inside those apps — sign-in, storage, exporting there — go to their own support teams. We also cannot license or remove music or clips inside a template; those belong to the template's creator."
     }
-  ]
+  ],
+  "schema": {
+    "dateModified": "2026-12-06"
+  }
 }

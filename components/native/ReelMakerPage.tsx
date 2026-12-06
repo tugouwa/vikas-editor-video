@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, CtaRow, Faq, RichText, SectionHead, Steps } from "./bits";
+import { Closing, CtaRow, Faq, fmtDate, RichText, SectionHead, Steps } from "./bits";
 import { ReelMakerTool } from "./ReelMakerTool";
 
 export default function ReelMakerPage({ route, content, config }: NativeRouteProps) {
@@ -17,6 +17,12 @@ export default function ReelMakerPage({ route, content, config }: NativeRoutePro
             <div className="container">
               <h1 className="display">{content.h1}</h1>
               <RichText text={content.heroText} className="lead muted" />
+              <p className="small muted" style={{ marginTop: "var(--s3)" }}>
+                {t.legalUpdated}:{" "}
+                <time dateTime={(content.schema as { dateModified?: string })?.dateModified ?? ""}>
+                  {fmtDate((content.schema as { dateModified?: string })?.dateModified ?? "")}
+                </time>
+              </p>
             </div>
           </section>
 
