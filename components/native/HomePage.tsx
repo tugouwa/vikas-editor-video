@@ -43,12 +43,14 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
           <section id="reel-maker" className="section-tight" aria-label="Reel maker">
             <div className="container">
+              <h2 className="title">Four photos in, one reel out</h2>
               <ReelMakerTool id="reel-maker-tool" t={t} />
             </div>
           </section>
 
           <section className="section-tight" aria-label="Verified entry finder">
             <div className="container">
+              <h2 className="grab-title">{t.grabTitle}</h2>
               <LibraryGrabber id="library" entries={entries} initialType="capcut" t={t} />
               <AdSlot t={t} id="ad-home" />
             </div>

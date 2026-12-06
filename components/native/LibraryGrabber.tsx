@@ -214,9 +214,6 @@ export function LibraryGrabber({
       data-operation="dataset-query"
       data-state={touched ? (result === null ? "working" : result.status) : "idle"}
     >
-      <div className="grab-top">
-        <h2 className="grab-title">{t.grabTitle}</h2>
-      </div>
       <div className="grab-controls">
         <div className="field">
           <label className="label" htmlFor="grab-type">

@@ -28,6 +28,7 @@ export default function ReelMakerPage({ route, content, config }: NativeRoutePro
 
           <section id="reel-maker-tool" className="section-tight" aria-label={t.reelTitle}>
             <div className="container">
+              <h2 className="title">Four photos in, one reel out</h2>
               <ReelMakerTool t={t} />
             </div>
           </section>

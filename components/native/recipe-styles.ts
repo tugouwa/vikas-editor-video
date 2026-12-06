@@ -81,7 +81,13 @@ main{display:block;padding-bottom:var(--s6)}
   .hero{padding-block:var(--s3) var(--s1)}
   .display{font-size:clamp(1.55rem,1.1rem+3.4vw,2.35rem)}
   .tagline{margin-top:var(--s1);font-size:1.05rem}
-  .section-tight{padding-block:var(--s2)}
+  /* Self-hosted webfonts (SIL OFL 1.1 — Gabarito and Public Sans, from Google
+ * Fonts). Same-origin files, preloaded in the head, so the swap to the real
+ * face lands with first paint instead of reflowing the hero after it. */
+@font-face{font-family:"Gabarito";font-style:normal;font-weight:400 900;font-display:swap;src:url("/fonts/gabarito-latin.woff2") format("woff2")}
+@font-face{font-family:"Public Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/public-sans-latin.woff2") format("woff2")}
+
+.section-tight{padding-block:var(--s2)}
 }
 .title{font-size:clamp(1.5rem,1.05rem + 1.4vw,2.1rem)}
 .heading{font-size:1.32rem}
@@ -230,7 +236,7 @@ table.data{width:100%;border-collapse:separate;border-spacing:0;background:var(-
 /* ---------- the grabber (verified-library tool) ---------- */
 .grabber{background:var(--surface);border:2px solid var(--ink);border-radius:var(--radius-card);padding:var(--s5) var(--s4);position:relative}
 .grab-top{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:baseline;justify-content:space-between}
-.grab-title{font-family:var(--font-display);font-weight:700;font-size:1.18rem;margin:0}
+.grab-title{font-family:var(--font-display);font-weight:700;font-size:1.18rem;margin:0 0 var(--s2)}
 .grab-controls{display:grid;grid-template-columns:minmax(210px,250px) minmax(0,1fr);gap:var(--s3);margin-top:var(--s3);align-items:end}
 .grab-meta{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:var(--s3);font-size:.9rem;color:var(--ink-soft)}
 .grab-hint{margin:var(--s3) 0 0;color:var(--ink-soft);font-size:.97rem}
@@ -461,10 +467,10 @@ img,video,canvas{max-width:100%}
 .reel-chip:has(input:checked){border-color:var(--accent);background:var(--accent);color:#3a1f07}
 .reel-chip:has(input:checked) input{border-color:#3a1f07}
 .reel-chip:has(input:checked) input:checked::before{background:#3a1f07}
-.reel-select{appearance:none;min-height:44px;padding:10px 40px 10px 14px;border:1px solid var(--edge);border-radius:var(--radius-small);background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5a93c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s ease}
+.reel-select{appearance:none;min-height:44px;padding:10px 40px 10px 14px;border:1px solid var(--ink-soft);border-radius:var(--radius-small);background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5a93c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s ease}
 .reel-select:hover{border-color:var(--accent)}
 .reel-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.reel-sample{background:none;border:none;padding:0;margin-top:10px;font:inherit;font-size:.9rem;color:var(--ink-soft);text-decoration:underline;cursor:pointer;min-height:24px}
+.reel-sample{background:none;border:none;padding:10px 14px;margin-top:10px;font:inherit;font-size:.9rem;color:var(--ink-soft);text-decoration:underline;cursor:pointer;min-height:40px;border-radius:8px}
 .reel-sample:hover{color:var(--accent)}
 .reel-sample:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .reel-drop{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;border:2px dashed var(--edge);border-radius:var(--radius-small);padding:var(--s2);transition:border-color .15s ease,background .15s ease}
@@ -499,5 +505,6 @@ img,video,canvas{max-width:100%}
 .qr-checked{margin:0;font-size:.85rem;font-weight:700;color:var(--green)}
 .qr-style{margin:0;font-size:1.05rem}
 .qr-note{margin:0;font-size:.9rem;color:var(--ink-soft)}
+.qr-hint{margin:0;font-size:.95rem;color:var(--ink-soft);max-width:64ch}
 
 `;

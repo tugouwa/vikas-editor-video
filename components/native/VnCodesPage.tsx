@@ -25,33 +25,39 @@ function hostOf(url: string): string {
  * page — the settings table below carries the verified facts only. */
 function QrCards({ rows }: { rows: QrRowLike[] }) {
   return (
-    <div className="qr-grid">
-      {rows.map((row) => {
-        const style = Array.isArray(row.cells) && typeof row.cells[0] === "string" ? row.cells[0] : "";
-        const date = str(row.observedAt);
-        const href = str(row.sourceUrl);
-        const key = str(row.recordKey) || style;
-        return (
-          <div className="qr-card" key={key} data-qr data-qr-code={key}>
-            {date ? (
-              <p className="qr-checked">
-                <time dateTime={date}>Checked {fmtDate(date)}</time>
-              </p>
-            ) : null}
-            <h3 className="qr-style">{style}</h3>
-            {href ? (
-              <VnQrCanvas
-                value={href}
-                label={`QR code for ${style}. Scan it with the VN app on your phone; it opens ${hostOf(href)}.`}
-              />
-            ) : null}
-            <p className="qr-note">
-              Scan with the VN app on your phone — VN → Template → scan. Opens {hostOf(href)}.
-            </p>
-          </div>
-        );
-      })}
-    </div>
+    <>
+      {/* One honest instruction for the whole grid, said once: these are live
+       * QRs for the phone app; a desktop camera can't load them into VN. */}
+      <p className="qr-hint">
+        Every card below is a live, scannable QR — scan it with the VN app on
+        your phone (in VN: Template → Scan) and the template page opens on the
+        phone. A desktop camera can&apos;t load it into the app.
+      </p>
+      <div className="qr-grid">
+        {rows.map((row) => {
+          const style = Array.isArray(row.cells) && typeof row.cells[0] === "string" ? row.cells[0] : "";
+          const date = str(row.observedAt);
+          const href = str(row.sourceUrl);
+          const key = str(row.recordKey) || style;
+          return (
+            <div className="qr-card" key={key} data-qr data-qr-code={key}>
+              {date ? (
+                <p className="qr-checked">
+                  <time dateTime={date}>Checked {fmtDate(date)}</time>
+                </p>
+              ) : null}
+              <h3 className="qr-style">{style}</h3>
+              {href ? (
+                <VnQrCanvas
+                  value={href}
+                  label={`QR code for ${style}. Scan it with the VN app to open ${hostOf(href)}.`}
+                />
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
