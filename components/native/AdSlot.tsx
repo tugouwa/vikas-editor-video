@@ -27,7 +27,6 @@ export function AdSlot({ id = "library-ad", t }: { id?: string; t: UiStrings }) 
   if (plan === undefined || isPro) return null;
   return (
     <aside className="ad-slot" id={id} aria-label={t.adLabel}>
-      <div className="container">
       <span className="ad-label">{t.adLabel}</span>
       <p className="ad-line">
         {t.adLine}{" "}
@@ -35,7 +34,6 @@ export function AdSlot({ id = "library-ad", t }: { id?: string; t: UiStrings }) 
           {t.adPlansLink}
         </a>
       </p>
-      </div>
     </aside>
   );
 }
