@@ -1,43 +1,25 @@
 {
-  "title": "Cookie Policy | Vikas Editor Video",
-  "description": "How Vikas Editor Video uses cookies: only what sign-in and your preferences need, with no advertising trackers.",
-  "h1": "Cookies",
-  "heroText": "This site runs almost entirely in your browser, so it sets very few cookies. Here is exactly what is stored on your device and why.",
+  "title": "Cookie Policy — Vikas Editor Video",
+  "description": "Cookie Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Vikas Editor Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-set",
-      "title": "What we set",
-      "body": "Two kinds, nothing else.",
-      "items": [
-        {
-          "title": "Session cookies",
-          "body": "Set only when you sign in. They keep you logged in to your account and stop working when you sign out or close the session."
-        },
-        {
-          "title": "Preference cookies",
-          "body": "Remember small choices such as your last used reel template, so the page opens the way you left it."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "what-we-do-not-set",
-      "title": "What we do not set",
-      "body": "No advertising cookies, no cross-site trackers, no analytics profiles. Your reel export never leaves your device, so nothing about it can be recorded."
-    },
-    {
-      "id": "control",
-      "title": "Controlling cookies",
-      "body": "You can clear or block cookies in your browser settings at any time. Blocking them does not affect the free tools; it only signs you out of a paid plan until you sign in again. Questions go through the contact form."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
-    }
+    "dateModified": "2026-12-06"
   }
 }
