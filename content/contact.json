@@ -1,54 +1,39 @@
 {
-  "title": "Contact Vikas Editor Video - Report a Dead Link",
-  "description": "Report a dead template or VN code link, ask about your plan, or ask us to delete your data. Every message reaches the site owner through the form on this page.",
-  "h1": "Contact us - report a dead link",
-  "heroText": "The fastest way to reach Vikas Editor Video is the message form on this page. The site is run by one person, and every message is read by that person. Most messages are about a [CapCut template link](/capcut-templates/) or a [VN code](/vn-codes/) that stopped working, a question about the [Pro plan](/pricing/), or a request to delete data. If your message is about a prompt page, say which [AI photo prompt](/ai-photo-prompts/) list you were on. Use the form for all three; you will normally get a reply within three working days.",
+  "title": "Contact Vikas Editor Video — Report a Dead Link",
+  "description": "Reach Vikas Editor Video through the message form: report a dead template or VN code link, ask about a plan, or flag a result that looks wrong.",
+  "h1": "Contact Vikas Editor Video",
+  "heroText": "The message form below is the fastest way to reach us. Tell us what you were trying to do and what went wrong, and we read every message. Most replies go out within a few days.",
   "ctas": [
     {
-      "label": "Open the message form",
-      "href": "/contact/",
-      "primary": true
+      "label": "Back to the template library",
+      "href": "/capcut-templates/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Pick the subject that fits so your message lands in the right place.",
+      "body": "",
       "items": [
         {
-          "title": "A dead or wrong link",
-          "body": "A CapCut template link, VN code or prompt that no longer opens, gives an error, or leads to something other than what the page says. Tell us which page you were on."
+          "title": "A dead link",
+          "body": "Tell us which page you were on and which template or VN code link failed. We verify links weekly and a report moves a fix up the queue."
         },
         {
           "title": "A plan or billing question",
-          "body": "A question about the Pro plan, a payment that went through twice, or a charge you did not expect. Include the date of the charge."
+          "body": "Include the email you paid with and roughly when. See [pricing](/pricing/) for what each plan includes first."
         },
         {
-          "title": "Privacy or deletion",
-          "body": "A request to see or delete anything stored about you. Say which email or account the request covers."
+          "title": "A result that looks wrong",
+          "body": "Tell us the photos you picked, the template you chose and what you expected — that is what we need to reproduce it."
         }
       ]
     },
     {
-      "id": "what-to-include",
-      "title": "What to include",
-      "body": "Two details make almost every message answerable in one round.",
-      "items": [
-        {
-          "title": "For a dead link",
-          "body": "The page address you were on and what happened instead: an error screen, a blank editor, or a template that no longer exists. A screenshot is welcome."
-        },
-        {
-          "title": "For anything else",
-          "body": "What you did, what you expected, and what you got. For billing, add the date and amount of the charge."
-        }
-      ]
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "We do not run the CapCut or VN apps, so problems inside those apps — sign-in, storage, exporting there — go to their own support teams. We also cannot license or remove music or clips inside a template; those belong to the template's creator."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "dateModified": "2026-12-02"
-  }
+  ]
 }

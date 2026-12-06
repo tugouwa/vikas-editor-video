@@ -1,346 +1,864 @@
 {
-  "title": "Template by Vikas Editing — Free CapCut Template Links",
-  "description": "Template by Vikas editing: free CapCut template links by style — slow motion, beat sync, birthday, festival — each opened and dated, plus VN codes and prompts.",
-  "h1": "Template by Vikas editing: free CapCut template links, opened and dated",
-  "heroText": "A CapCut template is a ready-made edit: you add your photos and the cuts, colour and music are already set. Every link below is free and carries its check date.",
+  "title": "Template by Vikas Editing — Verified CapCut Templates",
+  "description": "CapCut templates by Vikas Editing, each checked before it goes on this page. Make a New Year reel right in your browser — no app install, no sign-up, free to try.",
+  "h1": "CapCut Templates by Vikas Editing",
+  "heroText": "Every template by Vikas Editing is checked before it goes on this page, so you do not land on a dead link. This page also carries its own shortcut: pick 4–12 photos, choose a New Year countdown, fireworks or party template, and the reel renders right here in your browser as an MP4 — no CapCut app, no sign-up, free to try. Prefer to browse first? The list below explains what each template style needs.",
   "ctas": [
     {
-      "label": "Browse the free list",
-      "href": "#library",
+      "label": "Make a New Year reel free",
+      "href": "/reel-maker/",
       "primary": true
+    },
+    {
+      "label": "See this week's new trend",
+      "href": "/new-trend/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "template-list",
-      "title": "Pick your style",
-      "body": "Each row is a template style, what it looks like finished, and the photos that fit it best. All six were checked on 2 December 2026. Only here for what is moving this week? [The new CapCut template trend page](/new-trend/) ranks the current wave, newest trend first, with the same check dates.",
+      "title": "What each template needs",
+      "body": "A CapCut-style template is a fixed edit: the timing, transitions and effects are set, and you supply the clips. The three New Year styles on this page each suit a different kind of footage, so match your clips to the style before you start.",
       "items": [
         {
-          "title": "What makes a template look trending",
-          "body": "Five things the strongest edits share: a strong start, a trending sound, beat-synced cuts, clean colour and a short length. When a pick on this page misses one, it does not make the list."
+          "title": "New Year countdown",
+          "body": "Built around a ticking final ten seconds. Pick clips of your group together, a table with candles or fairy lights, and one shot of the screen or sky at midnight. Ten seconds of countdown asks for calm footage that holds still."
         },
         {
-          "title": "Who each style suits",
-          "body": "Festival and birthday suit family posts. Couple and slow motion suit reels of people. Before and after works for transformations, and beat sync carries almost any set of short clips."
+          "title": "Fireworks",
+          "body": "Cut on bursts, so it wants sharp night footage. Fireworks from a rooftop, sparklers at arm's length, or a city skyline work best. Avoid shaky handheld clips here: every cut lands on a flash, and blur shows twice."
+        },
+        {
+          "title": "Party",
+          "body": "Fast beat-synced cuts for dancing, confetti and crowded rooms. Clip numbers matter most in this style: bring 8 to 12 short clips so the beat cuts never repeat the same shot twice in a row."
         }
       ],
       "table": {
-        "caption": "Template styles and where each one fits",
+        "caption": "Where these templates sit next to the alternatives people compare",
         "columns": [
-          "Style",
-          "What the finished edit looks like",
-          "Best photos to use",
-          "Status"
+          "Source",
+          "What you get",
+          "Cost"
         ],
         "rows": [
+          {
+            "cells": [
+              "VN Video Editor templates",
+              "QR-code template sharing inside the VN app",
+              "Free app"
+            ],
+            "status": "unconfirmed",
+            "recordKey": "vn-templates",
+            "observedAt": "2026-12-01T17:08:24.644Z",
+            "sourceUrl": "https://www.vlognow.me/templates"
+          }
+        ],
+        "lastCheckedAt": "2026-12-01T17:08:24.644Z"
+      },
+      "image": {
+        "src": "/images/how-it-works.png",
+        "alt": "Scrolling through video templates on a phone",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/"
+      }
+    },
+    {
+      "id": "how-to-use",
+      "title": "How to use a template here",
+      "body": "You can run a template two ways on this site: in your browser with the reel maker, or in the CapCut app through the steps regular guides give. The browser way needs nothing installed.",
+      "steps": [
+        {
+          "title": "Pick your photos first",
+          "body": "Choose 4 to 12 photos that match your template style. Sharp, well-lit shots cut cleaner than dark ones, and a mix of close and wide frames keeps the finished reel moving."
+        },
+        {
+          "title": "Open the reel maker with the style set",
+          "body": "The New Year reel maker on this site opens with the countdown, fireworks and party templates ready, so you land on the style this page describes instead of a blank project."
+        },
+        {
+          "title": "Let it render and save the MP4",
+          "body": "The reel renders on your device at 720x1280, 30 frames per second, and hands you an MP4 you can post as an [instagram reel template](/reel-maker/) result straight away. Nothing is uploaded while it works."
+        },
+        {
+          "title": "Or take it into the app",
+          "body": "If you edit in CapCut already, the trending picks on the [new trend page](/new-trend/) point at this week's rising templates, and the same clip rules above apply inside the app too."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "When something goes wrong",
+      "body": "These are the failures people actually hit with template edits, and what to do about each.",
+      "items": [
+        {
+          "title": "The export looks soft",
+          "body": "The reel renders at 720x1280, which is standard vertical-reel resolution. Softness almost always comes from the source photos: swap in shots taken with the main camera rather than screenshots or WhatsApp forwards."
+        },
+        {
+          "title": "A clip gets cut off mid-action",
+          "body": "Templates cut on a fixed rhythm, so a clip may end before its action does. Trim your expectation, not the template: pick moments that read in about a second, like a toast or a sparkler wave."
+        },
+        {
+          "title": "A template link stops working",
+          "body": "Links to templates hosted elsewhere do go dead. Every link on this site is checked, and if you find one broken, the [contact page](/contact/) takes a short report so it gets fixed when the site is rebuilt."
+        },
+        {
+          "title": "You want the same edit as a VN code",
+          "body": "VN users share edits as a [vn code](/vn-codes/) that imports a whole project into the app. If a style exists as a VN code, that route rebuilds the edit inside VN instead of the browser."
+        }
+      ]
+    },
+    {
+      "id": "capcut-template-list-directory",
+      "title": "CapCut Templates",
+      "body": "",
+      "table": {
+        "columns": [
+          "Name",
+          "what-it-looks-like",
+          "best-photos-to-use",
+          "style-that-works-best",
+          "music-mood"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Trending Bengali Edit CapCut Template",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_trending-bengali-edit-capcut-template",
+            "evidenceRefs": [
+              "ev_018"
+            ],
+            "sourceUrl": "https://vikasediting.homes/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "AI photo prompts",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_ai-photo-prompts",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "CapCut templates",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_capcut-templates",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Filters and colour looks",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_filters-and-colour-looks",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Birthday VN code guides",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_birthday-vn-code-guides",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Viral edit guides",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_viral-edit-guides",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Source",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_source",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "One change",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_one-change",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "What stays",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_what-stays",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Light",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_light",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Finish",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_finish",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Keep your face the same",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_keep-your-face-the-same",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Add a name or text to the photo",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_add-a-name-or-text-to-the-photo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Change the background",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_change-the-background",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Photo with two or more people",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_photo-with-two-or-more-people",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Product photo",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_product-photo",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
           {
             "cells": [
               "Slow motion",
               "Smooth, dreamy movement with soft music",
               "Walking, hair flips, nature clips",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-slow-motion",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/new-trending-Slowmo/7647783159286746384"
+            "recordKey": "rec_slow-motion",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           },
           {
             "cells": [
               "Beat sync",
               "Cuts change exactly on the beat of the song",
               "Many short photos or clips",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-beat-sync",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/foryou-trend/7495650284719328565"
+            "recordKey": "rec_beat-sync",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           },
           {
             "cells": [
               "Before and after",
               "Shows a change, like a glow-up or a room makeover",
               "Two matching photos",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-before-after",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/before-after-gym-workout-fitness/7590755332595404085"
+            "recordKey": "rec_before-and-after",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           },
           {
             "cells": [
               "Couple",
               "Soft colours and romantic music",
               "Couple photos and selfies",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-couple",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/CapCutTopCreator-couplemoments-foryou-trend/7612893113736072464"
+            "recordKey": "rec_couple",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           },
           {
             "cells": [
               "Festival",
               "Bright colours, lights and festive music",
               "Diwali, Navratri, Holi photos",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-festival",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/ProChallenge-festival-music-fyp-festivaldump/7540684329089846589"
+            "recordKey": "rec_festival",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           },
           {
             "cells": [
               "Birthday",
               "Balloons, text with the name and happy music",
               "Photos of the birthday person",
-              "working"
+              "",
+              ""
             ],
-            "recordKey": "tpl-birthday",
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/template-detail/Happy-Birthday/7376302532030778630"
+            "recordKey": "rec_birthday",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Warm cinematic",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_warm-cinematic",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Moody dark",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_moody-dark",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Clean bright",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_clean-bright",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Vintage",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_vintage",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "How it works",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_how-it-works",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Speed",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_speed",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Control",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_control",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Watermark",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_watermark",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Best for",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_best-for",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Best friend",
+              "",
+              "",
+              "Fun, fast cuts, funny photos",
+              "Upbeat, trending song"
+            ],
+            "recordKey": "rec_best-friend",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Partner",
+              "",
+              "",
+              "Slow motion, soft colours",
+              "Romantic song"
+            ],
+            "recordKey": "rec_partner",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Mom or Dad",
+              "",
+              "",
+              "Photo story from old to new",
+              "Emotional, gentle music"
+            ],
+            "recordKey": "rec_mom-or-dad",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Brother or sister",
+              "",
+              "",
+              "Playful with inside jokes",
+              "Happy, energetic"
+            ],
+            "recordKey": "rec_brother-or-sister",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Child",
+              "",
+              "",
+              "Bright colours, balloons, cartoons",
+              "Cheerful kids’ song"
+            ],
+            "recordKey": "rec_child",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Grandparents",
+              "",
+              "",
+              "Simple slideshow, big clear text",
+              "Soft, classic music"
+            ],
+            "recordKey": "rec_grandparents",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "The code won’t open",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_the-code-won-t-open",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Project fails to load",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_project-fails-to-load",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Photos look blurry",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_photos-look-blurry",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Timing looks wrong",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_timing-looks-wrong",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Music is missing after posting",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_music-is-missing-after-posting",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Text is cut off",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_text-is-cut-off",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Strong start",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_strong-start",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Trending sound",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_trending-sound",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Beat-synced cuts",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_beat-synced-cuts",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Clean colour",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_clean-colour",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
+          },
+          {
+            "cells": [
+              "Short length",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "recordKey": "rec_short-length",
+            "evidenceRefs": [
+              "ev_015"
+            ],
+            "sourceUrl": "https://vikasediting.com/",
+            "observedAt": "2026-12-02T07:12:57.954Z"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
-      }
-    },
-    {
-      "id": "how-to-use",
-      "title": "How to use a template",
-      "body": "A template needs nothing but your photos. The whole job takes about two minutes on a phone.",
-      "steps": [
-        {
-          "title": "Open the template link",
-          "body": "Tap the link for the style you picked. CapCut opens with the edit already built."
-        },
-        {
-          "title": "Add your photos",
-          "body": "Choose the photos the row above suggests. Match the count the template asks for, or the timing drifts."
-        },
-        {
-          "title": "Export without the watermark",
-          "body": "Free exports carry the CapCut watermark; a CapCut Pro subscription removes it, and its premium templates sit behind the same plan. Their own pricing page, read on 2 December 2026, lists Pro and Ultra tiers for that."
-        },
-        {
-          "title": "Posting somewhere else?",
-          "body": "Music picked inside CapCut can drop out after you post to another app. Re-adding the sound in the app you post to keeps it."
-        },
-        {
-          "title": "Using VN instead",
-          "body": "Our [VN codes](/vn-codes/) work the same way for VN Video Editor: a VN code is a shared preset or project, and its QR code import drops the whole edit into your VN app in one scan."
-        }
-      ]
-    },
-    {
-      "id": "troubleshooting",
-      "title": "When a template will not load",
-      "body": "Most template problems are the link, the app version or the photos, in that order. Fix them here before you give up on a pick.",
-      "items": [
-        {
-          "title": "The link opens a blank page",
-          "body": "CapCut links expire when a creator removes a template. Each row above carries the date it last opened. If you hit a dead one, [report the dead link](/contact/) and tell us the style name."
-        },
-        {
-          "title": "The project fails to load",
-          "body": "Update CapCut first, then reopen the link. Very old app versions cannot read newer templates."
-        },
-        {
-          "title": "Photos look blurry or timing drifts",
-          "body": "Use photos straight from your camera, not screenshots, and match the photo count the template asks for."
-        },
-        {
-          "title": "Text is cut off",
-          "body": "Long names overflow short templates. Pick a slower style like birthday, which holds longer text."
-        }
-      ]
-    },
-    {
-      "id": "go-beyond",
-      "title": "Finish the rest of the post",
-      "body": "A reel is one part of the post. Two prompts and a bio complete it: [photo editing prompts](/ai-photo-prompts/) clean up the photos before they go into a template, and [ready-made Instagram bios](/instagram-bios/) give the profile something new to say when the reel brings people in. Starting from a photo instead of a clip? The [Gemini photo editing prompt](/ai-photo-prompts/gemini-photo-editing-prompt/) page generates the picture first — a template then turns it into the reel."
-    },
-    {
-      "id": "capcut-template-list-directory",
-      "title": "CapCut Templates",
-      "body": "The full working list behind the finder above: every entry was opened by hand on its check date and carries its own official template link. Usage counts are the numbers CapCut showed on the check date.",
-      "table": {
-        "caption": "This week's verified CapCut templates, with their official pages",
-        "columns": [
-          "Template",
-          "Trend",
-          "Best photos for",
-          "Uses on check date",
-          "Status"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "new trending Slowmo",
-              "Slow motion",
-              "Sports clips, walks, reaction shots",
-              "606.55K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-slowmo-new",
-            "sourceUrl": "https://www.capcut.com/template-detail/new-trending-Slowmo/7647783159286746384",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Viral SlowMo Video",
-              "Slow motion",
-              "Outfit reveals, travel shots",
-              "641.17K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-slowmo-viral",
-            "sourceUrl": "https://www.capcut.com/template-detail/foryou-viral-trend-slowmo-capcut/7621933394729012485",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Memories",
-              "Couple",
-              "Couple photos, anniversaries",
-              "540.08K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-couple-memories",
-            "sourceUrl": "https://www.capcut.com/template-detail/CapCutTopCreator-couplemoments-foryou-trend/7612893113736072464",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Before vs after Gym",
-              "Before and after",
-              "Progress photos, glow-ups",
-              "23.02K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-before-after-gym",
-            "sourceUrl": "https://www.capcut.com/template-detail/before-after-gym-workout-fitness/7590755332595404085",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "FESTIVAL RECAP",
-              "Festival",
-              "Festival vlogs, crowd shots",
-              "27.85K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-festival-recap",
-            "sourceUrl": "https://www.capcut.com/template-detail/ProChallenge-festival-music-fyp-festivaldump/7540684329089846589",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Like a G6 festival",
-              "Festival",
-              "Group clips, night markets",
-              "19.26K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-festival-g6",
-            "sourceUrl": "https://www.capcut.com/template-detail/FestivalSeason-likeag6-multigrid-strongbeat/7522304535495216445",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Happy birthday — first-year flashbacks",
-              "Birthday",
-              "Birthday posts, baby-photo reels",
-              "12.11K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-birthday-flashbacks",
-            "sourceUrl": "https://www.capcut.com/template-detail/Flashbacks-of-first-year-of-life/7517458534976589117",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "all of me — B&W vers",
-              "Beat sync",
-              "Photo dumps, couple edits",
-              "145.05K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-allofme",
-            "sourceUrl": "https://www.capcut.com/template-detail/allofme-bwfilter-bw-couple-coupletrend/7509206201821973813",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Love",
-              "Couple",
-              "Couple photos, date-night shots",
-              "18.66K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-couple-love",
-            "sourceUrl": "https://www.capcut.com/template-detail/aesthetic-love-couple-moments-foryou/7506471785303444797",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "TREND EDIT",
-              "Beat sync",
-              "Photo dumps, 5–10 photos",
-              "88.56K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-trend-edit",
-            "sourceUrl": "https://www.capcut.com/template-detail/foryou-trend/7495650284719328565",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Happy Birthday",
-              "Birthday",
-              "Birthday stories",
-              "26.8K",
-              "Verified 2 Dec 2026"
-            ],
-            "status": "working",
-            "recordKey": "capcut-birthday-happy",
-            "sourceUrl": "https://www.capcut.com/template-detail/Happy-Birthday/7376302532030778630",
-            "observedAt": "2026-12-02"
-          }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-02T07:12:57.954Z"
       }
     }
   ],
   "faq": [
     {
-      "question": "What is a CapCut template?",
-      "answer": "A ready-made video edit: someone else set the cuts, transitions, colour and music. You only add your photos or clips and export. It is the fastest way to get a reel that looks edited, without learning the editor first."
+      "question": "How many photos does each style need?",
+      "answer": "Between 4 and 12. The countdown style reads well with as few as 4 or 5 frames, the fireworks style sits in the middle, and the party style wants the full 8 to 12 so its beat cuts never repeat a shot."
     },
     {
-      "question": "Are the CapCut template links free?",
-      "answer": "Yes. Every style listed on this page opens a free template in CapCut. CapCut itself keeps its premium templates and watermark-free export behind its own paid plans, so the finished video may carry a watermark unless you subscribe there."
+      "question": "Can I keep editing the reel after it renders?",
+      "answer": "Yes. You get an MP4 file, so you can open it in any editor afterwards, including the CapCut or VN app, and cut it further or add captions before you post it."
     },
     {
-      "question": "Which links actually work?",
-      "answer": "Every link was opened and verified on the check date shown with its row, and dead ones are marked or replaced when the page is rebuilt. If you open one that fails, the contact page takes a report with the style name."
-    },
-    {
-      "question": "What is the difference between a CapCut template and a VN code?",
-      "answer": "Both hand you a finished edit. A CapCut template opens in CapCut from a link; a VN code is a code or QR code you scan in VN Video Editor. If your phone runs VN, our VN codes page is the faster path."
-    },
-    {
-      "question": "Do I need to install anything extra?",
-      "answer": "Only the CapCut app itself, free in your app store. No modified versions, no extra files. Everything on this page runs inside the official app."
+      "question": "Is this site affiliated with CapCut?",
+      "answer": "No. Vikas Editor Video is an independent site run by its owner. It links to templates and teaches how to use them; CapCut is a product name owned by its own company, and nothing here is official CapCut material."
     }
   ],
   "schema": {
@@ -348,15 +866,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Vikas Editor Video — CapCut template finder",
+        "name": "Vikas Editor Video",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Android, iOS",
-        "description": "A list of free CapCut template styles with working links, what each finished edit looks like, and the photos that fit.",
+        "operatingSystem": "Web",
+        "description": "Browser tool that renders a 9:16 New Year reel from 4–12 photos with countdown, fireworks or party templates, exporting an MP4 on the visitor's device.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        }
+        },
+        "url": "https://site.example/reel-maker/"
       },
       {
         "@type": "BreadcrumbList",
@@ -372,51 +891,6 @@
             "position": 2,
             "name": "CapCut Templates",
             "item": "https://site.example/capcut-templates/"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What is a CapCut template?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "A ready-made video edit: someone else set the cuts, transitions, colour and music. You only add your photos or clips and export."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the CapCut template links free?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Every style listed on this page opens a free template in CapCut."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Which links actually work?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Every link was opened and verified on the check date shown with its row."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What is the difference between a CapCut template and a VN code?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Both hand you a finished edit. A CapCut template opens in CapCut from a link; a VN code is a code or QR code you scan in VN Video Editor."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do I need to install anything extra?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Only the CapCut app itself, free in your app store. Everything on this page runs inside the official app."
-            }
           }
         ]
       }

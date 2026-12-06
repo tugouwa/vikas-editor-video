@@ -1,11 +1,11 @@
 {
   "name": "Vikas Editor Video",
   "short_name": "Vikas Editor Video",
-  "description": "This week's working CapCut template links, VN codes and copy-paste Gemini photo prompts, every entry checked and dated. Free to grab, no sign-up needed.",
+  "description": "Working CapCut template links, VN codes and copy-paste AI photo prompts, each with a verification date — plus a free in-browser New Year reel maker.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#ffb300",
-  "theme_color": "#ffb300",
+  "background_color": "#1b1116",
+  "theme_color": "#1b1116",
   "icons": [
     {
       "src": "/favicon.svg",

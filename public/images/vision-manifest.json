@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-02T07:08:07.908Z",
+  "updatedAt": "2026-12-06T05:42:19.506Z",
   "assets": {
     "/images/bio-phone.png": {
       "path": "/images/bio-phone.png",
@@ -29,6 +29,70 @@
       "annotatedAt": "2026-12-02T07:08:07.908Z",
       "sourceEtag": "b13bfde475797eb67e3d77651afab7af"
     },
+    "/images/capcut-phone-edit.png": {
+      "path": "/images/capcut-phone-edit.png",
+      "width": 1880,
+      "height": 1155,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#474845",
+        "#0a0708",
+        "#180b09",
+        "#151718",
+        "#261209"
+      ],
+      "contentDescription": "A hand holds a smartphone showing a lock screen with large text, in front of a blurred monitor displaying video editing software with a timeline.",
+      "subjectTags": [
+        "smartphone",
+        "video-editing",
+        "screen",
+        "hand",
+        "workspace"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T05:42:19.506Z",
+      "sourceEtag": "80621cddb02d7a554a2f93c42c3021f9"
+    },
+    "/images/contact-coffee.png": {
+      "path": "/images/contact-coffee.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#0d0a06",
+        "#013cb5",
+        "#002c9b",
+        "#021343",
+        "#78869a"
+      ],
+      "contentDescription": "Overhead view of hands holding a smartphone, typing a message in a chat app on a blue fabric background with blurred berries and flowers. No coffee cup visible.",
+      "subjectTags": [
+        "smartphone",
+        "hands",
+        "messaging",
+        "mobile",
+        "portrait-orientation"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T05:42:19.506Z",
+      "sourceEtag": "dcd6644d381c61de78abb7a6b467ca88"
+    },
     "/images/creator-gallery.png": {
       "path": "/images/creator-gallery.png",
       "width": 867,
@@ -56,6 +120,39 @@
       "annotator": "vlm",
       "annotatedAt": "2026-12-02T07:08:07.908Z",
       "sourceEtag": "17ee7174c6a41350f100e8fa8f7cd375"
+    },
+    "/images/gemini-selfie.png": {
+      "path": "/images/gemini-selfie.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#0b0807",
+        "#181818",
+        "#140b06",
+        "#26231d",
+        "#3b444c"
+      ],
+      "contentDescription": "A woman with curly hair in a light blue bodysuit takes a selfie with a phone raised, reflected multiple times in mirrored panels in a dim room.",
+      "subjectTags": [
+        "selfie",
+        "woman",
+        "mirror",
+        "smartphone",
+        "portrait"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T05:42:19.506Z",
+      "sourceEtag": "bd873eb987f4c6179219a400cbb7337e"
     },
     "/images/hero-creator.png": {
       "path": "/images/hero-creator.png",
@@ -138,6 +235,72 @@
       "annotatedAt": "2026-12-02T07:08:07.908Z",
       "sourceEtag": "e91dd27a0d8a921ccb293ada67d4b834"
     },
+    "/images/newyear-fireworks.png": {
+      "path": "/images/newyear-fireworks.png",
+      "width": 1880,
+      "height": 1252,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#01030a",
+        "#272225",
+        "#151217",
+        "#191925",
+        "#0d1529"
+      ],
+      "contentDescription": "Aerial night view of a city with numerous fireworks bursting over the skyline, illuminated streets and buildings visible below.",
+      "subjectTags": [
+        "fireworks",
+        "city",
+        "night",
+        "aerial",
+        "skyline",
+        "celebration"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T05:42:19.506Z",
+      "sourceEtag": "b30e9ac17b07956949fe387be7fa4912"
+    },
+    "/images/pricing-phone.png": {
+      "path": "/images/pricing-phone.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#e6dbdb",
+        "#d7cac5",
+        "#d59a7a",
+        "#dcd1d4",
+        "#e8dde1"
+      ],
+      "contentDescription": "A hand holds a smartphone with a yellow case over a payment terminal on a white desk, with a payment or loading screen visible on the phone.",
+      "subjectTags": [
+        "smartphone",
+        "payment",
+        "terminal",
+        "contactless",
+        "desk"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-06T05:42:19.506Z",
+      "sourceEtag": "dd387896ac2807a436eb769ba058fab0"
+    },
     "/images/prompt-portrait.png": {
       "path": "/images/prompt-portrait.png",
       "width": 867,
@@ -196,6 +359,6 @@
     }
   },
   "vision": {
-    "lastVlmSuccessAt": "2026-12-02T07:08:07.908Z"
+    "lastVlmSuccessAt": "2026-12-06T05:42:19.506Z"
   }
 }

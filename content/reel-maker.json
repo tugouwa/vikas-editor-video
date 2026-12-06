@@ -1,0 +1,161 @@
+{
+  "title": "New Year Reel Maker — Make a Reel in Your Browser, Free",
+  "description": "Make a New Year reel in your browser from 4–12 photos. Countdown, fireworks and party templates, MP4 export, no app and no sign-up. Free.",
+  "h1": "New Year Reel Maker",
+  "heroText": "Pick 4 to 12 photos, choose a New Year countdown, fireworks or party template, and get a 9:16 reel you can post to Instagram — right here in your browser. No CapCut app, no sign-in, and the finished MP4 downloads straight to your phone without a watermark added.",
+  "ctas": [
+    {
+      "label": "Make my New Year reel",
+      "href": "/reel-maker/",
+      "primary": true
+    },
+    {
+      "label": "Browse CapCut templates",
+      "href": "/capcut-templates/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Three steps, a few minutes, and the render happens on your own device — your photos never leave your phone.",
+      "steps": [
+        {
+          "title": "Pick your photos",
+          "body": "Choose 4 to 12 pictures from your gallery. Party selfies, fireworks shots and the countdown moment all work well together."
+        },
+        {
+          "title": "Choose a festival template",
+          "body": "New Year countdown, fireworks or party overlays set the pace and the mood of the reel for you."
+        },
+        {
+          "title": "Export the MP4",
+          "body": "The reel renders on a 720x1280, 30 fps, 9:16 canvas and downloads as an MP4 you can post directly to Instagram."
+        }
+      ],
+      "image": {
+        "src": "/images/how-it-works.png",
+        "alt": "A person choosing videos on a smartphone",
+        "credit": "cottonbro studio via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/"
+      }
+    },
+    {
+      "id": "which-clips-fit",
+      "title": "Which clips fit each template",
+      "body": "Match your photos to the template's rhythm and the reel feels cut by an editor, not an app.",
+      "items": [
+        {
+          "title": "Countdown templates",
+          "body": "Best with a clock, candles or a crowd shot at 12. Save your brightest photo for the last frame, where the overlays peak."
+        },
+        {
+          "title": "Fireworks templates",
+          "body": "Night shots, sparklers and skyline photos carry them. Bright daylight pictures look washed out against dark overlays."
+        },
+        {
+          "title": "Party templates",
+          "body": "Fast cuts suit dance-floor clips, group photos and outfit shots. Keep 6 or more photos so each cut lands before the beat changes."
+        }
+      ]
+    },
+    {
+      "id": "browser-vs-capcut",
+      "title": "Why make it here instead of the CapCut app",
+      "body": "CapCut's free plan covers basic editing; its paid Pro plans are listed on [CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026. If you only want one New Year reel, installing an app and learning a timeline is more than the job needs. This page renders one reel from your photos in the browser, free, and the export carries no watermark added by us. If you edit in VN instead, our verified [VN codes](/vn-codes/) give you a QR import that works the same way as the app.",
+      "image": {
+        "src": "/images/bio-phone.png",
+        "alt": "A hand holding a smartphone",
+        "credit": "Erik Mclean via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-a-smartphone-9391894/"
+      }
+    },
+    {
+      "id": "reel-tips",
+      "title": "Tips for a reel that gets watched",
+      "body": "Small choices in your photos change how long people stay.",
+      "items": [
+        {
+          "title": "Start on a face",
+          "body": "Reels that open on a person hold attention longer than ones that open on a scene."
+        },
+        {
+          "title": "Keep the order steady",
+          "body": "Put photos in the order they happened. A countdown reel reads backwards if the midnight shot comes first."
+        },
+        {
+          "title": "Post before the 31st",
+          "body": "Countdown reels peak in the last three days of December; fireworks and party templates keep working into the first week of January."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the reel maker really free?",
+      "answer": "Yes. Every template on this page renders and exports free, with no account and no sign-in. A small paid archive plan exists for the wider template library, but this New Year reel maker is not part of it."
+    },
+    {
+      "question": "Do my photos get uploaded anywhere?",
+      "answer": "No. The reel is rendered on your own device, in your browser. Your photos are not sent to a server, and the finished MP4 downloads straight from the page."
+    },
+    {
+      "question": "Does the export have a watermark?",
+      "answer": "You export without a watermark: the MP4 carries no watermark added by Vikas Editor Video — just your photos with the festival overlays you chose."
+    },
+    {
+      "question": "How many photos should I use?",
+      "answer": "Between 4 and 12. Six to eight is the sweet spot for a 9:16 reel: long enough to feel complete, short enough that people watch it twice."
+    },
+    {
+      "question": "Can I use this instead of a CapCut template?",
+      "answer": "For New Year reels, yes — you get a finished 9:16 MP4 without installing the CapCut app. If you want the exact trending template a creator used, our verified CapCut template list links to those instead."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "New Year Reel Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any modern browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is the reel maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every template on this page renders and exports free, with no account and no sign-in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my photos get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The reel is rendered on your own device, in your browser."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the export have a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The MP4 you export has no watermark added by Vikas Editor Video."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
