@@ -26,7 +26,9 @@ export default function InstagramBiosPage({ route, content, config }: NativeRout
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-instagram-bios" />
+        <div className="container">
+          <AdSlot t={t} id="ad-instagram-bios" />
+        </div>
 
         {sections.map((sec) => {
           if (sec.id === "bio-list") {

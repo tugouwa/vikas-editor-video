@@ -54,15 +54,15 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
                       {trending.map((entry) => (
                         <div className="stamped-card" key={entry.id}>
                           <p className="stamp-row">
-                            <span className="stamp-tag">
-                              <time dateTime={entry.checkedAt}>Checked {fmtDate(entry.checkedAt)}</time>
-                            </span>
                             {entry.trend ? (
                               <span className="chip">
                                 {entry.trend}
                                 {entry.trendRank ? ` · No. ${entry.trendRank}` : ""}
                               </span>
                             ) : null}
+                            <span className="stamp-tag">
+                              <time dateTime={entry.checkedAt}>Checked {fmtDate(entry.checkedAt)}</time>
+                            </span>
                           </p>
                           <h3>{entry.name}</h3>
                           <p className="muted">{entry.blurb}</p>

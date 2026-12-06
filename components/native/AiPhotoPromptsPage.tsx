@@ -26,7 +26,9 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-ai-photo-prompts" />
+        <div className="container">
+          <AdSlot t={t} id="ad-ai-photo-prompts" />
+        </div>
 
         {sections.map((sec) => {
           if (sec.id === "prompt-library") {

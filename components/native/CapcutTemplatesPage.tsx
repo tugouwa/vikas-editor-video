@@ -26,7 +26,9 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-capcut-templates" />
+        <div className="container">
+          <AdSlot t={t} id="ad-capcut-templates" />
+        </div>
 
         {sections.map((sec) => {
           if (sec.id === "template-list") {

@@ -28,7 +28,9 @@ export default function VnCodesPage({ route, content, config }: NativeRouteProps
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-vn-codes" />
+        <div className="container">
+          <AdSlot t={t} id="ad-vn-codes" />
+        </div>
 
         {bodySecs.map((sec) => {
           if (sec.id === "code-list") {
