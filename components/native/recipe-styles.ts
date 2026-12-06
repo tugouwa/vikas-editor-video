@@ -492,4 +492,12 @@ img,video,canvas{max-width:100%}
 @keyframes reel-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.reel-stage[data-state="success"] .frame916{animation:none}}
 
+/* VN code page: real scannable QR cards above the verified settings table. */
+.qr-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:var(--s3) 0}
+.qr-card{display:grid;gap:10px;justify-items:start;background:var(--surface);border:1px solid var(--edge);border-radius:var(--radius);padding:var(--s3)}
+.qr-card canvas{border-radius:8px;border:1px solid var(--line);background:#fff}
+.qr-checked{margin:0;font-size:.85rem;font-weight:700;color:var(--green)}
+.qr-style{margin:0;font-size:1.05rem}
+.qr-note{margin:0;font-size:.9rem;color:var(--ink-soft)}
+
 `;

@@ -3,21 +3,30 @@
 // Festival reel maker (comp first screen): a template picker, a photo dropzone,
 // one primary export action, and a 9:16 frame where the preview loop plays and
 // the exported reel lands. Everything renders in the browser with canvas +
-// MediaRecorder (WebCodecs + mp4-muxer as the fallback) — no upload, no
-// watermark. The render loop is timer-driven, not requestAnimationFrame, so a
-// backgrounded or headless tab still finishes the job.
+// MediaRecorder (WebCodecs + mp4-muxer as the silent fallback) — no upload, no
+// watermark. The export enforces the tool's own 4-photo minimum before any
+// render, records MP4 and WebM in one real-time pass with a generated music
+// bed, and validates the encoded files before a download is ever offered —
+// a failed encode shows an honest error, never a broken file or a dead button.
+// The render loop is timer-driven, not requestAnimationFrame, and draws every
+// tick, so a backgrounded or headless tab still produces full-length frames.
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { UiStrings } from "@/lib/ui-strings";
 import { track } from "@/lib/track";
+import { REEL_SAMPLES } from "@/lib/reel-samples";
+import { probeReelBlob, recordReelPass, reelMimes } from "@/lib/reel-encoder";
 
 type Tpl = "new-year-countdown" | "fireworks" | "party";
 type Shot = { name: string; bitmap: ImageBitmap; url: string };
-type Phase = "idle" | "reading" | "rendering" | "encoding" | "success" | "error";
+type Phase = "idle" | "reading" | "rendering" | "encoding" | "refused" | "success" | "error";
+type ReelResult = { mp4Url: string; webmUrl: string; playUrl: string; silent: boolean; audio: boolean; durS: number };
 
 const W = 720;
 const H = 1280;
-const SHOT_MS = 1100;
-const HOLD_MS = 1600; // the last frame (countdown greeting) holds longer
+const MIN_PHOTOS = 4; // the tool's own stated minimum: 4–12 photos
+const MAX_PHOTOS = 12;
+const SHOT_MS = 700;
+const HOLD_MS = 1200; // the last frame (countdown greeting) holds longer
 
 const TEMPLATES: { value: Tpl; key: keyof UiStrings }[] = [
   { value: "new-year-countdown", key: "reelTplCountdown" },
@@ -44,49 +53,9 @@ function drawShotOn(ctx: CanvasRenderingContext2D, bitmap: ImageBitmap, k: numbe
   ctx.fillRect(0, 0, W, H);
 }
 
-// MediaRecorder path: record the canvas while a timer-driven loop draws frames.
-async function recordCanvas(
-  cv: HTMLCanvasElement,
-  frame: Frame,
-  mime: string,
-  onProgress: (p: number) => void,
-): Promise<Blob> {
-  const stream = cv.captureStream(30);
-  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4_000_000 });
-  const chunks: BlobPart[] = [];
-  rec.ondataavailable = (e) => {
-    if (e.data.size) chunks.push(e.data);
-  };
-  const done = new Promise<void>((res) => {
-    rec.onstop = () => res();
-  });
-  rec.start(250);
-  const start = performance.now();
-  let lastDrawn = -1;
-  await new Promise<void>((res) => {
-    const tick = () => {
-      const now = performance.now() - start;
-      const p = Math.min(1, now / frame.totalMs);
-      onProgress(p);
-      // timer-driven: advances even in an occluded/headless tab, catches up if throttled
-      const k = Math.min(frame.shots.length - 1, Math.floor(now / frame.perShot));
-      if (k !== lastDrawn || now >= frame.totalMs) {
-        drawAt(frame, Math.min(now, frame.totalMs));
-        lastDrawn = k;
-      }
-      if (now >= frame.totalMs) return res();
-      setTimeout(tick, Math.min(250, Math.max(16, 1000 / 30)));
-    };
-    setTimeout(tick, 16);
-  });
-  rec.stop();
-  await done;
-  stream.getTracks().forEach((tr) => tr.stop());
-  return new Blob(chunks, { type: mime });
-}
-
-// WebCodecs + mp4-muxer path (WebKit without MediaRecorder codecs): encode each
-// frame with a hardware AVC encoder and mux a real self-contained MP4.
+// WebCodecs + mp4-muxer path (browsers without MediaRecorder codecs): encode
+// each frame with a hardware AVC encoder and mux a real self-contained MP4.
+// This path has no audio encoder, so the caller labels the file honestly.
 async function encodeReelWebCodecs(cv: HTMLCanvasElement, frame: Frame, onProgress: (p: number) => void): Promise<Blob> {
   const { Muxer, ArrayBufferTarget } = await import("mp4-muxer");
   const target = new ArrayBufferTarget();
@@ -135,32 +104,31 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState("");
   const [error, setError] = useState("");
+  const [warn, setWarn] = useState("");
   const [dragOver, setDragOver] = useState(false);
-  const [result, setResult] = useState<{ url: string; ext: string } | null>(null);
+  const [result, setResult] = useState<ReelResult | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const cancelRef = useRef(false);
+  const urlsRef = useRef<string[]>([]);
   const jobStart = useRef(0);
   const jobSent = useRef(false);
+  const runningRef = useRef(false);
+  const pendingRef = useRef(false);
 
   useEffect(() => {
     return () => {
       cancelRef.current = true;
+      for (const u of urlsRef.current) URL.revokeObjectURL(u);
     };
   }, []);
 
   const busy = phase === "reading" || phase === "rendering" || phase === "encoding";
 
-  const drawOverlay = useCallback((ctx: CanvasRenderingContext2D, which: Tpl, p: number, k: number, total: number) => {
-    drawOverlayOn(ctx, which, p, k, total);
-  }, []);
-
-  const drawShot = useCallback(
-    (ctx: CanvasRenderingContext2D, bitmap: ImageBitmap, k: number, total: number) => {
-      drawShotOn(ctx, bitmap, k, total);
-    },
-    [],
-  );
+  const revokePrev = () => {
+    for (const u of urlsRef.current) URL.revokeObjectURL(u);
+    urlsRef.current = [];
+  };
 
   // Idle loop preview: while photos are loaded and nothing is being recorded,
   // the frame plays the reel live so the visitor sees their result building.
@@ -186,11 +154,13 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
   const addFiles = async (fl: FileList | null) => {
     if (!fl || !fl.length) return;
     setError("");
+    setWarn("");
     setResult(null);
+    revokePrev();
     setPhase("reading");
     setStage(t.reelStageReading);
     const next: Shot[] = [];
-    for (const f of Array.from(fl).slice(0, 12)) {
+    for (const f of Array.from(fl).slice(0, MAX_PHOTOS)) {
       try {
         const bitmap = await createImageBitmap(f);
         next.push({ name: f.name, bitmap, url: URL.createObjectURL(f) });
@@ -204,20 +174,26 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
     setPhase("idle");
     if (next.length) setShots(next);
     if (fileRef.current) fileRef.current.value = "";
+    if (pendingRef.current) {
+      // The visitor pressed Export while the photos were still decoding —
+      // never swallow the press: run it now on what actually decoded.
+      pendingRef.current = false;
+      void runExport(next);
+    }
   };
 
   const pick = () => fileRef.current?.click();
 
   const loadSample = async () => {
     setError("");
+    setWarn("");
     setResult(null);
-    const names = ["sample-1.jpg", "sample-2.jpg", "sample-3.jpg"];
     const dt = new DataTransfer();
-    for (const n of names) {
+    for (const s of REEL_SAMPLES) {
       try {
-        const res = await fetch(`/samples/${n}`);
+        const res = await fetch(`/samples/${s.file}`);
         if (!res.ok) continue;
-        dt.items.add(new File([await res.blob()], n, { type: "image/jpeg" }));
+        dt.items.add(new File([await res.blob()], s.file, { type: "image/jpeg" }));
       } catch {
         // sample unavailable — leave the dropzone as it is
       }
@@ -225,86 +201,115 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
     if (dt.files.length) void addFiles(dt.files);
   };
 
-  const save = (url: string, ext: string) => {
-    try {
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `new-year-reel.${ext}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-    } catch {
-      // the visible Download button below is the fallback
-    }
-  };
-
-  const make = async () => {
-    if (!shots.length) {
-      fileRef.current?.focus();
+  const make = () => {
+    // One export at a time; a press while photos are still decoding is queued
+    // and runs the moment the decode lands — never silently swallowed.
+    if (runningRef.current) return;
+    if (phase === "reading") {
+      pendingRef.current = true;
       return;
     }
     if (busy) return;
+    void runExport(shots);
+  };
+
+  const runExport = async (list: Shot[]) => {
+    if (runningRef.current) return;
+    const cv = canvasRef.current;
+    const ctx = cv?.getContext("2d");
+    if (!cv || !ctx) return;
+    runningRef.current = true;
     setError("");
+    if (list.length < MIN_PHOTOS) {
+      // Refuse before any render: below the tool's own minimum, never produce a
+      // file — the frame's live preview still plays so nothing feels broken.
+      setWarn(t.reelMinWarn);
+      setPhase("refused");
+      if (!list.length) fileRef.current?.focus();
+      track("task_error", { entry_type: "reel", reason: "too_few_photos", photos: list.length, template_id: tpl });
+      runningRef.current = false;
+      return;
+    }
     setResult(null);
+    revokePrev();
     cancelRef.current = false;
     jobStart.current = performance.now();
     jobSent.current = false;
     track("task_start", { entry_type: "reel", template_id: tpl });
-    const cv = canvasRef.current;
-    const ctx = cv?.getContext("2d");
-    if (!cv || !ctx) return;
     setPhase("rendering");
     setStage(t.reelStageRendering);
 
-    const totalShots = shots.length;
+    const totalShots = list.length;
     const perShot = totalShots > 1 ? SHOT_MS : HOLD_MS;
     const totalMs = totalShots > 1 ? perShot * (totalShots - 1) + HOLD_MS : HOLD_MS;
-    const frame: Frame = { ctx, shots, tpl, perShot, totalMs };
+    const frame: Frame = { ctx, shots: list, tpl, perShot, totalMs };
     const durS = Math.round((totalMs / 1000) * 10) / 10;
+    const failJob = (reason: string) => {
+      setError(reason === "no-encoder" ? t.reelErrorEncode : t.reelErrorRender);
+      setPhase("error");
+      track("task_error", { entry_type: "reel", reason, template_id: tpl });
+      jobSent.current = true;
+      track("tool_job", { outcome: "error", reason, ms: Math.round(performance.now() - jobStart.current), lane: "browser" });
+    };
 
     try {
-      const mime =
-        typeof MediaRecorder !== "undefined" &&
-        (["video/mp4;codecs=avc1.42E01E", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].find(
-          (m) => MediaRecorder.isTypeSupported(m),
-        ) ??
-          "");
-      let blob: Blob;
-      let ext: string;
-      if (mime) {
-        blob = await recordCanvas(cv, frame, mime, (p) => setProgress(Math.round(p * 100)));
-        ext = mime.includes("mp4") ? "mp4" : "webm";
-      } else {
-        blob = await encodeReelWebCodecs(cv, frame, (p) => setProgress(Math.round(p * 100)));
-        ext = "mp4";
+      const mimes = reelMimes();
+      const pass = await recordReelPass({
+        canvas: cv,
+        totalMs,
+        drawAt: (ms) => drawAt(frame, ms),
+        onProgress: (p, st) => {
+          setProgress(Math.round(p * 100));
+          setStage(st === "validating" ? t.reelStageValidating : t.reelStageRendering);
+        },
+        mimes,
+        webCodecsSilentMp4:
+          mimes.mp4 || mimes.webm
+            ? undefined
+            : () =>
+                encodeReelWebCodecs(cv, frame, (p) => {
+                  setProgress(Math.round(p * 100));
+                  setStage(t.reelStageEncoding);
+                }),
+      });
+      if (pass.error || (!pass.mp4 && !pass.webm && !pass.silentMp4)) {
+        failJob(pass.error ?? "encode_failed");
+        return;
       }
-      const url = URL.createObjectURL(blob);
-      setResult({ url, ext });
+      // Validate the encoded output before any download is offered: the file
+      // must decode, play, be 720x1280 and carry (near) full duration.
+      setStage(t.reelStageValidating);
+      setProgress(100);
+      const expect = { width: W, height: H, minDurationSec: Math.max(2, totalMs / 1000 - 1.2) };
+      const mp4Enc = pass.mp4 ?? pass.silentMp4;
+      const [mp4Probe, webmProbe] = await Promise.all([
+        mp4Enc ? probeReelBlob(mp4Enc.blob, expect) : Promise.resolve(null),
+        pass.webm ? probeReelBlob(pass.webm.blob, expect) : Promise.resolve(null),
+      ]);
+      const mp4Url = mp4Enc && mp4Probe?.ok ? URL.createObjectURL(mp4Enc.blob) : "";
+      const webmUrl = pass.webm && webmProbe?.ok ? URL.createObjectURL(pass.webm.blob) : "";
+      if (!mp4Url && !webmUrl) {
+        failJob("output_invalid");
+        return;
+      }
+      urlsRef.current = [mp4Url, webmUrl].filter(Boolean);
+      const fmt: "mp4" | "webm" = mp4Url ? "mp4" : "webm";
+      setResult({
+        mp4Url,
+        webmUrl,
+        playUrl: mp4Url || webmUrl,
+        silent: !mp4Url ? false : Boolean(pass.silent),
+        audio: !pass.silent && pass.audio,
+        durS,
+      });
       setPhase("success");
-      save(url, ext);
-      track("task_complete", { entry_type: "reel", template_id: tpl, photos: totalShots, duration_s: durS, fmt: ext });
-      const ms = Math.round(performance.now() - jobStart.current);
+      track("task_complete", { entry_type: "reel", template_id: tpl, photos: totalShots, duration_s: durS, fmt });
       jobSent.current = true;
-      track("tool_job", {
-        outcome: "success",
-        ms,
-        lane: "browser",
-        dur_s: durS,
-        fmt: ext,
-        kbps: Math.round((blob.size * 8) / Math.max(1, totalMs / 1000) / 1000),
-        photos: totalShots,
-      });
+      track("tool_job", { outcome: "success", ms: Math.round(performance.now() - jobStart.current), lane: "browser", dur_s: durS, fmt, photos: totalShots });
     } catch {
-      setError(t.reelErrorRender);
-      setPhase("error");
-      track("task_error", { entry_type: "reel", reason: "encode_failed", template_id: tpl });
-      jobSent.current = true;
-      track("tool_job", {
-        outcome: "error",
-        reason: "encode_failed",
-        ms: Math.round(performance.now() - jobStart.current),
-        lane: "browser",
-      });
+      failJob("encode_failed");
+    } finally {
+      runningRef.current = false;
     }
   };
 
@@ -313,13 +318,16 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
       jobSent.current = true;
       track("tool_job", { outcome: "abandoned", ms: Math.round(performance.now() - jobStart.current), lane: "browser" });
     }
+    pendingRef.current = false;
     setShots([]);
     setResult(null);
+    revokePrev();
+    setError("");
+    setWarn("");
     setPhase("idle");
     setProgress(0);
   };
 
-  const notReady = shots.length === 0;
   const per = shots.length > 1 ? SHOT_MS : HOLD_MS;
   const totalMs = shots.length ? (shots.length > 1 ? per * (shots.length - 1) + HOLD_MS : HOLD_MS) : 0;
   const mmss = (ms: number) => {
@@ -329,7 +337,7 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
   const countLabel = busy
     ? mmss(Math.max(0, totalMs * (1 - progress / 100)))
     : result
-      ? t.reelResultMeta.split("·")[0]?.trim() ?? ""
+      ? `${result.durS} s`
       : shots.length
         ? mmss(totalMs)
         : "";
@@ -340,7 +348,7 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
       className="reel-stage"
       data-capability="reel-maker"
       data-operation="tool-spec"
-      data-state={busy ? "working" : phase === "error" ? "error" : result ? "success" : "idle"}
+      data-state={busy ? "working" : phase === "refused" ? "validation_error" : phase === "error" ? "error" : result ? "success" : "idle"}
     >
       <div className="reel-card" role="group" aria-label={t.reelTitle}>
         <div className="reel-field">
@@ -392,7 +400,18 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
             {t.reelTrySample}
           </button>
           <p className="reel-hint reel-credit" data-shipsite-example-credit>
-            {t.reelSampleCredit}
+            {"Samples: "}
+            {REEL_SAMPLES.map((s, i) => (
+              <span key={s.file}>
+                <a href={s.sourceUrl} target="_blank" rel="noreferrer">
+                  “{s.title}”
+                </a>
+                {" by "}
+                {s.creator} ({s.licence})
+                {i < REEL_SAMPLES.length - 1 ? " · " : ""}
+              </span>
+            ))}
+            {" — via Wikimedia Commons."}
           </p>
         </div>
 
@@ -401,12 +420,12 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
             type="button"
             className="btn btn-primary reel-primary"
             data-jtbd-action
-            aria-disabled={notReady || busy || undefined}
+            aria-disabled={busy || undefined}
             aria-busy={busy || undefined}
             data-busy={busy ? "true" : "false"}
             onClick={make}
           >
-            {notReady ? t.reelNotReady : busy ? `${t.reelWorking} ${progress}%` : t.reelReady}
+            {shots.length === 0 ? t.reelNotReady : busy ? `${t.reelWorking} ${progress}%` : t.reelReady}
           </button>
         </div>
 
@@ -415,6 +434,11 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
         {error ? (
           <p className="reel-error" role="alert" data-tool-error>
             {error}
+          </p>
+        ) : null}
+        {warn ? (
+          <p className="reel-error" role="alert" data-tool-error="min-photos">
+            {warn}
           </p>
         ) : null}
       </div>
@@ -428,7 +452,7 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
       >
         <canvas ref={canvasRef} width={W} height={H} aria-hidden={!!result} />
         {result ? (
-          <video src={result.url} controls loop playsInline muted className="reel-video" data-tool-video />
+          <video key={result.playUrl} src={result.playUrl} controls loop playsInline muted className="reel-video" data-tool-video aria-label={t.reelTitle} />
         ) : null}
         {countLabel ? <div className="frame-count">{countLabel}</div> : null}
         {!shots.length && !busy && !result ? <p className="frame-note">{t.reelFrameNote}</p> : null}
@@ -443,17 +467,41 @@ export function ReelMakerTool({ id = "reel-maker-tool", t }: { id?: string; t: U
         {result ? (
           <div className="frame-actions">
             <p className="reel-meta" data-tool-result data-state="success">
-              {t.reelResultMeta} · {result.ext.toUpperCase()}
+              {t.reelResultMeta} · {[result.mp4Url ? "mp4" : "", result.webmUrl ? "webm" : ""].filter(Boolean).join(" + ")} · {result.durS} s
             </p>
-            <a
-              className="btn btn-primary"
-              href={result.url}
-              download={`new-year-reel.${result.ext}`}
-              data-tool-download
-              onClick={() => track("export", { entry_type: "reel", fmt: result.ext, template_id: tpl })}
-            >
-              {t.reelDownload} ({result.ext.toUpperCase()})
-            </a>
+            {result.mp4Url ? (
+              <a
+                className="btn btn-primary"
+                href={result.mp4Url}
+                download="new-year-reel.mp4"
+                data-tool-download
+                data-format="mp4"
+                onClick={() => track("export", { entry_type: "reel", fmt: "mp4", template_id: tpl })}
+              >
+                {t.reelDownload} (MP4)
+              </a>
+            ) : (
+              <p className="reel-hint" role="note">
+                {t.reelWebmFallback}
+              </p>
+            )}
+            {result.webmUrl ? (
+              <a
+                className="btn btn-secondary"
+                href={result.webmUrl}
+                download="new-year-reel.webm"
+                data-tool-download
+                data-format="webm"
+                onClick={() => track("export", { entry_type: "reel", fmt: "webm", template_id: tpl })}
+              >
+                {t.reelDownload} (WEBM)
+              </a>
+            ) : (
+              <p className="reel-hint" role="note">
+                {t.reelMp4Fallback}
+              </p>
+            )}
+            <p className="reel-hint">{result.audio ? t.reelAudioNote : t.reelSilentNote}</p>
             <button type="button" className="btn btn-secondary" onClick={reset}>
               {t.reelMakeAnother}
             </button>
@@ -525,9 +573,6 @@ function drawOverlayOn(ctx: CanvasRenderingContext2D, which: Tpl, p: number, k: 
     ctx.fillStyle = "#F5A93C";
     ctx.fillText("Party Time!", W / 2, H / 2 + 30);
   }
-  ctx.font = "600 34px 'Public Sans', sans-serif";
-  ctx.fillStyle = "rgba(249,241,230,0.9)";
-  ctx.fillText("Made with Vikas Editor Video", W / 2, H - 56);
 }
 
 export default ReelMakerTool;

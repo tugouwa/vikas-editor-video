@@ -174,8 +174,14 @@ export type UiStrings = {
   reelMakeAnother: string;
   reelErrorRead: string;
   reelErrorRender: string;
+  reelErrorEncode: string;
+  reelStageValidating: string;
+  reelMinWarn: string;
+  reelAudioNote: string;
+  reelSilentNote: string;
+  reelWebmFallback: string;
+  reelMp4Fallback: string;
   reelTrySample: string;
-  reelSampleCredit: string;
 };
 
 export const uiStringsEn: UiStrings = {
@@ -345,13 +351,20 @@ export const uiStringsEn: UiStrings = {
   reelStageRendering: "Drawing frames",
   reelStageEncoding: "Encoding the video",
   reelPrivacy: "Photos and rendering stay in your browser. Nothing is uploaded.",
-  reelResultMeta: "720 × 1280 · 30 fps · MP4, no watermark",
+  reelResultMeta: "720 × 1280 · 30 fps · no watermark",
   reelDownload: "Download reel",
   reelMakeAnother: "Start over",
   reelErrorRead: "One of those files is not an image we can read. Use JPG or PNG photos.",
   reelErrorRender: "Your browser could not finish the video. Try fewer photos, or a Chromium browser.",
+  reelErrorEncode:
+    "This browser has no video encoder available, so the reel cannot be made here. Try Chrome, Edge or Firefox — they export the same reel, with sound.",
+  reelStageValidating: "Checking the file",
+  reelMinWarn: "A reel needs at least 4 photos, so nothing was exported. Add more photos (4 to 12), or press “Try with sample photos”.",
+  reelAudioNote: "Includes a light generated music bed — swap in trending audio when you post.",
+  reelSilentNote: "Encoded without sound on this browser; the picture is the full reel.",
+  reelWebmFallback: "Your browser cannot produce MP4. The WebM below is the same reel and plays in Chrome, Edge and Firefox.",
+  reelMp4Fallback: "This browser cannot record WebM. The MP4 above is the same reel.",
   reelTrySample: "Try with sample photos",
-  reelSampleCredit: "Samples: the site's own demo pictures.",
 };
 
 export function uiStringsFor(_language: string): UiStrings {
