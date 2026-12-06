@@ -40,6 +40,84 @@
       ]
     },
     {
+      "id": "latest-additions",
+      "title": "What was verified this week",
+      "body": "The four lists were re-checked on 2 December 2026. These are the lists a free visitor can open today, each with the date it was last confirmed.",
+      "table": {
+        "caption": "Entry lists and their last verification date",
+        "columns": [
+          "List",
+          "What you take away",
+          "Last checked"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "CapCut templates",
+              "Template links you open in CapCut and fill with your photos or clips",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-capcut-list",
+            "evidenceRefs": [
+              "ev_024"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://templatebyvikasediting.com/"
+          },
+          {
+            "cells": [
+              "VN codes",
+              "QR codes you scan inside VN Video Editor to load a ready edit",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-vn-list",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.vlognow.me/templates"
+          },
+          {
+            "cells": [
+              "AI photo prompts",
+              "Prompts you paste into Gemini or ChatGPT to edit a photo",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-prompt-list",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "Instagram bios",
+              "Bio ideas you copy straight into your profile",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "home-bio-list",
+            "evidenceRefs": [
+              "ev_016"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://templatebyvikasediting.com/"
+          }
+        ],
+        "lastCheckedAt": "2026-12-02"
+      },
+      "items": [
+        {
+          "title": "Pick your list",
+          "body": "Four lists, one job each: CapCut templates for a ready edit, VN codes for a ready cut in VN, prompts for AI photo editing, bios for your profile."
+        }
+      ]
+    },
+    {
       "id": "disclaimer",
       "title": "Independent library, stated plainly",
       "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, to CapCut or ByteDance, to VN Video Editor, or to Google or OpenAI. Templates, codes and prompts belong to their original creators; this site only links to publicly shared material and says where each entry came from. CapCut's own plans are listed on [CapCut's official pricing page](https://www.capcut.com/pricing), and VN's template sharing lives on [vlognow.me](https://www.vlognow.me/templates); nothing on either page was written by this site. Found a dead link? [Tell us through the contact form](/contact/) with the list and the entry name, and it gets removed or fixed."

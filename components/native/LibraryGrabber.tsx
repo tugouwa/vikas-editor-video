@@ -607,7 +607,7 @@ function GrabRow({
             </span>
           ))}
         </div>
-        {entry.action.kind === "copy" ? (
+        {entry.action.kind === "copy" && entry.action.text.trim() !== entry.blurb.trim() ? (
           <details className="entry-details">
             <summary>{t.showPrompt}</summary>
             <pre className="entry-prompt">{entry.action.text}</pre>

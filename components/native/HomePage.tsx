@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { Closing, Faq, MediaCard, RichText, SectionHead, Seal, Steps, fmtDate } from "./bits";
+import { Closing, DataTable, Faq, MediaCard, RichText, SectionHead, Seal, Steps, fmtDate } from "./bits";
 import { ENTRY_TYPES, LIB_LAST_CHECKED, allEntries } from "@/lib/library";
 import { LibraryGrabber } from "./LibraryGrabber";
 import { AdSlot } from "./AdSlot";
@@ -53,6 +53,32 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                     </div>
                     <MediaCard
                       image={{ src: "/images/how-it-works.png", alt: "Hands using a video editing app on a phone", caption: "The work these lists feed: a template filled with your own photos, finished inside the app." }}
+                    />
+                  </div>
+                </section>
+              );
+            }
+            if (sec.id === "latest-additions") {
+              return (
+                <section id={sec.id} className="section" key={sec.id}>
+                  <div className="container split">
+                    <div>
+                      <SectionHead section={sec} />
+                      {(sec.items ?? []).map((it) => (
+                        <p className="guide-item" key={it.title}>
+                          <strong>{it.title}</strong> — <RichText text={it.body} as="span" />
+                        </p>
+                      ))}
+                      {sec.table ? <DataTable table={sec.table} t={t} /> : null}
+                    </div>
+                    <MediaCard
+                      image={{
+                        src: "/images/latest-list.png",
+                        alt: "A thumb scrolling a short-video feed on a phone",
+                        caption: "This week's verified list, heading straight to the feed.",
+                      }}
+                      sealDate={LIB_LAST_CHECKED}
+                      sealUid="home-latest"
                     />
                   </div>
                 </section>
