@@ -358,7 +358,7 @@ export function LibraryGrabber({
           {t.grabArchiveLink}
         </a>{" "}
         ·{" "}
-        <a className="quiet-link" href="/archive/capcut-templates/">
+        <a className="quiet-link" href="/capcut-templates/">
           {t.archiveLink}
         </a>
       </p>

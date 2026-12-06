@@ -461,6 +461,12 @@ img,video,canvas{max-width:100%}
 .reel-chip:has(input:checked){border-color:var(--accent);background:var(--accent);color:#3a1f07}
 .reel-chip:has(input:checked) input{border-color:#3a1f07}
 .reel-chip:has(input:checked) input:checked::before{background:#3a1f07}
+.reel-select{appearance:none;min-height:44px;padding:10px 40px 10px 14px;border:1px solid var(--edge);border-radius:var(--radius-small);background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f5a93c' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);font:inherit;cursor:pointer;transition:border-color .15s ease}
+.reel-select:hover{border-color:var(--accent)}
+.reel-select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reel-sample{background:none;border:none;padding:0;margin-top:10px;font:inherit;font-size:.9rem;color:var(--ink-soft);text-decoration:underline;cursor:pointer;min-height:24px}
+.reel-sample:hover{color:var(--accent)}
+.reel-sample:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .reel-drop{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap;border:2px dashed var(--edge);border-radius:var(--radius-small);padding:var(--s2);transition:border-color .15s ease,background .15s ease}
 .reel-drop.reel-dragover{border-color:var(--accent);background:rgba(245,169,60,.08)}
 .reel-choose{flex:none}

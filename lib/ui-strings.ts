@@ -174,6 +174,8 @@ export type UiStrings = {
   reelMakeAnother: string;
   reelErrorRead: string;
   reelErrorRender: string;
+  reelTrySample: string;
+  reelSampleCredit: string;
 };
 
 export const uiStringsEn: UiStrings = {
@@ -348,6 +350,8 @@ export const uiStringsEn: UiStrings = {
   reelMakeAnother: "Start over",
   reelErrorRead: "One of those files is not an image we can read. Use JPG or PNG photos.",
   reelErrorRender: "Your browser could not finish the video. Try fewer photos, or a Chromium browser.",
+  reelTrySample: "Try with sample photos",
+  reelSampleCredit: "Samples: the site's own demo pictures.",
 };
 
 export function uiStringsFor(_language: string): UiStrings {
