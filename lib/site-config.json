@@ -3152,6 +3152,7 @@
     }
   ],
   "footerNote": "Vikas Editor Video is an independent library and is not affiliated with CapCut, VN or any template creator; template and code links point to their owners' pages. The reel maker exports without a watermark; ads on free pages are labelled.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -3160,7 +3161,6 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
