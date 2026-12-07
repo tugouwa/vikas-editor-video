@@ -26,7 +26,9 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-capcut-templates" />
+        <div className="container">
+          <AdSlot t={t} id="ad-capcut-templates" />
+        </div>
 
         {sections.map((sec) => {
           if (sec.id === "template-list") {
@@ -42,7 +44,7 @@ export default function CapcutTemplatesPage({ route, content, config }: NativeRo
                         </p>
                         <h3>{row.cells[0]}</h3>
                         <p className="muted">{row.cells[1]}</p>
-                        <p className="small muted">{row.cells[2]}</p>
+                        <p className="small muted">{row.cells[2] ?? ""}</p>
                         {row.sourceUrl?.trim() ? (
                           <div className="card-links">
                             <a className="quiet-link entry-open" data-action="open" target="_blank" rel="noopener noreferrer" href={row.sourceUrl}>

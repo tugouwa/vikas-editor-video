@@ -17,13 +17,37 @@ import type { UiStrings } from "@/lib/ui-strings";
 type RunnerResult =
   | {
       status: "success";
-      table: { columns: string[]; rows: { recordKey?: string }[] };
-      entries: GrabEntry[];
+      table: { columns: string[]; rows: { recordKey?: string }[] };      entries: GrabEntry[];
       week?: string;
     }
   | { status: "error"; message?: string };
 
 type CopyAllState = { state: "idle" | "working" | "done" | "locked" | "error"; n?: number };
+
+// Silent looping previews rendered by this site's own reel engine, one of
+// three styles picked stably per entry id.
+const REEL_PREVIEWS = [
+  "/previews/new-year-countdown.mp4",
+  "/previews/fireworks.mp4",
+  "/previews/party.mp4",
+];
+
+function previewSrc(id: string): string {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+  return REEL_PREVIEWS[h % REEL_PREVIEWS.length];
+}
+
+function ExportSteps({ t }: { t: UiStrings }) {
+  return (
+    <ol className="entry-steps">
+      <li>{t.entryStep1}</li>
+      <li>{t.entryStep2}</li>
+      <li>{t.entryStep3}</li>
+      <li>{t.entryStep4}</li>
+    </ol>
+  );
+}
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -190,9 +214,6 @@ export function LibraryGrabber({
       data-operation="dataset-query"
       data-state={touched ? (result === null ? "working" : result.status) : "idle"}
     >
-      <div className="grab-top">
-        <h2 className="grab-title">{t.grabTitle}</h2>
-      </div>
       <div className="grab-controls">
         <div className="field">
           <label className="label" htmlFor="grab-type">
@@ -334,7 +355,7 @@ export function LibraryGrabber({
           {t.grabArchiveLink}
         </a>{" "}
         ·{" "}
-        <a className="quiet-link" href="/archive/capcut-templates/">
+        <a className="quiet-link" href="/capcut-templates/">
           {t.archiveLink}
         </a>
       </p>
@@ -368,20 +389,41 @@ function GrabRow({
       <div className="entry-main">
         <p className="entry-name">{entry.name}</p>
         <p className="entry-blurb">{entry.blurb}</p>
-        <div className="entry-stats">
-          {entry.trend ? (
-            <span className="chip chip-trend">{`${t.trendLabel}: ${entry.trend}`}</span>
-          ) : null}
-          {entry.stats.map((s, i) => (
-            <span className="chip" key={i}>
-              {s}
-            </span>
-          ))}
-        </div>
+        <figure className="entry-media">
+          {entry.type === "prompt" ? (
+            <img src="/images/gemini-selfie.png" alt={t.previewAlt} loading="lazy" />
+          ) : entry.type === "bio" ? (
+            <img src="/images/bio-phone.png" alt={t.previewAlt} loading="lazy" />
+          ) : (
+            <video src={previewSrc(entry.id)} muted loop autoPlay playsInline preload="metadata" aria-label={t.previewAlt} />
+          )}
+          <figcaption className="entry-stats entry-stats-over">
+            {entry.trend ? (
+              <span className="chip chip-trend">{`${t.trendLabel}: ${entry.trend}`}</span>
+            ) : null}
+            {entry.stats.map((s, i) => (
+              <span className="chip" key={i}>
+                {s}
+              </span>
+            ))}
+          </figcaption>
+        </figure>
         {entry.action.kind === "copy" ? (
+          <>
+            <details className="entry-details">
+              <summary>{t.showPrompt}</summary>
+              <pre className="entry-prompt">{entry.action.text}</pre>
+            </details>
+            <details className="entry-details">
+              <summary>{t.stepsTitle}</summary>
+              <ExportSteps t={t} />
+            </details>
+          </>
+        ) : null}
+        {entry.action.kind === "capcut-link" ? (
           <details className="entry-details">
-            <summary>{t.showPrompt}</summary>
-            <pre className="entry-prompt">{entry.action.text}</pre>
+            <summary>{t.stepsTitle}</summary>
+            <ExportSteps t={t} />
           </details>
         ) : null}
       </div>

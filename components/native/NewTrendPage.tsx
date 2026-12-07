@@ -1,7 +1,7 @@
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
-import { CtaRow, Faq, RichText, SectionHead, fmtDate } from "./bits";
+import { CtaRow, DataTable, Faq, RichText, SectionHead, Steps, fmtDate } from "./bits";
 import { capcutEntries, type GrabEntry } from "@/lib/library";
 
 // The six templates this week's copy describes, in the order the copy walks
@@ -45,21 +45,24 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
           </section>
 
           {sections.map((sec) => {
-            if (sec.id === "trend-list") {
+            if (sec.id === "this-week") {
               return (
                 <section id={sec.id} className="section" key={sec.id}>
                   <div className="container">
                     <SectionHead section={sec} prose />
                     <div className="grid-auto">
-                      {trending.map((entry, i) => (
+                      {trending.map((entry) => (
                         <div className="stamped-card" key={entry.id}>
                           <p className="stamp-row">
+                            {entry.trend ? (
+                              <span className="chip">
+                                {entry.trend}
+                                {entry.trendRank ? ` · No. ${entry.trendRank}` : ""}
+                              </span>
+                            ) : null}
                             <span className="stamp-tag">
                               <time dateTime={entry.checkedAt}>Checked {fmtDate(entry.checkedAt)}</time>
                             </span>
-                            {entry.trend && entry.trend !== trending[i - 1]?.trend ? (
-                              <span className="chip">{entry.trend}</span>
-                            ) : null}
                           </p>
                           <h3>{entry.name}</h3>
                           <p className="muted">{entry.blurb}</p>
@@ -78,6 +81,7 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
                         </div>
                       ))}
                     </div>
+                    {sec.table ? <DataTable table={sec.table} t={t} /> : null}
                     {sec.items?.length ? (
                       <div className="panel-grid">
                         {sec.items.map((it) => (
@@ -92,28 +96,12 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
                 </section>
               );
             }
-            if (sec.id === "before-after") {
+            if (sec.id === "make-it-here") {
               return (
                 <section id={sec.id} className="section" key={sec.id}>
                   <div className="container">
                     <SectionHead section={sec} prose />
-                    <div className="panel-grid">
-                      {(sec.items ?? []).map((it) => (
-                        <div className="panel" key={it.title}>
-                          <h3>{it.title}</h3>
-                          <RichText text={it.body} className="muted" />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </section>
-              );
-            }
-            if (sec.id === "spot-early" || sec.id === "posting-time" || sec.id === "get-the-full-list") {
-              return (
-                <section id={sec.id} className="section" key={sec.id}>
-                  <div className="container">
-                    <SectionHead section={sec} prose />
+                    <Steps steps={sec.steps ?? []} />
                   </div>
                 </section>
               );
@@ -121,7 +109,17 @@ export default function NewTrendPage({ route, content, config }: NativeRouteProp
             return (
               <section id={sec.id} className="section" key={sec.id}>
                 <div className="container">
-                  <SectionHead section={sec} />
+                  <SectionHead section={sec} prose />
+                  {sec.items?.length ? (
+                    <div className="panel-grid">
+                      {sec.items.map((it) => (
+                        <div className="panel" key={it.title}>
+                          <h3>{it.title}</h3>
+                          <RichText text={it.body} className="muted" />
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );

@@ -26,7 +26,9 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
           line="The finder lives on the home page — pick a list, search, grab this week's entries."
           cta="Open the entry finder"
         />
-        <AdSlot t={t} id="ad-ai-photo-prompts" />
+        <div className="container">
+          <AdSlot t={t} id="ad-ai-photo-prompts" />
+        </div>
 
         {sections.map((sec) => {
           if (sec.id === "prompt-library") {
@@ -50,6 +52,17 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
                     </div>
                     <MediaCard image={{ src: "/images/prompt-portrait.png", alt: "A close-up portrait lit by warm orange light at golden hour, one eye in sharp focus against a blurred sky.", caption: "What the prompts aim at: your face, real skin texture, one clear kind of light — never a filter over a stranger." }} sealDate="2026-12-02" sealUid="mc" />
                   </div>
+                </div>
+              </section>
+            );
+          }
+          if (sec.id === "photo-editing-steps") {
+            return (
+              <section id={sec.id} className="section" key={sec.id}>
+                <div className="container">
+                  <SectionHead section={sec} />
+                  <Steps steps={sec.steps ?? []} />
+                  {sec.table ? <DataTable table={sec.table} compact t={t} /> : null}
                 </div>
               </section>
             );

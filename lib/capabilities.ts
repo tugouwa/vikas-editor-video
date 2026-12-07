@@ -4,63 +4,56 @@ import { run as datasetQuery } from "./capability-ops/dataset-query";
 
 export const capabilityContracts: CapabilityContract[] = [
   {
-    "id": "verified-library",
-    "title": "Verified entry finder",
-    "summary": "Query this week's verified CapCut templates, VN codes, AI photo prompts and bios by type, style and occasion; return dated entry rows with copy / open-link / scan-QR actions.",
+    "id": "library-finder",
+    "title": "Library finder",
+    "summary": "Keyword map over this week's verified entries; an empty box shows the full this-week list, a word shows matched cards",
     "operation": "dataset-query",
     "params": {
-      "source": "latest-additions",
-      "pageSize": 25,
-      "searchColumns": [
-        "0",
-        "1",
-        "2"
-      ],
-      "statusFilter": true
+      "source": "capcut-template-list-directory",
+      "pageSize": 25
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The search runs on the site's own server and reads only this week's public list of checked entries; nothing about the visitor is stored.",
+    "privacyNote": "the query is a plain GET parameter, nothing stored",
     "inputs": [
       {
-        "id": "search",
+        "id": "q",
         "kind": "text",
-        "label": "Search a style, occasion or trend"
+        "label": "Search this week's verified entries"
       }
     ],
     "outputs": [
       {
         "kind": "table",
-        "label": "Verified entries"
+        "label": "Matched entries with verification dates"
       }
     ],
     "states": {
-      "idle": "The select sits ready on CapCut templates; no result rows are drawn before the v",
-      "working": "Rows render as they are matched; a count line names how many entries are shown.",
-      "success": "Stamped entry rows with verified date, usage count and one grab action each.",
-      "error": "A plain warning line that no entries match, with the select still enabled.",
-      "empty": "A one-line note that this week's list is being re-checked, never a fake row."
+      "idle": "search box with placeholder 'Try \"fireworks\" or \"romantic\"'",
+      "working": "server round trip; page re-renders with results",
+      "success": "matched cards, each with its verification date and working action",
+      "error": "no matches: the full this-week list stays, with a one-line note",
+      "empty": "empty box renders the full this-week list"
     },
     "validation": [
       {
-        "id": "type-required",
-        "rule": "entry-type must have a chosen option",
-        "message": "Pick what you need first"
+        "id": "query-length",
+        "rule": "q under 80 characters",
+        "message": "Keep the search under 80 characters."
       }
     ],
     "limits": {
-      "maxInputBytes": 2000,
-      "notes": "Free shows entries verified in the last 7 days; the 365-day archive is Pro. One line, never a counter."
+      "maxInputBytes": 51200,
+      "notes": "matching runs over a per-entry task-word keyword map so words like Diwali or romantic match even when the trend slug does not contain them"
     },
     "telemetry": [
-      "task-start",
-      "task-complete"
+      "task-start"
     ]
   }
 ];
 
 export const capabilityRunners: Record<string, CapabilityRunner> = {
-  "verified-library": datasetQuery,
+  "library-finder": datasetQuery,
 };
 
 export function capabilityById(id?: string): CapabilityContract | undefined {

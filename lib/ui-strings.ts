@@ -65,6 +65,12 @@ export type UiStrings = {
   qrHide: string;
   qrCaption: string;
   qrNote: string;
+  previewAlt: string;
+  stepsTitle: string;
+  entryStep1: string;
+  entryStep2: string;
+  entryStep3: string;
+  entryStep4: string;
   openVn: string;
   trendLabel: string;
   newThisWeek: string;
@@ -135,6 +141,7 @@ export type UiStrings = {
   faqHeading: string;
   legalUpdated: string;
   actionHome: string;
+  homeTagline: string;
   actionCapcut: string;
   actionVn: string;
   actionPrompts: string;
@@ -145,6 +152,36 @@ export type UiStrings = {
   freeCta: string;
   showPrompt: string;
   hidePrompt: string;
+
+  reelTitle: string;
+  reelPhotosLabel: string;
+  reelPhotosHint: string;
+  reelChoose: string;
+  reelTplLabel: string;
+  reelTplCountdown: string;
+  reelTplFireworks: string;
+  reelTplParty: string;
+  reelNotReady: string;
+  reelFrameNote: string;
+  reelReady: string;
+  reelWorking: string;
+  reelStageReading: string;
+  reelStageRendering: string;
+  reelStageEncoding: string;
+  reelPrivacy: string;
+  reelResultMeta: string;
+  reelDownload: string;
+  reelMakeAnother: string;
+  reelErrorRead: string;
+  reelErrorRender: string;
+  reelErrorEncode: string;
+  reelStageValidating: string;
+  reelMinWarn: string;
+  reelAudioNote: string;
+  reelSilentNote: string;
+  reelWebmFallback: string;
+  reelMp4Fallback: string;
+  reelTrySample: string;
 };
 
 export const uiStringsEn: UiStrings = {
@@ -210,6 +247,12 @@ export const uiStringsEn: UiStrings = {
   qrHide: "Hide QR",
   qrCaption: "Scan to open this exact template in VN",
   qrNote: "This QR carries the template's own official VN share page — scan it with your phone camera and the template opens; tap “Use template” to drop it into your VN edit.",
+  previewAlt: "Silent looping preview of this style",
+  stepsTitle: "From this entry to a finished reel, without a watermark:",
+  entryStep1: "Open the entry's own page and tap Use (this picks the style; it never adds an app watermark).",
+  entryStep2: "In the app, drop in your own photos — the template's shots are placeholders.",
+  entryStep3: "Export at 1080p; the exported file is watermark-free.",
+  entryStep4: "Or skip the app: make the reel here with the reel maker — it exports MP4 with no watermark and no sign-in.",
   openVn: "Open VN's template page",
   trendLabel: "Trend",
   newThisWeek: "New this week",
@@ -238,7 +281,7 @@ export const uiStringsEn: UiStrings = {
   signInNotReadyHome: "Back to the free lists",
 
   digestHeading: "Weekly verified digest",
-  digestNotConnected: "Not connected yet — the digest starts sending once mail delivery is switched on.",
+  digestNotConnected: "Not connected yet — the weekly digest starts sending to active Pro subscribers as soon as the mail provider is wired up. Your Pro archive access works from day one.",
   digestConnected: "Connected — active Pro subscribers receive the digest every Monday.",
 
   contactTitle: "Send a message",
@@ -280,6 +323,7 @@ export const uiStringsEn: UiStrings = {
   faqHeading: "Frequently asked questions",
   legalUpdated: "Last updated",
   actionHome: "Grab this week's verified entries",
+  homeTagline: "Make the reel before the ball drops.",
   actionCapcut: "Open today's CapCut templates",
   actionVn: "Scan today's VN codes",
   actionPrompts: "Copy a photo prompt now",
@@ -290,6 +334,37 @@ export const uiStringsEn: UiStrings = {
   freeCta: "Start with the free lists",
   showPrompt: "Show the full prompt",
   hidePrompt: "Hide the prompt",
+
+  reelTitle: "Festival reel maker",
+  reelPhotosLabel: "Add 4–12 photos",
+  reelPhotosHint: "JPG or PNG from your device. They never leave it.",
+  reelChoose: "Choose photos",
+  reelTplLabel: "Template",
+  reelTplCountdown: "New Year countdown",
+  reelTplFireworks: "Fireworks",
+  reelTplParty: "Party",
+  reelNotReady: "Add 4 photos to preview",
+  reelFrameNote: "Your reel renders here",
+  reelReady: "Export video",
+  reelWorking: "Exporting…",
+  reelStageReading: "Reading your photos",
+  reelStageRendering: "Drawing frames",
+  reelStageEncoding: "Encoding the video",
+  reelPrivacy: "Photos and rendering stay in your browser. Nothing is uploaded.",
+  reelResultMeta: "720 × 1280 · 30 fps · no watermark",
+  reelDownload: "Download reel",
+  reelMakeAnother: "Start over",
+  reelErrorRead: "One of those files is not an image we can read. Use JPG or PNG photos.",
+  reelErrorRender: "Your browser could not finish the video. Try fewer photos, or a Chromium browser.",
+  reelErrorEncode:
+    "This browser has no video encoder available, so the reel cannot be made here. Try Chrome, Edge or Firefox — they export the same reel, with sound.",
+  reelStageValidating: "Checking the file",
+  reelMinWarn: "A reel needs at least 4 photos, so nothing was exported. Add more photos (4 to 12), or press “Try with sample photos”.",
+  reelAudioNote: "Includes a light generated music bed — swap in trending audio when you post.",
+  reelSilentNote: "Encoded without sound on this browser; the picture is the full reel.",
+  reelWebmFallback: "Your browser cannot produce MP4. The WebM below is the same reel and plays in Chrome, Edge and Firefox.",
+  reelMp4Fallback: "This browser cannot record WebM. The MP4 above is the same reel.",
+  reelTrySample: "Try with sample photos",
 };
 
 export function uiStringsFor(_language: string): UiStrings {

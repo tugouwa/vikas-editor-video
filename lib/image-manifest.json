@@ -15,6 +15,58 @@
       }
     ]
   },
+  "/images/capcut-phone-edit.png": {
+    "width": 1880,
+    "height": 1155,
+    "variants": [
+      {
+        "src": "/images/derived/capcut-phone-edit.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/capcut-phone-edit.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/capcut-phone-edit.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/capcut-phone-edit.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/capcut-phone-edit.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/capcut-phone-edit.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/contact-coffee.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/contact-coffee.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/contact-coffee.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/creator-gallery.png": {
     "width": 867,
     "height": 1300,
@@ -27,6 +79,42 @@
       {
         "src": "/images/derived/creator-gallery.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/gemini-selfie.png": {
+    "width": 1880,
+    "height": 1253,
+    "variants": [
+      {
+        "src": "/images/derived/gemini-selfie.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gemini-selfie.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gemini-selfie.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/gemini-selfie.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/gemini-selfie.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/gemini-selfie.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]
@@ -115,6 +203,58 @@
       {
         "src": "/images/derived/latest-list.w1440.webp",
         "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/newyear-fireworks.png": {
+    "width": 1880,
+    "height": 1252,
+    "variants": [
+      {
+        "src": "/images/derived/newyear-fireworks.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/newyear-fireworks.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/newyear-fireworks.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/newyear-fireworks.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/newyear-fireworks.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/newyear-fireworks.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/pricing-phone.png": {
+    "width": 867,
+    "height": 1300,
+    "variants": [
+      {
+        "src": "/images/derived/pricing-phone.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pricing-phone.w480.webp",
+        "width": 480,
         "format": "webp"
       }
     ]

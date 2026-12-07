@@ -1,48 +1,37 @@
 {
-  "title": "Pricing - Vikas Editor Video",
-  "description": "This week's checked CapCut templates, VN codes and AI prompts, free to grab. Pro 365-day archive coming soon: $3.99/mo or $39.99/yr.",
-  "h1": "Pricing",
-  "heroText": "Vikas Editor Video checks every trending reel template, VN code and AI photo prompt on the site before it is listed. The free list covers this week; the [Pro plan](/pricing/) opens the whole archive for as long as you keep the plan. Read how cancelling and refunds work on the [refund policy](/refund-policy/).",
+  "title": "Pricing — Free Library, Pro Archive | Vikas Editor Video",
+  "description": "Vikas Editor Video pricing: the template library and reel maker are free. Pro keeps your saved links in an archive for 365 days, from $1.99 your first month. Paid plans are coming soon.",
+  "h1": "Pricing: free library, Pro archive",
+  "heroText": "Everything you came here to do is free: browse the template library, copy prompts, and make a New Year reel in your browser with no sign-in. Pro is for regulars who want their saved links kept for a full year instead of lost when they clear their browser.",
   "ctas": [
     {
-      "label": "Get Pro monthly",
-      "href": "/pricing/",
-      "primary": true
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
+      "label": "Start free",
+      "href": "/reel-maker/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Pick your plan",
-      "body": "Start free. Upgrade when you need a link from an older week.",
+      "title": "Choose your plan",
+      "body": "Two paid tiers, monthly or yearly. Both carry the same archive.",
       "items": [
         {
-          "title": "Free",
-          "body": "$0. This week's verified list: new CapCut templates, VN codes, ChatGPT photo prompt and Gemini prompt picks, and Instagram bios. Nothing to sign up for. Free pages carry one small house ad for Pro."
+          "title": "Free — $0",
+          "body": "For anyone trying a template or making one reel. Full library access, no account needed, no watermark on your export. Saved links live in your browser only."
         },
         {
-          "title": "Pro",
-          "body": "$3.99 a month. First month $1.99 for new customers. The full 365-day archive of checked links, not only this week's list. Pro also copies every prompt of a trend in one tap, sends a weekly verified digest email, and turns the library pages ad-free. Cancel anytime."
+          "title": "Pro — $1.99 for your first month, then $3.99/month",
+          "body": "For creators who save links week after week and want them kept for 365 days. New customers only, one intro month per customer."
         },
         {
-          "title": "Pro",
-          "body": "$39.99 a year, billed yearly. Works out to $3.33 a month, a saving of about 16 percent against paying monthly. Every entitlement on the monthly card, for twelve months, at the lower rate. Cancel anytime."
+          "title": "Pro yearly — $39.99/year",
+          "body": "Same 365-day archive, billed once a year. Works out to $3.33 a month, saving 16% against monthly billing."
         }
-      ]
-    },
-    {
-      "id": "compare",
-      "title": "What separates the plans",
-      "body": "Read the Free column first: it is not a trial. This week's full list, every export action, no sign-up — and that never shrinks. Each row where the columns differ is something Pro adds on top; nothing in the free column is ever taken away.",
+      ],
       "table": {
-        "caption": "Free vs Pro",
+        "caption": "What differs between the plans",
         "columns": [
-          "",
           "Free",
           "Pro monthly",
           "Pro yearly"
@@ -52,113 +41,123 @@
             "cells": [
               "Price",
               "$0",
-              "$3.99/mo (first month $1.99)",
-              "$39.99/yr ($3.33/mo)"
+              "$3.99/month ($1.99 first month)"
             ],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-02T08:00:00.000Z"
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Archive access",
-              "This week's list",
-              "365 days",
+              "Saved-link archive",
+              "In your browser only",
               "365 days"
             ],
             "status": "working",
-            "recordKey": "archive-access",
-            "observedAt": "2026-12-02T08:00:00.000Z"
+            "recordKey": "archive-days",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Full-pack prompt copying",
-              "One prompt at a time",
-              "Every prompt of a trend in one tap",
-              "Every prompt of a trend in one tap"
-            ],
-            "status": "working",
-            "recordKey": "full-pack-copy",
-            "observedAt": "2026-12-02T08:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Weekly verified digest email",
+              "Intro offer",
               "—",
-              "Every Monday",
-              "Every Monday"
+              "$1.99 first month, new customers only, one per customer"
             ],
             "status": "working",
-            "recordKey": "weekly-digest",
-            "observedAt": "2026-12-02T08:00:00.000Z"
+            "recordKey": "intro-offer",
+            "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Ad-free library pages",
-              "One house ad per page",
-              "None",
-              "None"
+              "Cancel anytime",
+              "—",
+              "Yes, access to the end of the paid month"
             ],
             "status": "working",
-            "recordKey": "ad-free-pages",
-            "observedAt": "2026-12-02T08:00:00.000Z"
-          },
-          {
-            "cells": [
-              "Who it suits",
-              "A new visitor grabbing this week's template",
-              "Trying Pro without a yearly commitment",
-              "The cheapest way to keep the archive on tap"
-            ],
-            "status": "working",
-            "recordKey": "who-it-suits",
-            "observedAt": "2026-12-02T08:00:00.000Z"
+            "recordKey": "cancel",
+            "observedAt": "2026-12-02"
           }
-        ]
+        ],
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
+      "id": "checkout",
+      "title": "Ready when you are",
+      "body": "Checkout is handled by Stripe. Cancel in two taps from your account page."
+    },
+    {
       "id": "trust",
-      "title": "A note before you pay",
-      "body": "Checkout runs on Stripe. Your plan renews at the price shown unless you cancel first, and cancelling is one step from your account page. The full terms are on the refund policy page."
+      "title": "Secure checkout",
+      "body": "Refunds: ask within 14 days of a first payment and we return it in full — the details are on our refund policy page."
     }
   ],
   "faq": [
     {
-      "question": "What exactly does Pro give me that the free list does not?",
-      "answer": "Reach and convenience — never this week's list. The free list already holds every entry Pro sees for the current week, with the same checked links, stats and copy actions. Pro stretches the same library 365 days back and adds the extras the Pro card above lists. If every link you need went up in the last seven days, free covers you completely."
+      "question": "What does Pro actually give me?",
+      "answer": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
     },
     {
-      "question": "When does the weekly digest email arrive, and is it sending yet?",
-      "answer": "Pro sends a verified digest every Monday: the entries added and re-checked that week, with their official links. Mail delivery starts once the site's mail provider is connected — the status line on this page shows live whether it is connected or not connected yet."
-    },
-    {
-      "question": "What is full-pack copy?",
-      "answer": "It is the pack button on a prompt trend: one press puts the whole group's prompts on your clipboard, instead of copying card by card. The entitlement is checked on the server against your signed-in plan — the button simply works on Pro and points to the plans page when you are on the free tier."
-    },
-    {
-      "question": "Why does a free page show an ad?",
-      "answer": "Free library pages carry one small, clearly labelled house ad for Pro — it never sits on top of the tool or the results. Pro removes it, so paid browsing is ad-free."
-    },
-    {
-      "question": "How does the $1.99 first month work?",
-      "answer": "New customers pay the first-month price shown on the Pro monthly card above; from month two the card's standard monthly rate applies. One offer per customer. The charge on your statement for month one should match that first-month price; if it shows anything else, write to us through the contact page."
+      "question": "Who gets the $1.99 first month?",
+      "answer": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel from your account page at any time. The plan stays active until the end of the period you have paid for, and it does not renew after that. No email or phone call is needed."
+      "answer": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the refund policy page. In short: if a Pro plan is not working for you, contact us within 14 days of the charge and we will make it right. Yearly plans can be refunded in the same window, counted from the yearly charge."
-    },
-    {
-      "question": "Do links in the archive stay working forever?",
-      "answer": "No, and no honest template site can promise that. CapCut removes templates and creators take codes down. Every archived link is checked before listing and re-checked while it stays in the archive; if one dies, it is marked, not silently left up."
+      "answer": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Pricing — Free Library, Pro Archive",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Pro actually give me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who gets the $1.99 first month?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
+            }
+          }
+        ]
+      }
+    ]
   }
 }

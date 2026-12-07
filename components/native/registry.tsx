@@ -11,12 +11,13 @@ import CapcutTemplatesPage from "./CapcutTemplatesPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import InstagramBiosPage from "./InstagramBiosPage";
+import NewTrendPage from "./NewTrendPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
+import ReelMakerPage from "./ReelMakerPage";
 import RefundPolicyPage from "./RefundPolicyPage";
 import TermsPage from "./TermsPage";
 import VnCodesPage from "./VnCodesPage";
-import NewTrendPage from "./NewTrendPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -39,6 +40,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/new-trend/": NewTrendPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
+  "/reel-maker/": ReelMakerPage,
   "/refund-policy/": RefundPolicyPage,
   "/terms/": TermsPage,
   "/vn-codes/": VnCodesPage,

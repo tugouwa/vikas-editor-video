@@ -1,50 +1,38 @@
 {
   "title": "Privacy Policy — Vikas Editor Video",
-  "description": "Privacy Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
+  "description": "How Vikas Editor Video handles your data: photos stay on your device, form messages are kept only to answer them, and how to ask for deletion.",
   "h1": "Privacy Policy",
-  "heroText": "This page states the privacy policy for Vikas Editor Video. Practices change only after this page is updated.",
+  "heroText": "Short version: your photos never leave your device when you use the reel maker. We collect only what the site needs to work, listed below.",
   "ctas": [],
   "sections": [
     {
-      "id": "data-categories-email-payment-reference-aggregat",
-      "title": "Data Categories (Email, Payment-Reference, Aggregate Usage)",
-      "body": "This site processes the following categories of data: account/email (source: form (sign-in, only once the paid tier is live); purpose: account identity, sign-in email, receipts; retention: life of account; deleted on deletion request; processor: first party plus the sign-in email service; legal basis: contract); payment-reference (source: processor webhook (hosted checkout, e.g. Stripe); purpose: subscription status and entitlement check before paid results are handed over; retention: life of subscription plus the processor's accounting period; processor: hosted payment provider; card data never touches this site's servers; legal basis: contract); usage/log (source: server; purpose: aggregate cookieless counts; raw logs for security and abuse prevention; retention: aggregate counts indefinite (no identifiers); raw logs 30 days; processor: first party; no third-party analytics script; legal basis: legitimate interest); none (source: not_applicable — prompts are copied into Gemini/ChatGPT on the visitor's own device; no photo or video reaches this site's servers; purpose: not_applicable; retention: not_applicable; processor: not_applicable; legal basis: not_applicable). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
+      "id": "what-we-collect",
+      "title": "What we collect",
+      "body": "",
+      "items": [
+        {
+          "title": "Reel photos",
+          "body": "The reel maker renders on your device. The photos you pick are not uploaded to us and no copy is stored."
+        },
+        {
+          "title": "Messages you send",
+          "body": "The contact form keeps your message and the details you include, only to answer you."
+        },
+        {
+          "title": "Account basics",
+          "body": "If you make an account, we keep the email you sign up with to manage your plan."
+        }
+      ]
     },
     {
-      "id": "processors-hosting-payment-provider-sign-in-emai",
-      "title": "Processors (Hosting, Payment Provider, Sign-In Email Service)",
-      "body": "Who processes this data: first party plus the sign-in email service handles account/email; hosted payment provider; card data never touches this site's servers handles payment-reference; first party; no third-party analytics script handles usage/log; not_applicable handles none. No other party receives it."
-    },
-    {
-      "id": "retention-periods",
-      "title": "Retention Periods",
-      "body": "How long each kind of data is kept: account/email: life of account; deleted on deletion request; payment-reference: life of subscription plus the processor's accounting period; usage/log: aggregate counts indefinite (no identifiers); raw logs 30 days; none: not_applicable. When that period ends, the data is deleted."
-    },
-    {
-      "id": "dpdp-consent-notice-purpose-statement-and-grieva",
-      "title": "DPDP Consent Notice, Purpose Statement And Grievance-Redressal Contact",
-      "body": "Why each kind of data is processed: account/email: account identity, sign-in email, receipts (legal basis: contract); payment-reference: subscription status and entitlement check before paid results are handed over (legal basis: contract); usage/log: aggregate cookieless counts; raw logs for security and abuse prevention (legal basis: legitimate interest); none: not_applicable (legal basis: not_applicable). Data is not used for any purpose not listed here."
-    },
-    {
-      "id": "rights-and-deletion-contact",
-      "title": "Rights And Deletion Contact",
-      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
-    },
-    {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+      "id": "your-rights",
+      "title": "Your choices and deletion",
+      "body": "Ask us to delete a message or your account through the [contact form](/contact/) and we will. If you are in India, the Digital Personal Data Protection Act, 2023 gives you rights over data collected about you, including correction and erasure [Digital Personal Data Protection Act, 2023](https://en.wikipedia.org/wiki/Digital_Personal_Data_Protection_Act,_2023). Our [terms](/terms/) cover the rest of how the site works."
     },
     {
       "id": "your-files",
       "title": "Your Files",
       "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
-    "dateModified": "2026-12-02"
-  }
+  ]
 }
