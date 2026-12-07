@@ -144,6 +144,45 @@
       }
     },
     {
+      "id": "photo-editing-steps",
+      "title": "Vikas editor photo: edit a photo in the vikas editing style",
+      "body": "Prompts are only half of the vikas editing workflow. The other half is the short slider pass that runs after the model hands your photo back — and again on photos you edit without a prompt at all. The flow below uses copy-paste starting values, not taste: put each slider where the number says, look, and nudge from there. If you would rather skip the sliders entirely, the [VN photo editing codes and QR presets](/vn-codes/) import a whole saved look with one scan. And once you have two or three edited stills you like, [the reel maker](/reel-maker/) turns them into a 9:16 video on your own device.",
+      "steps": [
+        {
+          "title": "Crop and straighten",
+          "body": "Straighten first, then crop. Straighten until the horizon, or a vertical line such as a wall or doorframe, sits true — a tilt of 2° is already visible once the photo is on a phone screen. Then crop to 4:5 for a portrait feed post (1080×1350) or 9:16 for a story, keeping the eyes in the upper third of the frame."
+        },
+        {
+          "title": "Brightness: start at +8",
+          "body": "Set brightness to +8. The vikas editing look keeps faces bright without flattening the background, so raise it until skin reads clearly, then pull back if the sky or a window starts clipping to pure white."
+        },
+        {
+          "title": "Contrast: start at +12",
+          "body": "Set contrast to +12. This is the slider that gives the style its punch — shadows deepen and the subject separates from the background. Past about +20, dark areas start losing detail (hair, the shadow under the jaw), so stop well before that."
+        },
+        {
+          "title": "Highlights: start at −18",
+          "body": "Set highlights to −18. Pulling highlights down recovers detail in the brightest areas — sky, reflections, shiny skin — while leaving the midtones you just brightened alone. On a golden-hour portrait this step alone removes most of the harshness on the face."
+        },
+        {
+          "title": "Saturation: start at +6",
+          "body": "Set saturation to +6. The style is warm, not neon: a small lift is enough, because the contrast step already makes colours read stronger. If skin starts looking orange, take saturation back toward 0 and raise warmth instead."
+        },
+        {
+          "title": "Sharpen: start at +15, then export",
+          "body": "Sharpen last, at +15, after any final crop, so you only sharpen pixels you keep. Export at full resolution. To put the stills in motion, [turn two or three of them into a reel](/reel-maker/) — the maker lays them on a 720×1280 canvas with festival overlays and renders the MP4 in your browser."
+        }
+      ],
+      "table": {
+        "columns": ["Vikas editing style preset", "Starting value", "What it does"],
+        "rows": [
+          { "cells": ["Tone", "+5", "A slight warm shift across the whole photo — the base of the golden-hour look."] },
+          { "cells": ["Glow", "12", "A soft bloom around the brightest areas, the airy halo behind the subject."] },
+          { "cells": ["Vignette", "15", "A gentle darkening toward the corners that pulls the eye to the centre."] }
+        ]
+      }
+    },
+    {
       "id": "how-to-use",
       "title": "How to use a prompt",
       "body": "A prompt is a set of instructions you hand to an image model together with your photo. The model reads the instructions, keeps what they say to keep, and redraws the rest.",
@@ -1030,6 +1069,14 @@
     {
       "question": "Do I need editing skills for any of this?",
       "answer": "No. Copying a prompt and attaching a photo is the whole skill, which is why the how-to section above is four short steps. The same rule covers the rest of the site: the [VN codes](/vn-codes/) page imports ready-made projects by QR scan, so nothing is edited by hand there either."
+    },
+    {
+      "question": "Which app does vikas editing use for photos?",
+      "answer": "Google Gemini, on the photo side: the vikas editing flow is prompt-driven, so you attach your photo and paste a prompt like the ones in the library above, then finish with the short slider pass in whatever editor you already have. The moving side of the same style runs on template apps instead — VN and CapCut — which is why those pages exist here. One photo, one app (Gemini); a moving edit, a template app."
+    },
+    {
+      "question": "Photo editing codes vs video codes — what's the difference?",
+      "answer": "A photo code in this style is really a prompt: text you paste into an image model such as Gemini, and the model redraws your photo to match. A video code is a VN project QR: you scan it inside the VN app and it loads a full preset — cuts, speed, overlays, music — onto your own clips. The two do not interchange: a prompt cannot cut a video, and a QR preset cannot redraw a still. The [VN codes](/vn-codes/) page is where the QR kind live, and if you want finished stills to move, [the reel maker](/reel-maker/) does that on your device."
     }
   ],
   "schema": {

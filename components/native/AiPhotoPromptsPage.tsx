@@ -56,6 +56,17 @@ export default function AiPhotoPromptsPage({ route, content, config }: NativeRou
               </section>
             );
           }
+          if (sec.id === "photo-editing-steps") {
+            return (
+              <section id={sec.id} className="section" key={sec.id}>
+                <div className="container">
+                  <SectionHead section={sec} />
+                  <Steps steps={sec.steps ?? []} />
+                  {sec.table ? <DataTable table={sec.table} compact t={t} /> : null}
+                </div>
+              </section>
+            );
+          }
           if (sec.id === "how-to-use") {
             return (
               <section id={sec.id} className="section" key={sec.id}>

@@ -154,7 +154,7 @@
       "copyContractRef": "copy:a127729fc23d407324038977f9a306a2b667daec194612801bd4f5cfc6c18e67",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-06"
+      "lastModified": "2026-12-07"
     },
     {
       "path": "/ai-photo-prompts/gemini-photo-editing-prompt/",
@@ -1358,6 +1358,10 @@
           "expect": [
             {
               "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "at least 4 photos"
             }
           ],
           "files": {
