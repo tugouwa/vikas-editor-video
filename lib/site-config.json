@@ -5,6 +5,7 @@
   "domain": "vikas-editor-video.shipsite-preview.dev",
   "language": "en",
   "locales": [],
+  "contactEmail": "hello@vikaseditorvideo.stream",
   "routes": [
     {
       "path": "/",

@@ -64,7 +64,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-742c40b9-f55-vikas-editor-vi.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://vikaseditorvideo.stream"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.production.d1_databases]]

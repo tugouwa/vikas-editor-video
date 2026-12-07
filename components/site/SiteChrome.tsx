@@ -118,6 +118,13 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
             <p className="footer-note" style={{ marginTop: 14 }}>
               {config.footerNote ?? ""}
             </p>
+            {config.contactEmail ? (
+              <p className="footer-note" style={{ marginTop: 8 }}>
+                <a className="footer-link" href={`mailto:${config.contactEmail}`}>
+                  {config.contactEmail}
+                </a>
+              </p>
+            ) : null}
           </div>
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
