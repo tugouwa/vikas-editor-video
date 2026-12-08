@@ -10,6 +10,7 @@
 // offer instead of a second export.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrayBufferTarget, Muxer } from "mp4-muxer";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { capabilityRunners } from "@/lib/capabilities";
@@ -397,7 +398,9 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     a.remove();
   }, []);
 
-  const record = useCallback(async (): Promise<{ url: string; type: string; bytes: number; ext: string } | null> => {
+  // The fallback export: real-time MediaRecorder capture of the playing
+  // canvas, for browsers without the WebCodecs encoders.
+  const recordMedia = useCallback(async (): Promise<{ url: string; type: string; bytes: number; ext: string } | null> => {
     const canvas = canvasRef.current;
     const ctx = audioCtxRef.current;
     const mimeType = pickMimeType();
@@ -443,6 +446,157 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     const ext = mimeType.includes("mp4") ? "mp4" : "webm";
     return { url, type: blob.type || mimeType, bytes: blob.size, ext };
   }, [startPlayback, stopAudio, t, tick]);
+
+  // The primary export: encode the drawn frames and the audio track offline
+  // with the WebCodecs encoders and mux them to a real MP4. It runs faster
+  // than real time and its output always carries a timed audio track, unlike
+  // a real-time MediaRecorder capture, which drops audio in headless or
+  // throttled browsers. Falls back to recordMedia when the encoders are
+  // missing.
+  const encodeOffline = useCallback(async (): Promise<{ url: string; type: string; bytes: number; ext: string } | null> => {
+    const canvas = canvasRef.current;
+    const source = buffersRef.current.file ?? buffersRef.current.beat;
+    const total = durationRef.current;
+    const hasCodecs =
+      typeof VideoEncoder !== "undefined" &&
+      typeof AudioEncoder !== "undefined" &&
+      typeof AudioData !== "undefined" &&
+      typeof VideoFrame !== "undefined";
+    if (!canvas || !source || !total || !hasCodecs) return null;
+
+    const FPS = 30;
+    const SR = 48000;
+    const width = canvas.width;
+    const height = canvas.height;
+    const videoCfg = { codec: "avc1.42001f", width, height, framerate: FPS, bitrate: 4_000_000 };
+    let aac = false;
+    try {
+      const probe = await AudioEncoder.isConfigSupported({
+        codec: "mp4a.40.2",
+        sampleRate: SR,
+        numberOfChannels: 2,
+        bitrate: 128_000,
+      });
+      aac = probe.supported === true;
+    } catch {
+      aac = false;
+    }
+    const audioCfg = { codec: aac ? "mp4a.40.2" : "opus", sampleRate: SR, numberOfChannels: 2, bitrate: 128_000 };
+    let vSupported = false;
+    let aSupported = false;
+    try {
+      vSupported = (await VideoEncoder.isConfigSupported(videoCfg)).supported === true;
+      aSupported = (await AudioEncoder.isConfigSupported(audioCfg)).supported === true;
+    } catch {
+      vSupported = false;
+    }
+    if (!vSupported || !aSupported) return null;
+
+    // The encoders want 48 kHz stereo: render the chosen track to it offline.
+    let audio = source;
+    if (source.sampleRate !== SR || source.numberOfChannels !== 2) {
+      const OfflineCtx: typeof OfflineAudioContext =
+        window.OfflineAudioContext ??
+        (window as unknown as { webkitOfflineAudioContext: typeof OfflineAudioContext }).webkitOfflineAudioContext;
+      const offline = new OfflineCtx(2, Math.ceil(SR * total), SR);
+      const player = offline.createBufferSource();
+      player.buffer = source;
+      player.connect(offline.destination);
+      player.start(0);
+      audio = await offline.startRendering();
+    }
+    const audioFrames = Math.min(audio.length, Math.ceil(SR * total));
+
+    const target = new ArrayBufferTarget();
+    const muxer = new Muxer({
+      target,
+      video: { codec: "avc", width, height },
+      audio: { codec: aac ? "aac" : "opus", numberOfChannels: 2, sampleRate: SR },
+      fastStart: "in-memory",
+    });
+
+    let encErr: unknown = null;
+    const venc = new VideoEncoder({
+      output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
+      error: (e) => {
+        encErr = e;
+      },
+    });
+    venc.configure(videoCfg);
+    const aenc = new AudioEncoder({
+      output: (chunk, meta) => muxer.addAudioChunk(chunk, meta),
+      error: (e) => {
+        encErr = e;
+      },
+    });
+    aenc.configure(audioCfg);
+
+    setPhase("recording");
+    setStage(t.stageRecord);
+    const frames = Math.max(1, Math.round(total * FPS));
+    for (let i = 0; i < frames && !encErr; i++) {
+      drawFrame(Math.min(i / FPS, total), true);
+      const frame = new VideoFrame(canvas, {
+        timestamp: Math.round((i * 1e6) / FPS),
+        duration: Math.round(1e6 / FPS),
+      });
+      venc.encode(frame, { keyFrame: i % 60 === 0 });
+      frame.close();
+      if (i % 10 === 0) {
+        setProgress(Math.round((i / frames) * 90));
+        await new Promise<void>((r) => setTimeout(r, 0));
+        while (venc.encodeQueueSize > 8) await new Promise<void>((r) => setTimeout(r, 4));
+      }
+    }
+    await venc.flush().catch(() => undefined);
+    venc.close();
+
+    // The audio track, in planar chunks of 100 ms.
+    const left = audio.getChannelData(0);
+    const right = audio.numberOfChannels > 1 ? audio.getChannelData(1) : left;
+    const chunkFrames = 4800;
+    for (let off = 0, ci = 0; off < audioFrames && !encErr; off += chunkFrames, ci++) {
+      const n = Math.min(chunkFrames, audioFrames - off);
+      const data = new Float32Array(n * 2);
+      data.set(left.subarray(off, off + n), 0);
+      data.set(right.subarray(off, off + n), n);
+      aenc.encode(
+        new AudioData({
+          format: "f32-planar",
+          sampleRate: SR,
+          numberOfFrames: n,
+          numberOfChannels: 2,
+          timestamp: Math.round((off * 1e6) / SR),
+          data,
+        }),
+      );
+      if (ci % 10 === 0) {
+        setProgress(90 + Math.round(((off + n) / audioFrames) * 8));
+        await new Promise<void>((r) => setTimeout(r, 0));
+      }
+    }
+    await aenc.flush().catch(() => undefined);
+    aenc.close();
+    muxer.finalize();
+    setProgress(100);
+    if (encErr) {
+      setError(t.errorExport);
+      setPhase("done");
+      return null;
+    }
+    if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    const blob = new Blob([target.buffer], { type: "video/mp4" });
+    const url = URL.createObjectURL(blob);
+    blobUrlRef.current = url;
+    return { url, type: "video/mp4", bytes: blob.size, ext: "mp4" };
+  }, [drawFrame, t]);
+
+  // The export the capability runner drives: WebCodecs first, MediaRecorder
+  // as the fallback.
+  const record = useCallback(async (): Promise<{ url: string; type: string; bytes: number; ext: string } | null> => {
+    const made = await encodeOffline();
+    return made ?? recordMedia();
+  }, [encodeOffline, recordMedia]);
 
   const handleExport = useCallback(async () => {
     if (phase === "recording") return; // already running; the progress bar reports it
