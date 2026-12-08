@@ -48,10 +48,11 @@
               "Price",
               "$0",
               "$3.99/mo ($1.99 first month)",
-              "$39.99/yr"
+              "$39.99/yr ($3.33/mo)"
             ],
             "status": "working",
             "recordKey": "pricing-compare-price",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
@@ -63,6 +64,7 @@
             ],
             "status": "working",
             "recordKey": "pricing-compare-archive",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
@@ -70,10 +72,11 @@
               "Billing",
               "Never",
               "Every month",
-              "Once a year"
+              "Every 12 months"
             ],
             "status": "working",
             "recordKey": "pricing-compare-billing",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
@@ -81,10 +84,11 @@
               "Who it suits",
               "First visit",
               "Trying Pro without a year",
-              "Editing all year"
+              "Editing every week"
             ],
             "status": "working",
             "recordKey": "pricing-compare-fit",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           }
         ],

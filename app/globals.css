@@ -212,6 +212,13 @@ section.page-section {
 section.page-section + section.page-section {
   border-top: 1px solid var(--line);
 }
+/* FAQ keeps the container's left edge (not a centred 80ch column) while its items keep the reading measure. */
+section.page-faq.ss-section[data-reading] > .ss-container {
+  max-width: var(--container, 1200px);
+}
+section.page-faq .ss-flow {
+  max-width: 80ch;
+}
 section.page-section h2 {
   font-size: clamp(26px, 3vw, 38px);
   margin: 0 0 16px;
@@ -228,7 +235,7 @@ section.page-section h2 {
   margin: 24px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 20px;
 }
 .steps li {
@@ -255,7 +262,7 @@ section.page-section h2 {
 }
 .cols {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
 }
 @media (max-width: 860px) {
@@ -318,7 +325,7 @@ table.data td.num {
 }
 @media (max-width: 860px) {
   .tool-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .tool label {
@@ -327,6 +334,7 @@ table.data td.num {
   font-size: 15px;
   margin: 0 0 8px;
 }
+.tool input[type="file"] { max-width: 100%; }
 .tool textarea {
   width: 100%;
   min-height: 130px;
@@ -342,7 +350,7 @@ table.data td.num {
 }
 .tool-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
   margin-top: 16px;
 }
@@ -488,7 +496,7 @@ table.data td.num {
   color: var(--muted, #b9b2aa);
 }
 @media (max-width: 960px) {
-  .home-hero-grid { grid-template-columns: 1fr; gap: 26px; }
+  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .home-hero { padding: 28px 0 44px; }
 }
 @media (max-width: 640px) {

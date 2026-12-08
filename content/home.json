@@ -7,31 +7,31 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Each page is one collection of entries for one job. Pick the collection that matches your video or photo, take the entry, and open it in the app you already use. Nothing to install from this site, and no editing happens here.",
+      "title": "How the lyric video maker works",
+      "body": "The maker on this page turns your written lines into a 9:16 lyric video, rendered on your own device in the browser. Paste your lyrics, pick the music and a text style, press one button, and download the finished MP4. Nothing is uploaded to a server, and you do not need an account to make your first one.",
       "steps": [
         {
-          "title": "Pick your collection",
-          "body": "Choose what you are making: a CapCut template for a trending reel, a [VN code] for a cinematic preset, or an AI photo prompt for a styled portrait."
+          "title": "Paste your lyrics",
+          "body": "One line per screen; an empty line starts a new verse. A counter shows how many lines are ready as you type or paste."
         },
         {
-          "title": "Copy or scan",
-          "body": "Templates open from a link. VN codes arrive as a code you scan or type into the VN Video Editor app. Prompts sit in a one-tap copy box."
+          "title": "Pick the music",
+          "body": "Add your own song — MP3, M4A or WAV — and your lines spread evenly across it, or choose a built-in beat: Lofi chai at 90 BPM, Dhol drop at 128 BPM, or Night Drive at 100 BPM."
         },
         {
-          "title": "Open it in your app",
-          "body": "A CapCut template loads straight into the CapCut app on your phone. A VN code imports through VN's qr code import screen. A prompt pastes into Gemini or ChatGPT."
+          "title": "Choose a text style",
+          "body": "Three styles change how each line lands: Bold pop, Karaoke Fill, where words colour in as the beat moves, and Clean Lines."
         },
         {
-          "title": "Customise and post",
-          "body": "Swap in your own clips or photos. Apply the preset or generate the image, then export and post while the trend is still moving."
+          "title": "Render, preview and download",
+          "body": "Press Make my lyric video. The frames draw and record on your device with a progress bar; a 9:16 preview plays below with play, pause and a seek bar. Download the MP4 — your first export is free."
         }
       ]
     },
     {
       "id": "latest-additions",
       "title": "Latest additions",
-      "body": "This week's freshest entries across the library, with the check that cleared each one. The full CapCut template list, the VN code collection, the 53-record AI photo prompt library — every set from a birthday photo prompt to a studio headshot — and the Instagram bio collection are all here in the library, dated and checked.",
+      "body": "The maker sits beside a checked library: CapCut template links, VN codes and AI photo prompts, each dated the week it was verified. While your video renders, browse the freshest entries — from a birthday photo prompt to a studio headshot — all in the library, dated and checked.",
       "table": {
         "caption": "Verified this week",
         "columns": [
@@ -103,35 +103,35 @@
     {
       "id": "why-verified",
       "title": "Why the dates matter",
-      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one ([Template By Vikas Editing](https://templatebyvikasediting.com/), as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule. Anything that fails comes off the list instead of waiting for you to find it. [Read how the site runs]."
+      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one (Template By Vikas Editing, as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule, and anything that fails comes off the list instead of waiting for you to find it. The lyric video maker needs no such check: it renders from what you paste, on your own device, every time."
     },
     {
       "id": "disclaimer",
       "title": "Disclaimer",
-      "body": "Vikas Editor Video is an independent, third-party library. It has no affiliation with, sponsorship from, or endorsement by the creator known as Vikas editing, CapCut (ByteDance), VN Video Editor, Google or OpenAI. Templates, codes, prompts and apps named here belong to their original owners. Links and codes can change or stop working when their platforms update. Each entry carries the date it was last checked, and entries that fail the checks are removed. Use these entries only with content you have the rights to."
+      "body": "Vikas Editor Video is an independent, third-party library and tool. It has no affiliation with, sponsorship from, or endorsement by the creator known as Vikas editing, CapCut (ByteDance), VN Video Editor, Google or OpenAI. Templates, codes, prompts and apps named here belong to their original owners. Links and codes can change or stop working when their platforms update. Each entry carries the date it was last checked, and entries that fail the checks are removed. Use these entries and the maker only with content you have the rights to."
     },
     {
       "id": "start-today",
       "title": "Start today",
-      "body": "Trends on Reels and Shorts move fast. Take this week's verified list while its entries still work."
+      "body": "Scroll back to the maker, paste the lines you already have, and press Make my lyric video. Your first export is free, no account needed — the finished MP4 is yours while the trend is still moving."
     }
   ],
   "faq": [
     {
       "question": "What is Vikas Editor Video?",
-      "answer": "A free library for phone-first reel creators. It collects CapCut template links, VN codes, AI photo prompts and Instagram bios. Every entry is verified before publication, and each one shows the date it was last checked, so what you open works today."
+      "answer": "A lyric video maker and a verified library for phone-first reel creators. Paste lyrics, pick a song or a built-in beat, and the maker renders a 9:16 lyric video on your device. Beside it, the library collects CapCut template links, VN codes and AI photo prompts, each verified before publication with the date it was last checked."
     },
     {
       "question": "Is anything paid?",
-      "answer": "Browsing the current week's verified entries is free and needs no account. A Pro plan unlocks the full archive beyond the last 7 days, whole-wave packs, a weekly email digest and an ad-free read. The [pricing page](/pricing/) lists the plans and prices."
+      "answer": "Your first lyric video export is free, no account, no watermark, up to 60 seconds. The library's current week of verified entries is also free. A Pro plan adds unlimited exports up to 3 minutes, the full archive beyond the last 7 days, whole-wave packs, a weekly email digest and an ad-free read. The [pricing page](/pricing/) lists the plans and prices."
     },
     {
-      "question": "What is a VN code and how do I use one?",
-      "answer": "A VN code carries a saved preset — colour, transitions, effects — into the VN Video Editor app. Open VN, go to its qr code import screen, then scan or enter the code. The preset loads onto your timeline. Every code in the collection carries the date it was verified."
+      "question": "Do I need to upload my song?",
+      "answer": "No. Adding your own MP3, M4A or WAV spreads your lines across it, but you can skip it and pick a built-in beat instead — Lofi chai at 90 BPM, Dhol drop at 128 BPM or Night Drive at 100 BPM. Either way the rendering happens in your browser; your files are not uploaded anywhere."
     },
     {
-      "question": "Do the AI photo prompts work in both Gemini and ChatGPT?",
-      "answer": "Yes. Each prompt is a plain description — setting, outfit, light, background, style — that you paste into either Gemini or ChatGPT's image feature. The [prompt library] holds the full record for each: what the scene shows, what to wear, and the look to ask for."
+      "question": "How long can my lyric video be?",
+      "answer": "As long as your lyrics need. The free export covers the first 60 seconds of the finished video, and Pro raises the export limit to 3 minutes. If your video runs longer than 60 seconds, the maker tells you before it records, and you can trim lines or shorten the beat."
     }
   ],
   "schema": {

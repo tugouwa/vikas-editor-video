@@ -537,7 +537,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const linesReady = timelineRef.current.length;
 
   return (
-    <div className="tool" data-tool="lyric-video-maker" data-tool-state={working ? "working" : ready ? "result" : "input"}>
+    <div className="tool" data-tool="lyric-video-maker" data-capability="lyric-video-maker" data-tool-state={working ? "working" : ready ? "result" : "input"}>
       <div className="tool-grid">
         <div className="tool-controls">
           <label htmlFor="vev-lyrics">{t.lyricsLabel}</label>

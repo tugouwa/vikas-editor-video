@@ -26,7 +26,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
     tierId: "pro",
     button: t.offerButton,
     terms: t.offerTerms,
-    href: "/pricing/",
+    href: "/api/pay/checkout?plan=pro",
   };
   const sections = content.sections ?? [];
   const closing = sections[sections.length - 1];
