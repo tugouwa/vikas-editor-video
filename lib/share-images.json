@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-creator.png": {
+    "src": "/images/derived/share/hero-creator.b4631af1.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "b4631af106b623e8628b9d2f4ec13256837862b537ff7ddba040ba96aed7f090"
+  }
+}

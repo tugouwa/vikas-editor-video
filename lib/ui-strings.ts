@@ -10,15 +10,59 @@
 // `uiStringsFor(language)` to its "use client" tool as a prop; the tool
 // renders `t.someKey`. This module imports nothing, so a client component
 // that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+  openMenu: "Open menu",
+  closeMenu: "Close menu",
+  guidesMenu: "Guides",
+  // Reel Maker tool
+  toolRailName: "Reel Maker",
+  toolRailChecked: "Runs in your browser",
+  choosePhotos: "Add 4–30 photos",
+  choosePhotosBtn: "Choose photos",
+  dropHere: "Drop photos here or",
+  photosAdded: "{count} photos added",
+  transitionLabel: "Transition",
+  secondsLabel: "Seconds per photo",
+  transitionSlide: "Slide",
+  transitionZoom: "Zoom",
+  transitionCrossfade: "Crossfade",
+  transitionWipe: "Wipe",
+  secondsOption: "{n} seconds",
+  runReady: "Make my reel",
+  runNotReady: "Add at least 4 photos",
+  runWorking: "Rendering…",
+  progressStage: "Rendering photo {current} of {total}",
+  privacyNote: "Your photos never leave this device.",
+  sampleLoader: "Try with sample photos",
+  errTooFew: "Add at least 4 photos — pick {count} more, or press “Try with sample photos”.",
+  errTooMany: "That is more than 30 photos. Pick your best 30 or fewer.",
+  errTooLarge: "{name} is over 12 MB. Trim it or pick a smaller photo.",
+  errNotImage: "{name} is not a photo this tool can read. Pick JPG, PNG or WebP images.",
+  errEncode: "This browser could not encode the reel. Try Chrome or Edge, then render again.",
+  errRender: "The render stopped part-way. Press the button to try again.",
+  result916: "9:16 reel",
+  playReel: "Play reel",
+  pauseReel: "Pause reel",
+  downloadReel: "Download reel",
+  startOver: "Start over",
+  freeUsedTitle: "Your free render is used",
+  freeUsedBody: "The first render is free. To keep making reels, go Pro.",
+  goPro: "See Pro",
+  waitOfferLine: "Pro renders skip the queue — most reels finish sooner.",
+  // contact form
+  sending: "Sending…",
+  sent: "Message stored. We will reply by email.",
+  sendFailed: "That did not go through. Try again, or email the address on this page.",
+  formName: "Your name",
+  formEmail: "Email for the reply",
+  formMessage: "Message",
+  formSend: "Send message",
+  pricingLink: "Pricing",
+  homeLink: "Home",
+  freeTrialNote: "Your first render is free. After that, Reel Maker is part of Pro.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
