@@ -1,11 +1,11 @@
 {
   "name": "Vikas Editor Video",
   "short_name": "Vikas Editor Video",
-  "description": "Working CapCut template links, VN codes and copy-paste AI photo prompts, each with a verification date — plus a free in-browser New Year reel maker.",
+  "description": "Shipsite generated site for vikas editor video",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#1b1116",
-  "theme_color": "#1b1116",
+  "background_color": "#12100e",
+  "theme_color": "#12100e",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -1,24 +1,7 @@
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { NativeRouteProps } from "./registry";
-import { CtaRow, LegalDoc } from "./bits";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { DocPage } from "./PageBody.tsx";
+import type { NativeRouteProps } from "./registry.tsx";
 
-export default function TermsPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor("en");
-  return (
-    <>
-      <SiteHeader config={config} t={t} />
-      <main id="main" className="page-main">
-        <article>
-        <LegalDoc content={content} t={t} />
-        {content.ctas?.length ? (
-          <div className="container">
-            <CtaRow ctas={content.ctas} t={t} quietAll />
-          </div>
-        ) : null}
-        </article>
-      </main>
-      <SiteFooter config={config} />
-    </>
-  );
+export default function TermsPage({ content, route }: NativeRouteProps) {
+  return <DocPage content={content} path={route.path} header={<SiteHeader path={route.path} />} footer={<SiteFooter path={route.path} />} />;
 }

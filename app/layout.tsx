@@ -4,9 +4,6 @@
 // rendered head via React's stylesheet precedence, so the link lands beside
 // the site's recipe sheet.
 import "./globals.css";
-import { siteConfig } from "@/lib/site-config";
-import AnalyticsTags from "@/components/AnalyticsTags";
-import PageViewTracker from "@/components/PageViewTracker";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -14,11 +11,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <AnalyticsTags tags={siteConfig.analyticsTags} />
-      <PageViewTracker />
-      {children}
-    </>
-  );
+  return children;
 }

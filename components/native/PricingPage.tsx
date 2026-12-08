@@ -1,106 +1,131 @@
-import { SiteFooter, SiteHeader } from "../site/SiteChrome";
-import { uiStringsFor } from "@/lib/ui-strings";
-import type { NativeRouteProps } from "./registry";
-import { DataTable, Faq, Hero, RichText, SectionHead } from "./bits";
-import { BillingSwitch, CheckoutLink } from "./PricingBits";
-import { DigestStatus } from "./DigestStatus";
+import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Section, Container } from "@/components/Layout";
+import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
+import { BillingToggle } from "./BillingToggle.tsx";
+import type { NativeRouteProps } from "./registry.tsx";
 
-export default function PricingPage({ route, content, config }: NativeRouteProps) {
-  const t = uiStringsFor("en");
+type PlanCard = {
+  id: string;
+  name: string;
+  price: string;
+  priceNote: string;
+  wasPrice?: string;
+  perks: string[];
+  paid?: boolean;
+  featured?: boolean;
+};
+
+function Plan({ plan }: { plan: PlanCard }) {
+  return (
+    <article className={plan.featured ? "plan-card plan-featured" : "plan-card"}>
+      {plan.featured ? <p className="plan-flag">Most popular</p> : null}
+      <h2>{plan.name}</h2>
+      <p className="plan-price">
+        <span className="plan-price-big">{plan.price}</span>
+        {plan.wasPrice ? <s className="plan-price-was">{plan.wasPrice}</s> : null}
+        <span className="plan-price-note">{plan.priceNote}</span>
+      </p>
+      <ul className="plan-perks">
+        {plan.perks.map((perk) => (
+          <li key={perk}>{perk}</li>
+        ))}
+      </ul>
+      {plan.paid ? (
+        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
+      ) : (
+        <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
+      )}
+    </article>
+  );
+}
+
+const FREE: PlanCard = {
+  id: "free",
+  name: "Free",
+  price: "$0",
+  priceNote: "forever",
+  perks: [
+    "One free trial search of the full archive",
+    "This week's verified links, VN codes and prompts",
+    "Copy each entry with its verification date",
+  ],
+};
+
+const PRO_MONTH: PlanCard = {
+  id: "pro",
+  name: "Pro",
+  price: "$1.99",
+  priceNote: "for your first month, then $3.99/mo",
+  wasPrice: "$3.99",
+  featured: true,
+  perks: [
+    "365 days of verified archive entries",
+    "Full-pack copy: every prompt of a trend in one tap",
+    "Weekly verified digest email",
+    "Ad-free pages",
+  ],
+  paid: true,
+};
+
+const PRO_YEAR: PlanCard = {
+  id: "pro-annual",
+  name: "Pro",
+  price: "$3.33",
+  priceNote: "per month, billed yearly ($39.99)",
+  perks: PRO_MONTH.perks,
+  paid: true,
+};
+
+export default function PricingPage({ content, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
-
+  const lead = sections[0];
+  const compare = sections.find((s) => s.table);
+  const faq = content.faq;
   return (
     <>
-      <SiteHeader config={config} t={t} />
-      <main id="main" className="page-main pricing-main">
-        <article>
-        <Hero h1={content.h1} lead={content.heroText} />
-
-        {sections.map((sec) => {
-          if (sec.id === "plans") {
-            const [freeItem, proMonth, proYear] = sec.items ?? [];
-            return (
-              <section id={sec.id} className="section-tight" key={sec.id}>
-                <div className="container">
-                  <BillingSwitch t={t}>
-                    <div className="plans">
-                      <div className="plan">
-                        <h3>{freeItem?.title ?? "Free"}</h3>
-                        <p className="price-big">{t.freePrice}</p>
-                        <RichText text={freeItem?.body ?? ""} className="plan-body" />
-                        <a className="quiet-link" href="/#library">
-                          {t.freeCta}
-                        </a>
-                      </div>
-                      <div className="plan plan-featured" data-period="month">
-                        <h3>
-                          {proMonth?.title ?? "Pro"}
-                          <span className="plan-badge">{t.planBadge}</span>
-                        </h3>
-                        <p className="price-big">
-                          $1.99<span className="price-per">{t.perMonth}</span>
-                        </p>
-                        <p className="price-note muted">
-                          <span className="price-was">$3.99</span> $1.99 {t.firstMonth}, {t.thenLine}
-                        </p>
-                        <RichText text={proMonth?.body ?? ""} className="plan-body" />
-                        <CheckoutLink t={t} />
-                      </div>
-                      <div className="plan" data-period="year">
-                        <h3>{proYear?.title ?? "Pro yearly"}</h3>
-                        <p className="price-big">
-                          $3.33<span className="price-per">{t.perMonth}</span>
-                        </p>
-                        <p className="price-note muted">
-                          {t.saveYearly} — {t.billedYearly}
-                        </p>
-                        <RichText text={proYear?.body ?? ""} className="plan-body" />
-                        <CheckoutLink t={t} />
-                      </div>
-                    </div>
-                  </BillingSwitch>
-                </div>
-              </section>
-            );
-          }
-          if (sec.id === "compare") {
-            return (
-              <section id={sec.id} className="section" key={sec.id}>
-                <div className="container">
-                  <SectionHead section={sec} />
-                  {sec.table ? <DataTable table={sec.table} t={t} /> : null}
-                </div>
-              </section>
-            );
-          }
-          if (sec.id === "trust") {
-            return (
-              <section id={sec.id} className="section" key={sec.id}>
-                <div className="container">
-                  <SectionHead section={sec} />
-                </div>
-              </section>
-            );
-          }
-          return (
-            <section id={sec.id} className="section" key={sec.id}>
-              <div className="container">
-                <SectionHead section={sec} />
-              </div>
-            </section>
-          );
-        })}
-
-        <section id="digest-status" className="section-tight" aria-label={t.digestHeading}>
-          <div className="container">
-            <h2 className="title">{t.digestHeading}</h2>
-            <DigestStatus />
-          </div>
-        </section>
-        <Faq items={content.faq ?? []} heading={t.faqHeading} />
-        </article>
+      <SiteHeader path={route.path} />
+      <main id="main" className="pricing-page">
+        <div className="pricing-head">
+          <Container>
+          <h1>{content.h1}</h1>
+          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
+          {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
+          </Container>
+        </div>
+        <div className="pricing-plans">
+          <Container>
+          <BillingToggle
+            labels={{ month: "Monthly", annual: "Yearly" }}
+            sets={[
+              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_MONTH} /></div> },
+              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
+            ]}
+          />
+          <p className="pricing-fineprint">Prices in USD. Cancel anytime from the billing portal in your account email.</p>
+          </Container>
+        </div>
+        {compare ? <CopySection section={compare} /> : null}
+        <Faq items={faq} />
       </main>
-      <SiteFooter config={config} />
+      <SiteFooter path={route.path} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

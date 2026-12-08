@@ -1,251 +1,177 @@
 {
-  "title": "Vikas Editor Video — Templates, VN Codes & AI Photo Prompts",
-  "description": "Vikas Editor Video gives reel creators working CapCut template links, VN codes and AI photo prompts, plus a free browser reel maker that needs no sign-up.",
-  "h1": "Vikas Editor Video: Templates, Codes & Prompts That Work",
-  "heroText": "You came to post a reel today, not to hunt for a link that died last week. Vikas Editor Video is a free library for phone-first reel creators, and it is built around the New Year reel maker: pick your photos, choose a countdown, fireworks or party template, and it renders a 9:16 MP4 right in your browser. No account, no upload, no waiting room.",
-  "ctas": [
-    {
-      "label": "Make a New Year reel",
-      "href": "/reel-maker/",
-      "primary": true
-    },
-    {
-      "label": "Browse CapCut templates",
-      "href": "/capcut-templates/",
-      "primary": false
-    }
-  ],
+  "title": "Vikas Editor Video — CapCut Templates, VN Codes & AI Prompts",
+  "description": "Vikas editor video, checked weekly: working CapCut template links, VN codes and AI photo prompts, each dated. Copy a prompt or open a template now — free, no sign-up.",
+  "h1": "Vikas editor video, verified working today",
+  "heroText": "You came here for a result: a CapCut template that opens, a VN code that scans, or an AI photo prompt you can paste. Vikas Editor Video checks every link, code and prompt before it goes live. Each entry carries the date it was verified, and anything that stops working is removed. Browsing the current week's entries is free, with no account. Pick a collection, copy what you need, and post today.",
+  "ctas": [],
   "sections": [
     {
-      "id": "libraries",
-      "title": "Four libraries, one job",
-      "body": "Pick the format your next post needs. Each page shows what was checked and when, so you know before you tap.",
-      "items": [
-        {
-          "title": "CapCut template links",
-          "body": "Tap a verified link and the template opens straight in the app with its effects wired up, sorted by occasion and mood, from festival edits to [birthday photo prompts](/ai-photo-prompts/) for the stills around them."
-        },
-        {
-          "title": "VN codes",
-          "body": "Scan the QR code inside the VN app to import a preset with its transitions and colour look. [See the verified codes](/vn-codes/)."
-        },
-        {
-          "title": "AI photo prompts",
-          "body": "Copy a full Gemini or ChatGPT photo prompt, setting, lighting, outfit and style together, and paste it into the app. [Start with the Gemini prompt](/ai-photo-prompts/gemini-photo-editing-prompt/)."
-        },
-        {
-          "title": "Instagram bios",
-          "body": "Copy a ready-written bio that matches the style of your edits. [Grab one from the bio list](/instagram-bios/)."
-        }
-      ]
-    },
-    {
       "id": "how-it-works",
-      "title": "How this works",
-      "body": "Four steps, all doable on a phone, most of them in under a minute.",
+      "title": "How the lyric video maker works",
+      "body": "The maker on this page turns your written lines into a 9:16 lyric video, rendered on your own device in the browser. Paste your lyrics, pick the music and a text style, press one button, and download the finished MP4. Nothing is uploaded to a server, and you do not need an account to make your first one.",
       "steps": [
         {
-          "title": "Choose what you need",
-          "body": "Start from the occasion: a festival opener for the grid, a preset for travel footage, or a styled photo to post between reels. This week's wave starts on the [new trend page](/new-trend/)."
+          "title": "Paste your lyrics",
+          "body": "One line per screen; an empty line starts a new verse. A counter shows how many lines are ready as you type or paste."
         },
         {
-          "title": "Check the date",
-          "body": "Every entry carries the date it was last verified. If a template stops opening or a code stops importing, it comes off the list instead of sitting there broken."
+          "title": "Pick the music",
+          "body": "Add your own song — MP3, M4A or WAV — and your lines spread evenly across it, or choose a built-in beat: Lofi chai at 90 BPM, Dhol drop at 128 BPM, or Night Drive at 100 BPM."
         },
         {
-          "title": "Take it into your app",
-          "body": "Tap the template link to open it in CapCut, scan the VN code inside the VN app, or copy the prompt and paste it into Gemini or ChatGPT. Each page shows how that format moves, so you know what to expect before you switch apps."
+          "title": "Choose a text style",
+          "body": "Three styles change how each line lands: Bold pop, Karaoke Fill, where words colour in as the beat moves, and Clean Lines."
         },
         {
-          "title": "Finish your post",
-          "body": "Drop your clips or photos into the template, adjust the text, and export. For the New Year wave you can skip the apps entirely: the next section shows the browser way."
-        }
-      ]
-    },
-    {
-      "id": "new-year-reel",
-      "title": "Make a New Year reel in your browser",
-      "body": "The December trend wave is countdown, fireworks and party edits. The [New Year reel maker](/reel-maker/) gives you those overlays without the CapCut app: pick 4 to 12 photos, choose a festival template, and it renders a 9:16 MP4 at 30 fps before you close the tab. It costs nothing, asks for no account, and runs entirely on your device, so your photos stay yours.",
-      "items": [
-        {
-          "title": "New Year countdown",
-          "body": "Numbers drop toward midnight over your photos: the classic opener for a year-end reel."
-        },
-        {
-          "title": "Fireworks overlay",
-          "body": "Sparks and bursts land on your clips at the beat, so the reveal photo hits with the loudest frame."
-        },
-        {
-          "title": "Party template",
-          "body": "Colour flashes and confetti for group photos, the one to post the morning after."
+          "title": "Render, preview and download",
+          "body": "Press Make my lyric video. The frames draw and record on your device with a progress bar; a 9:16 preview plays below with play, pause and a seek bar. Download the MP4 — your first export is free."
         }
       ]
     },
     {
       "id": "latest-additions",
       "title": "Latest additions",
-      "body": "The newest entries in the prompt library, each with the date it was verified. Template links and VN codes are checked the same way on their own pages, and the whole library is re-verified every week. If you hit a dead link, [tell us through the contact page](/contact/) and it comes down.",
+      "body": "The maker sits beside a checked library: CapCut template links, VN codes and AI photo prompts, each dated the week it was verified. While your video renders, browse the freshest entries — from a birthday photo prompt to a studio headshot — all in the library, dated and checked.",
       "table": {
-        "caption": "Newest verified AI photo prompts",
+        "caption": "Verified this week",
         "columns": [
-          "Prompt",
-          "Setting",
-          "Look",
-          "Verified"
+          "Entry",
+          "What you get",
+          "Checked"
         ],
         "rows": [
           {
             "cells": [
               "Morning Chai on the Balcony",
-              "Small balcony at sunrise",
-              "Warm golden light, candid feel",
-              "2026-12-01"
+              "AI photo prompt for a sunrise chai portrait",
+              "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "morning-chai-balcony",
+            "recordKey": "prompt-morning-chai",
             "evidenceRefs": [
-              "ev_016"
+              "ev_024"
             ],
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
-          },
-          {
-            "cells": [
-              "Monsoon Window Seat",
-              "Window seat on a rainy afternoon",
-              "Soft grey light, raindrops on glass",
-              "2026-12-01"
-            ],
-            "status": "working",
-            "recordKey": "monsoon-window-seat",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-01",
+            "observedAt": "2026-12-02",
             "sourceUrl": "https://templatebyvikasediting.com/"
           },
           {
             "cells": [
               "Festival Courtyard Portrait",
-              "Courtyard with marigold garlands",
-              "Deep red and gold, warm evening light",
-              "2026-12-01"
+              "Festive portrait prompt with marigold garlands and diyas",
+              "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "festival-courtyard-portrait",
+            "recordKey": "prompt-festival-courtyard",
             "evidenceRefs": [
-              "ev_016"
+              "ev_021"
             ],
-            "observedAt": "2026-12-01",
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "VN cinematic code",
+              "One code that imports a cinematic preset into VN",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "vn-cinematic-code",
+            "evidenceRefs": [
+              "ev_024"
+            ],
+            "observedAt": "2026-12-02",
             "sourceUrl": "https://templatebyvikasediting.com/"
           },
           {
             "cells": [
-              "Studio Spotlight Headshot",
-              "Clean studio",
-              "One side spotlight, dark grey background",
-              "2026-12-01"
+              "Template by Vikas editing",
+              "CapCut template workflow page for a reusable edit structure",
+              "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "studio-spotlight-headshot",
+            "recordKey": "capcut-template-by-vikas-editing",
             "evidenceRefs": [
-              "ev_016"
+              "ev_019"
             ],
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
-          },
-          {
-            "cells": [
-              "Old City Rooftop With Kites",
-              "Old city rooftop in winter",
-              "Warm sunlight, kites in the sky",
-              "2026-12-01"
-            ],
-            "status": "working",
-            "recordKey": "old-city-rooftop-kites",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
-          },
-          {
-            "cells": [
-              "Bookstore Ladder Portrait",
-              "Cosy bookstore",
-              "Warm lamps, tall shelves",
-              "2026-12-01"
-            ],
-            "status": "working",
-            "recordKey": "bookstore-ladder-portrait",
-            "evidenceRefs": [
-              "ev_016"
-            ],
-            "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://www.capcut.com/features/template-by-vikas-editing"
           }
         ],
-        "lastCheckedAt": "2026-12-01"
+        "lastCheckedAt": "2026-12-02"
       }
     },
     {
-      "id": "why-here",
-      "title": "Why use this library",
-      "body": "The pages that rank for these searches are free too, and that is fine: so is this one. The difference is discipline: most template sites refresh a link only after readers report it dead, so the list you find has usually been rotting for weeks. Here every entry is verified before it ships, dated when it was checked, and removed when it fails. For the paid archive of everything already verified, [see pricing](/pricing/)."
+      "id": "why-verified",
+      "title": "Why the dates matter",
+      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one (Template By Vikas Editing, as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule, and anything that fails comes off the list instead of waiting for you to find it. The lyric video maker needs no such check: it renders from what you paste, on your own device, every time."
     },
     {
       "id": "disclaimer",
-      "title": "Independent, and honest about it",
-      "body": "Vikas Editor Video is an independent library run by its owner, and it is not made by, affiliated with, or endorsed by the creator known as Vikas editing, by CapCut or ByteDance, by VN, or by Google or OpenAI. Templates, codes and effects belong to their original owners, and linking to them does not transfer any right to the music or media inside them. Links open in third-party apps this site does not control, so any entry can stop working. When one does, it is taken down. If a post you make from a template here does well, that is your edit, not an official one."
+      "title": "Disclaimer",
+      "body": "Vikas Editor Video is an independent, third-party library and tool. It has no affiliation with, sponsorship from, or endorsement by the creator known as Vikas editing, CapCut (ByteDance), VN Video Editor, Google or OpenAI. Templates, codes, prompts and apps named here belong to their original owners. Links and codes can change or stop working when their platforms update. Each entry carries the date it was last checked, and entries that fail the checks are removed. Use these entries and the maker only with content you have the rights to."
+    },
+    {
+      "id": "start-today",
+      "title": "Start today",
+      "body": "Scroll back to the maker, paste the lines you already have, and press Make my lyric video. Your first export is free, no account needed — the finished MP4 is yours while the trend is still moving."
     }
   ],
   "faq": [
     {
-      "question": "Do I need the CapCut app installed?",
-      "answer": "For the template links, yes. Each link opens a template page inside the CapCut app, which is why a phone with the app matters here. CapCut itself lists free templates alongside its paid Pro plans on [capcut.com/pricing](https://www.capcut.com/pricing), as of 2 Dec 2026. If you cannot install CapCut, the browser reel maker covers the New Year formats without any app."
+      "question": "What is Vikas Editor Video?",
+      "answer": "A lyric video maker and a verified library for phone-first reel creators. Paste lyrics, pick a song or a built-in beat, and the maker renders a 9:16 lyric video on your device. Beside it, the library collects CapCut template links, VN codes and AI photo prompts, each verified before publication with the date it was last checked."
     },
     {
-      "question": "Where do I paste an AI photo prompt?",
-      "answer": "Copy the full prompt text and paste it into the photo-editing chat of Gemini or ChatGPT, then attach the photo you want styled. The prompt carries the setting, lighting, outfit and look together, so you paste once and do not assemble it from pieces."
+      "question": "Is anything paid?",
+      "answer": "Your first lyric video export is free, no account, no watermark, up to 60 seconds. The library's current week of verified entries is also free. A Pro plan lifts the export cap to 3 minutes per video, opens the full archive beyond the last 7 days, and adds whole-wave packs, a weekly email digest and an ad-free read. The [pricing page](/pricing/) lists the plans and prices."
     },
     {
-      "question": "How do I import a VN code?",
-      "answer": "Open the VN app, choose the code import option, and scan the QR code shown on the code's page. The preset lands in your VN library with its transitions and colour look, ready to apply to your own footage."
+      "question": "Do I need to upload my song?",
+      "answer": "No. Adding your own MP3, M4A or WAV spreads your lines across it, but you can skip it and pick a built-in beat instead — Lofi chai at 90 BPM, Dhol drop at 128 BPM or Night Drive at 100 BPM. Either way the rendering happens in your browser; your files are not uploaded anywhere."
     },
     {
-      "question": "What happens when a link dies?",
-      "answer": "The entry is removed from the list rather than left broken, and replacements are verified before they go up. If you reach a dead template or a code that will not import, report it from the contact page and it gets checked the same day your message is read."
-    },
-    {
-      "question": "What does the Pro plan add?",
-      "answer": "The reel maker, the current template list, the codes and the prompts are free, with no sign-up. Pro opens the full verified archive: every pack this site has checked, not only the recent wave, plus monthly packs and an email digest. The pricing page lists both tiers and their prices."
-    },
-    {
-      "question": "Does the maker keep my photos?",
-      "answer": "The reel maker renders on your own device, so your photos stay with you. The prompt pages never ask for a photo at all: you take the text and use it inside Gemini or ChatGPT yourself."
+      "question": "How long can my lyric video be?",
+      "answer": "As long as your lyrics need. The free export covers the first 60 seconds of the finished video, and Pro raises the export limit to 3 minutes. If your video runs longer than 60 seconds, the maker tells you before it records, and you can trim lines or shorten the beat."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Vikas Editor Video",
+    "url": "https://vikaseditorvideo.stream/",
     "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web, Android, iOS",
-    "description": "A free, independently run library of verified CapCut template links, VN codes and AI photo prompts for phone-first reel creators, plus a browser-based New Year reel maker that renders a 9:16 MP4 from your own photos on your device.",
+    "operatingSystem": "Web",
+    "description": "Verified library of CapCut templates, VN codes and AI photo prompts for phone-first reel creators.",
     "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
+      "@type": "AggregateOffer",
+      "lowPrice": "0",
+      "highPrice": "39.99",
+      "priceCurrency": "USD",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "3.99",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro (yearly)",
+          "price": "39.99",
+          "priceCurrency": "USD"
+        }
+      ]
     }
   },
   "hero": {
     "src": "/images/hero-creator.png",
-    "alt": "Creator filming a short video on a smartphone",
-    "caption": "Made for phone-first reel creators.",
+    "alt": "A creator filming a short video on her phone",
     "credit": "Anna Shvets via Pexels",
     "sourceUrl": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/"
   }

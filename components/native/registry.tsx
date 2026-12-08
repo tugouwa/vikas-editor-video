@@ -4,20 +4,13 @@ import type { Route, SiteConfig } from "../../lib/site-config";
 
 import type { PageContent } from "../../lib/content";
 
-import HomePage from "./HomePage";
-import AiPhotoPromptsPage from "./AiPhotoPromptsPage";
-import GeminiPhotoEditingPromptPage from "./GeminiPhotoEditingPromptPage";
-import CapcutTemplatesPage from "./CapcutTemplatesPage";
-import ContactPage from "./ContactPage";
-import CookiesPage from "./CookiesPage";
-import InstagramBiosPage from "./InstagramBiosPage";
-import NewTrendPage from "./NewTrendPage";
-import PricingPage from "./PricingPage";
-import PrivacyPage from "./PrivacyPage";
-import ReelMakerPage from "./ReelMakerPage";
-import RefundPolicyPage from "./RefundPolicyPage";
-import TermsPage from "./TermsPage";
-import VnCodesPage from "./VnCodesPage";
+import HomePage from "./HomePage.tsx";
+import ContactPage from "./ContactPage.tsx";
+import CookiesPage from "./CookiesPage.tsx";
+import PricingPage from "./PricingPage.tsx";
+import PrivacyPage from "./PrivacyPage.tsx";
+import RefundPolicyPage from "./RefundPolicyPage.tsx";
+import TermsPage from "./TermsPage.tsx";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -31,18 +24,11 @@ export type NativeRouteProps = {
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
-  "/ai-photo-prompts/": AiPhotoPromptsPage,
-  "/ai-photo-prompts/gemini-photo-editing-prompt/": GeminiPhotoEditingPromptPage,
-  "/capcut-templates/": CapcutTemplatesPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
-  "/instagram-bios/": InstagramBiosPage,
-  "/new-trend/": NewTrendPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
-  "/reel-maker/": ReelMakerPage,
   "/refund-policy/": RefundPolicyPage,
   "/terms/": TermsPage,
-  "/vn-codes/": VnCodesPage,
 };
 

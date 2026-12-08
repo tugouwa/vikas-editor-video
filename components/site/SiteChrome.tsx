@@ -1,151 +1,82 @@
 "use client";
-
-// The site's shared chrome: a white header bar on the marigold board and an
-// ink footer band. Exports SiteHeader and SiteFooter; every page renders them.
-// The header takes the site config itself: it renders config.nav as the
-// visible strip (with the four library pages from config.routes), paints
-// config.brandLogo as <img className="brand-logo">, and takes aria-current
-// from usePathname, or from the optional currentPath a page may pass in.
-import { useId, useState } from "react";
+// The site's shared header and footer. Every page renders <SiteHeader/> and
+// <SiteFooter/>; the look comes from the site's own tokens in app/globals.css
+// (the .chrome classes there). The nav, footer groups and smallprint all come
+// from lib/site-config.json (config), so the owner can change them from the
+// Studio without touching this file. aria-current comes from usePathname here,
+// so no page has to pass its own path.
 import { usePathname } from "next/navigation";
-import type { UiStrings } from "@/lib/ui-strings";
-import type { SiteConfig } from "@/lib/site-config";
+import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
-type NavLink = { label: string; href: string };
-
-const LIBRARY_PATHS = ["/capcut-templates/", "/new-trend/", "/vn-codes/", "/ai-photo-prompts/", "/instagram-bios/"];
-
-function norm(p: string): string {
-  return p.replace(/\/+$/, "") || "/";
-}
-
-function headerNav(config: SiteConfig): NavLink[] {
-  const nav: NavLink[] = config.nav ?? [];
-  const home = nav.filter((item) => norm(item.href) === "/");
-  const rest = nav.filter((item) => norm(item.href) !== "/");
-  const library = (config.routes ?? [])
-    .filter((route) => LIBRARY_PATHS.map(norm).includes(norm(route.path)))
-    .map((route) => ({ label: route.navLabel, href: route.path }));
-  return [...home, ...library, ...rest];
-}
-
-export function SiteHeader({
-  config,
-  t,
-  currentPath,
-}: {
-  config: SiteConfig;
-  t: UiStrings;
+type ChromeProps = {
+  config?: SiteConfig;
+  /** Unused: aria-current follows usePathname. Kept so callers may pass it. */
   currentPath?: string;
-}) {
-  const routePath = usePathname() ?? "/";
-  const pathname = currentPath ?? routePath;
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const nav = headerNav(config);
-  const isActive = (href: string) => norm(pathname) === norm(href);
+  /** Unused, same as currentPath: callers still pass `path={route.path}`. */
+  path?: string;
+};
+
+function isCurrent(href: string, path: string | null): boolean {
+  if (!path) return false;
+  if (href === "/") return path === "/";
+  return path === href || path.startsWith(href);
+}
+
+export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
+  void currentPath;
+  const path = usePathname();
+  const links = [{ label: "Home", href: "/" }, ...config.nav, ...(config.navGroups ?? []).flatMap((g) => g.items)];
+  const seen = new Set<string>();
+  const nav = links.filter((l: { href: string }) => (seen.has(l.href) ? false : (seen.add(l.href), true)));
   return (
-    <>
-      <a className="skip-link" href="#main">
-        {t.skip}
-      </a>
-      <header className="site-header">
-      <div className="container header-inner">
-        <a className="brand" href="/" aria-label={`${config.brandName} — home`}>
-          {config.brandLogo ? (
-            <img className="brand-logo" src={config.brandLogo} alt="" width={40} height={40} />
-          ) : null}
-          <span>
-            {config.brandName}
-            <span className="tag">{t.brandTag}</span>
-          </span>
+    <header className="chrome-header">
+      <div className="chrome-inner chrome-header-row">
+        <a href="/" className="chrome-brand" aria-label={config.brandName}>
+          <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={34} height={34} className="brand-logo" />
+          <span>{config.brandName}</span>
         </a>
-        <nav className="nav-group" aria-label="Main">
-          {nav.map((item) => (
-            <a key={item.href} className="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
+        <nav className="chrome-nav" aria-label="Site">
+          {nav.map((link) => (
+            <a key={link.href} href={link.href} aria-current={isCurrent(link.href, path) ? "page" : undefined}>{link.label}</a>
           ))}
         </nav>
-        <div className="header-actions">
-          <a className="btn btn-primary btn-sm" href="/pricing/">
-            {t.getPro}
-          </a>
-          <button
-            type="button"
-            className="menu-btn"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={() => setOpen((v) => !v)}
-          >
-            <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true">
-              {open ? (
-                <path d="M2 2l14 10M16 2L2 12" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-              ) : (
-                <path d="M1 2h16M1 7h16M1 12h16" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-              )}
-            </svg>
-            {open ? t.menuClose : t.menuOpen}
-          </button>
-        </div>
-        <div id={panelId} className="menu-panel mobile-nav" data-open={open} onClick={() => setOpen(false)}>
-          {nav.map((item) => (
-            <a key={item.href} className="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
-              {item.label}
-            </a>
-          ))}
-        </div>
+        <a className="btn btn-primary chrome-cta" href="/#maker">Make a lyric video</a>
+        <details className="chrome-menu">
+          <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
+          <div className="chrome-menu-sheet">
+            {nav.map((link) => (
+              <a key={link.href} href={link.href} aria-current={isCurrent(link.href, path) ? "page" : undefined}>{link.label}</a>
+            ))}
+          </div>
+        </details>
       </div>
     </header>
-    </>
   );
 }
 
-export function SiteFooter({ config }: { config: SiteConfig }) {
-  const pathname = usePathname() ?? "/";
-  const groups = config.footerGroups ?? [];
+export function SiteFooter({ config = siteConfig }: ChromeProps) {
   return (
-    <footer className="site-footer">
-      <div className="container">
-        <div className="footer-grid">
-          <div>
-            <a className="footer-brand" href="/">
-              {config.brandLogo ? (
-                <img className="brand-logo" src={config.brandLogo} alt="" width={38} height={38} />
-              ) : null}
-              {config.brandName}
-            </a>
-            <p className="footer-note" style={{ marginTop: 14 }}>
-              {config.footerNote ?? ""}
-            </p>
-            {config.contactEmail ? (
-              <p className="footer-note" style={{ marginTop: 8 }}>
-                <a className="footer-link" href={`mailto:${config.contactEmail}`}>
-                  {config.contactEmail}
-                </a>
-              </p>
-            ) : null}
-          </div>
-          {groups.map((group) => (
-            <nav key={group.title} aria-label={group.title}>
-              <h2 className="footer-h">{group.title}</h2>
+    <footer className="chrome-footer">
+      <div className="chrome-inner chrome-footer-grid">
+        {(config.footerGroups ?? []).map((group: { title: string; links: { label: string; href: string }[] }) => (
+          <div key={group.title} className="chrome-footer-col">
+            <p className="chrome-footer-title">{group.title}</p>
+            <ul>
               {group.links.map((link) => (
-                <a
-                  key={link.href + link.label}
-                  className="footer-link"
-                  href={link.href}
-                  aria-current={norm(pathname) === norm(link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                </a>
+                <li key={link.href}><a href={link.href}>{link.label}</a></li>
               ))}
-            </nav>
-          ))}
+            </ul>
+          </div>
+        ))}
+        <div className="chrome-footer-col chrome-footer-brand">
+          <p className="chrome-footer-title">{config.brandName}</p>
+          <p className="chrome-footer-note">{config.footerNote}</p>
         </div>
-        <p className="footer-base">
-          © {new Date().getFullYear()} {config.brandName} · Made with{" "}
-          <a href="https://shipsite.ai">ShipSite.ai</a>
-        </p>
+      </div>
+      <div className="chrome-inner chrome-smallprint">
+        <span>© {new Date().getFullYear()} {config.brandName}</span>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
       </div>
     </footer>
   );

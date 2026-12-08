@@ -1,42 +1,62 @@
 {
-  "title": "Contact Vikas Editor Video — Report a Dead Link",
-  "description": "Reach Vikas Editor Video through the message form: report a dead template or VN code link, ask about a plan, or flag a result that looks wrong.",
+  "title": "Contact Vikas Editor Video",
+  "description": "Write to Vikas Editor Video about a template that stopped working, a billing question, or a privacy request. Every message reaches the owner.",
   "h1": "Contact Vikas Editor Video",
-  "heroText": "The message form below is the fastest way to reach us. Tell us what you were trying to do and what went wrong, and we read every message. Most replies go out within a few days. Prefer plain email? Write to hello@vikaseditorvideo.stream.",
-  "ctas": [
-    {
-      "label": "Back to the template library",
-      "href": "/capcut-templates/",
-      "primary": false
-    }
-  ],
+  "heroText": "The message form on this page reaches the site's owner directly. Write in English or Hindi, and include the page you were on so the problem can be found fast.",
+  "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "",
+      "body": "Most messages fall into one of these, and each has what helps most.",
       "items": [
         {
-          "title": "A dead link",
-          "body": "Tell us which page you were on and which template or VN code link failed. We verify links weekly and a report moves a fix up the queue."
-        },
-        {
-          "title": "A plan or billing question",
-          "body": "Include the email you paid with and roughly when. See [pricing](/pricing/) for what each plan includes first."
+          "title": "A template or code that fails",
+          "body": "Name the template or code, the editor you opened it in, and what happened: an error, a missing beat, or a link that would not load."
         },
         {
           "title": "A result that looks wrong",
-          "body": "Tell us the photos you picked, the template you chose and what you expected — that is what we need to reproduce it."
+          "body": "Tell the prompt or setting you used and the result you expected, so the guide can be fixed."
+        },
+        {
+          "title": "Billing or plan questions",
+          "body": "Include the plan name and roughly when you paid. Refund terms live on the refund policy page."
+        },
+        {
+          "title": "Privacy or deletion requests",
+          "body": "Say what you want removed. Messages sent through the form are the only personal data the site keeps, so your request covers everything."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/contact-coffee.png",
+        "alt": "Hands typing a message on a smartphone",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/"
+      }
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We do not run the CapCut or VN apps, so problems inside those apps — sign-in, storage, exporting there — go to their own support teams. We also cannot license or remove music or clips inside a template; those belong to the template's creator."
+      "id": "what-the-site-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "The site cannot recover a CapCut or VN account, moderate your Instagram posts, or settle copyright claims about a song used in a template. Those belong to the app's own support or the rights holder. Everything about this site's own pages, listings and plans is handled here."
     }
   ],
   "schema": {
-    "dateModified": "2026-12-06"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://vikaseditorvideo.stream/contact/#article",
+        "headline": "Contact Vikas Editor Video",
+        "author": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "url": "https://vikaseditorvideo.stream/contact/"
+      }
+    ]
   }
 }

@@ -1,0 +1,750 @@
+"use client";
+
+// The lyric video maker: the site's tool. It turns pasted lyric lines into an
+// animated 9:16 lyric video — timed evenly across the visitor's own song or a
+// built-in beat — drawn frame by frame on a canvas and recorded to MP4 with
+// MediaRecorder, all on the visitor's own device. No upload, no server.
+//
+// The free plan's one free export is kept in local storage (the privacy page
+// documents this key). After it is used, the export moment shows the entry
+// offer instead of a second export.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { OfferCard, type PaywallOffer } from "@/components/Paywall";
+import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { capabilityRunners } from "@/lib/capabilities";
+
+type Beat = { id: string; label: string; bpm: number };
+type Style = { id: string; label: string };
+
+const BEATS: Beat[] = [
+  { id: "lofi-chai", label: "Lofi chai — 90 BPM", bpm: 90 },
+  { id: "dhol-drop", label: "Dhol drop — 128 BPM", bpm: 128 },
+  { id: "night-drive", label: "Night Drive — 100 BPM", bpm: 100 },
+];
+const STYLES: Style[] = [
+  { id: "bold-pop", label: "Bold pop" },
+  { id: "karaoke-fill", label: "Karaoke Fill" },
+  { id: "clean-lines", label: "Clean Lines" },
+];
+const BEATS_PER_LINE = 4;
+const FREE_EXPORT_SECONDS = 60;
+const TRIAL_KEY = "vev:free-export-used";
+// A starter lyric so the tool is never a blank box: the visitor edits it or
+// clears it — the Make button still explains itself when it is empty.
+const STARTER_LYRICS = "City lights are calling\nWe are not going home\nTonight the beat carries us";
+
+const COLORS = { bg: "#12100e", ink: "#f5eee2", quiet: "#c9bfae", gold: "#f2a71b", bar: "#26211c" };
+const FONT_STACK = '"Public Sans", system-ui, sans-serif';
+const DISPLAY_STACK = '"Space Grotesk", system-ui, sans-serif';
+
+type Phase = "idle" | "working" | "done" | "recording" | "recorded";
+
+type Props = { strings: UiStrings; offer: PaywallOffer };
+
+function pickMimeType(): string | null {
+  const wanted = [
+    'video/mp4;codecs="avc1.42E01E,mp4a.40.2"',
+    "video/mp4",
+    'video/webm;codecs="vp8,opus"',
+  ];
+  if (typeof MediaRecorder === "undefined") return null;
+  for (const type of wanted) {
+    try {
+      if (MediaRecorder.isTypeSupported(type)) return type;
+    } catch {
+      /* keep looking */
+    }
+  }
+  return null;
+}
+
+function fmt(seconds: number): string {
+  const s = Math.max(0, Math.round(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+/** A beat loop rendered offline: kick, clap, hats and a bass root, at the
+ *  beat's own BPM, so the preview and the export carry real audio. */
+async function renderBeat(bpm: number, seconds: number, sampleRate: number): Promise<AudioBuffer> {
+  const OfflineCtx: typeof OfflineAudioContext =
+    window.OfflineAudioContext ??
+    (window as unknown as { webkitOfflineAudioContext: typeof OfflineAudioContext }).webkitOfflineAudioContext;
+  const ctx = new OfflineCtx(2, Math.ceil(sampleRate * seconds), sampleRate);
+  const spb = 60 / bpm;
+  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const nd = noise.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+
+  const master = ctx.createGain();
+  master.gain.value = 0.85;
+  master.connect(ctx.destination);
+
+  for (let t = 0; t < seconds; t += spb) {
+    const beatNo = Math.round(t / spb);
+    // Kick on every beat.
+    const kick = ctx.createOscillator();
+    const kg = ctx.createGain();
+    kick.frequency.setValueAtTime(150, t);
+    kick.frequency.exponentialRampToValueAtTime(48, t + 0.16);
+    kg.gain.setValueAtTime(0.9, t);
+    kg.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+    kick.connect(kg).connect(master);
+    kick.start(t);
+    kick.stop(t + 0.22);
+    // Clap on beats 2 and 4.
+    if (beatNo % 4 === 1 || beatNo % 4 === 3) {
+      const clap = ctx.createBufferSource();
+      const cg = ctx.createGain();
+      const cf = ctx.createBiquadFilter();
+      cf.type = "bandpass";
+      cf.frequency.value = 1800;
+      clap.buffer = noise;
+      cg.gain.setValueAtTime(0.35, t);
+      cg.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      clap.connect(cf).connect(cg).connect(master);
+      clap.start(t);
+      clap.stop(t + 0.14);
+    }
+    // Hats on the off-beats.
+    const hat = ctx.createBufferSource();
+    const hg = ctx.createGain();
+    const hf = ctx.createBiquadFilter();
+    hf.type = "highpass";
+    hf.frequency.value = 8000;
+    hat.buffer = noise;
+    hg.gain.setValueAtTime(0.12, t + spb / 2);
+    hg.gain.exponentialRampToValueAtTime(0.001, t + spb / 2 + 0.05);
+    hat.connect(hf).connect(hg).connect(master);
+    hat.start(t + spb / 2);
+    hat.stop(t + spb / 2 + 0.06);
+  }
+  // One sustained bass root per bar.
+  const bass = ctx.createOscillator();
+  const bg = ctx.createGain();
+  const bf = ctx.createBiquadFilter();
+  bf.type = "lowpass";
+  bf.frequency.value = 220;
+  bass.type = "triangle";
+  bass.frequency.value = 55 * Math.pow(2, 3 / 12); // A above a low D — a warm root
+  bg.gain.value = 0.25;
+  bass.connect(bf).connect(bg).connect(master);
+  bass.start(0);
+  bass.stop(seconds);
+  return ctx.startRendering();
+}
+
+export default function LyricVideoMaker({ strings: t, offer }: Props) {
+  const [lyrics, setLyrics] = useState(STARTER_LYRICS);
+  const [beatId, setBeatId] = useState(BEATS[0].id);
+  const [styleId, setStyleId] = useState(STYLES[0].id);
+  const [fileName, setFileName] = useState<string | null>(null);
+  const [phase, setPhase] = useState<Phase>("idle");
+  const [progress, setProgress] = useState(0);
+  const [stage, setStage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<{ url: string; type: string; bytes: number; duration: number } | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [position, setPosition] = useState(0);
+  const [tooLong, setTooLong] = useState<number | null>(null);
+  const [showOffer, setShowOffer] = useState(false);
+  const [trialUsed, setTrialUsed] = useState(false);
+
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const audioCtxRef = useRef<AudioContext | null>(null);
+  const buffersRef = useRef<{ file: AudioBuffer | null; beat: AudioBuffer | null }>({ file: null, beat: null });
+  const fileMetaRef = useRef<{ name: string; duration: number } | null>(null);
+  const linesRef = useRef<string[]>([]);
+  const timelineRef = useRef<{ start: number; end: number; line: string }[]>([]);
+  const durationRef = useRef(0);
+  const rafRef = useRef(0);
+  const playStartRef = useRef(0);
+  const offsetRef = useRef(0);
+  const sourceRef = useRef<AudioBufferSourceNode | null>(null);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const recordingRef = useRef(false);
+  const blobUrlRef = useRef<string | null>(null);
+  const audioFileRef = useRef<File | null>(null);
+
+  const beat = useMemo(() => BEATS.find((b) => b.id === beatId) ?? BEATS[0], [beatId]);
+  const lines = useMemo(
+    () => lyrics.split(/\r?\n/).filter((l) => l.trim().length > 0),
+    [lyrics],
+  );
+  const ready = phase === "done" || phase === "recording" || phase === "recorded";
+
+  useEffect(() => {
+    try {
+      setTrialUsed(window.localStorage.getItem(TRIAL_KEY) === "1");
+    } catch {
+      /* private mode: the visitor simply always gets a fresh trial */
+    }
+    return () => {
+      cancelAnimationFrame(rafRef.current);
+      sourceRef.current?.stop();
+      audioCtxRef.current?.close();
+      if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    };
+  }, []);
+
+  // ---- drawing --------------------------------------------------------
+  const drawFrame = useCallback(
+    (time: number, withBars: boolean) => {
+      const canvas = canvasRef.current;
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.fillStyle = COLORS.bg;
+      ctx.fillRect(0, 0, w, h);
+      // A quiet equalizer floor, moving with the beat — the tool's own pulse.
+      if (withBars) {
+        const barW = w / 14;
+        for (let i = 0; i < 14; i++) {
+          const pulse = Math.max(0, Math.sin(time * 2.2 + i * 1.7));
+          const bh = 6 + pulse * 26;
+          ctx.fillStyle = i % 4 === 0 ? COLORS.gold : COLORS.bar;
+          ctx.fillRect(i * barW + 4, h - bh - 18, barW - 8, bh);
+        }
+      }
+      const tl = timelineRef.current;
+      const seg = tl.find((s) => time >= s.start && time < s.end) ?? tl[tl.length - 1];
+      if (!seg) return;
+      const inSeg = (time - seg.start) / Math.max(0.001, seg.end - seg.start);
+      const fade = Math.min(1, Math.min(inSeg * 6, (1 - inSeg) * 6));
+      ctx.save();
+      ctx.globalAlpha = fade;
+      ctx.textAlign = "center";
+      const pad = 40;
+      const wrap = (text: string, max: number): string[] => {
+        const words = text.split(/\s+/);
+        const out: string[] = [];
+        let lineNow = "";
+        for (const word of words) {
+          const next = lineNow ? `${lineNow} ${word}` : word;
+          if (ctx.measureText(next).width > max && lineNow) {
+            out.push(lineNow);
+            lineNow = word;
+          } else {
+            lineNow = next;
+          }
+        }
+        if (lineNow) out.push(lineNow);
+        return out;
+      };
+      if (styleId === "bold-pop") {
+        ctx.font = `900 ${w / 9}px ${DISPLAY_STACK}`;
+        const wrapped = wrap(seg.line, w - pad * 2);
+        ctx.fillStyle = COLORS.ink;
+        wrapped.forEach((l, i) =>
+          ctx.fillText(l, w / 2, h / 2 - ((wrapped.length - 1) * w / 12) + i * (w / 11)),
+        );
+      } else if (styleId === "karaoke-fill") {
+        ctx.font = `700 ${w / 12}px ${FONT_STACK}`;
+        const wrapped = wrap(seg.line, w - pad * 2);
+        const lineH = w / 10;
+        const top = h / 2 - ((wrapped.length - 1) * lineH) / 2;
+        wrapped.forEach((l, i) => {
+          const y = top + i * lineH;
+          const width = ctx.measureText(l).width;
+          ctx.fillStyle = COLORS.quiet;
+          ctx.fillText(l, w / 2, y);
+          const shown = i === 0 ? Math.min(1, Math.max(0, inSeg * 2.2)) : 0;
+          if (shown > 0) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(w / 2 - width / 2, y - lineH * 0.9, width * shown, lineH);
+            ctx.clip();
+            ctx.fillStyle = COLORS.gold;
+            ctx.fillText(l, w / 2, y);
+            ctx.restore();
+          }
+        });
+      } else {
+        ctx.font = `500 ${w / 15}px ${FONT_STACK}`;
+        const wrapped = wrap(seg.line.toUpperCase(), w - pad * 2);
+        ctx.fillStyle = COLORS.ink;
+        (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "2px";
+        wrapped.forEach((l, i) =>
+          ctx.fillText(l, w / 2, h / 2 - ((wrapped.length - 1) * w / 20) + i * (w / 17)),
+        );
+      }
+      ctx.restore();
+    },
+    [styleId],
+  );
+
+  // Idle preview: the first line of what is typed, so the input reads live.
+  useEffect(() => {
+    if (ready) return;
+    timelineRef.current = [{ start: 0, end: 4, line: lines[0] ?? "" }];
+    drawFrame(0.5, false);
+  }, [lyrics, styleId, ready, drawFrame, lines]);
+
+  // ---- playback -------------------------------------------------------
+  const stopAudio = useCallback(() => {
+    try {
+      sourceRef.current?.stop();
+    } catch {
+      /* already stopped */
+    }
+    sourceRef.current = null;
+  }, []);
+
+  const startPlayback = useCallback(
+    (from: number, capture: MediaStreamAudioDestinationNode | null) => {
+      const ctx = audioCtxRef.current;
+      const buffer = buffersRef.current.file ?? buffersRef.current.beat;
+      if (!ctx || !buffer) return;
+      stopAudio();
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.connect(ctx.destination);
+      if (capture) src.connect(capture);
+      src.start(0, from % buffer.duration);
+      sourceRef.current = src;
+    },
+    [stopAudio],
+  );
+
+  const tick = useCallback(() => {
+    const ctx = audioCtxRef.current;
+    const elapsed = recordingRef.current
+      ? (ctx?.currentTime ?? 0) - playStartRef.current
+      : (ctx?.currentTime ?? 0) - playStartRef.current + offsetRef.current;
+    const dur = durationRef.current;
+    const time = Math.min(elapsed, dur);
+    setPosition(time);
+    setProgress(Math.round((time / Math.max(0.001, dur)) * 100));
+    drawFrame(time, true);
+    if (time >= dur) {
+      if (recorderRef.current && recorderRef.current.state === "recording") recorderRef.current.stop();
+      if (!recordingRef.current) {
+        setPlaying(false);
+        stopAudio();
+      }
+      return;
+    }
+    rafRef.current = requestAnimationFrame(tick);
+  }, [drawFrame, stopAudio]);
+
+  // ---- build ----------------------------------------------------------
+  const handleMake = useCallback(async () => {
+    if (!lines.length) {
+      setError(t.errorNoLyrics);
+      return;
+    }
+    setError(null);
+    setPhase("working");
+    setStage(t.stageLyrics);
+    await new Promise((r) => setTimeout(r, 60));
+    // Time the lines: four beats each, an empty line as a two-beat verse break.
+    const raw = lyrics.split(/\r?\n/);
+    const fileDur = fileMetaRef.current?.duration;
+    const needed = (raw.reduce((acc, l) => acc + (l.trim() ? BEATS_PER_LINE : 2), 0) * 60) / beat.bpm;
+    const capped = needed > FREE_EXPORT_SECONDS + 0.5;
+    const total = fileDur ?? Math.min(needed, FREE_EXPORT_SECONDS);
+    setTooLong(capped ? needed : null);
+    durationRef.current = total;
+    if (!fileDur) {
+      setStage(t.stageDraw);
+      let ctx = audioCtxRef.current;
+      if (!ctx || ctx.state === "closed") {
+        ctx = new AudioContext();
+        audioCtxRef.current = ctx;
+      }
+      await ctx.resume().catch(() => undefined);
+      buffersRef.current.beat = await renderBeat(beat.bpm, total + 0.5, ctx.sampleRate);
+      buffersRef.current.file = null;
+    } else if (!buffersRef.current.file) {
+      setError(t.errorNoBeat);
+      setPhase("idle");
+      return;
+    }
+    const spans: { start: number; end: number; line: string }[] = [];
+    let cursor = 0;
+    const step = fileDur
+      ? total / Math.max(1, raw.filter((l) => l.trim()).length)
+      : (BEATS_PER_LINE * 60) / beat.bpm;
+    for (const l of raw) {
+      if (!l.trim()) {
+        cursor += fileDur ? 0 : (2 * 60) / beat.bpm;
+        continue;
+      }
+      const end = Math.min(cursor + step, total);
+      spans.push({ start: cursor, end, line: l.trim() });
+      cursor = end;
+      if (cursor >= total) break;
+    }
+    timelineRef.current = spans;
+    setStage(null);
+    offsetRef.current = 0;
+    setPosition(0);
+    setPlaying(false);
+    setPhase("done");
+    drawFrame(0, true);
+  }, [beat.bpm, drawFrame, lyrics, lines.length, t]);
+
+  // ---- export ---------------------------------------------------------
+  const triggerDownload = useCallback((url: string, name: string) => {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }, []);
+
+  const record = useCallback(async (): Promise<{ url: string; type: string; bytes: number; ext: string } | null> => {
+    const canvas = canvasRef.current;
+    const ctx = audioCtxRef.current;
+    const mimeType = pickMimeType();
+    if (!canvas || !ctx || !mimeType) {
+      setError(t.errorExport);
+      return null;
+    }
+    await ctx.resume().catch(() => undefined);
+    const capture = ctx.createMediaStreamDestination();
+    const stream = canvas.captureStream(30);
+    for (const track of capture.stream.getAudioTracks()) stream.addTrack(track);
+    const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4_000_000 });
+    chunksRef.current = [];
+    recorder.ondataavailable = (e) => {
+      if (e.data.size) chunksRef.current.push(e.data);
+    };
+    const done = new Promise<Blob>((resolve) => {
+      recorder.onstop = () => resolve(new Blob(chunksRef.current, { type: mimeType }));
+    });
+    recordingRef.current = true;
+    recorderRef.current = recorder;
+    setPhase("recording");
+    setStage(t.stageRecord);
+    recorder.start(250);
+    playStartRef.current = ctx.currentTime;
+    offsetRef.current = 0;
+    startPlayback(0, capture);
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(tick);
+    const blob = await done;
+    recordingRef.current = false;
+    recorderRef.current = null;
+    stopAudio();
+    setPlaying(false);
+    if (!blob.size) {
+      setError(t.errorExport);
+      setPhase("done");
+      return null;
+    }
+    if (blobUrlRef.current) URL.revokeObjectURL(blobUrlRef.current);
+    const url = URL.createObjectURL(blob);
+    blobUrlRef.current = url;
+    const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+    return { url, type: blob.type || mimeType, bytes: blob.size, ext };
+  }, [startPlayback, stopAudio, t, tick]);
+
+  const handleExport = useCallback(async () => {
+    if (phase === "recording") return; // already running; the progress bar reports it
+    if (trialUsed) {
+      setShowOffer(true);
+      return;
+    }
+    // The export runs through the capability runner: it validates the input,
+    // drives the in-browser recording through the host hook and shapes the
+    // CapabilityResult the tool surface reports.
+    const run = await capabilityRunners["lyric-video-maker"](
+      { lyrics, audio: audioFileRef.current, beat: beat.id, style: styleId },
+      {
+        params: { bpm: beat.bpm, maxFreeSeconds: FREE_EXPORT_SECONDS },
+        host: {
+          record: async () => {
+            const made = await record();
+            return made
+              ? { url: made.url, name: `lyric-video.${made.ext}`, bytes: made.bytes, mimeType: made.type }
+              : null;
+          },
+        },
+      },
+    );
+    setStage(null);
+    if (run.status !== "success" || !run.file) {
+      setError(run.message ?? t.errorExport);
+      setPhase("done");
+      return;
+    }
+    try {
+      window.localStorage.setItem(TRIAL_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+    setTrialUsed(true);
+    setResult({ url: run.file.url, type: run.file.mimeType, bytes: run.file.bytes, duration: durationRef.current });
+    setPhase("recorded");
+    triggerDownload(run.file.url, run.file.name);
+  }, [beat.bpm, beat.id, lyrics, record, styleId, t.errorExport, triggerDownload, trialUsed]);
+
+  const handlePlay = useCallback(() => {
+    const ctx = audioCtxRef.current;
+    if (!ctx || !ready) return;
+    if (playing) {
+      offsetRef.current += (ctx.currentTime - playStartRef.current);
+      stopAudio();
+      cancelAnimationFrame(rafRef.current);
+      setPlaying(false);
+    } else {
+      ctx.resume().then(() => {
+        playStartRef.current = ctx.currentTime;
+        startPlayback(offsetRef.current, null);
+        setPlaying(true);
+        cancelAnimationFrame(rafRef.current);
+        rafRef.current = requestAnimationFrame(tick);
+      }).catch(() => undefined);
+    }
+  }, [playing, ready, startPlayback, stopAudio, tick]);
+
+  const handleSeek = useCallback(
+    (value: number) => {
+      const ctx = audioCtxRef.current;
+      if (!ctx) return;
+      offsetRef.current = value;
+      setPosition(value);
+      if (playing) {
+        playStartRef.current = ctx.currentTime;
+        startPlayback(value, null);
+      } else {
+        drawFrame(value, true);
+      }
+    },
+    [drawFrame, playing, startPlayback],
+  );
+
+  const handleReset = useCallback(() => {
+    stopAudio();
+    cancelAnimationFrame(rafRef.current);
+    setPlaying(false);
+    setPhase("idle");
+    setResult(null);
+    setShowOffer(false);
+    setPosition(0);
+    offsetRef.current = 0;
+    setProgress(0);
+  }, [stopAudio]);
+
+  const handleAudioFile = useCallback(
+    async (file: File) => {
+      setError(null);
+      let ctx = audioCtxRef.current;
+      if (!ctx || ctx.state === "closed") {
+        ctx = new AudioContext();
+        audioCtxRef.current = ctx;
+      }
+      await ctx.resume().catch(() => undefined);
+      try {
+        const raw = await file.arrayBuffer();
+        const buffer = await ctx.decodeAudioData(raw);
+        buffersRef.current.file = buffer;
+        fileMetaRef.current = { name: file.name, duration: buffer.duration };
+        audioFileRef.current = file;
+        setFileName(file.name);
+      } catch {
+        buffersRef.current.file = null;
+        fileMetaRef.current = null;
+        audioFileRef.current = null;
+        setFileName(null);
+        setError(t.errorNoAudio);
+      }
+    },
+    [t],
+  );
+
+  const working = phase === "working" || phase === "recording";
+  const linesReady = timelineRef.current.length;
+
+  return (
+    <div className="tool" data-tool="lyric-video-maker" data-capability="lyric-video-maker" data-operation="render-lyric-video" data-tool-state={working ? "working" : ready ? "result" : "input"} data-state={error ? "validation_error" : working ? "working" : ready ? "result" : "input"}>
+      <div className="tool-grid">
+        <div className="tool-controls">
+          <label htmlFor="vev-lyrics">{t.lyricsLabel}</label>
+          <textarea
+            id="vev-lyrics"
+            data-tool-input="lyrics"
+            value={lyrics}
+            onChange={(e) => {
+              setLyrics(e.target.value);
+              if (error === t.errorNoLyrics) setError(null);
+            }}
+            placeholder={t.lyricsPlaceholder}
+            rows={5}
+          />
+          <p className="tool-hint">
+            {formatMessage(t.lineCount, { count: lines.length })} {t.lyricsHint}
+          </p>
+
+          <label htmlFor="vev-audio">{t.audioLabel}</label>
+          <input
+            id="vev-audio"
+            data-tool-input="audio"
+            type="file"
+            accept="audio/*"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) void handleAudioFile(file);
+            }}
+          />
+          <p className="tool-hint">{fileName ? formatMessage(t.audioChosen, { name: fileName }) : t.audioHint}</p>
+
+          <div className="tool-row">
+            <div>
+              <label htmlFor="vev-beat">{t.beatLabel}</label>
+              <select
+                id="vev-beat"
+                data-tool-input="beat"
+                value={beatId}
+                onChange={(e) => setBeatId(e.target.value)}
+                disabled={Boolean(fileName)}
+              >
+                {BEATS.map((b) => (
+                  <option key={b.id} value={b.id}>{b.label}</option>
+                ))}
+              </select>
+              <p className="tool-hint">{t.beatHint}</p>
+            </div>
+            <div>
+              <label htmlFor="vev-style">{t.styleLabel}</label>
+              <select
+                id="vev-style"
+                data-tool-input="style"
+                value={styleId}
+                onChange={(e) => setStyleId(e.target.value)}
+              >
+                {STYLES.map((s) => (
+                  <option key={s.id} value={s.id}>{s.label}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          {error ? (
+            <p className="error-note" role="alert" data-tool-error>{error}</p>
+          ) : null}
+
+          <button
+            type="button"
+            className="btn btn-primary tool-make"
+            data-tool-primary
+            data-jtbd-action
+            onClick={() => {
+              if (!lines.length) {
+                setError(t.errorNoLyrics);
+                document.getElementById("vev-lyrics")?.focus();
+                return;
+              }
+              void handleMake();
+            }}
+          >
+            {working ? t.workingLabel : lines.length ? t.makeReady : t.makeNeedLyrics}
+          </button>
+
+          {working ? (
+            <div
+              className="progress tool-progress"
+              role="progressbar"
+              aria-valuenow={progress}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label={t.progressAria}
+            >
+              <i style={{ width: `${Math.max(4, progress)}%` }} />
+              <p>{stage ?? t.workingLabel} {progress ? `· ${progress}%` : ""}</p>
+            </div>
+          ) : null}
+        </div>
+
+        <div className="tool-stagecol">
+          <div className="stage" data-tool-stage>
+            <canvas ref={canvasRef} width={540} height={960} aria-label={t.previewLabel} />
+            <p className="stage-note">{t.resultNote}</p>
+          </div>
+          {tooLong !== null ? (
+            <p className="tool-hint">{formatMessage(t.tooLongNote, { total: fmt(tooLong) })}</p>
+          ) : null}
+        </div>
+      </div>
+
+      {ready ? (
+        <div className="tool-result" data-tool-output data-state={phase}>
+          <div className="tool-result-controls">
+            <button
+              type="button"
+              className="btn btn-secondary tool-play"
+              data-tool-play
+              aria-label={playing ? t.pause : t.play}
+              onClick={handlePlay}
+            >
+              {playing ? "❚❚" : "▶"} <span>{playing ? t.pause : t.play}</span>
+            </button>
+            <div className="tool-seek">
+              <label htmlFor="vev-seek">{t.seekLabel}</label>
+              <input
+                id="vev-seek"
+                data-tool-seek
+                type="range"
+                min={0}
+                max={durationRef.current || 1}
+                step={0.1}
+                value={position}
+                onChange={(e) => handleSeek(Number(e.target.value))}
+              />
+              <output htmlFor="vev-seek">{fmt(position)} / {fmt(durationRef.current)}</output>
+            </div>
+            {/* The action keeps its name while it records: the visible progress
+                and aria-busy say what it is doing, so the button a visitor
+                pressed stays the button they can see. */}
+            <button
+              type="button"
+              className="btn btn-primary"
+              data-tool-export
+              aria-busy={phase === "recording" ? "true" : undefined}
+              onClick={() => void handleExport()}
+            >
+              {t.exportLabel}
+            </button>
+            {phase === "recording" ? (
+              <p role="status">{formatMessage(t.exportWorking, { percent: progress })}</p>
+            ) : null}
+            {result ? (
+              <a
+                className="btn btn-primary"
+                data-tool-download
+                href={result.url}
+                download={`lyric-video.${result.type.includes("mp4") ? "mp4" : "webm"}`}
+              >
+                {t.exportLabel} ({fmt(result.duration)})
+              </a>
+            ) : null}
+            <button type="button" className="quiet-link tool-reset" onClick={handleReset}>
+              {t.resetLabel}
+            </button>
+          </div>
+          <ol className="tool-lines" aria-label={t.stageLyrics}>
+            {timelineRef.current.slice(0, linesReady).map((seg, i) => (
+              <li key={`${seg.start}-${i}`} data-lyric-line data-start={seg.start.toFixed(1)}>
+                <span className="beat-date">{fmt(seg.start)}</span> {seg.line}
+              </li>
+            ))}
+          </ol>
+          {showOffer ? (
+            <OfferCard
+              moment="return"
+              offer={offer}
+              title={t.trialTitle}
+              bullets={[t.offerBulletArchive, t.offerBulletPack, t.offerBulletAdFree]}
+              workaround={t.trialWorkaround}
+            />
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -1,37 +1,43 @@
 {
-  "title": "Pricing — Free Library, Pro Archive | Vikas Editor Video",
-  "description": "Vikas Editor Video pricing: the template library and reel maker are free. Pro keeps your saved links in an archive for 365 days, from $1.99 your first month. Paid plans are coming soon.",
-  "h1": "Pricing: free library, Pro archive",
-  "heroText": "Everything you came here to do is free: browse the template library, copy prompts, and make a New Year reel in your browser with no sign-in. Pro is for regulars who want their saved links kept for a full year instead of lost when they clear their browser.",
+  "title": "Vikas Editor Video Pricing — Free Trial, Pro $3.99/mo",
+  "description": "Plans for Vikas Editor Video: try the full template archive free once, then go Pro at $1.99 for your first month or $39.99 a year. Cancel anytime.",
+  "h1": "Pick the plan that fits how often you edit",
+  "heroText": "Vikas Editor Video collects verified CapCut templates, vn editor preset codes and photo editing prompts, and checks every link before it lists it. Try the full archive once free. If you come back weekly, Pro keeps the whole 365-day archive open all month.",
   "ctas": [
     {
       "label": "Start free",
-      "href": "/reel-maker/",
-      "primary": false
+      "href": "/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Two paid tiers, monthly or yearly. Both carry the same archive.",
+      "title": "Plans",
+      "body": "Every plan opens the same archive of checked template and preset links. The plans differ in how long you keep access and how you pay.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "For anyone trying a template or making one reel. Full library access, no account needed, no watermark on your export. Saved links live in your browser only."
+          "title": "Free — one full look",
+          "body": "$0. Run one complete search of the archive, every result included. One trial per visitor, no card needed."
         },
         {
-          "title": "Pro — $1.99 for your first month, then $3.99/month",
-          "body": "For creators who save links week after week and want them kept for 365 days. New customers only, one intro month per customer."
+          "title": "Pro monthly",
+          "body": "$3.99 a month, or $1.99 for your first month if you are new — one intro month per customer. Full archive access, 365 days of template history. Cancel anytime."
         },
         {
-          "title": "Pro yearly — $39.99/year",
-          "body": "Same 365-day archive, billed once a year. Works out to $3.33 a month, saving 16% against monthly billing."
+          "title": "Pro yearly",
+          "body": "$39.99 a year — the same 365-day archive, billed once. Works out to $3.33 a month, about 2 months free against monthly billing."
         }
-      ],
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "One row per difference, so you can decide in a glance.",
       "table": {
-        "caption": "What differs between the plans",
+        "caption": "Free trial vs Pro monthly vs Pro yearly",
         "columns": [
+          "",
           "Free",
           "Pro monthly",
           "Pro yearly"
@@ -41,40 +47,48 @@
             "cells": [
               "Price",
               "$0",
-              "$3.99/month ($1.99 first month)"
+              "$3.99/mo ($1.99 first month)",
+              "$39.99/yr ($3.33/mo)"
             ],
             "status": "working",
-            "recordKey": "price",
+            "recordKey": "pricing-compare-price",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Saved-link archive",
-              "In your browser only",
-              "365 days"
+              "Archive access",
+              "One trial search",
+              "365 days of history",
+              "365 days of history"
             ],
             "status": "working",
-            "recordKey": "archive-days",
+            "recordKey": "pricing-compare-archive",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Intro offer",
-              "—",
-              "$1.99 first month, new customers only, one per customer"
+              "Billing",
+              "Never",
+              "Every month",
+              "Every 12 months"
             ],
             "status": "working",
-            "recordKey": "intro-offer",
+            "recordKey": "pricing-compare-billing",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           },
           {
             "cells": [
-              "Cancel anytime",
-              "—",
-              "Yes, access to the end of the paid month"
+              "Who it suits",
+              "First visit",
+              "Trying Pro without a year",
+              "Editing every week"
             ],
             "status": "working",
-            "recordKey": "cancel",
+            "recordKey": "pricing-compare-fit",
+            "evidenceRefs": [],
             "observedAt": "2026-12-02"
           }
         ],
@@ -82,82 +96,37 @@
       }
     },
     {
-      "id": "checkout",
-      "title": "Ready when you are",
-      "body": "Checkout is handled by Stripe. Cancel in two taps from your account page."
-    },
-    {
-      "id": "trust",
-      "title": "Secure checkout",
-      "body": "Refunds: ask within 14 days of a first payment and we return it in full — the details are on our refund policy page."
+      "id": "checkout-note",
+      "title": "Checkout",
+      "body": "Payment runs through Stripe in your own currency, and cancelling takes one step in your account — your plan stays live to the end of the period you paid for."
     }
   ],
   "faq": [
     {
-      "question": "What does Pro actually give me?",
-      "answer": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
+      "question": "How do I cancel Pro?",
+      "answer": "Open your account, choose cancel, and confirm. Your plan stays active until the end of the period you paid for, then it simply does not renew. No email or support ticket is needed."
     },
     {
       "question": "Who gets the $1.99 first month?",
-      "answer": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
-    },
-    {
-      "question": "How do I cancel?",
-      "answer": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
+      "answer": "New customers only, one intro month per customer. It applies to monthly Pro at checkout; after the first month the plan renews at the regular $3.99."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
+      "answer": "Duplicate or mistaken charges are refunded — see the refund policy page for what counts and how to ask. Cancelling a plan you simply no longer need runs it to the end of the paid period instead."
+    },
+    {
+      "question": "What does the free trial include?",
+      "answer": "One complete search of the archive on your first visit, with every verified link included. It needs no card and no account. Repeat visits to the archive are what Pro pays for."
+    },
+    {
+      "question": "Which payment methods work?",
+      "answer": "Checkout runs on Stripe, so major cards and the local methods Stripe offers in your country work. You are charged in your own currency where Stripe supports it."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Pricing — Free Library, Pro Archive",
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "What does Pro actually give me?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who gets the $1.99 first month?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do I cancel?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Vikas Editor Video Pricing",
+    "url": "https://vikaseditorvideo.stream/pricing/"
   }
 }
