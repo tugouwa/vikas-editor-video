@@ -37,6 +37,7 @@
       "table": {
         "caption": "Free trial vs Pro monthly vs Pro yearly",
         "columns": [
+          "",
           "Free",
           "Pro monthly",
           "Pro yearly"
@@ -46,7 +47,8 @@
             "cells": [
               "Price",
               "$0",
-              "$3.99/mo ($1.99 first month)"
+              "$3.99/mo ($1.99 first month)",
+              "$39.99/yr"
             ],
             "status": "working",
             "recordKey": "pricing-compare-price",
@@ -56,6 +58,7 @@
             "cells": [
               "Archive access",
               "One trial search",
+              "365 days of history",
               "365 days of history"
             ],
             "status": "working",
@@ -66,7 +69,8 @@
             "cells": [
               "Billing",
               "Never",
-              "Every month"
+              "Every month",
+              "Once a year"
             ],
             "status": "working",
             "recordKey": "pricing-compare-billing",
@@ -76,7 +80,8 @@
             "cells": [
               "Who it suits",
               "First visit",
-              "Trying Pro without a year"
+              "Trying Pro without a year",
+              "Editing all year"
             ],
             "status": "working",
             "recordKey": "pricing-compare-fit",

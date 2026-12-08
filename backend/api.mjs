@@ -476,7 +476,6 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/auth/me" && method === "GET") return authMe(request, env);
     if (path === "/api/auth/logout" && method === "POST") return authLogout(request, env);
     if (path === "/api/archive/entries" && method === "GET") return archiveEntries(request, env);
-    if (path === "/api/library/entries" && method === "GET") return libraryEntriesRoute(request);
     if (path === "/api/library/stats" && method === "GET") return grabStatsRoute(env);
     if (path === "/api/library/grab" && method === "POST") return grabEventRoute(request, env);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
@@ -497,8 +496,6 @@ export async function handleApiRequest(request, env) {
 
 // Imported last so the file reads routes-first; PLANS mirrors the approved
 // pricing copy (content/pricing.json) and must change with it.
-import { PLANS } from "./pricing.mjs";
-import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
 
 // The grabber's primary action ("Show this week's entries"): a public,
 // sessionless query over the same checked entries the library pages
@@ -510,69 +507,6 @@ import { libraryEntries, LIB_LAST_CHECKED } from "./library-data.mjs";
 // "Diwali", "romantic", a trend name — which the entry text may spell
 // differently, so each query token also accepts the words that trend is
 // actually written in (the festival trend for Diwali, the couple/love
-// trends for romantic). Matching stays inside the entry's own text —
-// name, blurb, stat lines, trend, official link slug, check date — so a
-// card is only ever found by words it really carries.
-const SEARCH_SYNONYMS = new Map([
-  ["diwali", ["festival", "festive", "deepavali", "celebration"]],
-  ["deepavali", ["diwali", "festival", "festive"]],
-  ["romantic", ["romance", "love", "couple"]],
-  ["romance", ["romantic", "love", "couple"]],
-  ["love", ["couple"]],
-  ["couple", ["love", "romantic"]],
-  ["wedding", ["couple", "love"]],
-  ["anniversary", ["couple", "love"]],
-  ["christmas", ["holiday", "festival", "festive"]],
-  ["gym", ["fitness", "workout", "transformation"]],
-  ["fitness", ["gym", "workout"]],
-  ["workout", ["gym", "fitness"]],
-  ["slowmo", ["slow-mo", "slow motion"]],
-  ["glowup", ["glow-up", "glow ups"]],
-  ["holi", ["festival", "festive", "colours"]],
-]);
-
-function foldText(s) {
-  return String(s).toLowerCase().normalize("NFKD").replace(/\p{Diacritic}/gu, "");
-}
-
-function entryHaystack(entry) {
-  return foldText(
-    [entry.name, entry.blurb, entry.trend, entry.checkedAt, ...(entry.stats ?? []), entry.action?.href]
-      .filter(Boolean)
-      .join(" "),
-  );
-}
-
-function tokenMatches(haystack, token) {
-  if (haystack.includes(token)) return true;
-  const extra = SEARCH_SYNONYMS.get(token);
-  return Array.isArray(extra) && extra.some((word) => haystack.includes(word));
-}
-
-function matchEntries(entries, q) {
-  const tokens = foldText(q)
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean);
-  if (!tokens.length) return entries;
-  return entries.filter((entry) => {
-    const haystack = entryHaystack(entry);
-    return tokens.every((token) => tokenMatches(haystack, token));
-  });
-}
-
-function libraryEntriesRoute(request) {
-  const url = new URL(request.url);
-  const type = url.searchParams.get("type") ?? "";
-  if (!["all", "capcut", "vn", "prompt", "bio"].includes(type)) {
-    return json({ error: "bad_request", detail: "type must be one of all, capcut, vn, prompt, bio" }, 400);
-  }
-  const q = (url.searchParams.get("q") ?? "").trim();
-  let entries = libraryEntries(type);
-  if (q) entries = matchEntries(entries, q);
-  return json({ week: LIB_LAST_CHECKED, type, count: entries.length, entries });
-}
-
-// --- weekly take-away counter (PRD S1: site-self-held real numbers) ----------
 // The finder counts completed take-away actions — a prompt copied, an
 // official deep link opened, a VN QR shown — and displays the last-7-days
 // total beside the check date. Rows only ever come from real visitor

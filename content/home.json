@@ -3,18 +3,7 @@
   "description": "Vikas editor video, checked weekly: working CapCut template links, VN codes and AI photo prompts, each dated. Copy a prompt or open a template now — free, no sign-up.",
   "h1": "Vikas editor video, verified working today",
   "heroText": "You came here for a result: a CapCut template that opens, a VN code that scans, or an AI photo prompt you can paste. Vikas Editor Video checks every link, code and prompt before it goes live. Each entry carries the date it was verified, and anything that stops working is removed. Browsing the current week's entries is free, with no account. Pick a collection, copy what you need, and post today.",
-  "ctas": [
-    {
-      "label": "Get this week's CapCut templates",
-      "href": "/capcut-templates/",
-      "primary": true
-    },
-    {
-      "label": "See what's trending now",
-      "href": "/new-trend/",
-      "primary": false
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "how-it-works",
