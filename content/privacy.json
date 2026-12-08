@@ -1,38 +1,43 @@
 {
-  "title": "Privacy Policy — Vikas Editor Video",
-  "description": "How Vikas Editor Video handles your data: photos stay on your device, form messages are kept only to answer them, and how to ask for deletion.",
+  "title": "Privacy Policy",
+  "description": "What Vikas Editor Video collects, what it never sells, and how to ask for your data to be deleted.",
   "h1": "Privacy Policy",
-  "heroText": "Short version: your photos never leave your device when you use the reel maker. We collect only what the site needs to work, listed below.",
+  "heroText": "Vikas Editor Video collects as little as a working site allows: what you send through the contact form, and the basic technical logs any web server keeps.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What we collect",
-      "body": "",
-      "items": [
-        {
-          "title": "Reel photos",
-          "body": "The reel maker renders on your device. The photos you pick are not uploaded to us and no copy is stored."
-        },
-        {
-          "title": "Messages you send",
-          "body": "The contact form keeps your message and the details you include, only to answer you."
-        },
-        {
-          "title": "Account basics",
-          "body": "If you make an account, we keep the email you sign up with to manage your plan."
-        }
-      ]
+      "id": "what-is-collected",
+      "title": "What is collected",
+      "body": "The contact form stores your message and the contact details you choose to give, so the owner can reply. The server keeps standard request logs such as page requested and time, used to keep the site working. If a paid plan is bought, payment is processed by the payment provider and the site stores only what the plan records need."
     },
     {
-      "id": "your-rights",
-      "title": "Your choices and deletion",
-      "body": "Ask us to delete a message or your account through the [contact form](/contact/) or at hello@vikaseditorvideo.stream and we will. If you are in India, the Digital Personal Data Protection Act, 2023 gives you rights over data collected about you, including correction and erasure [Digital Personal Data Protection Act, 2023](https://en.wikipedia.org/wiki/Digital_Personal_Data_Protection_Act,_2023). Our [terms](/terms/) cover the rest of how the site works."
+      "id": "what-is-not-done",
+      "title": "What is not done",
+      "body": "The site does not sell personal data, does not run ads inside its tools, and does not upload visitor video or photo files anywhere: prompts and templates are text you copy yourself. Cookies are limited to what the site needs to function."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Ask for your form messages to be deleted through the [contact page](/contact/) and they are removed. Questions about this policy get the same route."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://vikaseditorvideo.stream/privacy/#article",
+        "headline": "Privacy Policy",
+        "author": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Vikas Editor Video"
+        },
+        "url": "https://vikaseditorvideo.stream/privacy/"
+      }
+    ]
+  }
 }

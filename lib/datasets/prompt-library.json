@@ -1,75 +1,260 @@
 {
  "collection": "prompt-library",
- "observedAt": "2026-12-02T07:12:23.745Z",
- "recordCount": 53,
+ "observedAt": "2026-12-08T06:53:00.893Z",
+ "recordCount": 66,
  "records": [
+  {
+   "name": "Rainy Day Photo Editing Prompts: 20 Moody Monsoon Looks",
+   "fields": {
+    "prompt-count": "20",
+    "style": "moody monsoon looks",
+    "adds": "believable rain, wet streets, umbrellas and monsoon colour",
+    "explains": "what makes rain look real",
+    "includes-fixes": "how to fix fake-looking results"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "AI YouTube Thumbnail Prompts: 20 Click-Worthy Designs",
+   "fields": {
+    "prompt-count": "20",
+    "target-niches": "popular niches",
+    "includes": "YouTube's official thumbnail specs",
+    "design-principles": "layout principles",
+    "text-guidance": "text tips",
+    "includes-fixes": "fixes for common AI design mistakes"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Baby Photo Editing Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "styles": "newborn, monthly milestone, family, studio, sleeping, birthday",
+    "look": "natural baby portrait edits",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Birthday Photo Editing Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "scenes": "cake, balloons, studio, outdoor",
+    "subjects": "kids, adults",
+    "styles": "luxury and cinematic birthday portrait edits",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Passport Size Photo Editing Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "backgrounds": "clean white or light backgrounds",
+    "portrait-type": "formal ID-style portraits",
+    "lighting": "balanced lighting",
+    "face-preservation": "natural face preservation",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Nano Banana LinkedIn Headshot Prompts 2026",
+   "fields": {
+    "tool": "Nano Banana",
+    "prompt-count": "35",
+    "year": "2026",
+    "styles": "professional corporate, startup, executive, tech and creative profile photos",
+    "face-preservation": "preserves your real face",
+    "use": "LinkedIn profile photos"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Wedding Photo Editing Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "subjects": "bride, groom, couple",
+    "occasions": "mehndi, nikah, reception, pre-wedding",
+    "style": "cinematic wedding photo edits",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Saree Photo Editing Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "saree-types": "Kanjivaram, Banarasi, chiffon",
+    "occasions": "wedding, festive",
+    "style": "cinematic saree portraits",
+    "face-preservation": "natural face preservation",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Old Photo Restoration Prompts 2026",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "35",
+    "year": "2026",
+    "tasks": "repair scratches, restore faded colors, fix damage",
+    "colorization": "colorize black-and-white photos",
+    "enhancement": "enhance family memories",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://vikasediting.com/"
+  },
+  {
+   "name": "Gemini Prompt: 50 Copy-Paste Ideas That Keep Your Face the Same",
+   "fields": {
+    "tool": "Gemini",
+    "prompt-count": "50",
+    "face-preservation": "keeps your face the same",
+    "subjects": "portraits, couples, family, festivals, quick edits",
+    "includes": "example results",
+    "includes-formula": "simple formula to write your own",
+    "includes-fixes": "how to fix faces that change",
+    "usage": "copy-paste"
+   },
+   "sourceUrl": "https://templatebyvikasediting.com/"
+  },
+  {
+   "name": "1980s AI Photo Prompt for ChatGPT",
+   "fields": {
+    "tool": "ChatGPT",
+    "prompt-count": "50",
+    "era": "1980s",
+    "scenes": "studio portraits, scooter rides, family photos",
+    "look": "realistic, Instagram-ready",
+    "usage": "copy in seconds"
+   },
+   "sourceUrl": "https://templatebyvikasediting.com/"
+  },
+  {
+   "name": "Indian Couple Prompt for ChatGPT",
+   "fields": {
+    "tool": "ChatGPT",
+    "prompt-count": "50",
+    "outfits": "saree and sherwani looks",
+    "scenes": "monsoon dates, pre-wedding shoots, festival photos",
+    "style-range": "cinematic to aesthetic",
+    "face-preservation": "tips to keep both faces real",
+    "goal": "realistic results"
+   },
+   "sourceUrl": "https://templatebyvikasediting.com/"
+  },
+  {
+   "name": "Birthday Prompt",
+   "fields": {
+    "tools": "Gemini and ChatGPT",
+    "prompt-count": "50",
+    "scenes": "cake shoots, balloon walls",
+    "styles": "boy and girl styles",
+    "subjects": "kids, couples and friends",
+    "style-range": "cinematic to aesthetic",
+    "goal": "real-looking photo",
+    "usage": "copy, paste"
+   },
+   "sourceUrl": "https://templatebyvikasediting.com/"
+  },
   {
    "name": "Morning Chai on the Balcony",
    "fields": {
-    "type": "realistic photo",
+    "tools": "Gemini or ChatGPT",
     "setting": "small balcony at sunrise",
     "action": "holding a cup of chai",
     "outfit": "soft cotton kurta",
-    "surroundings": "potted plants around me",
-    "lighting": "warm golden light on my face",
-    "background": "the city waking up behind",
-    "style": "natural skin texture, candid feel"
+    "surroundings": "potted plants",
+    "lighting": "warm golden light on face",
+    "background": "city waking up",
+    "style": "realistic, candid feel",
+    "skin": "natural skin texture",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
   {
    "name": "Monsoon Window Seat",
    "fields": {
-    "type": "realistic photo",
-    "setting": "sitting by a large window on a rainy afternoon",
-    "clothing": "wrapped in a light shawl",
-    "weather-detail": "raindrops on the glass",
-    "background": "blurred green trees outside",
-    "lighting": "soft grey light with a warm lamp beside me",
-    "mood": "calm, cinematic and realistic"
+    "tools": "Gemini or ChatGPT",
+    "setting": "large window on a rainy afternoon",
+    "outfit": "light shawl",
+    "details": "raindrops on the glass, blurred green trees outside",
+    "lighting": "soft grey light with a warm lamp beside",
+    "mood": "calm, cinematic and realistic",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
   {
    "name": "Festival Courtyard Portrait",
    "fields": {
-    "type": "festive portrait, realistic photo",
+    "tools": "Gemini or ChatGPT",
     "setting": "courtyard decorated with marigold garlands and diyas",
     "outfit": "traditional clothes in deep red and gold",
     "lighting": "warm evening light",
-    "expression": "gentle smile"
+    "expression": "gentle smile",
+    "style": "realistic festive portrait",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
   {
    "name": "Studio Spotlight Headshot",
    "fields": {
-    "type": "clean studio headshot",
-    "background": "dark grey background",
+    "tools": "Gemini or ChatGPT",
+    "setting": "clean studio headshot",
+    "background": "dark grey",
     "lighting": "one soft spotlight from the side",
-    "clothing": "black shirt",
-    "style": "sharp eyes, natural skin, professional and modern"
+    "outfit": "black shirt",
+    "features": "sharp eyes, natural skin",
+    "style": "professional and modern",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
   {
    "name": "Old City Rooftop With Kites",
    "fields": {
+    "tools": "Gemini or ChatGPT",
     "setting": "old city rooftop on a bright winter afternoon",
-    "action": "holding a kite spool",
-    "background": "colourful kites in the sky behind me",
+    "prop": "holding a kite spool",
+    "background": "colourful kites in the sky",
     "lighting": "warm sunlight",
     "expression": "candid laughter",
-    "style": "realistic colours"
+    "style": "realistic colours",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
   {
    "name": "Bookstore Ladder Portrait",
    "fields": {
+    "tools": "Gemini or ChatGPT",
     "setting": "cosy bookstore",
-    "action": "standing on a wooden ladder holding an open book",
-    "surroundings": "warm lamps and tall shelves"
+    "pose": "standing on a wooden ladder",
+    "action": "holding an open book",
+    "surroundings": "warm lamps and tall shelves",
+    "face-preservation": "add keep my face exactly the same if face changes",
+    "availability": "copy-paste prompt box"
    },
    "sourceUrl": "https://templatebyvikasediting.com/"
   },
