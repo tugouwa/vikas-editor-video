@@ -633,6 +633,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             type="button"
             className="btn btn-primary tool-make"
             data-tool-primary
+            data-jtbd-action
             onClick={() => {
               if (!lines.length) {
                 setError(t.errorNoLyrics);
