@@ -1,16 +1,16 @@
 {
-  "title": "Template by Vikas Editing — Verified CapCut Templates",
-  "description": "CapCut templates by Vikas Editing, each checked before it goes on this page. Make a New Year reel right in your browser — no app install, no sign-up, free to try.",
-  "h1": "CapCut Templates by Vikas Editing",
-  "heroText": "Every template by Vikas Editing is checked before it goes on this page, so you do not land on a dead link. This page also carries its own shortcut: pick 4–12 photos, choose a New Year countdown, fireworks or party template, and the reel renders right here in your browser as an MP4 — no CapCut app, no sign-up, free to try. Prefer to browse first? The list below explains what each template style needs.",
+  "title": "Vikas Editor Video — CapCut Templates With Links That Work",
+  "description": "30 CapCut templates with official links, clip counts and usage numbers, checked on 1 Dec 2026. Steps to use each one and fixes when a link stops working.",
+  "h1": "CapCut Templates — 30 Verified Links That Work Today",
+  "heroText": "Every CapCut template here was opened in CapCut's official gallery on 1 December 2026, with the usage count shown on that day. Each row tells you how many clips or photos the template needs, so you can pick one that matches the media already on your phone, tap through, and export a finished Instagram reel in about a minute. If CapCut is not on your phone — it has not been in Indian app stores since 2020 — the same edits open in the VN editor through its template QR codes: see our [VN code list](/vn-codes/).",
   "ctas": [
     {
-      "label": "Make a New Year reel free",
+      "label": "Make a reel without CapCut",
       "href": "/reel-maker/",
       "primary": true
     },
     {
-      "label": "See this week's new trend",
+      "label": "See this week's trends",
       "href": "/new-trend/",
       "primary": false
     }
@@ -18,96 +18,534 @@
   "sections": [
     {
       "id": "template-list",
-      "title": "What each template needs",
-      "body": "A CapCut-style template is a fixed edit: the timing, transitions and effects are set, and you supply the clips. The three New Year styles on this page each suit a different kind of footage, so match your clips to the style before you start.",
-      "items": [
-        {
-          "title": "New Year countdown",
-          "body": "Built around a ticking final ten seconds. Pick clips of your group together, a table with candles or fairy lights, and one shot of the screen or sky at midnight. Ten seconds of countdown asks for calm footage that holds still."
-        },
-        {
-          "title": "Fireworks",
-          "body": "Cut on bursts, so it wants sharp night footage. Fireworks from a rooftop, sparklers at arm's length, or a city skyline work best. Avoid shaky handheld clips here: every cut lands on a flash, and blur shows twice."
-        },
-        {
-          "title": "Party",
-          "body": "Fast beat-synced cuts for dancing, confetti and crowded rooms. Clip numbers matter most in this style: bring 8 to 12 short clips so the beat cuts never repeat the same shot twice in a row."
-        }
-      ],
+      "title": "The 30 templates",
+      "body": "Sorted by category, then by how many people have used each one. Usage counts are a snapshot from 1 December 2026 and rise daily; treat them as a rough guide to popularity, not a promise of views. Every link opens the template's own page on capcut.com.",
       "table": {
-        "caption": "Where these templates sit next to the alternatives people compare",
+        "caption": "30 CapCut templates checked on 1 December 2026",
         "columns": [
-          "Source",
-          "What you get",
-          "Cost"
+          "Template",
+          "Category",
+          "Media needed",
+          "Uses"
         ],
         "rows": [
           {
             "cells": [
-              "VN Video Editor templates",
-              "QR-code template sharing inside the VN app",
-              "Free app"
+              "4 Clips Smooth Slomo",
+              "Slow motion",
+              "4 clips",
+              "1.9M"
             ],
-            "status": "unconfirmed",
-            "recordKey": "vn-templates",
-            "observedAt": "2026-12-01T17:08:24.644Z",
-            "sourceUrl": "https://www.vlognow.me/templates"
+            "status": "working",
+            "recordKey": "capcut-4-clips-smooth-slomo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/slomotemplate-viraltemplate-newtemplate-slomotion/7621155186286923025"
+          },
+          {
+            "cells": [
+              "Trending Slowmo",
+              "Slow motion",
+              "2+ clips",
+              "1.8M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-trending-slowmo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/Slowmo-template-video-slowmo-trend/7631800293205888277"
+          },
+          {
+            "cells": [
+              "VIP Slomo Template",
+              "Slow motion",
+              "1+ clips",
+              "1.5M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-vip-slomo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/foryoupage-viraltemplate/7607713572260531509"
+          },
+          {
+            "cells": [
+              "Shayri Slowmotion",
+              "Slow motion",
+              "2+ clips",
+              "908.6K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-shayri-slowmotion",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/viral-capcut-slowmo-fyp-trend/7645211341908741396"
+          },
+          {
+            "cells": [
+              "Song + Slowmo",
+              "Slow motion",
+              "1+ clips",
+              "857.7K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-song-slowmo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/cap-trend-slowmo-fyp-trending/7598086189123423541"
+          },
+          {
+            "cells": [
+              "Slow Motion Video",
+              "Slow motion",
+              "1+ clips",
+              "806.9K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-slow-motion-video",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/CreateTask-fy-slowmo-foryoupage/7542494143545658677"
+          },
+          {
+            "cells": [
+              "SMOOTH SLOMO",
+              "Slow motion",
+              "2+ clips",
+              "402.7K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-smooth-slomo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/capcut-trendingtemplate-viraltemplate-slomo-viral/7602245105612868917"
+          },
+          {
+            "cells": [
+              "Viral 5 Clips Slowmo",
+              "Slow motion",
+              "5 clips",
+              "382.7K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-viral-5-clips-slowmo",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/slomotemplate-newtemplate-slomotion-slowmo/7579906378953772341"
+          },
+          {
+            "cells": [
+              "Tik Tok Trending Try",
+              "Trending reel",
+              "1 clip, ~19s",
+              "2.3M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-tik-tok-trending-try",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/tiktoktrend/7550281815563570485"
+          },
+          {
+            "cells": [
+              "CINEMATIC",
+              "Trending reel",
+              "1+ clips",
+              "2.2M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-cinematic",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/WeeklyChallenge-capcut-fyp-trending-viral/7614851387062570293"
+          },
+          {
+            "cells": [
+              "King Troll Template",
+              "Trending reel",
+              "1+ clips",
+              "2.1M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-king-troll",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/foryou/7444126033852321045"
+          },
+          {
+            "cells": [
+              "Insta Trend",
+              "Trending reel",
+              "1+ clips or photos",
+              "1.5M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-insta-trend",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/RomanticTrends-yubimgr-yubi-mgr-pinterest-protrend/7590649367787261200"
+          },
+          {
+            "cells": [
+              "Tere Jujbato Me",
+              "Trending reel",
+              "1+ clips",
+              "1.2M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-tere-jujbato-me",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/Instagram-Trending-Template-newviraltemplate-viral/7582856536771300613"
+          },
+          {
+            "cells": [
+              "Breaking News",
+              "Trending reel",
+              "1+ clips",
+              "972.9K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-breaking-news",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/funny-meme-skit-viral-blowup-jokes/7466222955509353789"
+          },
+          {
+            "cells": [
+              "Rag Rag Woh",
+              "Trending reel",
+              "1+ clips",
+              "773.8K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-rag-rag-woh",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/romanfx-new-template-viral/7573721589477297425"
+          },
+          {
+            "cells": [
+              "Ye Nighahe Tuu Kaha",
+              "Trending reel",
+              "1+ clips",
+              "671.4K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-ye-nighahe-tuu-kaha",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/fyp-viral-template-trending-capcut/7573310404814834997"
+          },
+          {
+            "cells": [
+              "LF",
+              "Photo",
+              "3-9 photos",
+              "2.2M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-lf",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/trending-foryou%E3%82%B7-go-viral/7493918549925203253"
+          },
+          {
+            "cells": [
+              "Kase Ya Lagdi Kamal",
+              "Photo",
+              "4+ photos",
+              "920.2K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-kase-ya-lagdi-kamal",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/aesthetetic-fyp-trending-new-viral/7595248595947785525"
+          },
+          {
+            "cells": [
+              "9 Photo Template",
+              "Photo",
+              "9 photos",
+              "225.2K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-9-photo-template",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/viral-trend-template-smooth/7475151628249648389"
+          },
+          {
+            "cells": [
+              "Aesthetic",
+              "Photo",
+              "3-6 photos",
+              "49.3K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-aesthetic",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/trending-trend-fyp-aestahatic/7652694480017018133"
+          },
+          {
+            "cells": [
+              "New Picture",
+              "Photo",
+              "3-6 photos",
+              "43.8K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-new-picture",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/songlyric-foryou-newtemplate-trending-photo/7433125792193776901"
+          },
+          {
+            "cells": [
+              "Happy Birthday (Scribble Multigrid)",
+              "Birthday",
+              "5+ photos",
+              "445.1K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-happy-birthday-scribble",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/protemplate-happybirthday-scribble-multigrid/7390423259331824914"
+          },
+          {
+            "cells": [
+              "Happy Birthday",
+              "Birthday",
+              "5+ photos",
+              "376.9K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-happy-birthday",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/happybirthday-happybirthdaytoyou-birthdaygirl-hbd/7610103163181403393"
+          },
+          {
+            "cells": [
+              "Happy Birthday To Me",
+              "Birthday",
+              "4+ photos",
+              "51.2K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-happy-birthday-to-me",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/happybirthday-happybirthdaytome-birthdaygirl-hbd/7619730013675441409"
+          },
+          {
+            "cells": [
+              "Lyric Happy Birthday",
+              "Birthday",
+              "4+ photos",
+              "47.9K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-lyric-happy-birthday",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/happybirthday-us-uspro-foryou-hbd/7553184004405513533"
+          },
+          {
+            "cells": [
+              "Birthday Girl",
+              "Birthday",
+              "4+ photos",
+              "22.7K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-birthday-girl",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/birthdaytemplate-birthday-girlsjustwannahavefun-fri/7553198402478148925"
+          },
+          {
+            "cells": [
+              "Her : JVKE",
+              "Love & couple",
+              "Couple photos",
+              "1M"
+            ],
+            "status": "working",
+            "recordKey": "capcut-her-jvke",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/makeitviral-poebe-poevs-Her-trend-cute-couple/7543967381010369853"
+          },
+          {
+            "cells": [
+              "Mother Would Be Proud",
+              "Love & couple",
+              "Couple clips",
+              "227.4K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-mother-would-be-proud",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/trend-vilocity-couple-fyp/7569318495746313473"
+          },
+          {
+            "cells": [
+              "Look of Love",
+              "Love & couple",
+              "Couple photos",
+              "131.5K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-look-of-love",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/partyanthem-couple-makeitviral-christmas-janjan/7445901329958047037"
+          },
+          {
+            "cells": [
+              "Legendary Lovers",
+              "Love & couple",
+              "Couple photos",
+              "51.1K"
+            ],
+            "status": "working",
+            "recordKey": "capcut-legendary-lovers",
+            "evidenceRefs": [
+              "ev_029"
+            ],
+            "observedAt": "2026-12-01",
+            "sourceUrl": "https://www.capcut.com/template-detail/trendinguk-legendarylovers-love-relationship-lover/7643083882203499797"
           }
         ],
-        "lastCheckedAt": "2026-12-01T17:08:24.644Z"
-      },
-      "image": {
-        "src": "/images/how-it-works.png",
-        "alt": "Scrolling through video templates on a phone",
-        "credit": "cottonbro studio via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/"
+        "lastCheckedAt": "2026-12-01"
       }
     },
     {
       "id": "how-to-use",
-      "title": "How to use a template here",
-      "body": "You can run a template two ways on this site: in your browser with the reel maker, or in the CapCut app through the steps regular guides give. The browser way needs nothing installed.",
+      "title": "How to use a CapCut template",
+      "body": "A template is a project shell, not a finished video: the cuts, transitions, effects and music are already timed, and your clips or photos go in. These five steps take you from a link on this page to an exported reel.",
       "steps": [
         {
-          "title": "Pick your photos first",
-          "body": "Choose 4 to 12 photos that match your template style. Sharp, well-lit shots cut cleaner than dark ones, and a mix of close and wide frames keeps the finished reel moving."
+          "title": "Open the link",
+          "body": "Tap the template's link on capcut.com. On a phone with CapCut installed it opens the template page in the app or browser."
         },
         {
-          "title": "Open the reel maker with the style set",
-          "body": "The New Year reel maker on this site opens with the countdown, fireworks and party templates ready, so you land on the style this page describes instead of a blank project."
+          "title": "Check the media count",
+          "body": "Each template asks for a set number of clips or photos, from one up to nine. Have them ready in your gallery before you start, in the order you want them to appear."
         },
         {
-          "title": "Let it render and save the MP4",
-          "body": "The reel renders on your device at 720x1280, 30 frames per second, and hands you an MP4 you can post as an [instagram reel template](/reel-maker/) result straight away. Nothing is uploaded while it works."
+          "title": "Add your media",
+          "body": "Tap \"Use template\" and select your clips or photos in order. Slow motion templates look best with walking or turning clips shot in daylight; photo templates want sharp, well-lit pictures."
         },
         {
-          "title": "Or take it into the app",
-          "body": "If you edit in CapCut already, the trending picks on the [new trend page](/new-trend/) point at this week's rising templates, and the same clip rules above apply inside the app too."
+          "title": "Preview and fix framing",
+          "body": "Watch the preview with sound on. If a face is cut off, tap that clip, choose Edit and drag the frame to re-centre it."
+        },
+        {
+          "title": "Export for Instagram",
+          "body": "Tap Export, choose 1080p, and keep the frame rate at 30 fps unless the template was built at 60. If an ending clip appears on the timeline, delete it before exporting to skip the watermark. Templates with a Pro badge need a paid CapCut plan to export clean — CapCut lists its plans on its own pricing page."
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "When something goes wrong",
-      "body": "These are the failures people actually hit with template edits, and what to do about each.",
+      "body": "These are the failures people hit most often with CapCut template links, and what actually fixes each one.",
       "items": [
         {
-          "title": "The export looks soft",
-          "body": "The reel renders at 720x1280, which is standard vertical-reel resolution. Softness almost always comes from the source photos: swap in shots taken with the main camera rather than screenshots or WhatsApp forwards."
+          "title": "The link does not open",
+          "body": "Creators can remove a template at any time. Search the template's name in the CapCut app's Templates tab, or pick another from the same category in the table above."
         },
         {
-          "title": "A clip gets cut off mid-action",
-          "body": "Templates cut on a fixed rhythm, so a clip may end before its action does. Trim your expectation, not the template: pick moments that read in about a second, like a toast or a sparkler wave."
+          "title": "\"Use template\" is missing",
+          "body": "Your app version is too old for the template. Update CapCut in your app store, then reopen the link."
         },
         {
-          "title": "A template link stops working",
-          "body": "Links to templates hosted elsewhere do go dead. Every link on this site is checked, and if you find one broken, the [contact page](/contact/) takes a short report so it gets fixed when the site is rebuilt."
+          "title": "Faces get cut off",
+          "body": "Tap the clip in the preview, choose Edit, and drag the frame so the face sits in the centre. Templates built for vertical 9:16 crop horizontal footage hardest."
         },
         {
-          "title": "You want the same edit as a VN code",
-          "body": "VN users share edits as a [vn code](/vn-codes/) that imports a whole project into the app. If a style exists as a VN code, that route rebuilds the edit inside VN instead of the browser."
+          "title": "The exported video looks blurry",
+          "body": "Export at 1080p and upload the file from your gallery. A copy forwarded through a messaging app is compressed twice and loses detail."
+        },
+        {
+          "title": "The music is muted after upload",
+          "body": "Some songs are restricted on certain platforms. When you post, pick a track from the platform's own music library instead of the template's original audio."
         }
       ]
+    },
+    {
+      "id": "no-capcut",
+      "title": "No CapCut on your phone?",
+      "body": "CapCut has not been officially available in Indian app stores since 2020, and unofficial APKs are not worth the risk. Two ways forward from this page: the same template ideas run in the VN editor through its QR presets, which our [VN code list](/vn-codes/) walks you through, or you can skip templates entirely and [make a 9:16 reel in your browser](/reel-maker/) — you choose the photos, the site renders the video, no app install and no watermark."
+    },
+    {
+      "id": "closing",
+      "title": "Pick one and edit",
+      "body": "The right template is the one that matches the clips you already have. Check the media column, tap through, and your reel is done in a minute."
     },
     {
       "id": "capcut-template-list-directory",
@@ -846,54 +1284,5 @@
         "lastCheckedAt": "2026-12-02T07:12:57.954Z"
       }
     }
-  ],
-  "faq": [
-    {
-      "question": "How many photos does each style need?",
-      "answer": "Between 4 and 12. The countdown style reads well with as few as 4 or 5 frames, the fireworks style sits in the middle, and the party style wants the full 8 to 12 so its beat cuts never repeat a shot."
-    },
-    {
-      "question": "Can I keep editing the reel after it renders?",
-      "answer": "Yes. You get an MP4 file, so you can open it in any editor afterwards, including the CapCut or VN app, and cut it further or add captions before you post it."
-    },
-    {
-      "question": "Is this site affiliated with CapCut?",
-      "answer": "No. Vikas Editor Video is an independent site run by its owner. It links to templates and teaches how to use them; CapCut is a product name owned by its own company, and nothing here is official CapCut material."
-    }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Vikas Editor Video",
-        "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web",
-        "description": "Browser tool that renders a 9:16 New Year reel from 4–12 photos with countdown, fireworks or party templates, exporting an MP4 on the visitor's device.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        "url": "https://site.example/reel-maker/"
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "CapCut Templates",
-            "item": "https://site.example/capcut-templates/"
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }

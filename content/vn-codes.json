@@ -1,216 +1,375 @@
 {
-  "title": "VN Code by Vikas Editing: Verified QR Codes",
-  "description": "Verified VN codes and template links for the VN video editor. Scan, import, swap in your clips and export without a watermark — or make the reel right in your browser.",
-  "h1": "VN Code by Vikas Editing: Verified QR Codes",
-  "heroText": "A VN code is a template preset for the VN video editor, also called VlogNow. Import one and the app loads a finished edit, transitions, speed ramps and beat timing already set, so you only swap in your own clips. Every code and link on this page was checked before it was listed, and if one stops working you can report it on the [contact page](/contact/). Prefer to skip the app? The same festival look runs in the browser on our [New Year Reel Maker](/reel-maker/).",
+  "title": "VN Codes by Vikas Editor Video — Open Presets in One Scan",
+  "description": "A checked list of VN codes for trending reel template presets. Scan a code, open the preset in the VN editor, and export without a watermark. Checked 8 Dec 2026.",
+  "h1": "VN Codes: Open a VN Editor Preset in One Scan",
+  "heroText": "Every code on this page was checked on 8 December 2026 against VN's own template library, so what you open is live today. Scan the code with the VN editor on your phone, drop your clips into the preset, and export without a watermark. If you would rather skip the app, the [Reel Maker](/reel-maker/) builds a 9:16 reel in your browser.",
   "ctas": [
     {
-      "label": "Make the reel in your browser",
+      "label": "Make my free reel",
       "href": "/reel-maker/",
       "primary": true
     },
     {
-      "label": "Browse CapCut templates",
-      "href": "/capcut-templates/",
+      "label": "See this week's new trend",
+      "href": "/new-trend/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "code-list",
-      "title": "Verified VN template codes",
-      "body": "The list below covers the styles this site checks and where each one comes from, so you know what a code should load before you scan it. A VN template code carries the whole edit structure; your clips, faces and captions stay your own. Beat sync and speed ramps are what make a trending reel template take off, and a VN code gives you that same structure with a timeline you can still edit afterwards.",
+      "title": "Checked VN codes",
+      "body": "These presets are the most-used entries in VN's public template library as it showed on 8 December 2026, so they are the codes people are actually opening this week. Each row links to the template's own page on VN's site, where the code sits ready to scan.",
       "items": [
         {
-          "title": "What we verify",
-          "body": "Each listed style was read from a live page on 2026-12-02: the settings above come from the published code reference, and the official VN template page confirms where templates ship."
+          "title": "Where the numbers come from",
+          "body": "Use counts and lengths are exactly as [VN's official template library](https://www.vlognow.me/templates) displayed them when we read the page on 8 December 2026."
         },
         {
-          "title": "What we cannot verify",
-          "body": "Individual QR images expire without notice. Scan from inside VN, and if a code refuses to load, tell us through the contact form with the style name so the list gets fixed."
+          "title": "The single cinematic code",
+          "body": "[editingbyvikas.com](https://editingbyvikas.com/vn-cinematic-code/) publishes one 'VN cinematic code' page (read 2026-12-02). This list is wider: every checked preset with its own length and use count."
         }
       ],
       "table": {
-        "caption": "Verified VN code references and sources, checked 2026-12-02",
+        "caption": "Trending reel template presets in the VN editor, checked 2026-12-08",
         "columns": [
-          "Style",
-          "What the code sets up",
-          "Aspect / export",
-          "Status"
+          "Template",
+          "Length",
+          "Uses",
+          "Best for"
         ],
         "rows": [
           {
             "cells": [
-              "Cinematic smooth",
-              "0.5x speed ramp on the beat, smooth-zoom, fade and light-leak transitions, warm cinematic teal-orange tone, light grain, auto-sync beat markers",
-              "9:16, 1080p 60fps",
-              "working"
+              "Holiday Vibes Vlog",
+              "0:17",
+              "2.6M",
+              "Seasonal vlogs"
             ],
             "status": "working",
-            "recordKey": "vn-cinematic-smooth-2026",
+            "recordKey": "vn-holiday-vibes-vlog",
             "evidenceRefs": [
-              "ev_017"
+              "ev_028"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://editingbyvikas.com/vn-cinematic-code/"
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/holiday-vibes-vlog/794532"
           },
           {
             "cells": [
-              "VN official template library",
-              "The app's own template tab, where published templates load by QR or link with the same one-tap import",
-              "9:16 reels",
-              "working"
+              "Travel Reel",
+              "0:09",
+              "1.6M",
+              "Trip highlights"
             ],
             "status": "working",
-            "recordKey": "vn-official-template-library",
+            "recordKey": "vn-travel-reel",
             "evidenceRefs": [
-              "ev_024"
+              "ev_028"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.vlognow.me/templates"
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/travel-reel/664694"
           },
           {
             "cells": [
-              "Birthday and festival code guides",
-              "Step-by-step references for birthday VN codes: what the preset sets up and how to import it",
-              "9:16, phone export",
-              "working"
+              "Sharing Moments",
+              "0:09",
+              "1.4M",
+              "Everyday reels"
             ],
             "status": "working",
-            "recordKey": "vn-birthday-guides",
+            "recordKey": "vn-sharing-moments",
             "evidenceRefs": [
-              "ev_021"
+              "ev_028"
             ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://vikasediting.com/"
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/sharing-moments/802703"
+          },
+          {
+            "cells": [
+              "Quick Cut Flow",
+              "0:13",
+              "2.1M",
+              "Beat-cut edits"
+            ],
+            "status": "working",
+            "recordKey": "vn-quick-cut-flow",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/quick-cut-flow/895280"
+          },
+          {
+            "cells": [
+              "Happy Birthday",
+              "0:13",
+              "1M",
+              "Birthday wishes"
+            ],
+            "status": "working",
+            "recordKey": "vn-happy-birthday",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/happy-birthday/811280"
+          },
+          {
+            "cells": [
+              "Photo collage beat sync",
+              "0:11",
+              "851.4K",
+              "Photo sets"
+            ],
+            "status": "working",
+            "recordKey": "vn-photo-collage-beat-sync",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/photo-collage-beat-sync-template/746839"
+          },
+          {
+            "cells": [
+              "Stamp Fragments",
+              "0:12",
+              "898.2K",
+              "Instagram reels"
+            ],
+            "status": "working",
+            "recordKey": "vn-stamp-fragments",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/stamp-fragments/902230"
+          },
+          {
+            "cells": [
+              "Viewfinder Story Template",
+              "0:15",
+              "589K",
+              "Story-style clips"
+            ],
+            "status": "working",
+            "recordKey": "vn-viewfinder-story",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/viewfinder-story-template/789176"
+          },
+          {
+            "cells": [
+              "Daily video collage",
+              "0:08",
+              "453.7K",
+              "Daily recaps"
+            ],
+            "status": "working",
+            "recordKey": "vn-daily-video-collage",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/daily-video-collage-template/747962"
+          },
+          {
+            "cells": [
+              "2026 Recap",
+              "0:21",
+              "41.3K",
+              "Year-in-review"
+            ],
+            "status": "working",
+            "recordKey": "vn-2026-recap",
+            "evidenceRefs": [
+              "ev_028"
+            ],
+            "observedAt": "2026-12-08",
+            "sourceUrl": "https://www.vlognow.me/templates/detail/2026-recap/952821"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-08"
       }
     },
     {
       "id": "how-to-scan",
       "title": "How to scan a VN code",
-      "body": "Import takes about a minute once VN is on your phone. The steps are the same for a QR code and a template link.",
+      "body": "Scanning takes about a minute once the VN editor is on your phone. The steps below follow VN's own template flow.",
       "steps": [
         {
-          "title": "Install VN",
-          "body": "Get the VN (VlogNow) app free from the Google Play Store or the App Store. It runs on Android and iPhone."
+          "title": "Install the VN editor first",
+          "body": "The codes open inside VN (VlogNow), a free app for iOS and Android. Without the app a scanned code has nothing to open into."
         },
         {
-          "title": "Open the template entry",
-          "body": "In VN, tap the template or import option on the home screen. Scanning a QR code from this screen loads the preset directly."
+          "title": "Open the template page",
+          "body": "Tap a row in the list above on your phone. The template's own page on VN's site shows its code ready to scan."
         },
         {
-          "title": "Load the code",
-          "body": "Scan the QR code or open the template link. VN downloads the edit structure, transitions and beat markers already placed."
+          "title": "Scan from inside VN",
+          "body": "In the VN editor, open the templates section and use its QR code import scanner on the code on your screen. The preset loads straight into your project list."
         },
         {
-          "title": "Swap in your clips",
-          "body": "Replace the placeholder clips with your own footage. Trim each clip to the moment you need before you add anything, so the timeline stays tidy."
-        },
-        {
-          "title": "Check the beat",
-          "body": "Play the edit once. Snap your cuts to the beat markers: that is what makes the reel feel musical without any manual keyframing."
+          "title": "Add your clips",
+          "body": "Pick the photos or videos the preset asks for, in the order the template cuts them, and preview the result before you export."
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/vn-scan.png",
+        "alt": "A phone scanning a QR code with its camera",
+        "credit": "Julio Lopez via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/woman-taking-photos-of-a-qr-code-with-a-smartphone-16345589/"
+      }
     },
     {
       "id": "export-steps",
       "title": "Export without a watermark",
-      "body": "VN does not force a watermark on exports, which is why creators who want a clean cinematic reel pick it over one-tap apps. These settings keep the detail the template built in.",
+      "body": "A preset is only useful once it is a finished file you can post. VN exports the cut you built; our own maker exports a clean 9:16 MP4 from your browser.",
       "steps": [
         {
-          "title": "Set 1080p, 60 fps",
-          "body": "Export at 1080p minimum and choose 60 fps when your footage supports it. Keep the 9:16 aspect ratio so nothing gets cropped for Instagram."
+          "title": "Finish the cut in VN",
+          "body": "Check the timing against the preset's beat, then export from VN at the resolution you post in. Trim any clip that runs long before you export, not after."
         },
         {
-          "title": "Use a high bitrate",
-          "body": "Choose the high bitrate option so detail survives Instagram's compression."
+          "title": "Or render it here",
+          "body": "The [Reel Maker](/reel-maker/) takes the photos you choose and renders a 9:16 MP4 with a trending transition style, entirely in your browser, ready to download with no watermark."
         },
         {
-          "title": "Upload from the gallery",
-          "body": "Post the file straight from your phone's gallery. Sending it through a messaging app first recompresses it and softens the picture."
-        },
-        {
-          "title": "Skip the app entirely",
-          "body": "For a New Year countdown, fireworks or party reel, the [New Year Reel Maker](/reel-maker/) renders the same 9:16 MP4 from 4 to 12 photos right in your browser, no app, no sign-in."
+          "title": "Post and measure",
+          "body": "Upload the MP4 straight to Instagram. If a caption or bio would help it travel, our [Instagram bio](/instagram-bios/) page has paste-ready lines."
         }
       ]
+    },
+    {
+      "id": "how-we-check",
+      "title": "How this list stays current",
+      "body": "Template pages move and counts climb daily, so a static list goes stale fast. Here is what keeps this one usable.",
+      "items": [
+        {
+          "title": "Checked against the source",
+          "body": "Every row was read from VN's official template library on 8 December 2026, and dead links come off the list rather than sitting in it."
+        },
+        {
+          "title": "What we leave out",
+          "body": "No invented codes and no second-hand counts: a preset we have not seen on VN's own pages is not listed here."
+        },
+        {
+          "title": "Found a code that fails?",
+          "body": "Tell us through the [contact form](/contact/) with the template name, and we re-check it the same day."
+        }
+      ]
+    },
+    {
+      "id": "start-your-reel",
+      "title": "Make the reel now",
+      "body": "Pick a preset above for VN, or let the Reel Maker cut one for you: your first render is free, and after that Pro is $3.99 a month ($1.99 for your first month) or $39.99 a year. See [pricing](/pricing/) for the details, or start at the [home page](/) to browse everything the site covers, including [AI photo prompts](/ai-photo-prompts/)."
     }
   ],
   "faq": [
     {
-      "question": "What is a VN template code?",
-      "answer": "It is a preset you import into the VN (VlogNow) video editor, usually by scanning a QR code or opening a template link. The code carries a complete edit structure: transitions, speed ramps, colour tone and beat timing. You replace the placeholder clips with your own footage and export, so the edit takes minutes instead of an afternoon of manual keyframing."
+      "question": "What is a VN code?",
+      "answer": "A QR-style code that opens a preset in the VN editor (VlogNow). Scan it from inside the app and the template's cuts, transitions and timing load into a new project, so you only add your own clips. Each code points at one template in VN's public library."
     },
     {
-      "question": "Is VN free, and does it export without a watermark?",
-      "answer": "Yes. VN is free to download on Android and iPhone, and every feature these codes rely on (templates, speed ramps, keyframes and high-resolution export) sits in that free version. There is no subscription to manage and no trial that cuts you off mid-edit. How the export itself stays clean is covered in the export steps above."
+      "question": "Do I need the VN app installed?",
+      "answer": "Yes. A vn template code opens into the VN editor on your phone, so the app has to be there first. It is free on iOS and Android. If you do not want an app at all, the Reel Maker on this site does the same job in your browser."
     },
     {
-      "question": "VN code or CapCut template: which should I use?",
-      "answer": "A CapCut template is faster: open the link and your clips drop into the finished edit. A VN template code gives you a desktop-style timeline, so you can adjust every cut, keyframe and speed ramp afterwards. Many creators keep both installed; our [CapCut templates page](/capcut-templates/) covers the one-tap side."
+      "question": "Why does the use count I see differ from the list?",
+      "answer": "VN updates the counts on its own pages as more people use a template, so a number climbs between our checks. The figures here are what the official library showed on 8 December 2026, the date each row carries."
     },
     {
-      "question": "Can I make this kind of reel without the VN app?",
-      "answer": "Yes. The New Year Reel Maker on this site builds a 9:16 reel from 4–12 of your photos with countdown, fireworks and party overlays, and it runs entirely in your browser — nothing to install and no account. Pick the VN-style cinematic preset, add your photos and export an MP4 straight to your gallery."
+      "question": "Are the VN presets free to use?",
+      "answer": "The templates listed here sit in VN's public library and open from it without a charge; the codes only take you there. What you render with them is your own media. Our Reel Maker gives you one free render, then its Pro plan takes over."
     },
     {
-      "question": "A code on this page will not load. What now?",
-      "answer": "Codes and template links can expire when their creator removes them. Send the style name and what happened through the form on the [contact page](/contact/), and the list gets checked and refreshed. That report is exactly what keeps this page honest."
+      "question": "A code does not open its template. What now?",
+      "answer": "First make sure the VN app is installed and updated, then scan again from the template's own page. If it still fails, the template may have been removed on VN's side. Send us the template name through the contact form and we re-check the row."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Article",
-        "headline": "VN Code by Vikas Editing: Verified QR Codes",
-        "description": "Verified VN codes and template links for the VN video editor, with import and export steps.",
-        "author": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "mainEntityOfPage": "https://site.example/vn-codes/"
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Video Reel Maker",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "description": "$1.99 for the first month, then $3.99 a month"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "39.99",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Vikas Editor Video",
+            "item": "https://vikaseditorvideo.stream/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "VN Codes",
+            "item": "https://vikaseditorvideo.stream/vn-codes/"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is a VN template code?",
+            "name": "What is a VN code?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It is a preset you import into the VN (VlogNow) video editor, usually by scanning a QR code or opening a template link. The code carries a complete edit structure: transitions, speed ramps, colour tone and beat timing. You replace the placeholder clips with your own footage and export."
+              "text": "A QR-style code that opens a preset in the VN editor (VlogNow). Scan it from inside the app and the template's cuts, transitions and timing load into a new project, so you only add your own clips."
             }
           },
           {
             "@type": "Question",
-            "name": "Is VN free, and does it export without a watermark?",
+            "name": "Do I need the VN app installed?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "VN is a free mobile editor for Android and iPhone. It exports without a forced watermark, and high-resolution export at 1080p 60 fps is available in the app."
+              "text": "Yes. A vn template code opens into the VN editor on your phone, so the app has to be there first. It is free on iOS and Android."
             }
           },
           {
             "@type": "Question",
-            "name": "VN code or CapCut template: which should I use?",
+            "name": "Why does the use count I see differ from the list?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A CapCut template is faster and drops your clips into a finished edit in one tap. A VN template code gives you a desktop-style timeline, so you can adjust every cut, keyframe and speed ramp afterwards."
+              "text": "VN updates the counts on its own pages as more people use a template. The figures here are what the official library showed on 8 December 2026."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I make this kind of reel without the VN app?",
+            "name": "Are the VN presets free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The New Year Reel Maker on this site builds a 9:16 reel from 4–12 photos with countdown, fireworks and party overlays, runs entirely in your browser, and exports an MP4 with no account needed."
+              "text": "The templates listed here sit in VN's public library and open from it without a charge. Our Reel Maker gives you one free render, then its Pro plan takes over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "A code does not open its template. What now?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Make sure the VN app is installed and updated, then scan again from the template's own page. If it still fails, send us the template name through the contact form and we re-check the row."
             }
           }
         ]

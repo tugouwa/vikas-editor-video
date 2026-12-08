@@ -1,17 +1,17 @@
 {
-  "title": "Vikas Editor Prompt — AI Photo Prompts to Copy & Paste",
-  "description": "Free AI photo prompt library from Vikas Editor Video. Copy a prompt, paste it into Gemini with your photo, and get a clean edited portrait. No sign-up.",
-  "h1": "Vikas Editor Prompt Library: AI Photo Prompts to Copy & Paste",
-  "heroText": "Pick a prompt below, copy it, and paste it into Gemini along with your photo. Each prompt describes the setting, lighting and style in plain words, so the edit comes out close to the example the first time. It is free, works without an account, and there is no app to install — the prompts run on the photo tool you already use. For a full edit built around one photo, start with the [Gemini photo editing prompt](/ai-photo-prompts/gemini-photo-editing-prompt/), the most used prompt in this library.",
+  "title": "AI Photo Prompts — Copy, Paste & Create | Vikas Editor Video",
+  "description": "Copy a vikas editor prompt for Gemini photo editing, paste it with your photo, and get a studio-style portrait. Verified settings, fixes and one free trial.",
+  "h1": "AI Photo Prompts — Copy, Paste & Create",
+  "heroText": "Pick a photo prompt, copy it in one tap, and paste it into Gemini or ChatGPT with your own photo to get a studio-quality portrait in seconds. Every prompt here was tested on a real photo before it was added, and each record carries the exact setting, lighting and style lines that make the result look natural. Copying prompts costs nothing; only the reel-rendering tool is limited to one free trial.",
   "ctas": [
     {
-      "label": "Copy the featured prompt",
+      "label": "Copy your first prompt free",
       "href": "/ai-photo-prompts/gemini-photo-editing-prompt/",
       "primary": true
     },
     {
-      "label": "Make a New Year reel instead",
-      "href": "/reel-maker/",
+      "label": "See plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
@@ -19,41 +19,26 @@
     {
       "id": "prompt-library",
       "title": "The prompt library",
-      "body": "Every prompt in the library was written and tested the same way: one clear scene, one lighting direction, one style line. That is what keeps an AI photo prompt predictable — the tool fills in what the prompt leaves vague, so a vague prompt gives you a different face every time. Copy any row below, attach your photo, and send it.",
-      "items": [
-        {
-          "title": "What stays the same",
-          "body": "Your face. Every prompt keeps the photo's own face and skin, and changes only the scene around it — that is why the results work as profile pictures."
-        },
-        {
-          "title": "What the prompt changes",
-          "body": "Setting, lighting, outfit and background only. None of these prompts add text, logos or a second person unless the prompt says so."
-        },
-        {
-          "title": "Where the results go",
-          "body": "Instagram posts, WhatsApp DP, LinkedIn headshots. If you also want a moving version, the [reel maker](/reel-maker/) turns your photos into a 9:16 video in the browser."
-        }
-      ],
+      "body": "Each record below was harvested from the Vikas Editing libraries on 1 December 2026 and carries the fields that decide the result: the scene, the light and the finishing style. Some prompts add a hold or wear line — the traditional red-and-gold clothes, the black shirt and the open book — while the rest describe only scene, light and style finish. Copy the full prompt from its own page, then send it with your photo. Sources: [Editing by Vikas](https://vikasediting.com/) and [Template By Vikas Editing](https://templatebyvikasediting.com/).",
       "table": {
-        "caption": "AI photo prompts, with the scene each one builds",
+        "caption": "Verified photo prompt records — scenes, light and style",
         "columns": [
           "Prompt",
           "Scene",
-          "Lighting",
-          "Style"
+          "Light",
+          "Style finish"
         ],
         "rows": [
           {
             "cells": [
               "Morning Chai on the Balcony",
-              "Small balcony at sunrise, holding a cup of chai, potted plants around me, the city waking up behind",
-              "Warm golden light on my face",
-              "Natural skin texture, candid feel"
+              "small balcony at sunrise",
+              "warm golden light on my face",
+              "natural skin texture, candid feel"
             ],
             "status": "working",
-            "recordKey": "morning-chai-balcony",
+            "recordKey": "morning-chai-on-the-balcony",
             "evidenceRefs": [
-              "ev_021",
               "ev_024"
             ],
             "observedAt": "2026-12-01",
@@ -62,30 +47,28 @@
           {
             "cells": [
               "Monsoon Window Seat",
-              "Sitting by a large window on a rainy afternoon, wrapped in a light shawl",
-              "Soft grey light with a warm lamp beside me",
-              "Raindrops on the glass, blurred green trees outside"
+              "sitting by a large window on a rainy afternoon",
+              "soft grey light with a warm lamp beside me",
+              "raindrops on the glass"
             ],
             "status": "working",
             "recordKey": "monsoon-window-seat",
             "evidenceRefs": [
-              "ev_021",
-              "ev_024"
+              "ev_021"
             ],
             "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
+            "sourceUrl": "https://vikasediting.com/"
           },
           {
             "cells": [
               "Festival Courtyard Portrait",
-              "Courtyard decorated with marigold garlands and diyas, traditional clothes in deep red and gold",
-              "Warm evening light",
-              "Festive portrait, realistic photo"
+              "courtyard decorated with marigold garlands and diyas",
+              "warm evening light",
+              "traditional clothes in deep red and gold"
             ],
             "status": "working",
-            "recordKey": "festival-courtyard",
+            "recordKey": "festival-courtyard-portrait",
             "evidenceRefs": [
-              "ev_021",
               "ev_024"
             ],
             "observedAt": "2026-12-01",
@@ -94,14 +77,13 @@
           {
             "cells": [
               "Studio Spotlight Headshot",
-              "Dark grey background, black shirt",
-              "One soft spotlight from the side",
-              "Sharp eyes, natural skin, professional and modern"
+              "clean studio headshot",
+              "one soft spotlight from the side",
+              "dark grey background, black shirt"
             ],
             "status": "working",
             "recordKey": "studio-spotlight-headshot",
             "evidenceRefs": [
-              "ev_021",
               "ev_024"
             ],
             "observedAt": "2026-12-01",
@@ -110,132 +92,106 @@
           {
             "cells": [
               "Old City Rooftop With Kites",
-              "Old city rooftop on a bright winter afternoon, holding a kite spool",
-              "Warm sunlight",
-              "Realistic colours, colourful kites in the sky behind me"
+              "old city rooftop on a bright winter afternoon",
+              "warm sunlight",
+              "colourful kites in the sky behind me"
             ],
             "status": "working",
-            "recordKey": "old-city-rooftop-kites",
+            "recordKey": "old-city-rooftop-with-kites",
             "evidenceRefs": [
-              "ev_021",
-              "ev_024"
+              "ev_021"
             ],
             "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
+            "sourceUrl": "https://vikasediting.com/"
           },
           {
             "cells": [
               "Bookstore Ladder Portrait",
-              "Cosy bookstore, standing on a wooden ladder holding an open book",
-              "Warm lamps and tall shelves",
-              "Realistic photo"
+              "cosy bookstore",
+              "warm lamps and tall shelves",
+              "standing on a wooden ladder holding an open book"
             ],
             "status": "working",
-            "recordKey": "bookstore-ladder",
+            "recordKey": "bookstore-ladder-portrait",
             "evidenceRefs": [
-              "ev_021",
-              "ev_024"
+              "ev_021"
             ],
             "observedAt": "2026-12-01",
-            "sourceUrl": "https://templatebyvikasediting.com/"
+            "sourceUrl": "https://vikasediting.com/"
           }
         ],
         "lastCheckedAt": "2026-12-01"
       }
     },
     {
-      "id": "photo-editing-steps",
-      "title": "Vikas editor photo: edit a photo in the vikas editing style",
-      "body": "Prompts are only half of the vikas editing workflow. The other half is the short slider pass that runs after the model hands your photo back — and again on photos you edit without a prompt at all. The flow below uses copy-paste starting values, not taste: put each slider where the number says, look, and nudge from there. If you would rather skip the sliders entirely, the [VN photo editing codes and QR presets](/vn-codes/) import a whole saved look with one scan. And once you have two or three edited stills you like, [the reel maker](/reel-maker/) turns them into a 9:16 video on your own device.",
-      "steps": [
-        {
-          "title": "Crop and straighten",
-          "body": "Straighten first, then crop. Straighten until the horizon, or a vertical line such as a wall or doorframe, sits true — a tilt of 2° is already visible once the photo is on a phone screen. Then crop to 4:5 for a portrait feed post (1080×1350) or 9:16 for a story, keeping the eyes in the upper third of the frame."
-        },
-        {
-          "title": "Brightness: start at +8",
-          "body": "Set brightness to +8. The vikas editing look keeps faces bright without flattening the background, so raise it until skin reads clearly, then pull back if the sky or a window starts clipping to pure white."
-        },
-        {
-          "title": "Contrast: start at +12",
-          "body": "Set contrast to +12. This is the slider that gives the style its punch — shadows deepen and the subject separates from the background. Past about +20, dark areas start losing detail (hair, the shadow under the jaw), so stop well before that."
-        },
-        {
-          "title": "Highlights: start at −18",
-          "body": "Set highlights to −18. Pulling highlights down recovers detail in the brightest areas — sky, reflections, shiny skin — while leaving the midtones you just brightened alone. On a golden-hour portrait this step alone removes most of the harshness on the face."
-        },
-        {
-          "title": "Saturation: start at +6",
-          "body": "Set saturation to +6. The style is warm, not neon: a small lift is enough, because the contrast step already makes colours read stronger. If skin starts looking orange, take saturation back toward 0 and raise warmth instead."
-        },
-        {
-          "title": "Sharpen: start at +15, then export",
-          "body": "Sharpen last, at +15, after any final crop, so you only sharpen pixels you keep. Export at full resolution. To put the stills in motion, [turn two or three of them into a reel](/reel-maker/) — the maker lays them on a 720×1280 canvas with festival overlays and renders the MP4 in your browser."
-        }
-      ],
-      "table": {
-        "columns": ["Vikas editing style preset", "Starting value", "What it does"],
-        "rows": [
-          { "cells": ["Tone", "+5", "A slight warm shift across the whole photo — the base of the golden-hour look."] },
-          { "cells": ["Glow", "12", "A soft bloom around the brightest areas, the airy halo behind the subject."] },
-          { "cells": ["Vignette", "15", "A gentle darkening toward the corners that pulls the eye to the centre."] }
-        ]
-      }
-    },
-    {
       "id": "how-to-use",
-      "title": "How to use a prompt",
-      "body": "A prompt is a set of instructions you hand to an image model together with your photo. The model reads the instructions, keeps what they say to keep, and redraws the rest.",
+      "title": "How to use a photo prompt",
+      "body": "A photo editing prompt is a set of instructions you send to an AI image model together with your own picture. The model keeps your face and rebuilds everything the prompt describes around it. Three steps, about two minutes.",
       "steps": [
         {
-          "title": "Copy one prompt",
-          "body": "Pick a row from the library above and copy the whole line — scene, lighting and style together. Half a prompt gives the model room to guess."
+          "title": "Copy the full prompt",
+          "body": "Open a record's page and copy every line: scene, outfit, light, background and style finish. Leaving out the light line is the most common reason a result looks flat."
         },
         {
-          "title": "Paste it with your photo",
-          "body": "Open Gemini, attach one clear photo of yourself, and paste the prompt as the message. Google's own guidance on [writing good image prompts](https://cloud.google.com/vertex-ai/generative-ai/docs/image/prompts) says the same thing this library does: describe the subject, the setting and the style, in that order."
+          "title": "Send it with a clear photo",
+          "body": "Paste the prompt into Gemini or ChatGPT and attach one photo where your face is bright and unobstructed. Say 'keep my face exactly the same' so the model does not redraw you."
         },
         {
-          "title": "Send, then judge the result",
-          "body": "Check the face first, then the lighting. If the result looks close, save it. If not, read the fixes below instead of changing three things at once."
-        },
-        {
-          "title": "Try one change at a time",
-          "body": "Want a different outfit or time of day? Edit that one line in the prompt and run it again. Changing one line at a time is how you learn which words move the result."
+          "title": "Render, then refine",
+          "body": "The first render lands in under a minute. If something drifts — a changed jawline, wrong clothing colour — reply with the one line that fixes it instead of rewriting the whole prompt."
         }
       ]
     },
     {
       "id": "fixes",
-      "title": "When the result is off",
-      "body": "Most bad results come from three causes: a photo that is too small, a prompt edited too heavily, or asking for two things that fight each other. Match your problem below.",
+      "title": "Fixes when the result is wrong",
+      "body": "Most bad renders come from the photo you sent or from one missing line, not from the prompt itself. Match the problem below to its fix before you try a different prompt.",
       "items": [
         {
-          "title": "My face looks different",
-          "body": "Use a sharp, front-facing photo with even light. Blurry or angled photos force the model to invent a face."
+          "title": "Face looks different",
+          "body": "Your photo was dim or taken from an angle. Resend a brighter, straight-on photo and repeat 'keep my face exactly the same'."
         },
         {
-          "title": "The background came out wrong",
-          "body": "Keep the background line exactly as written and change nothing else. Describing two scenes in one prompt splits the result between them."
+          "title": "Skin looks plastic",
+          "body": "Keep the style finish line with 'natural skin texture' and drop any word like 'flawless' or 'airbrushed' you added yourself."
         },
         {
-          "title": "The outfit changed, not the scene",
-          "body": "That happens when the outfit line is longer than the scene line. Cut the outfit to two words and let the scene lead."
+          "title": "Background swallowed me",
+          "body": "Shorten the background description to one subject. 'The city waking up behind' works; three scenes in one line do not."
         },
         {
-          "title": "Text or logos appeared",
-          "body": "Some photos already carry text that the model copies. Crop any writing out of the photo before you attach it."
+          "title": "Colours went dull",
+          "body": "The light line decides colour. Warm results need 'warm golden light' or 'warm evening light' kept verbatim, not paraphrased."
+        }
+      ]
+    },
+    {
+      "id": "pair-it",
+      "title": "Turn the portrait into a reel",
+      "body": "A prompt portrait is one strong frame. The next step most creators take is dropping three or four of them into a 9:16 reel with a trending transition, which the [Reel Maker](/reel-maker/) does in your browser without a watermark.",
+      "items": [
+        {
+          "title": "Verified CapCut templates",
+          "body": "Pair the portrait with ready-made edits: see [CapCut Templates](/capcut-templates/) for links checked today."
         },
         {
-          "title": "The photo has two people",
-          "body": "Say \"keep both faces exactly as in the photo\" at the end of the prompt, or edit the people one at a time in separate runs."
+          "title": "Birthday videos in VN",
+          "body": "For wishes videos, the presets behind [VN Codes](/vn-codes/) open straight in the VN editor."
+        },
+        {
+          "title": "This week's picks",
+          "body": "New prompts and templates land weekly on [New Trend](/new-trend/)."
+        },
+        {
+          "title": "Bio to match",
+          "body": "Finish the profile update with copy-paste ideas from [Instagram Bios](/instagram-bios/)."
         }
       ]
     },
     {
       "id": "prompt-library-directory",
       "title": "AI Photo Prompts",
-      "body": "",
+      "body": "[Morning Chai on the Balcony](/ai-photo-prompts/morning-chai-on-the-balcony/)",
       "table": {
         "columns": [
           "Name",
@@ -1047,36 +1003,28 @@
   ],
   "faq": [
     {
-      "question": "Are these AI photo prompts free to use?",
-      "answer": "Yes. Every prompt on this page is free to copy and paste, with no account and no watermark on what you make. The paid plan on this site only unlocks an older archive of prompts and codes — the library above, including the featured Gemini photo editing prompt, needs nothing but your photo."
+      "question": "What is a Gemini photo prompt?",
+      "answer": "A short written brief you send to Gemini together with your photo. It describes the scene, lighting and finish you want, and the model renders your picture that way while keeping your face. Three of the six prompts here — Festival Courtyard Portrait, Studio Spotlight Headshot and Bookstore Ladder Portrait — also add an outfit or held-item line; Morning Chai on the Balcony, Monsoon Window Seat and Old City Rooftop With Kites carry only scene, light and style-finish lines, and every prompt lists all of its lines so you can copy the whole thing at once."
     },
     {
-      "question": "Which app do I paste a prompt into?",
-      "answer": "Google Gemini. Attach your photo, paste the prompt as the message, and send it. The same prompt also works in other image models that accept a photo plus text, but the library was written and checked on Gemini, so treat other apps as untested."
+      "question": "Does it work in ChatGPT too?",
+      "answer": "Yes. The same wording works in ChatGPT and other image models, because the prompt only describes the picture. Gemini and ChatGPT interpret the light and style lines slightly differently, so small differences in colour are normal."
     },
     {
-      "question": "Why does my edited face not look like me?",
-      "answer": "The model can only hold on to what your photo shows. Pick your sharpest, most front-facing picture before you start — the prompt does the rest."
+      "question": "Do I need to install an app?",
+      "answer": "No. You copy the prompt here, paste it into the AI app you already use, and attach your photo. Nothing on this site needs installing, and the portrait comes back in the app you sent it to."
     },
     {
-      "question": "Can I use the edited photos as an Instagram bio picture?",
-      "answer": "Yes — the studio headshot and balcony prompts are the two most copied for profile use, and the finished image is yours to post. If you want the caption and [Instagram bio](/instagram-bios/) to match the look, the bio page has copy-paste lines sorted by style."
+      "question": "What photo should I send with the prompt?",
+      "answer": "One where your face is bright, sharp and looking at the camera. Avoid sunglasses, heavy shadows and group shots — the model needs to see your face clearly to keep it the same. A normal phone selfie is enough."
     },
     {
-      "question": "How is this different from a CapCut template?",
-      "answer": "A prompt edits a single photo with AI; a CapCut template cuts several photos or clips into a video on a beat. Use the library for portraits and profile pictures, and the [verified CapCut templates](/capcut-templates/) page when the result needs to move. The [new trend](/new-trend/) page tracks which of the two is running this week."
+      "question": "How many prompts can I use free?",
+      "answer": "Your first portrait render is free. After that, Pro keeps the full library open. See [Pricing](/pricing/) for what Pro includes and what it costs."
     },
     {
-      "question": "Do I need editing skills for any of this?",
-      "answer": "No. Copying a prompt and attaching a photo is the whole skill, which is why the how-to section above is four short steps. The same rule covers the rest of the site: the [VN codes](/vn-codes/) page imports ready-made projects by QR scan, so nothing is edited by hand there either."
-    },
-    {
-      "question": "Which app does vikas editing use for photos?",
-      "answer": "Google Gemini, on the photo side: the vikas editing flow is prompt-driven, so you attach your photo and paste a prompt like the ones in the library above, then finish with the short slider pass in whatever editor you already have. The moving side of the same style runs on template apps instead — VN and CapCut — which is why those pages exist here. One photo, one app (Gemini); a moving edit, a template app."
-    },
-    {
-      "question": "Photo editing codes vs video codes — what's the difference?",
-      "answer": "A photo code in this style is really a prompt: text you paste into an image model such as Gemini, and the model redraws your photo to match. A video code is a VN project QR: you scan it inside the VN app and it loads a full preset — cuts, speed, overlays, music — onto your own clips. The two do not interchange: a prompt cannot cut a video, and a QR preset cannot redraw a still. The [VN codes](/vn-codes/) page is where the QR kind live, and if you want finished stills to move, [the reel maker](/reel-maker/) does that on your device."
+      "question": "How often are new prompts added?",
+      "answer": "The libraries these records come from add new guides every week and refresh older ones when settings stop producing good results. New additions are collected on the New Trend page."
     }
   ],
   "schema": {
@@ -1084,19 +1032,16 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "Vikas Editor Prompt Library",
+        "name": "Vikas Editor Video — AI Photo Prompts",
         "applicationCategory": "MultimediaApplication",
-        "operatingSystem": "Web browser",
-        "description": "A free library of AI photo prompts to copy and paste into Gemini, each keeping the photo's own face while changing setting, lighting and style.",
+        "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "USD"
+          "priceCurrency": "USD",
+          "description": "One free trial render, then Pro"
         },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        }
+        "url": "https://vikaseditorvideo.stream/ai-photo-prompts/"
       },
       {
         "@type": "BreadcrumbList",
@@ -1104,14 +1049,14 @@
           {
             "@type": "ListItem",
             "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
+            "name": "Vikas Editor Video",
+            "item": "https://vikaseditorvideo.stream/"
           },
           {
             "@type": "ListItem",
             "position": 2,
             "name": "AI Photo Prompts",
-            "item": "https://site.example/ai-photo-prompts/"
+            "item": "https://vikaseditorvideo.stream/ai-photo-prompts/"
           }
         ]
       }

@@ -1,113 +1,113 @@
 {
-  "title": "Pricing — Free Library, Pro Archive | Vikas Editor Video",
-  "description": "Vikas Editor Video pricing: the template library and reel maker are free. Pro keeps your saved links in an archive for 365 days, from $1.99 your first month. Paid plans are coming soon.",
-  "h1": "Pricing: free library, Pro archive",
-  "heroText": "Everything you came here to do is free: browse the template library, copy prompts, and make a New Year reel in your browser with no sign-in. Pro is for regulars who want their saved links kept for a full year instead of lost when they clear their browser.",
+  "title": "Pricing — One Free Trial, Then Pro | Vikas Editor Video",
+  "description": "Your first reel render is free. After that, Pro is $3.99 a month — $1.99 your first month — or $39.99 a year, with 365 days of archive. Cancel anytime.",
+  "h1": "Pricing: one free render, then Pro",
+  "heroText": "Everyone gets one free render of the Reel Maker — a full 9:16 MP4 with a trending transition style, no watermark, no sign-up. When you want more renders, Pro keeps the tool open for you and archives what you make.",
   "ctas": [
     {
-      "label": "Start free",
+      "label": "Start my free render",
       "href": "/reel-maker/",
-      "primary": false
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Two paid tiers, monthly or yearly. Both carry the same archive.",
+      "title": "Plans",
+      "body": "Pick the period that fits how often you edit. Both plans unlock the same tool.",
       "items": [
         {
-          "title": "Free — $0",
-          "body": "For anyone trying a template or making one reel. Full library access, no account needed, no watermark on your export. Saved links live in your browser only."
+          "title": "Pro",
+          "body": "For one-off edits and festival weeks. $1.99 for your first month (new customers only, one per customer), then $3.99 a month. 365 days of archive for everything you render. [Get Pro monthly](/pricing/)"
         },
         {
-          "title": "Pro — $1.99 for your first month, then $3.99/month",
-          "body": "For creators who save links week after week and want them kept for 365 days. New customers only, one intro month per customer."
-        },
-        {
-          "title": "Pro yearly — $39.99/year",
-          "body": "Same 365-day archive, billed once a year. Works out to $3.33 a month, saving 16% against monthly billing."
+          "title": "Pro yearly",
+          "body": "For regulars. $39.99 a year — the same as $3.33 a month, 16% under the monthly plan. Same 365 days of archive, billed once a year. [Get Pro yearly](/pricing/)"
         }
-      ],
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What differs",
+      "body": "One row per difference, so the choice is quick.",
       "table": {
-        "caption": "What differs between the plans",
+        "caption": "Free trial vs Pro",
         "columns": [
-          "Free",
+          "Free trial",
           "Pro monthly",
           "Pro yearly"
         ],
         "rows": [
           {
             "cells": [
+              "Renders",
+              "First render only",
+              "Renders beyond your free one"
+            ],
+            "status": "working",
+            "recordKey": "renders",
+            "observedAt": "2026-12-08"
+          },
+          {
+            "cells": [
               "Price",
               "$0",
-              "$3.99/month ($1.99 first month)"
+              "$1.99 first month, then $3.99/mo"
             ],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-02"
+            "observedAt": "2026-12-08"
           },
           {
             "cells": [
-              "Saved-link archive",
-              "In your browser only",
+              "Archive",
+              "This browser only",
               "365 days"
             ],
             "status": "working",
-            "recordKey": "archive-days",
-            "observedAt": "2026-12-02"
+            "recordKey": "archive",
+            "observedAt": "2026-12-08"
           },
           {
             "cells": [
-              "Intro offer",
-              "—",
-              "$1.99 first month, new customers only, one per customer"
+              "Watermark",
+              "None",
+              "None"
             ],
             "status": "working",
-            "recordKey": "intro-offer",
-            "observedAt": "2026-12-02"
-          },
-          {
-            "cells": [
-              "Cancel anytime",
-              "—",
-              "Yes, access to the end of the paid month"
-            ],
-            "status": "working",
-            "recordKey": "cancel",
-            "observedAt": "2026-12-02"
+            "recordKey": "watermark",
+            "observedAt": "2026-12-08"
           }
         ],
-        "lastCheckedAt": "2026-12-02"
+        "lastCheckedAt": "2026-12-08"
       }
     },
     {
       "id": "checkout",
-      "title": "Ready when you are",
-      "body": "Checkout is handled by Stripe. Cancel in two taps from your account page."
-    },
-    {
-      "id": "trust",
-      "title": "Secure checkout",
-      "body": "Refunds: ask within 14 days of a first payment and we return it in full — the details are on our refund policy page."
+      "title": "Go Pro",
+      "body": "Checkout opens the plan you pick. Cancel whenever you like — the plan runs to the end of the period you paid for."
     }
   ],
   "faq": [
     {
-      "question": "What does Pro actually give me?",
-      "answer": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
+      "question": "How does the one free render work?",
+      "answer": "Every visitor gets one free render of the Reel Maker, counted on the device you are using — no account needed. Because the count lives in your browser, clearing your browser data resets it. We count on trust: the trial is meant as one honest try per person, and Pro is the fair way to keep using the tool."
     },
     {
-      "question": "Who gets the $1.99 first month?",
-      "answer": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
+      "question": "What does Pro actually give me?",
+      "answer": "More renders after your free one, and 365 days of archive for everything you make, instead of leaving the result only in your browser. Nothing else changes: the same tool, the same output, no watermark on either."
     },
     {
       "question": "How do I cancel?",
-      "answer": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
+      "answer": "Cancel from your payment provider's subscription settings or write to us through the [contact form](/contact/) and we will cancel it for you. Cancelling stops the next charge; the plan you already paid for runs to its end."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
+      "answer": "Refunds are handled case by case — the terms are on the [refund and cancellation page](/refund-policy/). If a charge went wrong, write to us with the email you paid from and the date of the charge."
+    },
+    {
+      "question": "Why is my first month $1.99?",
+      "answer": "That is the intro offer for the monthly plan: new customers only, one per customer. From month two the plan is $3.99 a month, and you can cancel before then to avoid the second charge."
     }
   ],
   "schema": {
@@ -115,29 +115,48 @@
     "@graph": [
       {
         "@type": "WebPage",
-        "name": "Pricing — Free Library, Pro Archive",
+        "name": "Pricing — One Free Trial, Then Pro",
         "publisher": {
           "@type": "Organization",
-          "name": "Vikas Editor Video"
+          "name": "Vikas Editor Video",
+          "url": "https://vikaseditorvideo.stream/"
+        },
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://vikaseditorvideo.stream/pricing/"
         }
+      },
+      {
+        "@type": "Product",
+        "name": "Vikas Editor Video Pro",
+        "brand": {
+          "@type": "Brand",
+          "name": "Vikas Editor Video"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro monthly",
+            "price": "3.99",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "39.99",
+            "priceCurrency": "USD"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What does Pro actually give me?",
+            "name": "How does the one free render work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "One thing: your saved template links, VN codes and prompts stay in an archive for 365 days instead of living only in your browser. Nothing else is locked behind Pro."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who gets the $1.99 first month?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "First-time customers only, one intro month each. The intro price applies to monthly Pro; the yearly plan bills once with no intro month."
+              "text": "Every visitor gets one free render, counted on the device you are using — no account needed. Clearing your browser data resets the count."
             }
           },
           {
@@ -145,15 +164,7 @@
             "name": "How do I cancel?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cancel anytime from your account page. You keep full access to the end of the period you already paid for, then nothing is charged again."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I get a refund?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Refunds and cancellations are set out on our refund policy page. In short: accidental double charges are refunded; a cancelled period you used is not."
+              "text": "Cancel from your payment provider's subscription settings or write to us through the contact form. Cancelling stops the next charge; the paid period runs to its end."
             }
           }
         ]

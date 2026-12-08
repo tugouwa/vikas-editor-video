@@ -1,12 +1,17 @@
 {
-  "title": "Contact Vikas Editor Video — Report a Dead Link",
-  "description": "Reach Vikas Editor Video through the message form: report a dead template or VN code link, ask about a plan, or flag a result that looks wrong.",
-  "h1": "Contact Vikas Editor Video",
-  "heroText": "The message form below is the fastest way to reach us. Tell us what you were trying to do and what went wrong, and we read every message. Most replies go out within a few days. Prefer plain email? Write to hello@vikaseditorvideo.stream.",
+  "title": "Contact | Vikas Editor Video",
+  "description": "Reach Vikas Editor Video through the message form: report a broken template link, ask about an order or payment, or tell us a tool result looked wrong.",
+  "h1": "Contact",
+  "heroText": "Write through the form below and it reaches the site's owner directly. Most messages get an answer within a couple of days; order and payment questions get looked at first.",
   "ctas": [
     {
-      "label": "Back to the template library",
-      "href": "/capcut-templates/",
+      "label": "Write to us",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Check the plans",
+      "href": "/pricing/",
       "primary": false
     }
   ],
@@ -14,29 +19,54 @@
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "",
+      "body": "Three kinds of message land here most, and each is faster with the right details attached.",
       "items": [
         {
-          "title": "A dead link",
-          "body": "Tell us which page you were on and which template or VN code link failed. We verify links weekly and a report moves a fix up the queue."
+          "title": "A link or code stopped working",
+          "body": "Template and preset links go stale as platforms move them. Tell us which page the link is on and what happens when you open it, and we verify and replace it."
         },
         {
-          "title": "A plan or billing question",
-          "body": "Include the email you paid with and roughly when. See [pricing](/pricing/) for what each plan includes first."
+          "title": "A result looked wrong",
+          "body": "Tell us which tool you used, what you put in, and what you expected instead. Concrete inputs let us reproduce the problem."
         },
         {
-          "title": "A result that looks wrong",
-          "body": "Tell us the photos you picked, the template you chose and what you expected — that is what we need to reproduce it."
+          "title": "An order or payment",
+          "body": "For a Pro subscription charge, a failed checkout, or a refund question, include the email you paid with and the date. Refund terms live on the [refunds page](/refund-policy/)."
         }
       ]
     },
     {
-      "id": "what-we-cannot-help-with",
-      "title": "What we cannot help with",
-      "body": "We do not run the CapCut or VN apps, so problems inside those apps — sign-in, storage, exporting there — go to their own support teams. We also cannot license or remove music or clips inside a template; those belong to the template's creator."
+      "id": "what-we-cannot-help",
+      "title": "What this site cannot help with",
+      "body": "One honest boundary, said once.",
+      "items": [
+        {
+          "title": "Third-party apps",
+          "body": "We cannot recover accounts, unlock features, or fix bugs inside CapCut, VN, Instagram or Gemini. Those platforms support their own apps."
+        },
+        {
+          "title": "Editing your files for you",
+          "body": "The tools here run on your device and we have no access to your photos or reels. If a render fails in your browser, tell us the browser and device and we will help you get it working."
+        }
+      ]
+    },
+    {
+      "id": "write-the-message",
+      "title": "Writing the message",
+      "body": "The form below keeps your message on the site's own backend for the owner. A useful one has: the page you were on, what you did, and what you expected. If it is about money, add the email you paid with. If it is a privacy request (a copy or deletion of anything we hold), say so in the first line and we will act on it.",
+      "image": {
+        "src": "/images/contact-coffee.png",
+        "alt": "Thumbs typing a message on a smartphone",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/"
+      }
     }
   ],
   "schema": {
-    "dateModified": "2026-12-06"
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://vikaseditorvideo.stream/contact/",
+    "description": "Contact the owner of Vikas Editor Video about broken links, orders and payments, or tool results."
   }
 }

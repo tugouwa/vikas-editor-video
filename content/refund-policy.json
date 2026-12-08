@@ -1,47 +1,45 @@
 {
-  "title": "Refund and Cancellation Policy | Vikas Editor Video",
-  "description": "How to cancel Vikas Editor Video Pro and when a refund is due: cancel anytime, keep access to the end of the paid period.",
-  "h1": "Refund and cancellation policy",
-  "heroText": "You can cancel Pro at any time from your account page, in two taps, and you keep access to the end of the period you already paid for. This page says when money comes back and how to ask.",
+  "title": "Refund & Cancellation Policy | Vikas Editor Video",
+  "description": "How cancellation works on Vikas Editor Video Pro, what the $1.99 first month covers, and how to ask for a refund.",
+  "h1": "Refund & cancellation policy",
+  "heroText": "You can cancel Pro at any time, and the paid period simply runs to its end. This page says what that means for your money.",
   "ctas": [],
   "sections": [
     {
       "id": "cancelling",
       "title": "Cancelling",
-      "body": "Open your account page and choose cancel. Your plan stays active until the end of the paid month or year, then it simply stops and nothing is charged again. No email or phone call is needed."
-    },
-    {
-      "id": "when-we-refund",
-      "title": "When a refund is due",
-      "body": "Straightforward cases, decided by the policy, not by negotiation.",
+      "body": "Cancelling stops the next charge. Your plan keeps working until the day you already paid for, and nothing you rendered is deleted.",
       "items": [
         {
-          "title": "Double charge",
-          "body": "If you were charged twice for the same period, the extra charge is refunded in full."
-        },
-        {
-          "title": "Charge after cancellation",
-          "body": "If a payment lands after you cancelled for that period, it is refunded in full."
-        },
-        {
-          "title": "Used period",
-          "body": "A month or year you have used is not refunded, including a cancelled one. The $1.99 first month is part of the paid period once it starts."
+          "title": "How to cancel",
+          "body": "Use your payment provider's subscription settings, or write to us through the contact form with the email you paid from and we will cancel for you."
         }
       ]
     },
     {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "Write through the [contact form](/contact/) with the email on the payment and the date it was made. Requests are answered as soon as possible. Prices and what each plan includes are on the [pricing page](/pricing/); this page only covers the money."
+      "id": "the-first-month-offer",
+      "title": "The $1.99 first month",
+      "body": "The intro price applies to your first month only, for new customers, one per customer. From the second month the plan is $3.99 a month; cancel before the month ends to avoid the second charge."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "We handle refunds case by case: a charge that went through twice, a plan you did not mean to start, a tool that did not work for you. Tell us what happened and we will make it right or return the payment."
+    },
+    {
+      "id": "how-to-reach-us",
+      "title": "How to reach us",
+      "body": "Write through the form on the [contact page](/contact/). Include the email you paid from, the date and amount of the charge, and one line on what went wrong — that is everything we need to act."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund and Cancellation Policy",
+    "name": "Refund & Cancellation Policy",
     "publisher": {
       "@type": "Organization",
-      "name": "Vikas Editor Video"
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
     }
   }
 }

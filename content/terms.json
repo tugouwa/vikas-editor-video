@@ -1,24 +1,41 @@
 {
-  "title": "Terms and Non-Affiliation — Vikas Editor Video",
-  "description": "Terms for using Vikas Editor Video: what the site provides, our independence from CapCut and VN, template link ownership, and limits of liability.",
-  "h1": "Terms and Non-Affiliation",
-  "heroText": "By using Vikas Editor Video you agree to the terms below. The short version: use the site, its links and the reel maker as they are, and know that we are an independent site with no affiliation to the apps we link to.",
-  "ctas": [],
+  "title": "Terms of Use | Vikas Editor Video",
+  "description": "The terms of use for Vikas Editor Video: what the service provides, the one-free-trial rule, Pro subscription terms, acceptable use, and the limits of our liability.",
+  "h1": "Terms of Use",
+  "heroText": "Using this site means accepting these terms. They are short and written to be read, not skimmed past.",
+  "ctas": [
+    {
+      "label": "Read the refund terms",
+      "href": "/refund-policy/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
-      "id": "independence",
-      "title": "Independence and non-affiliation",
-      "body": "Vikas Editor Video is an independent site run by its owner. We are not affiliated with, endorsed by, or sponsored by CapCut, VN (VlogNow), Instagram, Google/Gemini or any app or brand named on this site. Their names appear only to describe tools people search for."
+      "id": "the-service",
+      "title": "What this service is",
+      "body": "Vikas Editor Video is an independent library of editing templates, preset codes and AI photo prompts, plus a browser-based Reel Maker that turns your photos into a 9:16 MP4. The site is run by its owner and is not affiliated with, endorsed by, or sponsored by CapCut, VN, Instagram, Google Gemini or any other platform or brand named on these pages; their names appear only to describe what their tools and links are for."
     },
     {
-      "id": "template-links",
-      "title": "Template and code links",
-      "body": "Template links, VN codes and prompts on this site point to material created by others. We verify that links work, but we do not own the templates and cannot grant rights to their music or clips. Use any template inside the rules of the app it belongs to, and respect the rights of its creator."
+      "id": "trial-and-payment",
+      "title": "Free trial and payment",
+      "body": "Each visitor gets one free render of the Reel Maker. The trial is counted per device in browser storage; clearing browser data resets it, and we state this plainly rather than promise a per-account limit. Continued use after the trial requires a Pro plan at the prices shown on the pricing page. Subscriptions renew at their stated period until cancelled; cancellation and refund terms are on the [refunds page](/refund-policy/)."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tools and content for lawful purposes with material you have the rights to. Do not resell the site's prompt library or preset codes as your own, do not automate or script access to the tools, and do not use the Reel Maker to produce content that infringes anyone's rights."
     },
     {
       "id": "liability",
-      "title": "Provided as is",
-      "body": "The site and the reel maker are provided as is. We verify what we publish and render what you see, but we are not liable for how exported reels or copied bios are used afterwards, or for changes third-party apps make to their own links and features. Questions about these terms go through the [contact page](/contact/) or to hello@vikaseditorvideo.stream; our [privacy policy](/privacy/) explains what data the site keeps."
+      "title": "Liability and changes",
+      "body": "The site is provided as-is. We do not guarantee that third-party template links keep working, since platforms move them; we verify and replace them, but the final templates belong to their platforms. We are not liable for losses arising from your use of the outputs. These terms may change; the date of the current version appears on this page, and continued use after a change accepts it. Questions go through the [contact form](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use",
+    "url": "https://vikaseditorvideo.stream/terms/"
+  }
 }

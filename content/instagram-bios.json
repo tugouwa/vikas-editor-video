@@ -1,109 +1,140 @@
 {
-  "title": "Vikas Editing Instagram Bio — 30 Copy & Paste Ideas",
-  "description": "Instagram bio ideas from Vikas Editing, ready to copy and paste. Attitude, aesthetic and one-line bios for creators, with tips to make yours fit.",
-  "h1": "Vikas Editing Instagram Bios — Copy & Paste",
-  "heroText": "Every bio below is a finished line you can copy, paste into Instagram and keep or trim. They are written for creators who post reels and edited photos, so pair one with a post from our [AI photo prompts](/ai-photo-prompts/) and your profile looks deliberate, not dashed off.",
+  "title": "Instagram Bios — Copy & Paste Bio Ideas | Vikas Editor Video",
+  "description": "Copy-paste Instagram bios for boys, girls, creators and shops, plus a quick way to write your own. Free, no sign-up, and paired with bio-friendly photo tools.",
+  "h1": "Instagram Bios — Copy & Paste Bio Ideas",
+  "heroText": "Pick a bio below, tap copy, paste it into Instagram — done in under a minute. When the profile is ready, [this week's verified templates](/new-trend/) and [CapCut template links](/capcut-templates/) keep the content side moving too. Every line here is short enough for the 150-character bio limit, written for real profiles rather than template quotes, and paired with the tools that make the photo side of your profile match.",
   "ctas": [
     {
-      "label": "Copy a bio",
+      "label": "Copy a bio now",
       "href": "/instagram-bios/",
       "primary": true
     },
     {
-      "label": "Grab an AI photo prompt",
-      "href": "/ai-photo-prompts/",
+      "label": "Try the Reel Maker",
+      "href": "/reel-maker/",
       "primary": false
     }
   ],
   "sections": [
     {
       "id": "bio-list",
-      "title": "Bio list",
-      "body": "Thirty bios, sorted by mood. Instagram caps a bio at 150 characters, so every line here fits.",
+      "title": "The bios",
+      "body": "Ten bios, one per profile type. Replace the bracketed words with yours and the bio is ready to paste.",
       "items": [
         {
-          "title": "Attitude",
-          "body": "\"Built different. Posted anyway.\" · \"No filter needed — okay, one filter.\" · \"Silence is my loudest reply.\""
-        },
-        {
-          "title": "Aesthetic",
-          "body": "\"Golden hour, every hour.\" · \"Collecting sunsets and soft light.\" · \"Living in warm tones.\""
-        },
-        {
           "title": "Creator",
-          "body": "\"Reels weekly. Excuses never.\" · \"Editor by night, dreamer by day.\" · \"Your feed's quiet upgrade.\""
+          "body": "Making reels about [your topic] · New video every [day] · DM for collabs · Based in [city]"
         },
         {
-          "title": "Short & clean",
-          "body": "\"Photos over words.\" · \"Here for the light.\" · \"Just vibes, honestly.\""
+          "title": "Small shop",
+          "body": "[Product] made in small batches · Orders open · Free [city] delivery over [amount] · Tap the link to shop"
         },
         {
-          "title": "New Year",
-          "body": "\"New year, same hunger.\" · \"2027 starts with a good reel.\" · \"Fireworks are temporary, this bio is forever.\""
+          "title": "Photographer",
+          "body": "[City] photographer · Portraits & events · Bookings: [month] open · Latest work below"
+        },
+        {
+          "title": "Student",
+          "body": "[Subject] student by day, [hobby] by night · Documenting the messy middle · [City]"
+        },
+        {
+          "title": "Fitness",
+          "body": "Coach for beginners · [N]-week plans, no crash diets · Client results in highlights · Free starter guide ↓"
+        },
+        {
+          "title": "Food page",
+          "body": "Eating my way through [city] · [N] dishes reviewed · Recommendations in highlights · Collabs open"
+        },
+        {
+          "title": "Travel",
+          "body": "[N] countries and counting · Budget routes & honest reviews · Next stop: [place] · Guides below"
+        },
+        {
+          "title": "Music artist",
+          "body": "[Genre] artist · New single “[title]” out now · Stream link below · Bookings: [contact]"
+        },
+        {
+          "title": "Personal / aesthetic",
+          "body": "[Adjective] days in [city] · Soft mornings, loud playlists · Talking about [interest] · Say hi ↓"
+        },
+        {
+          "title": "Freelancer",
+          "body": "[Service] for [client type] · [N]+ projects shipped · Slots open for [month] · Work samples in highlights"
         }
       ]
     },
     {
       "id": "how-to-choose",
-      "title": "How to choose",
-      "body": "A bio does one job: it tells a stranger in two seconds whether to follow. Pick the line that matches what you actually post — an attitude bio over a soft aesthetic grid reads as a joke, and not the good kind. Then keep your name and one link alongside it. Change one word so it is yours; two profiles with the same bio cancel each other out. Refresh it when your content shifts: a bio written for travel photos looks stale beside reels."
+      "title": "How to choose and write yours",
+      "body": "A good bio answers three questions in the order a stranger asks them.",
+      "steps": [
+        {
+          "title": "Say what you do or post",
+          "body": "The first line tells a new visitor what they get if they follow: reels about cooking, portraits in Pune, resin jewellery. Specific beats clever."
+        },
+        {
+          "title": "Give one reason to follow",
+          "body": "A promise of what comes next — new video every Friday, weekly recipes — turns a glance into a follow."
+        },
+        {
+          "title": "Point to the one action",
+          "body": "End with a single direction: the shop link, DM for bookings, the highlight to watch. Two calls to action cancel each other."
+        },
+        {
+          "title": "Cut to 150 characters",
+          "body": "Instagram caps bios at 150 characters. Write long, then delete every word the first two lines already said."
+        }
+      ],
+      "image": {
+        "src": "/images/bio-phone.png",
+        "alt": "A hand holding a smartphone showing a social profile",
+        "credit": "Erik Mclean via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-a-smartphone-9391894/"
+      }
     },
     {
-      "id": "bio-pairing",
-      "title": "Pair the bio with your grid",
-      "body": "The bio is the promise; the grid is the proof. If your line says golden hour, your photos should carry warm light — our [Gemini photo editing prompt](/ai-photo-prompts/gemini-photo-editing-prompt/) guide shows how AI photo editing gets that look from an ordinary picture, and the [new trend](/new-trend/) page tracks which reel styles are worth your next post."
+      "id": "pair-your-profile",
+      "title": "Pair the bio with matching photos",
+      "body": "A bio is a promise; the grid is the proof.",
+      "items": [
+        {
+          "title": "Consistent edit",
+          "body": "Pick one photo style and keep it across your first nine posts — a bio that says “clean product shots” above a chaotic grid loses the follow."
+        },
+        {
+          "title": "AI photo edits",
+          "body": "Our [AI photo editing prompts](/ai-photo-prompts/) library gives you copy-paste prompts for the trending styles people search for, so your grid matches the bio's promise."
+        },
+        {
+          "title": "Video that fits",
+          "body": "The [Reel Maker](/reel-maker/) turns your photos into a 9:16 reel in one render, so the video pinned under your bio looks as deliberate as the text."
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "How long can an Instagram bio be?",
-      "answer": "Everything on this page fits within Instagram's limit, so nothing gets cut off when you paste. If you add a line, drop the link before the words."
+      "answer": "150 characters, including spaces and line breaks. Every bio on this page fits that limit even after you replace the bracketed placeholders with your own words."
     },
     {
-      "question": "Can I add line breaks and emojis to my bio?",
-      "answer": "Yes. Instagram keeps line breaks in bios, and plain emojis paste in fine. Fancy unicode fonts often break screen readers, so stick to the normal alphabet for the words."
+      "question": "Can I use line breaks in my Instagram bio?",
+      "answer": "Yes, but Instagram sometimes strips them when you paste. The reliable way: write the bio in your phone's notes app, paste it into the bio field, and check the preview before saving."
+    },
+    {
+      "question": "What should a bio for a small business include?",
+      "answer": "What you sell, that orders are open, and one way to buy — usually the link in bio. Location or delivery terms help local buyers decide in one glance."
     },
     {
       "question": "How often should I change my bio?",
-      "answer": "Only when your content changes direction. A bio that matches your last nine posts converts visitors; a bio changed weekly just looks restless."
-    },
-    {
-      "question": "What should a creator put in a bio besides the line?",
-      "answer": "Three things carry most of the weight: what you post, how often, and one link. A single clear line plus a link beats a clever sentence with nothing else."
+      "answer": "Update it when the promise changes: a new single drops, bookings open for a new month, the shop adds delivery. Otherwise a bio that works needs no touching."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "headline": "Vikas Editing Instagram Bios — Copy & Paste",
-        "author": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": "https://site.example/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Instagram Bios",
-            "item": "https://site.example/instagram-bios/"
-          }
-        ]
-      }
-    ]
+    "@type": "WebPage",
+    "name": "Instagram Bios — Copy & Paste Bio Ideas",
+    "url": "https://vikaseditorvideo.stream/instagram-bios/",
+    "description": "Copy-paste Instagram bios for creators, shops and personal profiles, plus how to write your own within the 150-character limit."
   }
 }
