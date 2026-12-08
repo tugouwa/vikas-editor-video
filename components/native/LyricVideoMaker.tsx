@@ -12,6 +12,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { capabilityRunners } from "@/lib/capabilities";
 
 type Beat = { id: string; label: string; bpm: number };
 type Style = { id: string; label: string };
@@ -29,6 +30,9 @@ const STYLES: Style[] = [
 const BEATS_PER_LINE = 4;
 const FREE_EXPORT_SECONDS = 60;
 const TRIAL_KEY = "vev:free-export-used";
+// A starter lyric so the tool is never a blank box: the visitor edits it or
+// clears it — the Make button still explains itself when it is empty.
+const STARTER_LYRICS = "City lights are calling\nWe are not going home\nTonight the beat carries us";
 
 const COLORS = { bg: "#12100e", ink: "#f5eee2", quiet: "#c9bfae", gold: "#f2a71b", bar: "#26211c" };
 const FONT_STACK = '"Public Sans", system-ui, sans-serif';
@@ -131,7 +135,7 @@ async function renderBeat(bpm: number, seconds: number, sampleRate: number): Pro
 }
 
 export default function LyricVideoMaker({ strings: t, offer }: Props) {
-  const [lyrics, setLyrics] = useState("");
+  const [lyrics, setLyrics] = useState(STARTER_LYRICS);
   const [beatId, setBeatId] = useState(BEATS[0].id);
   const [styleId, setStyleId] = useState(STYLES[0].id);
   const [fileName, setFileName] = useState<string | null>(null);
@@ -161,6 +165,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const chunksRef = useRef<Blob[]>([]);
   const recordingRef = useRef(false);
   const blobUrlRef = useRef<string | null>(null);
+  const audioFileRef = useRef<File | null>(null);
 
   const beat = useMemo(() => BEATS.find((b) => b.id === beatId) ?? BEATS[0], [beatId]);
   const lines = useMemo(
@@ -440,13 +445,31 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   }, [startPlayback, stopAudio, t, tick]);
 
   const handleExport = useCallback(async () => {
+    if (phase === "recording") return; // already running; the progress bar reports it
     if (trialUsed) {
       setShowOffer(true);
       return;
     }
-    const made = await record();
+    // The export runs through the capability runner: it validates the input,
+    // drives the in-browser recording through the host hook and shapes the
+    // CapabilityResult the tool surface reports.
+    const run = await capabilityRunners["lyric-video-maker"](
+      { lyrics, audio: audioFileRef.current, beat: beat.id, style: styleId },
+      {
+        params: { bpm: beat.bpm, maxFreeSeconds: FREE_EXPORT_SECONDS },
+        host: {
+          record: async () => {
+            const made = await record();
+            return made
+              ? { url: made.url, name: `lyric-video.${made.ext}`, bytes: made.bytes, mimeType: made.type }
+              : null;
+          },
+        },
+      },
+    );
     setStage(null);
-    if (!made) {
+    if (run.status !== "success" || !run.file) {
+      setError(run.message ?? t.errorExport);
       setPhase("done");
       return;
     }
@@ -456,10 +479,10 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
       /* ignore */
     }
     setTrialUsed(true);
-    setResult({ url: made.url, type: made.type, bytes: made.bytes, duration: durationRef.current });
+    setResult({ url: run.file.url, type: run.file.mimeType, bytes: run.file.bytes, duration: durationRef.current });
     setPhase("recorded");
-    triggerDownload(made.url, `lyric-video.${made.ext}`);
-  }, [record, triggerDownload, trialUsed]);
+    triggerDownload(run.file.url, run.file.name);
+  }, [beat.bpm, beat.id, lyrics, record, styleId, t.errorExport, triggerDownload, trialUsed]);
 
   const handlePlay = useCallback(() => {
     const ctx = audioCtxRef.current;
@@ -522,10 +545,12 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
         const buffer = await ctx.decodeAudioData(raw);
         buffersRef.current.file = buffer;
         fileMetaRef.current = { name: file.name, duration: buffer.duration };
+        audioFileRef.current = file;
         setFileName(file.name);
       } catch {
         buffersRef.current.file = null;
         fileMetaRef.current = null;
+        audioFileRef.current = null;
         setFileName(null);
         setError(t.errorNoAudio);
       }
@@ -537,7 +562,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const linesReady = timelineRef.current.length;
 
   return (
-    <div className="tool" data-tool="lyric-video-maker" data-capability="lyric-video-maker" data-tool-state={working ? "working" : ready ? "result" : "input"}>
+    <div className="tool" data-tool="lyric-video-maker" data-capability="lyric-video-maker" data-operation="render-lyric-video" data-tool-state={working ? "working" : ready ? "result" : "input"} data-state={error ? "validation_error" : working ? "working" : ready ? "result" : "input"}>
       <div className="tool-grid">
         <div className="tool-controls">
           <label htmlFor="vev-lyrics">{t.lyricsLabel}</label>
@@ -608,7 +633,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             type="button"
             className="btn btn-primary tool-make"
             data-tool-primary
-            aria-disabled={lines.length ? undefined : "true"}
             onClick={() => {
               if (!lines.length) {
                 setError(t.errorNoLyrics);
@@ -673,6 +697,9 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
               />
               <output htmlFor="vev-seek">{fmt(position)} / {fmt(durationRef.current)}</output>
             </div>
+            {/* The action keeps its name while it records: the visible progress
+                and aria-busy say what it is doing, so the button a visitor
+                pressed stays the button they can see. */}
             <button
               type="button"
               className="btn btn-primary"
@@ -680,10 +707,11 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
               aria-busy={phase === "recording" ? "true" : undefined}
               onClick={() => void handleExport()}
             >
-              {phase === "recording"
-                ? formatMessage(t.exportWorking, { percent: progress })
-                : t.exportLabel}
+              {t.exportLabel}
             </button>
+            {phase === "recording" ? (
+              <p role="status">{formatMessage(t.exportWorking, { percent: progress })}</p>
+            ) : null}
             {result ? (
               <a
                 className="btn btn-primary"
