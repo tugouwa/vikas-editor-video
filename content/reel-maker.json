@@ -19,19 +19,19 @@
     {
       "id": "how-free-trial-works",
       "title": "How the free trial works",
-      "body": "Every visitor gets one free reel, then the tool asks for a Pro plan. The count lives on your device.",
+      "body": "Every visitor gets one free render, then the tool asks for a Pro plan. The count lives on your device.",
       "items": [
         {
           "title": "One trial per device",
-          "body": "The free trial is counted in your browser's own storage on this device. Clear your browser data and the count resets — we say so plainly instead of promising a per-account limit."
+          "body": "The free render is counted in your browser's own storage on this device. Clear your browser data and the count resets — we say so plainly instead of promising a per-account limit."
         },
         {
           "title": "No sign-up to start",
-          "body": "You do not need an account to run your trial reel. Choose photos, render, download."
+          "body": "You do not need an account to run your trial reel. Choose photos, set the transition, render, download."
         },
         {
           "title": "Pro unlocks repeats",
-          "body": "From the second reel you need Pro: $3.99 a month or $39.99 a year, with a $1.99 first month for new customers."
+          "body": "From the second render the Reel Maker locks and asks for Pro: $3.99 a month or $39.99 a year, with a $1.99 first month for new customers. The full-length, watermark-free export stays the same on both."
         }
       ],
       "image": {
@@ -48,15 +48,23 @@
       "items": [
         {
           "title": "Vertical 9:16 MP4",
-          "body": "Your reel renders at the 9:16 aspect reels use, as an MP4 that uploads to Instagram, YouTube Shorts and WhatsApp status without conversion."
+          "body": "The reel renders at 720 × 1280 — the 9:16 shape reels use — at 30 frames a second, as an MP4 that uploads to Instagram, YouTube Shorts and WhatsApp status without conversion."
         },
         {
-          "title": "Trending transitions",
-          "body": "Photos cut on the beat with the transition styles currently circulating in trending reels — zoom punches, wipes and flashes, picked to match today's feed."
+          "title": "Four transitions",
+          "body": "Crossfade, Slide, Zoom or Wipe, chosen from one menu beside the photo list. Crossfade is the default; the change applies to the next render."
         },
         {
-          "title": "Export without watermark",
-          "body": "Both the trial and every Pro export leave clean: no logo stamped on your video, nothing burned into the corner."
+          "title": "Your pace, per photo",
+          "body": "Pick 1.5, 2 or 3 seconds per photo, and the finished length is shown before you download: 10 photos at 2 seconds is a 20-second reel."
+        },
+        {
+          "title": "Silent, so your audio stays free",
+          "body": "The MP4 carries no audio track, which is what lets you drop any trending sound on it when you post — apps mute uploaded audio anyway."
+        },
+        {
+          "title": "No watermark, ever",
+          "body": "Trial and Pro exports leave clean: no logo stamped on the video, nothing burned into the corner."
         },
         {
           "title": "Runs in your browser",
@@ -102,15 +110,15 @@
       "steps": [
         {
           "title": "Choose your photos",
-          "body": "Select the images you want in the reel — 5 to 15 works best for a beat-matched cut."
+          "body": "Add 4 to 30 photos — JPG, PNG or WebP, each up to 12 MB — or press “Try with sample photos” to see the tool run on a ready set."
         },
         {
-          "title": "Render and preview",
-          "body": "The tool cuts them with trending transitions and shows the finished reel before you save anything."
+          "title": "Set the cut and render",
+          "body": "Pick a transition and the seconds per photo, then press “Make my reel”. A progress bar counts the photos as they render."
         },
         {
-          "title": "Download the MP4",
-          "body": "Save the 9:16 file to your device. It is watermark-free whether this is your free trial or a Pro export."
+          "title": "Preview, then download",
+          "body": "Play the finished reel in place, pause it, then save the MP4 — named vikas-reel.mp4, watermark-free. “Start over” clears the photos for the next set."
         }
       ],
       "image": {
@@ -124,23 +132,23 @@
   "faq": [
     {
       "question": "How many free reels do I get?",
-      "answer": "One. Every visitor renders a first reel free; after that the Reel Maker asks for Pro ($3.99/month or $39.99/year). The trial is counted per device in your browser's storage, so clearing browser data resets it — that is a device limit, not a guarantee per account."
+      "answer": "One. Every visitor renders a first reel free; after that the Reel Maker locks and asks for Pro ($3.99/month or $39.99/year). The trial is counted per device in your browser's storage, so clearing browser data resets it — that is a device limit, not a guarantee per account."
+    },
+    {
+      "question": "How many photos can I use, and what formats?",
+      "answer": "Between 4 and 30 photos, as JPG, PNG or WebP files up to 12 MB each. Fewer than 4 and the render button stays in its “Add at least 4 photos” state and tells you how many more to pick. If a photo is too large, the tool names the file rather than failing silently."
     },
     {
       "question": "Does the exported reel have a watermark?",
       "answer": "No. Trial and Pro exports are both clean MP4 files with no logo or text burned in. Watermark-free export is a core feature, not a paid unlock."
     },
     {
+      "question": "Does the reel have sound?",
+      "answer": "No — the MP4 is silent by design, with no audio track, so you can add any trending sound when you post it. Instagram and YouTube both let you drop a sound over an uploaded clip."
+    },
+    {
       "question": "Where do my photos go when I render?",
       "answer": "Nowhere. Rendering runs entirely in your browser on your own device, so your photos are never uploaded to a server and nothing is stored after you close the tab."
-    },
-    {
-      "question": "What do I get with Pro?",
-      "answer": "Pro keeps the Reel Maker open after your one free trial, at $3.99 a month or $39.99 a year. New customers pay $1.99 for the first month. See the [plans page](/pricing/) for the full comparison."
-    },
-    {
-      "question": "Can I use the reel on Instagram and YouTube Shorts?",
-      "answer": "Yes. The 9:16 MP4 matches the vertical format both platforms expect, so you upload it directly with no conversion or cropping step."
     }
   ],
   "schema": {

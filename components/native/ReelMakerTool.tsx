@@ -359,6 +359,8 @@ export default function ReelMakerTool({ config, t }: ReelMakerToolProps) {
       id="reel-maker-tool"
       className="tool-card"
       data-tool="reel-maker"
+      data-capability="reel-maker"
+      data-operation="render"
       data-state={state}
       data-tool-output={state === "done" ? "done" : state === "error" ? "error" : "idle"}
     >
@@ -372,7 +374,10 @@ export default function ReelMakerTool({ config, t }: ReelMakerToolProps) {
           role="button"
           tabIndex={0}
           aria-label={t.choosePhotos}
-          onClick={() => fileInputRef.current?.click()}
+          onClick={() => {
+            if (fileInputRef.current) fileInputRef.current.value = "";
+            fileInputRef.current?.click();
+          }}
           onKeyDown={onZoneKeyDown}
           onDragOver={(e) => {
             e.preventDefault();
@@ -404,13 +409,13 @@ export default function ReelMakerTool({ config, t }: ReelMakerToolProps) {
         <input
           ref={fileInputRef}
           type="file"
+          data-tool-input="photos"
           accept="image/jpeg,image/png,image/webp"
           multiple
           className="visually-hidden"
           aria-label={t.choosePhotosBtn}
           onChange={(e) => {
             if (e.target.files) addFiles(e.target.files);
-            e.target.value = "";
           }}
         />
         <div className="opts">
@@ -469,20 +474,26 @@ export default function ReelMakerTool({ config, t }: ReelMakerToolProps) {
             {error}
           </p>
         )}
-        {freeUsed && state !== "done" && (
-          <div className="paywall-card" data-shipsite-paywall="free-limit">
-            <h3>{t.freeUsedTitle}</h3>
-            <p>{t.freeUsedBody}</p>
-            <a className="btn-primary" href="/pricing/">
-              {t.goPro}
-            </a>
-          </div>
+        {freeUsed && (
+          <OfferCard
+            moment="return"
+            offer={{
+              id: "pro-intro",
+              tierId: "pro",
+              button: t.offerButton,
+              terms: t.offerTerms,
+              href: "/api/pay/checkout?plan=pro",
+            }}
+            title={t.freeUsedTitle}
+            bullets={[t.offerBulletA, t.offerBulletB, t.offerBulletC]}
+            workaround={t.freeUsedBody}
+          />
         )}
         {state === "done" && resultUrl && (
           <div className="result-window">
             <div className="result-head">
               <span>
-                {t.result916} — 0:{String(resultSeconds).padStart(2, "0")}
+                {t.result916} — {resultSeconds >= 60 ? `${Math.floor(resultSeconds / 60)}:${String(resultSeconds % 60).padStart(2, "0")}` : `0:${String(resultSeconds).padStart(2, "0")}`}
               </span>
               <span>{(resultBytes / 1_000_000).toFixed(1)} MB</span>
             </div>

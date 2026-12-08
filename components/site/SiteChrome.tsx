@@ -5,14 +5,14 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import type { UiStrings } from "../../lib/ui-strings";
 
-export type ChromeProps = { config: SiteConfig; t: UiStrings; path?: string };
+export type ChromeProps = { config: SiteConfig; t: UiStrings; path?: string; currentPath?: string };
 
 /** Site header: brand left, nav links + Guides menu, Pricing action right;
  *  one short drawer row on a phone. */
-export function SiteHeader({ config, t, path }: ChromeProps) {
+export function SiteHeader({ config, t, path, currentPath }: ChromeProps) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  path = path ?? pathname ?? "/";
+  path = currentPath ?? path ?? pathname ?? "/";
   const primaryNav = ((config.nav ?? []) as { href: string; label: string; navLabel?: string }[]).filter(
     (n) => n.href !== "/" && n.href !== "/pricing/"
   );

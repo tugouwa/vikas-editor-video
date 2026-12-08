@@ -17,59 +17,58 @@
   ],
   "sections": [
     {
-      "id": "what-you-find",
-      "title": "Five collections, one job",
       "body": "Everything here serves one job: get you a usable entry today, not a homepage to read through. Each collection is a checked list, and each entry carries the date it was last verified.",
+      "id": "what-you-find",
       "items": [
         {
-          "title": "CapCut templates",
-          "body": "Trending template links sorted by mood and occasion. Every [capcut template](/capcut-templates/) link is opened and confirmed before it is listed, and dead ones come off the page instead of staying up until someone complains."
+          "body": "Trending template links sorted by mood and occasion. Every [capcut template](/capcut-templates/) link is opened and confirmed before it is listed, and dead ones come off the page instead of staying up until someone complains.",
+          "title": "CapCut templates"
         },
         {
-          "title": "VN codes",
-          "body": "QR presets for the VN editor that you scan straight from the page. Each [VN code](/vn-codes/) opens a preset in the VN app, so the colour grade and pacing are done before you start."
+          "body": "QR presets for the VN editor that you scan straight from the page. Each [VN code](/vn-codes/) opens a preset in the VN app, so the colour grade and pacing are done before you start.",
+          "title": "VN codes"
         },
         {
-          "title": "AI photo prompts",
-          "body": "Copy-paste prompts for Gemini photo editing, including a ready [Gemini photo editing prompt](/ai-photo-prompts/gemini-photo-editing-prompt/) you can paste and send. Prompts are words, so they cannot expire; what gets checked is the guidance around them."
+          "body": "Copy-paste prompts for Gemini photo editing, including a ready [Gemini photo editing prompt](/ai-photo-prompts/gemini-photo-editing-prompt/) you can paste and send. Prompts are words, so they cannot expire; what gets checked is the guidance around them.",
+          "title": "AI photo prompts"
         },
         {
-          "title": "New trend page",
-          "body": "The [new trend](/new-trend/) page collects this week's verified templates and prompts in one list, so a fresh wave costs you one visit instead of five searches."
+          "body": "The [new trend](/new-trend/) page collects this week's verified templates and prompts in one list, so a fresh wave costs you one visit instead of five searches.",
+          "title": "New trend page"
         },
         {
-          "title": "Reel Maker",
-          "body": "Choose your photos and Reel Maker renders them into a 9:16 MP4 with a trending transition, entirely in your browser, downloadable without a watermark. Your first render is free."
+          "body": "Add 4–30 photos, pick a Crossfade, Slide, Zoom or Wipe transition, set 1.5–3 seconds per photo, and Reel Maker renders a 720 × 1280 MP4 in your browser, downloadable without a watermark. Your first render is free.",
+          "title": "Reel Maker"
         }
-      ]
+      ],
+      "title": "Five collections, one job"
     },
     {
-      "id": "how-it-works",
-      "title": "How it works",
       "body": "Two ways in, both built for a phone. Follow a verified entry into the app you already edit in, or let the browser do the whole reel. Either way you finish with a post, not a bookmark.",
+      "id": "how-it-works",
       "steps": [
         {
-          "title": "Pick what today's edit needs",
-          "body": "Open [today's CapCut templates](/capcut-templates/) for a trending video style, or the prompt library for a photo look. Every entry shows the date it was last verified working."
+          "body": "Open [today's CapCut templates](/capcut-templates/) for a trending video style, or the prompt library for a photo look. Every entry shows the date it was last verified working.",
+          "title": "Pick what today's edit needs"
         },
         {
-          "title": "Open it where you edit",
-          "body": "Tap a template link to open CapCut with the edit loaded, or point your phone camera at a VN code to import the preset. The heavy lifting is done before you touch the timeline."
+          "body": "Tap a template link to open CapCut with the edit loaded, or point your phone camera at a VN code to import the preset. The heavy lifting is done before you touch the timeline.",
+          "title": "Open it where you edit"
         },
         {
-          "title": "Or let the browser cut it",
-          "body": "Reel Maker takes the photos you choose and renders a 9:16 MP4 with a trending transition, entirely on your device. No sign-up to try it, and the download carries no watermark."
+          "body": "Reel Maker takes the photos you choose — 4 to 30, JPG, PNG or WebP — and renders a 9:16 MP4 with your chosen transition, entirely on your device. No sign-up to try it, and the download carries no watermark.",
+          "title": "Or let the browser cut it"
         },
         {
-          "title": "After the free render, Pro",
-          "body": "Your first render is free. To keep making reels, [go Pro](/pricing/): it keeps the maker going past the trial, opens the full 365-day archive of past entries and removes ads."
+          "body": "Your first render is free. To keep making reels, [go Pro](/pricing/): it keeps the maker going past the trial, opens the full 365-day archive of past entries and removes ads.",
+          "title": "After the free render, Pro"
         }
-      ]
+      ],
+      "title": "How it works"
     },
     {
-      "id": "latest-additions",
-      "title": "Latest additions",
       "body": "A sample from the prompt library, verified on 1 December 2026. Each prompt is a full scene: copy the words, paste them into Gemini or ChatGPT with your own photo, and the setting, light and mood come with the sentence. A birthday photo prompt works the same way, so a portrait worth posting takes one paste instead of an editing session. Full collection on [AI Photo Prompts](/ai-photo-prompts/).",
+      "id": "latest-additions",
       "table": {
         "caption": "Verified AI photo prompts, checked 2026-12-01",
         "columns": [
@@ -170,34 +169,35 @@
           }
         ],
         "lastCheckedAt": "2026-12-01"
-      }
+      },
+      "title": "Latest additions"
     },
     {
+      "body": "Vikas Editor Video is an independent library run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN, Google or OpenAI. Template and preset rights belong to their original creators. Links can stop working at any time, which is why every entry shows the date it was verified. Your photos stay on your device: the reel renders in your browser and nothing is uploaded.",
       "id": "disclaimer",
-      "title": "What this site is, plainly",
-      "body": "Vikas Editor Video is an independent library run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN, Google or OpenAI. Template and preset rights belong to their original creators. Links can stop working at any time, which is why every entry shows the date it was verified. Your photos stay on your device: the reel renders in your browser and nothing is uploaded."
+      "title": "What this site is, plainly"
     }
   ],
   "faq": [
     {
-      "question": "What is Vikas Editor Video?",
-      "answer": "A checked library for phone creators: verified CapCut template links, VN codes to scan, copy-paste AI photo prompts, and a browser tool that turns your photos into a 9:16 reel. Every entry carries the date it was last confirmed working, and entries that fail are taken down."
+      "answer": "A checked library for phone creators: verified CapCut template links, VN codes to scan, copy-paste AI photo prompts, and Reel Maker, a browser tool that turns 4–30 of your photos into a 9:16 MP4. Every entry carries the date it was last confirmed working, and entries that fail are taken down.",
+      "question": "What is Vikas Editor Video?"
     },
     {
-      "question": "What exactly is free, and what happens after?",
-      "answer": "Your first render in Reel Maker is free, full length and without a watermark. After that one free use, continuing requires Pro. The trial is counted on your device, so if you clear your browser data it resets. That is stated honestly: it is a courtesy limit on the device, not a per-account rule."
+      "answer": "Your first render in Reel Maker is free, full length and without a watermark. After that one free render, the tool locks and continuing requires Pro. The trial is counted on your device, so if you clear your browser data it resets — a courtesy limit on the device, not a per-account rule.",
+      "question": "What exactly is free, and what happens after?"
     },
     {
-      "question": "Do I need to install anything?",
-      "answer": "Reel Maker runs in your browser, so no. Template links and VN codes open in CapCut and the VN editor, which you likely already have. CapCut itself is free with limits; its paid tiers start at $19.99 a month for Pro as of 2 December 2026, far more than this site's Pro, which places no monthly cap on your reels."
+      "answer": "Reel Maker runs in your browser, so no. Template links and VN codes open in CapCut and the VN editor, which you likely already have. CapCut itself is free with limits; its paid tiers start at $19.99 a month for Pro as of 2 December 2026, far more than this site's Pro, which places no monthly cap on your reels.",
+      "question": "Do I need to install anything?"
     },
     {
-      "question": "Why does every entry carry a checked date?",
-      "answer": "Because dead links are the biggest time-waster in this niche. Other libraries refresh only when links stop working and readers complain. Here, every template, code and prompt is verified before it is listed, and the date tells you how fresh that check is."
+      "answer": "Between 4 and 30, as JPG, PNG or WebP files up to 12 MB each, at 1.5, 2 or 3 seconds per photo with a Crossfade, Slide, Zoom or Wipe transition. The MP4 renders at 720 × 1280 and is silent, so you can add any trending sound when you post it.",
+      "question": "How does Reel Maker cut my photos?"
     },
     {
-      "question": "Where do my photos go?",
-      "answer": "Nowhere. Reel Maker renders your video on your own device, inside the browser tab. No upload, no account for the trial, and your photos are not stored once the tab closes."
+      "answer": "Nowhere. Reel Maker renders your video on your own device, inside the browser tab. No upload, no account for the trial, and your photos are not stored once the tab closes.",
+      "question": "Where do my photos go?"
     }
   ],
   "schema": {

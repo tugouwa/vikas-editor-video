@@ -50,7 +50,11 @@ const primary = {
   startOver: "Start over",
   freeUsedTitle: "Your free render is used",
   freeUsedBody: "The first render is free. To keep making reels, go Pro.",
-  goPro: "See Pro",
+  offerButton: "Go Pro — $1.99 first month",
+  offerTerms: "then $3.99/month",
+  offerBulletA: "The full 365-day verified archive",
+  offerBulletB: "Full-pack copy: grab every prompt of a trend in one tap",
+  offerBulletC: "Weekly verified digest email",
   waitOfferLine: "Pro renders skip the queue — most reels finish sooner.",
   // contact form
   sending: "Sending…",

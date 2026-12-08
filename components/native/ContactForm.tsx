@@ -16,10 +16,11 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         const data = new FormData(form);
         setStatus("sending");
         try {
-          const res = await fetch("/api/contact", {
+          const res = await fetch("/api/_site/contact", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
+              name: String(data.get("name") ?? ""),
               email: String(data.get("email") ?? ""),
               message: String(data.get("message") ?? ""),
             }),
@@ -32,6 +33,8 @@ export default function ContactForm({ t }: { t: UiStrings }) {
         }
       }}
     >
+      <label htmlFor="cf-name">{t.formName}</label>
+      <input id="cf-name" name="name" type="text" autoComplete="name" />
       <label htmlFor="cf-email">{t.formEmail}</label>
       <input id="cf-email" name="email" type="email" required autoComplete="email" />
       <label htmlFor="cf-message">{t.formMessage}</label>
