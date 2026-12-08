@@ -1,8 +1,8 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section } from "@/components/Layout";
-import { CopySection, Faq, MarkdownText } from "./PageBody";
-import { BillingToggle } from "./BillingToggle";
-import type { NativeRouteProps } from "./registry";
+import { Section, Container } from "@/components/Layout";
+import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
+import { BillingToggle } from "./BillingToggle.tsx";
+import type { NativeRouteProps } from "./registry.tsx";
 
 type PlanCard = {
   id: string;
@@ -11,7 +11,7 @@ type PlanCard = {
   priceNote: string;
   wasPrice?: string;
   perks: string[];
-  checkout?: { href: string; tier: string; label: string };
+  paid?: boolean;
   featured?: boolean;
 };
 
@@ -30,17 +30,10 @@ function Plan({ plan }: { plan: PlanCard }) {
           <li key={perk}>{perk}</li>
         ))}
       </ul>
-      {plan.checkout ? (
-        <a
-          className="btn btn-primary btn-wide"
-          href={plan.checkout.href}
-          data-shipsite-checkout
-          data-product={plan.checkout.tier}
-        >
-          {plan.checkout.label}
-        </a>
+      {plan.paid ? (
+        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
       ) : (
-        <a className="btn btn-ghost btn-wide" href="/">Try the tool free</a>
+        <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
       )}
     </article>
   );
@@ -71,7 +64,7 @@ const PRO_MONTH: PlanCard = {
     "Weekly verified digest email",
     "Ad-free pages",
   ],
-  checkout: { href: "/api/pay/checkout?plan=pro", tier: "pro", label: "Get Pro — $1.99 first month" },
+  paid: true,
 };
 
 const PRO_YEAR: PlanCard = {
@@ -80,7 +73,7 @@ const PRO_YEAR: PlanCard = {
   price: "$3.33",
   priceNote: "per month, billed yearly ($39.99)",
   perks: PRO_MONTH.perks,
-  checkout: { href: "/api/pay/checkout?plan=pro-annual", tier: "pro-annual", label: "Get Pro yearly" },
+  paid: true,
 };
 
 export default function PricingPage({ content, route }: NativeRouteProps) {
@@ -93,11 +86,14 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
       <SiteHeader path={route.path} />
       <main id="main" className="pricing-page">
         <div className="pricing-head">
+          <Container>
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{content.heroText}</p> : null}
+          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
+          </Container>
         </div>
         <div className="pricing-plans">
+          <Container>
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
             sets={[
@@ -106,6 +102,7 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
             ]}
           />
           <p className="pricing-fineprint">Prices in USD. Cancel anytime from the billing portal in your account email.</p>
+          </Container>
         </div>
         {compare ? <CopySection section={compare} /> : null}
         <Faq items={faq} />
@@ -113,4 +110,22 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
       <SiteFooter path={route.path} />
     </>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

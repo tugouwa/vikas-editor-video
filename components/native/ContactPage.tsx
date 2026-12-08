@@ -1,10 +1,10 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Section } from "@/components/Layout";
-import { CopySection, MarkdownText } from "./PageBody";
-import { ContactForm } from "./ContactForm";
+import { CopySection, MarkdownText } from "./PageBody.tsx";
+import { ContactForm } from "./ContactForm.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
-import type { NativeRouteProps } from "./registry";
+import type { NativeRouteProps } from "./registry.tsx";
 
 export default function ContactPage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);

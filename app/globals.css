@@ -12,9 +12,9 @@
   background: var(--background);
 }
 .chrome-inner {
-  max-width: 1120px;
+  max-width: var(--container, 1200px);
   margin: 0 auto;
-  padding: 0 var(--space-3);
+  padding: 0 var(--gutter, clamp(16px, 4vw, 32px));
 }
 .chrome-header-row {
   display: flex;
@@ -462,11 +462,13 @@ table.data td.num {
 
 /* --- home hero: copy left, tool right; stacked on small screens --- */
 .home-hero {
+  padding: 44px 0 60px;
+}
+.home-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 36px;
   align-items: start;
-  padding: 44px 0 60px;
 }
 .home-hero-copy h1 {
   font-size: clamp(30px, 3.2vw, 44px);
@@ -486,7 +488,8 @@ table.data td.num {
   color: var(--muted, #b9b2aa);
 }
 @media (max-width: 960px) {
-  .home-hero { grid-template-columns: 1fr; gap: 26px; padding: 28px 0 44px; }
+  .home-hero-grid { grid-template-columns: 1fr; gap: 26px; }
+  .home-hero { padding: 28px 0 44px; }
 }
 @media (max-width: 640px) {
   .chrome-cta { display: none; }

@@ -12,7 +12,7 @@
       "steps": [
         {
           "title": "Pick your collection",
-          "body": "Choose what you are making: a CapCut template for a trending reel, a [VN code](/vn-codes/) for a cinematic preset, or an AI photo prompt for a styled portrait."
+          "body": "Choose what you are making: a CapCut template for a trending reel, a [VN code] for a cinematic preset, or an AI photo prompt for a styled portrait."
         },
         {
           "title": "Copy or scan",
@@ -31,7 +31,7 @@
     {
       "id": "latest-additions",
       "title": "Latest additions",
-      "body": "This week's freshest entries across the library, with the check that cleared each one. The full [CapCut template list](/capcut-templates/), the [VN code collection](/vn-codes/), the 53-record [AI photo prompt library](/ai-photo-prompts/) — every set from a birthday photo prompt to a studio headshot — and the [Instagram bio collection](/instagram-bios/) each live on their own page.",
+      "body": "This week's freshest entries across the library, with the check that cleared each one. The full CapCut template list, the VN code collection, the 53-record AI photo prompt library — every set from a birthday photo prompt to a studio headshot — and the Instagram bio collection are all here in the library, dated and checked.",
       "table": {
         "caption": "Verified this week",
         "columns": [
@@ -103,7 +103,7 @@
     {
       "id": "why-verified",
       "title": "Why the dates matter",
-      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one ([Template By Vikas Editing](https://templatebyvikasediting.com/), as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule. Anything that fails comes off the list instead of waiting for you to find it. [Read how the site runs](/about/)."
+      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one ([Template By Vikas Editing](https://templatebyvikasediting.com/), as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule. Anything that fails comes off the list instead of waiting for you to find it. [Read how the site runs]."
     },
     {
       "id": "disclaimer",
@@ -127,11 +127,11 @@
     },
     {
       "question": "What is a VN code and how do I use one?",
-      "answer": "A VN code carries a saved preset — colour, transitions, effects — into the VN Video Editor app. Open VN, go to its qr code import screen, then scan or enter the code. The preset loads onto your timeline. Every code on the [VN code page](/vn-codes/) carries the date it was verified."
+      "answer": "A VN code carries a saved preset — colour, transitions, effects — into the VN Video Editor app. Open VN, go to its qr code import screen, then scan or enter the code. The preset loads onto your timeline. Every code in the collection carries the date it was verified."
     },
     {
       "question": "Do the AI photo prompts work in both Gemini and ChatGPT?",
-      "answer": "Yes. Each prompt is a plain description — setting, outfit, light, background, style — that you paste into either Gemini or ChatGPT's image feature. The [prompt library](/ai-photo-prompts/) holds the full record for each: what the scene shows, what to wear, and the look to ask for."
+      "answer": "Yes. Each prompt is a plain description — setting, outfit, light, background, style — that you paste into either Gemini or ChatGPT's image feature. The [prompt library] holds the full record for each: what the scene shows, what to wear, and the look to ask for."
     }
   ],
   "schema": {
