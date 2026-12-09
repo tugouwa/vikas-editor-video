@@ -1,34 +1,25 @@
 {
   "title": "Cookie Policy — Vikas Editor Video",
-  "description": "The cookies Vikas Editor Video sets: essential sign-in and billing cookies only, no advertising cookies, and how to control them.",
+  "description": "Cookie Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
   "h1": "Cookie Policy",
-  "heroText": "This site sets as few cookies as the job needs. There are no advertising cookies and no cross-site trackers; the cookies below exist to keep you signed in and your plan state correct.",
+  "heroText": "This page states the cookie policy for Vikas Editor Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential-cookies",
-      "title": "Cookies we set",
-      "body": "Essential cookies keep you signed in after you use the account page and remember your plan and billing state while you browse. Without them, signing in and managing a subscription would not work, so they cannot be switched off individually."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they go live, and the change will be listed here with the date it was made."
     },
     {
-      "id": "managing-cookies",
-      "title": "How to control cookies",
-      "body": "Your browser's settings let you block or delete cookies. Blocking the essential cookies on this site means the account and billing pages will not work correctly, but the lyric video maker itself still runs, because it does not depend on cookies."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks referenced belong to their respective owners and are used for identification only."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Cookie Policy — Vikas Editor Video",
-    "url": "https://vikaseditorvideo.stream/cookies/",
-    "author": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video",
-      "url": "https://vikaseditorvideo.stream/"
-    }
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-09"
   }
 }

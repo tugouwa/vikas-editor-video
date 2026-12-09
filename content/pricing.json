@@ -3,24 +3,7 @@
   "description": "Free AI lyric video maker online, plus Pro from $1.99 for your first month. Keep your lyric video projects for 365 days. Cancel anytime.",
   "h1": "Simple pricing for the lyric video maker",
   "heroText": "Vikas Editor Video is free to try in your browser: paste your lyrics, add a track and download the finished MP4. Pro is for creators who come back to the same project across weeks and want it kept, without paying for anything the free tool already does.",
-  "ctas": [
-    {
-      "label": "Start Pro monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    }
-  ],
+  "ctas": [],
   "sections": [
     {
       "id": "plans",
