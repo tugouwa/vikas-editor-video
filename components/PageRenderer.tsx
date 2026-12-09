@@ -390,7 +390,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
         <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content={v?.colors?.background ?? "#0f141a"} />
         {fontLinks.length ? <link rel="preconnect" href="https://fonts.googleapis.com" /> : null}

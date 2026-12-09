@@ -35,7 +35,13 @@
     {
       "id": "what-to-include",
       "title": "What helps us answer faster",
-      "body": "A few details turn a reply-around into a fix: what page you were on, what you put in, what you got instead, and whether you were on a phone or a computer. For anything about Pro, add your order reference."
+      "body": "A few details turn a reply-around into a fix: what page you were on, what you put in, what you got instead, and whether you were on a phone or a computer. For anything about Pro, add your order reference.",
+      "image": {
+        "src": "/images/contact-coffee.png",
+        "alt": "Overhead view of hands typing a message on a phone resting on a blue fabric background",
+        "caption": "Write it like a message to a friend: what you were doing, and what went wrong.",
+        "credit": "Photo: RDNE Stock project via Pexels"
+      }
     },
     {
       "id": "cannot-help",

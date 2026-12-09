@@ -6,6 +6,21 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
 
+/** The plan's photo bindings, read from the one place they are recorded. */
+type MediaBinding = {
+  path: string;
+  alt: string;
+  attribution?: string;
+  caption?: string;
+};
+function mediaFor(path: string): MediaBinding | undefined {
+  const list = (siteConfig as { assetPlan?: MediaBinding[] }).assetPlan ?? [];
+  return list.find((m) => m.path === path);
+}
+function mediaCredit(m: MediaBinding): string | null {
+  return m.attribution ?? null;
+}
+
 /** The h1 with the phrase the design accents ("verified working today") in the accent colour. */
 function Headline({ text }: { text: string }) {
   const mark = ", verified working today";
@@ -21,6 +36,10 @@ function Headline({ text }: { text: string }) {
 
 export default function HomePage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);
+  const heroMedia = mediaFor("/images/hero-creator.png");
+  const heroCredit = heroMedia ? mediaCredit(heroMedia) : null;
+  const galleryMedia = mediaFor("/images/creator-gallery.png");
+  const galleryCredit = galleryMedia ? mediaCredit(galleryMedia) : null;
   const offer = {
     id: "return-pro",
     tierId: "pro",
@@ -40,6 +59,17 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           <div className="home-hero-copy">
             <Headline text={content.h1} />
             {content.heroText ? <p className="home-lede">{renderCopy(content.heroText)}</p> : null}
+            {heroMedia ? (
+              <figure className="home-hero-figure">
+                <img src={heroMedia.path} alt={heroMedia.alt} loading="lazy" />
+                {heroMedia.caption || heroCredit ? (
+                  <figcaption>
+                    {heroMedia.caption ? <span>{heroMedia.caption}</span> : null}
+                    {heroCredit ? <span>{heroCredit}</span> : null}
+                  </figcaption>
+                ) : null}
+              </figure>
+            ) : null}
           </div>
           <div className="home-tool">
             <LyricVideoMaker strings={t} offer={offer} />
@@ -49,6 +79,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
+        <Faq items={content.faq} />
         {closing ? (
           <Closing
             id="start"
@@ -61,7 +92,12 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             }
           />
         ) : null}
-        <Faq items={content.faq} />
+        {galleryMedia ? (
+          <figure className="home-gallery-strip">
+            <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
+            {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
+          </figure>
+        ) : null}
       </main>
       <SiteFooter path={route.path} />
     </>

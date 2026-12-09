@@ -2,7 +2,7 @@
   "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
   "description": "Paste your lyrics, add a song, and Vikas Editor Video builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
   "h1": "Free AI Lyric Video Maker Online — Vikas Editor Video",
-  "heroText": "Vikas Editor Video turns your song lyrics into a finished vertical lyric video: paste the lines, add your audio track, and every line is timed across the song, with a style theme matched from your words. The video renders in your browser and downloads as an MP4. It is free to use and there is nothing to install.",
+  "heroText": "Paste your song lyrics, add your audio track, and download a timed vertical lyric video as an MP4 — free, right in your browser, with nothing to install.",
   "ctas": [
     {
       "label": "Make my lyric video",
@@ -19,6 +19,12 @@
     {
       "id": "how-it-works",
       "title": "How it works",
+      "image": {
+        "src": "/images/how-it-works.png",
+        "alt": "Top-down view of hands holding a phone showing a video app over a wooden table",
+        "caption": "The whole job happens on the phone you already have.",
+        "credit": "Photo: cottonbro studio via Pexels"
+      },
       "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Here the timing, the format and the look are done for you in four steps.",
       "steps": [
         {
@@ -35,13 +41,19 @@
         },
         {
           "title": "Render and download",
-          "body": "The video is rendered in your browser and saved as an MP4 you download straight away. Nothing is stamped on the picture."
+          "body": "The finished file is saved as an MP4 you download straight away. Nothing is stamped on the picture."
         }
       ]
     },
     {
       "id": "what-you-get",
       "title": "What you get",
+      "image": {
+        "src": "/images/capcut-phone-edit.png",
+        "alt": "A hand holds a smartphone with a lit lock screen in front of a blurred monitor",
+        "caption": "The MP4 lands on the phone you post from.",
+        "credit": "Photo: Alex Fu via Pexels"
+      },
       "body": "One finished file, ready for the apps you already post with.",
       "items": [
         {
@@ -73,7 +85,11 @@
         },
         {
           "title": "A verified library beside it",
-          "body": "The same trend has a wider toolset: working CapCut template links, VN template codes ([editingbyvikas.com](https://editingbyvikas.com/vn-cinematic-code/), read 2 Dec 2026), ChatGPT photo prompts and photo editing prompts to paste into Gemini or ChatGPT, Instagram bio ideas and Instagram reel template picks. Every entry in the library carries a verification date, and entries that stop working are taken down instead of left up ([templatebyvikasediting.com](https://templatebyvikasediting.com/), read 2 Dec 2026). The Pro plan at $3.99 a month or $39.99 a year opens the full archive; this week's verified entries are free below."
+          "body": "The same trend has a wider toolset: working CapCut template links, VN template codes ([editingbyvikas.com](https://editingbyvikas.com/vn-cinematic-code/), read 2 Dec 2026), ChatGPT photo prompts and photo editing prompts to paste into Gemini or ChatGPT, Instagram bio ideas and Instagram reel template picks."
+        },
+        {
+          "title": "Verified, not left up",
+          "body": "Every entry carries the date it was checked, and entries that stop working are taken down instead of left up ([templatebyvikasediting.com](https://templatebyvikasediting.com/), read 2 Dec 2026). Pro opens the full archive; this week's verified entries are free below."
         }
       ]
     },
@@ -187,7 +203,21 @@
     {
       "id": "disclaimer",
       "title": "Independence and disclaimer",
-      "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN (VlogNow), Google or OpenAI, and it does not host their content or their apps. Product names appear on this page only to describe what people search for. Templates, codes and prompts belong to their original creators. Verified entries can stop working when a rights holder changes or removes them, so each one carries the date it was last checked, and [write to us](/contact/) if you find one that no longer works. How visitor data is handled is set out in the [privacy policy](/privacy/) and the [terms of service](/terms/)."
+      "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN (VlogNow), Google or OpenAI, and it does not host their content or their apps.",
+      "items": [
+        {
+          "title": "Who owns what",
+          "body": "Product names appear on this page only to describe what people search for. Templates, codes and prompts belong to their original creators."
+        },
+        {
+          "title": "Entries can expire",
+          "body": "A verified entry can stop working when a rights holder changes or removes it, so each one carries the date it was last checked. [Write to us](/contact/) if you find one that no longer works."
+        },
+        {
+          "title": "Your data",
+          "body": "How visitor data is handled is set out in the [privacy policy](/privacy/) and the [terms of service](/terms/)."
+        }
+      ]
     },
     {
       "id": "ready",

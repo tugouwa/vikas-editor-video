@@ -1,8 +1,24 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Section, Container } from "@/components/Layout";
+import { Container } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
+import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
+
+/** The plan's photo bindings, read from the one place they are recorded. */
+type MediaBinding = {
+  path: string;
+  alt: string;
+  attribution?: string;
+  caption?: string;
+};
+function mediaFor(path: string): MediaBinding | undefined {
+  const list = (siteConfig as { assetPlan?: MediaBinding[] }).assetPlan ?? [];
+  return list.find((m) => m.path === path);
+}
+function mediaCredit(m: MediaBinding): string | null {
+  return m.attribution ?? null;
+}
 
 type PlanCard = {
   id: string;
@@ -80,6 +96,8 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
   const lead = sections[0];
   const compare = sections.find((s) => s.table);
   const faq = content.faq;
+  const pricingMedia = mediaFor("/images/pricing-phone.png");
+  const pricingCredit = pricingMedia ? mediaCredit(pricingMedia) : null;
   return (
     <>
       <SiteHeader path={route.path} />
@@ -100,6 +118,13 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
               { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
             ]}
           />
+          {pricingMedia ? (
+            <figure className="pricing-figure">
+              <img src={pricingMedia.path} alt={pricingMedia.alt} loading="lazy" />
+              {pricingMedia.caption ? <figcaption>{pricingMedia.caption}</figcaption> : null}
+              {pricingCredit ? <figcaption>{pricingCredit}</figcaption> : null}
+            </figure>
+          ) : null}
           <p className="pricing-fineprint">Prices in USD. Cancel anytime from the billing portal in your account email.</p>
           </Container>
         </div>
