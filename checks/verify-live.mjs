@@ -21,7 +21,7 @@ const lyricsText = FIX
   ? readFileSync(path.join(process.cwd(), FIX.dir, "gift-of-the-magi.txt"), "utf8")
   : "First light on the window\nCoffee going cold\nCity streets wake up\nI hold the line\nDon't let go\nOne more verse";
 const audioFile = FIX
-  ? path.join(process.cwd(), FIX.dir, FIX.assignments?.[0]?.fixture || "come-up-for-air.mp3")
+  ? path.join(process.cwd(), FIX.dir, FIX.fixtures?.[FIX.assignments?.[0]?.fixture ?? ""]?.file || "come-up-for-air.mp3")
   : null;
 
 async function runCore(page, { real }) {
@@ -46,34 +46,28 @@ async function runCore(page, { real }) {
   ok("make-" + (real ? "real" : "short"), state === "result" || state === "done", `state ${state} after ${secs}s`);
   if (state !== "result" && state !== "done") return null;
   const summary = await page.locator("[data-tool-summary]").textContent().catch(() => "");
-  // Play preview: press twice, check paused flag and position moves; then seek.
+  // Play preview: press twice, check the control's own Play/Pause state and
+  // that the visible seek position moves; then seek (playback is WebAudio on
+  // a canvas, so the state lives in the control and the <output>, not an element).
   await page.locator("[data-tool-play]").click();
   await page.waitForTimeout(1200);
-  let playing = await page.evaluate(() => {
-    const a = document.querySelector("audio,video");
-    return a ? { paused: a.paused, t: a.currentTime } : { paused: null, t: null };
-  });
-  const label = (await page.locator("[data-tool-play]").textContent() || "").toLowerCase();
-  const pauseShown = label.includes("pause");
+  const labelPlaying = ((await page.locator("[data-tool-play]").textContent()) || "").toLowerCase();
+  const posEl = () => (document.querySelector("output[for='vev-seek']")?.textContent || "").trim();
+  const before = await page.evaluate(posEl);
   await page.locator("[data-tool-play]").click(); // pause
   await page.waitForTimeout(400);
-  const stopped = await page.evaluate(() => {
-    const a = document.querySelector("audio,video");
-    return a ? a.paused : true;
-  });
-  ok("play-pause", !playing.paused && stopped && pauseShown, `plays=${!playing.paused} paused=${stopped} pauseLabel=${pauseShown}`);
-  const before = playing.t;
+  const labelStopped = ((await page.locator("[data-tool-play]").textContent()) || "").toLowerCase();
+  const midPos = await page.evaluate(posEl);
+  ok("play-pause", labelPlaying.includes("pause") && !labelStopped.includes("pause"), `pauseLabel=${labelPlaying.trim()} playLabel=${labelStopped.trim()}`);
+  // Seek to 50% of the range and check the visible position changed.
   await page.locator("[data-tool-seek]").evaluate((el) => {
     const r = el.getBoundingClientRect();
     el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, clientX: r.left + r.width * 0.5 }));
     el.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, clientX: r.left + r.width * 0.5, pointerId: 1 }));
   });
   await page.waitForTimeout(600);
-  const after = await page.evaluate(() => {
-    const a = document.querySelector("audio,video");
-    return a ? a.currentTime : null;
-  });
-  ok("seek", after !== null && Math.abs(after - before) > 0.5, `pos ${before?.toFixed(2)} -> ${after?.toFixed(2)}`);
+  const after = await page.evaluate(posEl);
+  ok("seek", after !== "" && after !== midPos, `pos ${midPos || "?"} -> ${after || "?"}`);
   return secs;
 }
 

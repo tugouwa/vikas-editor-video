@@ -29,11 +29,12 @@ const STYLES: Style[] = [
   { id: "clean-lines", label: "Clean Lines" },
 ];
 const BEATS_PER_LINE = 4;
-const FREE_EXPORT_SECONDS = 60;
 const TRIAL_KEY = "vev:free-export-used";
 // A starter lyric so the tool is never a blank box: the visitor edits it or
 // clears it — the Make button still explains itself when it is empty.
 const STARTER_LYRICS = "City lights are calling\nWe are not going home\nTonight the beat carries us";
+// Longer sample lines the example control loads: enough to time across bars.
+const SAMPLE_LYRICS = "City lights are calling out my name\nWe are not going home tonight\nThe bassline keeps the evening moving slow\nEvery corner hums a different song\nMorning finds us still wide awake\nThe last train left without a sound\nSo we dance until the floor gives way";
 
 const COLORS = { bg: "#12100e", ink: "#f5eee2", quiet: "#c9bfae", gold: "#f2a71b", bar: "#26211c" };
 const FONT_STACK = '"Public Sans", system-ui, sans-serif';
@@ -152,7 +153,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const [result, setResult] = useState<{ url: string; type: string; bytes: number; duration: number } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [tooLong, setTooLong] = useState<number | null>(null);
   const [showOffer, setShowOffer] = useState(false);
   const [trialUsed, setTrialUsed] = useState(false);
 
@@ -160,6 +160,9 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const audioCtxRef = useRef<AudioContext | null>(null);
   const buffersRef = useRef<{ file: AudioBuffer | null; beat: AudioBuffer | null }>({ file: null, beat: null });
   const fileMetaRef = useRef<{ name: string; duration: number } | null>(null);
+  // A chosen file decodes asynchronously; Make waits for the pending decode
+  // before deciding whether the track is readable.
+  const decodePendingRef = useRef<Promise<void> | null>(null);
   const linesRef = useRef<string[]>([]);
   const timelineRef = useRef<{ start: number; end: number; line: string }[]>([]);
   const durationRef = useRef(0);
@@ -351,6 +354,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     await new Promise((r) => setTimeout(r, 60));
     // Time the lines: four beats each, an empty line as a two-beat verse break.
     const raw = lyrics.split(/\r?\n/);
+    if (decodePendingRef.current) await decodePendingRef.current.catch(() => undefined);
     // An audio track counts only when it decoded with real samples; a chosen
     // file the browser could not read falls back to a 4-second beat track.
     const metaDur = fileMetaRef.current?.duration;
@@ -360,9 +364,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     const wantLen = Number(lengthSecs) > 0 ? Number(lengthSecs) : null;
     const needed = (raw.reduce((acc, l) => acc + (l.trim() ? BEATS_PER_LINE : 2), 0) * 60) / beat.bpm;
     const plan = track ?? wantLen ?? fallbackDur ?? needed;
-    const capped = plan > FREE_EXPORT_SECONDS + 0.5;
-    const total = Math.min(plan, FREE_EXPORT_SECONDS);
-    setTooLong(capped ? plan : null);
+    const total = plan;
     durationRef.current = total;
     if (!readable) {
       setStage(t.stageDraw);
@@ -620,7 +622,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     const run = await capabilityRunners["lyric-video-maker"](
       { lyrics, audio: audioFileRef.current, beat: beat.id, style: styleId },
       {
-        params: { bpm: beat.bpm, maxFreeSeconds: FREE_EXPORT_SECONDS },
+        params: { bpm: beat.bpm },
         host: {
           record: async () => {
             const made = await record();
@@ -696,7 +698,8 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   }, [stopAudio]);
 
   const handleAudioFile = useCallback(
-    async (file: File) => {
+    (file: File) => {
+      const pending = (async () => {
       setError(null);
       let ctx = audioCtxRef.current;
       if (!ctx || ctx.state === "closed") {
@@ -724,6 +727,8 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
         setFileName(null);
         setError(t.errorNoAudio);
       }
+      })();
+      decodePendingRef.current = pending.catch(() => undefined);
     },
     [t],
   );
@@ -770,12 +775,25 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             data-tool-input="length"
             type="number"
             min={1}
-            max={FREE_EXPORT_SECONDS}
             value={lengthSecs}
             onChange={(e) => setLengthSecs(e.target.value)}
             placeholder="30"
           />
           <p className="tool-hint">{t.lengthHint}</p>
+
+          <button
+            type="button"
+            className="tool-example"
+            data-shipsite-example
+            onClick={() => {
+              setLyrics(SAMPLE_LYRICS);
+              setLengthSecs("45");
+              if (error) setError(null);
+            }}
+          >
+            {t.exampleLabel}
+          </button>
+          <p className="tool-hint" data-shipsite-example-credit>{t.exampleCredit}</p>
 
           <div className="tool-row">
             <div>
@@ -849,9 +867,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             <canvas ref={canvasRef} width={540} height={960} aria-label={t.previewLabel} />
             <p className="stage-note">{t.resultNote}</p>
           </div>
-          {tooLong !== null ? (
-            <p className="tool-hint">{formatMessage(t.tooLongNote, { total: fmt(tooLong) })}</p>
-          ) : null}
         </div>
       </div>
 
