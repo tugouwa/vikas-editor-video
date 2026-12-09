@@ -1,43 +1,44 @@
 {
-  "title": "Privacy Policy",
-  "description": "What Vikas Editor Video collects, what it never sells, and how to ask for your data to be deleted.",
+  "title": "Privacy Policy — Vikas Editor Video",
+  "description": "How Vikas Editor Video handles your lyrics, audio and messages: browser-only editing, minimal stored data, and how to ask for deletion.",
   "h1": "Privacy Policy",
-  "heroText": "Vikas Editor Video collects as little as a working site allows: what you send through the contact form, and the basic technical logs any web server keeps.",
+  "heroText": "This page explains what happens to what you give the site. The short version: the lyric video maker runs in your browser, so your lyrics and audio never leave your device, and the only thing we hold is what you send us yourself.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-is-collected",
-      "title": "What is collected",
-      "body": "The contact form stores your message and the contact details you choose to give, so the owner can reply. The server keeps standard request logs such as page requested and time, used to keep the site working. If a paid plan is bought, payment is processed by the payment provider and the site stores only what the plan records need."
+      "id": "tool-data",
+      "title": "What the tool does with your lyrics and audio",
+      "body": "The lyric video maker times your lines, matches a style and renders the MP4 inside your browser. Your lyric text and your audio track are processed on your own device and are not uploaded to us or stored on a server."
     },
     {
-      "id": "what-is-not-done",
-      "title": "What is not done",
-      "body": "The site does not sell personal data, does not run ads inside its tools, and does not upload visitor video or photo files anywhere: prompts and templates are text you copy yourself. Cookies are limited to what the site needs to function."
+      "id": "stored-data",
+      "title": "What we do hold",
+      "body": "If you write to us through the contact form, we keep your message so we can reply and fix the problem. Payments are handled by our payment provider; we never see or store your card details."
     },
     {
-      "id": "your-choices",
+      "id": "third-party",
+      "title": "Links to other sites and apps",
+      "body": "Some guides here point to outside resources: a qr code import walkthrough for bringing a template into an app, a vn editor preset list, or ai photo editing prompts you paste into another tool. Once you follow one of those links or open another app, that site's or app's own privacy policy applies, not this page."
+    },
+    {
+      "id": "your-rights",
       "title": "Your choices",
-      "body": "Ask for your form messages to be deleted through the [contact page](/contact/) and they are removed. Questions about this policy get the same route."
+      "body": "You can ask us to delete a message you sent, or ask what we hold about you, by writing through the [contact page](/contact/). We will confirm once it is done."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://vikaseditorvideo.stream/privacy/#article",
-        "headline": "Privacy Policy",
-        "author": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "url": "https://vikaseditorvideo.stream/privacy/"
-      }
-    ]
+    "@type": "Article",
+    "name": "Privacy Policy — Vikas Editor Video",
+    "url": "https://vikaseditorvideo.stream/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
+    }
   }
 }

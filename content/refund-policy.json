@@ -1,36 +1,39 @@
 {
   "title": "Refund Policy — Vikas Editor Video",
-  "description": "When Vikas Editor Video refunds a Pro charge: billing errors are refunded, cancellations run to the end of the paid period, and how to ask.",
-  "h1": "Refund policy",
-  "heroText": "Pro is a month-to-month or yearly plan you can cancel anytime, so most questions end with a cancellation. This page says when money comes back and how to ask.",
-  "ctas": [
-    {
-      "label": "Cancel or ask about a charge",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "description": "When and how to ask Vikas Editor Video for a refund: wrong or duplicate charges, a tool that did not work, and how cancelling works.",
+  "h1": "Refund Policy",
+  "heroText": "Plans can be cancelled at any time, and cancelling always keeps your benefits to the end of the period you already paid for. A refund is for the rarer cases below: a charge that went wrong, or a tool that did not do its job for you.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cancelled-plans",
-      "title": "Cancelled plans",
-      "body": "Cancelling stops the next renewal and keeps your access until the day you already paid for. A month or year you used is not refunded afterwards; the plan simply does not charge again."
+      "id": "when-refund",
+      "title": "When you can ask for a refund",
+      "body": "Ask if you were charged twice, charged after you had already cancelled, or if the tool failed to produce your lyric video and the problem turned out to be on our side. The discounted first month counts like any other period: if it qualifies, we refund what you actually paid, not the regular price."
     },
     {
-      "id": "billing-errors",
-      "title": "Billing errors",
-      "body": "A double charge, a charge after you cancelled, or a first-month price that did not apply is refunded in full. Write through the form on the contact page with the date and amount of the charge, and the refund goes back to the card you paid with."
+      "id": "how-refund",
+      "title": "How to ask",
+      "body": "Write through the contact form on the [contact page](/contact/). Include the date and amount of the charge and what went wrong, described in a sentence or two. We read every message and reply, and if a refund is due we send it back to the payment method you used."
     },
     {
-      "id": "other-cases",
-      "title": "Everything else",
-      "body": "Refunds outside billing errors are decided case by case — for example a yearly plan charged days before you realised you did not need it. Say what happened through the contact form and the owner will look at it honestly. The $1.99 first month carries no extra conditions: it is one intro month per new customer, and after it the plan renews at the regular price."
+      "id": "cancelling",
+      "title": "Cancelling instead of refunding",
+      "body": "Most of the time the right move is to cancel rather than ask for money back. Cancelling stops the next renewal immediately, and you keep the archive and everything else your plan covers until the end of the period you paid for."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
-    "url": "https://vikaseditorvideo.stream/refund-policy/"
+    "@type": "Article",
+    "name": "Refund Policy — Vikas Editor Video",
+    "url": "https://vikaseditorvideo.stream/refund-policy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
+    }
   }
 }

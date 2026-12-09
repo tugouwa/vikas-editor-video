@@ -1,62 +1,65 @@
 {
   "title": "Contact Vikas Editor Video",
-  "description": "Write to Vikas Editor Video about a template that stopped working, a billing question, or a privacy request. Every message reaches the owner.",
+  "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
   "h1": "Contact Vikas Editor Video",
-  "heroText": "The message form on this page reaches the site's owner directly. Write in English or Hindi, and include the page you were on so the problem can be found fast.",
+  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in — say what you were doing and what went wrong, and you will get a reply.",
   "ctas": [],
   "sections": [
     {
       "id": "what-to-write",
       "title": "What to write about",
-      "body": "Most messages fall into one of these, and each has what helps most.",
+      "body": "One subject per message works best.",
       "items": [
         {
-          "title": "A template or code that fails",
-          "body": "Name the template or code, the editor you opened it in, and what happened: an error, a missing beat, or a link that would not load."
-        },
-        {
           "title": "A result that looks wrong",
-          "body": "Tell the prompt or setting you used and the result you expected, so the guide can be fixed."
+          "body": "If a lyric video comes out with the wrong timing or a broken look, include the lyrics you pasted and the result you expected, so the problem can be reproduced."
         },
         {
-          "title": "Billing or plan questions",
-          "body": "Include the plan name and roughly when you paid. Refund terms live on the refund policy page."
+          "title": "A broken link or expired code",
+          "body": "Tell us the entry name from the library and what happens when you open it. Entries that stop working are taken down, not left up."
         },
         {
-          "title": "Privacy or deletion requests",
-          "body": "Say what you want removed. Messages sent through the form are the only personal data the site keeps, so your request covers everything."
+          "title": "A missing feature or trend",
+          "body": "Say what you were trying to make and what tool or entry you wished existed. Requests steer what gets built next."
+        },
+        {
+          "title": "Billing or a refund",
+          "body": "For a Pro payment or a cancellation question, include your order reference. Refund terms are on the [refund policy](/refund-policy/) page."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Ask for what you need — a copy of your data or a deletion — and it will be handled. What is collected and kept is listed in the [privacy policy](/privacy/)."
         }
-      ],
-      "image": {
-        "src": "/images/contact-coffee.png",
-        "alt": "Hands typing a message on a smartphone",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/"
-      }
+      ]
     },
     {
-      "id": "what-the-site-cannot-help-with",
-      "title": "What the site cannot help with",
-      "body": "The site cannot recover a CapCut or VN account, moderate your Instagram posts, or settle copyright claims about a song used in a template. Those belong to the app's own support or the rights holder. Everything about this site's own pages, listings and plans is handled here."
+      "id": "what-to-include",
+      "title": "What helps us answer faster",
+      "body": "A few details turn a reply-around into a fix: what page you were on, what you put in, what you got instead, and whether you were on a phone or a computer. For anything about Pro, add your order reference."
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Questions about the CapCut, VN, Gemini or ChatGPT apps themselves go to those apps' own support, since this site is not part of any of them. Permission to use a song or a template is a question for its rights holder: no one here can grant rights to someone else's work. And reports about an entry's look belong with the entry — say the entry name, not just the link."
+    },
+    {
+      "id": "back-to-work",
+      "title": "Back to making videos",
+      "body": "If the question was only in the way of a lyric video, the maker is still free on the home page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://vikaseditorvideo.stream/contact/#article",
-        "headline": "Contact Vikas Editor Video",
-        "author": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "url": "https://vikaseditorvideo.stream/contact/"
-      }
-    ]
+    "@type": "Article",
+    "headline": "Contact Vikas Editor Video",
+    "author": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
+    }
   }
 }

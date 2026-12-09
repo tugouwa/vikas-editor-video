@@ -1,292 +1,468 @@
 {
-  "title": "Vikas Editor Video",
-  "description": "Shipsite generated site for vikas editor video",
+  "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
+  "description": "Paste your lyrics, pick a beat, and render a vertical lyric video right in your browser — free MP4 download. Plus verified CapCut templates, VN codes and AI photo prompts.",
   "brandName": "Vikas Editor Video",
   "domain": "vikaseditorvideo.stream",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Vikas Editor Video",
-      "description": "",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:9625cba608ca24da300024d21015a19c64e5784ea83180edd0dbd23f8211c996",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact Vikas Editor Video",
-      "description": "Write to Vikas Editor Video about a template that stopped working, a billing question, or a privacy request. Every message reaches the owner.",
-      "index": true,
-      "canonical": "/contact/",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:261c463e954754eb7f57f4078d2d2a16dc8739e98c4e7c3cbdb785b79757bc45",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Vikas Editor Video Pricing — Free Trial, Pro $3.99/mo",
-      "description": "Plans for Vikas Editor Video: try the full template archive free once, then go Pro at $1.99 for your first month or $39.99 a year. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "routeArchetype": "pricing",
-      "coverageMode": "direct_screen",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "representativeScreenId": null,
-      "designIrHash": "2a8b9eb64a8e1f6a1d12fe3885a878568dae2a1aa00945287374394e467ae7a7",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:0cc51d0326fb6832494a8583145fbba4eb48156357fc077e6dc0db568c576498",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy",
-      "description": "What Vikas Editor Video collects, what it never sells, and how to ask for your data to be deleted.",
-      "index": true,
-      "canonical": "/privacy/",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:82069aefe55f3c46eaf121c992360a254bed4905b9304c525fa9eba6a3f16aaa",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Use",
-      "description": "The terms of use for Vikas Editor Video: what the site provides, what it is not, and how paid plans and refunds work.",
-      "index": true,
-      "canonical": "/terms/",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:8701d184b3090a2f052d266b837a1a865ef89f3f604f9d6e81f097bb327675e1",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — Vikas Editor Video",
-      "description": "How Vikas Editor Video uses cookies and similar storage: what is set, why, and how to clear or block it in your browser.",
-      "index": true,
-      "canonical": "/cookies/",
-      "routeArchetype": "legal",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:9c80c2f13aed094c8e8909bf46ee8c2ba6a496f58fc813bbd02e6936e040cfaa",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    },
-    {
-      "path": "/refund-policy/",
-      "contentKey": "refund-policy",
-      "title": "Refund Policy — Vikas Editor Video",
-      "description": "When Vikas Editor Video refunds a Pro charge: billing errors are refunded, cancellations run to the end of the paid period, and how to ask.",
-      "index": true,
-      "canonical": "/refund-policy/",
-      "routeArchetype": "article_guide",
-      "coverageMode": "inherited_template",
-      "publicExposure": true,
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:35d676edd73c87490f913b20b9e0c02631b1807f28e28a7eb8215628d0ecae44",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-08"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
+    "description": "Paste your lyrics, add a song, and Vikas Editor Video builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Lyric Video Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "c0fc265e52e2ca54f8c53da524b07c51e82a88126436234bb0b7644450867196",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:29628406b1b1e30faa4e9f94999fb2e356d5d9250913da7d6f074fbf65b6fa09",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Vikas Editor Video",
+    "description": "Free AI lyric video maker online, plus Pro from $1.99 for your first month. Keep your lyric video projects for 365 days. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "bea02c26460ec56a5f283b5328f7cf8795fde278d78883581a38a672b76268b9",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:790586cbd09463e80834a97cd326ecd79b89c6fbf6291fc3ae52f7307f676517",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Vikas Editor Video",
+    "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "468ff9d7ee43593d8442c673b8fc832624144ad94d93f12a27420d9b6570b45c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:145406c1e337008e584179edeeb73c97adedac325e2810191aad81e614f954fa",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Vikas Editor Video",
+    "description": "How Vikas Editor Video handles your lyrics, audio and messages: browser-only editing, minimal stored data, and how to ask for deletion.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "09ed1e130aad46c72aecd71bab14b2a46c68a82c9c8c44d284fe77849eebd62e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:703b127021f8a7e6767d7431ab124c7ddaf5aab9440e01159e5b2dcf8c81602c",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — Vikas Editor Video",
+    "description": "The terms for using Vikas Editor Video: your rights to the material you edit, third-party links, subscriptions and liability.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "09ed1e130aad46c72aecd71bab14b2a46c68a82c9c8c44d284fe77849eebd62e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:402d122dca0314acff9c15020f9cffb9f06d1ff082f7da83f6aee5d53ab8875b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Vikas Editor Video",
+    "description": "The cookies Vikas Editor Video sets: essential sign-in and billing cookies only, no advertising cookies, and how to control them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "09ed1e130aad46c72aecd71bab14b2a46c68a82c9c8c44d284fe77849eebd62e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:dd80f6c934492d0743ac090ab5245c92bd8691026f8d6d7888ad317231e2dd34",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  },
+  {
+    "path": "/refund-policy/",
+    "contentKey": "refund-policy",
+    "title": "Refund Policy — Vikas Editor Video",
+    "description": "When and how to ask Vikas Editor Video for a refund: wrong or duplicate charges, a tool that did not work, and how cancelling works.",
+    "index": false,
+    "canonical": "/refund-policy/",
+    "navLabel": "Refund Policy",
+    "role": "legal",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund-policy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "09ed1e130aad46c72aecd71bab14b2a46c68a82c9c8c44d284fe77849eebd62e",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:c0ed8558d8d771ff3f33627835ac3fa89b5a97f113972b85bd9ae68e37f821d5",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-09"
+  }
+],
   "nav": [
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Lyric Video Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#12100e",
-    "surface": "#1d1916",
-    "text": "#f5eee2",
-    "accent": "#f2a71b",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#14090e",
+  "surface": "#201219",
+  "text": "#f5ebdd",
+  "accent": "#f0a13c",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "One 1120px container on every page; tool pages stage the too",
-    "navigationModel": "Header carries the tool first, then the three collections an",
-    "heroComposition": "Warm ink field, two-line display headline with a marigold ly",
-    "radiusFamily": "One soft radius family: 14px cards, 9px controls; nothing pi",
-    "buttonGeometry": "Rectangles with 9px corners, 44px minimum height, one marigo",
-    "surfaceTreatment": "Cards sit as one lightness step up from the ink ground, fill",
-    "backgroundTexture": "None — the ground is a flat warm ink; the only texture is th",
-    "dataDisplay": "Verified entries as tables on desktop and labelled cards on",
-    "iconLanguage": "Sparse inline SVG line icons (copy, scan, play/pause, downlo",
-    "sectionSequence": [
-      "verified-now-headline-latest-table-or-tool",
-      "how-it-works",
-      "why-trust-the-dates",
-      "independence-disclaimer",
-      "closing-action-back-at-the-tool-or-the-list"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "the lyric-mark: a 3px marigold bar under a headline phrase t",
-      "the tool's export progress: one honest bar with percentage a",
-      "presses answer instantly with a fill deepen; nothing else an"
-    ],
-    "typeScale": 1.35,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#12100e",
-      "surface": "#1d1916",
-      "text": "#f5eee2",
-      "accent": "#f2a71b",
-      "secondary": "#3f8f76",
-      "gradient": {
-        "angle": 150,
-        "from": "#2d2210",
-        "to": "#553d12"
-      },
-      "font": "'Public Sans',system-ui,sans-serif",
-      "headingFont": "'Space Grotesk',system-ui,sans-serif"
+  "layoutArchetype": "one 1180px container on a warm dark ground; every section co",
+  "navigationModel": "header with the logo left, three grouped links and Account a",
+  "heroComposition": "two-line display headline and one lede on the ground colour,",
+  "radiusFamily": "two-level: 16px cards, 10px controls; an inner corner equals",
+  "buttonGeometry": "flat amber fill, 10px radius, 44px tall; hover lightens one",
+  "surfaceTreatment": "panels and cards are solid surfaces one tone step above the",
+  "backgroundTexture": "none — the ground is one committed flat dark field with no h",
+  "dataDisplay": "tables render as labelled row cards on phones and as tabular",
+  "iconLanguage": "thin inline SVG, 2px even stroke, upload / play / download /",
+  "sectionSequence": [
+    "tool-first-screen",
+    "how-it-works",
+    "what-you-get",
+    "why-here-latest-verified-entries",
+    "disclaimer",
+    "closing-action-back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the karaoke sweep: the current caption line lights word by w",
+    "result-frame arrival: finished captions fade in over 200ms o",
+    "press answers with a one-step fill change, 150ms"
+  ],
+  "typeScale": 1.4,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1180,
+  "colors": {
+    "background": "#14090e",
+    "surface": "#201219",
+    "text": "#f5ebdd",
+    "accent": "#f0a13c",
+    "secondary": "#e0695a",
+    "gradient": {
+      "angle": 150,
+      "from": "#2e1b14",
+      "to": "#56371c"
     },
-    "variantDefaults": {
-      "hero": "display headline on the ink ground with the lyric-mark bar a"
-    },
-    "aestheticDirection": "midnight marigold — warm near-black night, festival-gold acc",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.2
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.8,
-        "distance": 1,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "Your next post is already checked.",
-      "lede": "Copy a working template, scan a VN code, or turn your lyrics into a 9:16 video — free, in your browser."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk', system-ui, sans-serif",
+    "headingFont": "'Anybody', system-ui, sans-serif"
   },
+  "variantDefaults": {
+    "hero": "two-line display headline over the flat dark ground, one led",
+    "tool": "one bounded surface card containing the whole loop: inputs,",
+    "cards": "solid surface cards, benefit line first, specs small underne"
+  },
+  "aestheticDirection": "midnight lyric signboard — warm dark ground, amber karaoke s",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your lyrics, lit line by line.",
+    "lede": "Paste your lyrics, add your song, and download a finished vertical lyric video as an MP4 — rendered right in your browser."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "two-line headline over the warm dark ground, one lede senten",
+                "emphasis": "lead"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one bounded surface card: lyrics textarea on top, audio drop",
+                "capability": "lyric-video-maker",
+                "motion": "rendering names its stage in words and lights one amber bar"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "sticky": true,
+            "collapse": "hide",
+            "children": [
+              {
+                "type": "media",
+                "variant": "tall vertical photograph set inside a slim amber-ruled phone",
+                "source": "why-here"
+              },
+              {
+                "type": "statusStrip",
+                "source": "what-you-get",
+                "label": "First full render and MP4 export are free · Pro keeps projects for 365 days",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "four plain steps numbered at text size, each with its one-li",
+                "source": "how-it-works"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "quiet surface cards, no icons, benefit first",
+                "source": "what-you-get"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-here",
+                "emphasis": "normal"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "dataGrid",
+                "variant": "verified-entries table as labelled row cards with the check",
+                "source": "latest-additions",
+                "mobilePresentation": "cards",
+                "capability": "verified-library"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "prose",
+                "variant": "small-print independence note set wide and quiet",
+                "source": "disclaimer",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "actions",
+                "variant": "one closing action, the tool's own verb, smooth-scrolling to",
+                "source": "ready",
+                "label": "Make my lyric video"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
     "root": {
       "type": "shell",
       "children": [
@@ -298,87 +474,37 @@
           "children": [
             {
               "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "two-line display headline on the ink ground with one marigol",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "sticky": true,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "dataGrid",
-                  "variant": "verified-entry rows as labelled cards, each with its Checked",
-                  "source": "latest-additions",
-                  "mobilePresentation": "cards"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "four numbered steps with the collection links inline",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "collapse": "stack",
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "short argument column with the competitor date-stamp link",
-                  "source": "why-verified"
-                },
-                {
-                  "type": "media",
-                  "variant": "wide photo of hands holding a phone over a table, cut as a s",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
               "span": 8,
               "children": [
                 {
+                  "type": "hero",
+                  "variant": "two-line headline 'Free AI Lyric Video Maker Online' + one l",
+                  "emphasis": "lead"
+                },
+                {
                   "type": "tool",
-                  "variant": "compact inline maker: paste box, beat select and one marigol",
-                  "capability": "lyric-video-maker"
+                  "variant": "one bounded surface card; the 9:16 result frame inside the c",
+                  "capability": "lyric-video-maker",
+                  "motion": "stage-named progress with amber caption-line lights; finishe"
                 }
               ]
             },
             {
               "type": "group",
               "span": 4,
-              "collapse": "stack",
+              "sticky": true,
+              "collapse": "hide",
               "children": [
                 {
                   "type": "media",
-                  "variant": "tall 9:16 marigold-bordered frame with the creator-at-work p"
+                  "variant": "tall creator-at-work photograph in a slim amber-ruled frame",
+                  "source": "why-here"
+                },
+                {
+                  "type": "statusStrip",
+                  "source": "what-you-get",
+                  "label": "First full render and MP4 export are free · Pro keeps projects for 365 days",
+                  "emphasis": "quiet"
                 }
               ]
             }
@@ -388,12 +514,67 @@
           "type": "row",
           "children": [
             {
-              "type": "aside",
-              "span": 8,
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "four steps numbered at text size",
+                  "source": "how-it-works"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "quiet surface cards, benefit first, no icons",
+                  "source": "what-you-get"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
               "children": [
                 {
                   "type": "prose",
-                  "variant": "independence statement set small but fully legible",
+                  "source": "why-here"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "verified entries as row cards with quiet check-date chips",
+                  "source": "latest-additions",
+                  "mobilePresentation": "cards",
+                  "capability": "verified-library"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "wide small-print independence note",
                   "source": "disclaimer",
                   "emphasis": "quiet"
                 }
@@ -402,9 +583,21 @@
           ]
         },
         {
-          "type": "actions",
-          "variant": "one closing band over the fireworks photo with the tool verb",
-          "source": "start-today"
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "single closing action scrolling to the tool",
+                  "source": "ready",
+                  "label": "Make my lyric video"
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "footer"
@@ -412,691 +605,643 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "plan cards side by side, the recommended tier marked, big pr",
-                    "source": "plans"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "continuation of the plan row"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "continuation of the plan row"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "one feature comparison table, tabular figures",
-            "source": "compare"
-          },
-          {
-            "type": "prose",
-            "source": "checkout-note",
-            "emphasis": "quiet"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "short pricing headline + one-line hero text",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side at 1440: Free, Pro monthly (in",
+          "source": "plans",
+          "motion": "none"
+        },
+        {
+          "type": "prose",
+          "variant": "short guidance below the cards plus the trust line (cancel a",
+          "source": "choosing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "account headline + one lede",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "actions",
+                  "variant": "one Continue with Google button with its pressed and error s",
+                  "source": "signin"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "three quiet cards: plan and renewal, archived projects, bill",
+                  "source": "manage"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "contact headline + lede",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "five short labelled subjects, not an FAQ",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "what-to-include",
+                  "emphasis": "normal"
+                },
+                {
+                  "type": "prose",
+                  "source": "cannot-help",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "actions",
+          "variant": "closing action linking to the home tool",
+          "source": "back-to-work",
+          "label": "Make my lyric video"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "long-form legal document, single comfortable measure with se"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "long-form legal document, single comfortable measure with se"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "long-form legal document, single comfortable measure with se"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund-policy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "variant": "long-form legal document, single comfortable measure with se"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "lyric-video-maker",
-      "title": "Lyric Video Maker",
-      "jtbd": "Renders the visitor's pasted lyrics as animated text lines on a 9:16 canvas, timed evenly across the selected built-in beat or the uploaded audio (decoded locally), with tap-to-sync correction in preview, then records the canvas to a downlo",
-      "inputs": [
-        {
-          "id": "lyrics",
+  {
+    "id": "lyric-video-maker",
+    "title": "Lyric Video Maker",
+    "jtbd": "Turn pasted song lyrics and an optional audio track into a finished vertical lyric video: lines are timed across the track, a style theme is matched from the lyrics, and the video is rendered in the browser as a downloadable MP4.",
+    "inputs": [
+      {
+        "id": "lyrics",
+        "kind": "text",
+        "label": "Song lyrics (one line per screen)",
+        "placeholder": "Paste your lyrics here — one line per screen",
+        "required": true,
+        "multiline": true,
+        "typical": {
           "kind": "text",
-          "label": "Your lyrics",
-          "placeholder": "Paste your lyrics — one line per screen",
-          "required": true,
-          "multiline": true,
-          "typical": {
-            "kind": "text",
-            "profile": "8-30 short lines from a trending Punjabi or Hindi song, 200-800 characters"
-          }
-        },
-        {
-          "id": "audio",
-          "kind": "file",
-          "label": "Your audio (MP3, M4A or WAV)",
-          "required": true,
-          "typical": {
-            "kind": "song",
-            "profile": "a 15-60 s clip of a trending song, 1-5 MB"
-          }
-        },
-        {
-          "id": "beat",
-          "kind": "select",
-          "label": "Or use a built-in beat",
-          "options": [
-            {
-              "value": "lofi-chai",
-              "label": "Lofi Chai — 90 BPM"
-            },
-            {
-              "value": "dhol-drop",
-              "label": "Dhol Drop — 128 BPM"
-            },
-            {
-              "value": "night-drive",
-              "label": "Night Drive — 100 BPM"
-            }
-          ]
-        },
-        {
-          "id": "style",
-          "kind": "select",
-          "label": "Text style",
-          "options": [
-            {
-              "value": "bold-pop",
-              "label": "Bold Pop"
-            },
-            {
-              "value": "karaoke-fill",
-              "label": "Karaoke Fill"
-            },
-            {
-              "value": "clean-lines",
-              "label": "Clean Lines"
-            }
-          ]
+          "profile": "8–30 short lyric lines pasted one per caption"
         }
-      ],
-      "output": {
-        "label": "9:16 lyric video preview and MP4 download",
-        "description": "An in-page vertical preview that plays the lyrics lighting up in time, then a Download MP4 button; export records in real time, so a 60 s clip takes about 60-75 s with a percentage progress bar and an"
       },
-      "acceptance": [
-        {
-          "id": "two-lines-render",
-          "given": {
-            "lyrics": "First light on the rooftops\nChai steam, a slow morning",
-            "beat": "lofi-chai",
-            "style": "bold-pop"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 800
-            },
-            {
-              "do": "assert-text",
-              "target": "[data-tool-output]",
-              "contains": "First light on the rooftops"
-            },
-            {
-              "do": "assert-count",
-              "target": "[data-lyric-line]",
-              "min": 2
-            }
-          ]
-        },
-        {
-          "id": "empty-lyrics-error",
-          "given": {
-            "lyrics": "",
-            "beat": "lofi-chai",
-            "style": "bold-pop"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Paste your lyrics first"
-            }
-          ],
-          "expectedState": "error"
-        },
-        {
-          "id": "export-mp4",
-          "given": {
-            "lyrics": "City lights are calling\nWe are not going home",
-            "beat": "dhol-drop",
-            "style": "karaoke-fill"
-          },
-          "expect": [],
-          "actions": [
-            {
-              "do": "click",
-              "target": "@primary"
-            },
-            {
-              "do": "wait",
-              "ms": 800
-            },
-            {
-              "do": "click",
-              "target": "Download MP4"
-            },
-            {
-              "do": "download",
-              "target": "Download MP4",
-              "type": "mp4",
-              "minSeconds": 1
-            }
-          ]
-        },
-        {
-          "id": "audio-test-music",
-          "given": {},
-          "expect": [
-            {
-              "kind": "non-empty"
-            }
-          ],
-          "files": {
-            "audio": {
-              "name": "shipsite-test-music.wav",
-              "mimeType": "audio/wav",
-              "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
-            }
-          },
-          "expectedState": "success",
-          "platformNote": "Added by Shipsite: no successful case uploaded a file to audio, so this one plays the platform's test music, known answer C major, Camelot 8B, 120 BPM, 4 s; its .wav bytes are a placeholder the platform replaces with that music."
+      {
+        "id": "audio",
+        "kind": "file",
+        "label": "Audio track (optional)",
+        "required": true,
+        "typical": {
+          "kind": "song",
+          "profile": "a complete 2–4 min MP3/M4A song, 4–8 MB"
         }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Lyrics and audio never leave the visitor's device: decoding, canvas rendering and MediaRecorder recording all run locally; the trial counter is functional local storage, not a cross-session identifier"
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": false,
-    "requiredCapabilityOperations": [],
-    "requiresAuth": false,
-    "requiresBilling": false
-  },
+      },
+      {
+        "id": "length",
+        "kind": "number",
+        "label": "Video length in seconds (used when no audio)"
+      }
+    ],
+    "output": {
+      "label": "Vertical lyric video (MP4)",
+      "description": "A 9:16 MP4 with captions timed line by line (evenly across the given length when no audio, across the track when audio is given) and a style theme matched from the words; shown in a 9:16 frame with a"
+    },
+    "acceptance": [
+      {
+        "id": "even-timing",
+        "given": {
+          "lyrics": "First light on the window\nCoffee going cold\nCity starts to hum\nI am out the door",
+          "length": "8"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0:08"
+          },
+          {
+            "kind": "contains",
+            "value": "4 captions"
+          },
+          {
+            "kind": "contains",
+            "value": "First light on the window"
+          }
+        ]
+      },
+      {
+        "id": "audio-timing",
+        "given": {
+          "lyrics": "Hold the line\nDon't let go"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "0:04"
+          },
+          {
+            "kind": "contains",
+            "value": "2 captions"
+          }
+        ],
+        "files": {
+          "audio": {
+            "name": "shipsite-test-music.wav",
+            "mimeType": "audio/wav",
+            "base64": "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA="
+          }
+        }
+      },
+      {
+        "id": "render-and-download",
+        "given": {
+          "lyrics": "Neon on the water\nLate train home",
+          "length": "6"
+        },
+        "expect": [],
+        "actions": [
+          {
+            "do": "click",
+            "target": "@primary"
+          },
+          {
+            "do": "wait",
+            "ms": 500
+          },
+          {
+            "do": "download",
+            "target": "Download MP4",
+            "minBytes": 10000,
+            "type": "mp4",
+            "minSeconds": 1
+          }
+        ],
+        "steps": [
+          "s4"
+        ]
+      },
+      {
+        "id": "needs-lyrics",
+        "given": {
+          "lyrics": "",
+          "length": "8"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Paste your lyrics"
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Lyrics and audio are processed on the visitor's device and never uploaded; the MP4 is assembled in their browser."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["dataset-query"],"toolPromises":["Turn pasted song lyrics and an optional audio track into a finished vertical lyric video: lines are timed across the track, a style theme is matched from the lyrics, and the video is rendered in the browser as a downloadable MP4."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in","live_payment_keys"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "edf069fe6ad7966783ccb86d3f6e0353e94be57cce054ff4f0e74bdc4c7144a1",
   "assetPlan": [
-    {
-      "path": "/images/how-it-works.png",
-      "subject": "Top-down hands holding a phone showing a video app search over a wooden table",
-      "purpose": "",
-      "alt": "Hands hold a phone over a wooden table, the screen showing a video app search",
-      "source": "https://images.pexels.com/photos/5081405/pexels-photo-5081405.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/",
-      "license": "pexels-license",
-      "attribution": "cottonbro studio via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "how-it-works",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A wide soft-cornered band under the how-it-works steps, slightly darkened so the gold dates stay the brightest thing on screen",
-      "caption": "A week's entries are checked on the same screen you post from."
-    },
-    {
-      "path": "/images/latest-list.png",
-      "subject": "A hand holding a smartphone showing its lock-screen clock",
-      "purpose": "",
-      "alt": "A hand holds a smartphone whose lock screen shows a clock",
-      "source": "https://images.pexels.com/photos/12376016/pexels-photo-12376016.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-person-holding-a-mobile-phone-12376016/",
-      "license": "pexels-license",
-      "attribution": "I'm Zion via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "latest-additions",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small portrait-format companion to the verified table, in a 9:16 marigold-bordered frame echoing the tool's canvas",
-      "caption": "Every entry is checked on a date you can see."
-    },
-    {
-      "path": "/images/creator-gallery.png",
-      "subject": "A phone on a small tripod on a desk showing a video feed, lit by red light",
-      "purpose": "",
-      "alt": "A phone on a tripod on a desk shows a video feed under red light",
-      "source": "https://images.pexels.com/photos/11809800/pexels-photo-11809800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/smart-phone-displaying-a-video-11809800/",
-      "license": "pexels-license",
-      "attribution": "Deybson Mallony via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "why-verified",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A quiet night-desk photo set beside the why-verified column, one lightness step into the ink ground"
-    },
-    {
-      "path": "/images/newyear-fireworks.png",
-      "subject": "Aerial night view of fireworks bursting over a city",
-      "purpose": "",
-      "alt": "Fireworks burst over a city skyline at night",
-      "source": "https://images.pexels.com/photos/6358089/pexels-photo-6358089.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/aerial-shot-of-fireworks-over-a-city-6358089/",
-      "license": "pexels-license",
-      "attribution": "Alexander Nadrilyanski via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "start-today",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A full-width closing band under the start-today headline, darkened at the text side so the closing action reads",
-      "caption": "Waves come with the calendar — be ready before they peak."
-    },
-    {
-      "path": "/images/hero-creator.png",
-      "subject": "A woman filming herself with a phone mounted in a ring light",
-      "purpose": "",
-      "alt": "A woman reaches toward a phone mounted in a ring light, filming a video",
-      "source": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
-      "license": "pexels-license",
-      "attribution": "Anna Shvets via Pexels",
-      "kind": "decorative",
-      "role": "hero-subject",
-      "route": "/lyric-video-maker/",
-      "sectionId": null,
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Inside a tall 9:16 marigold-bordered frame beside the tool, cropped so the ring light's glow sits behind the preview's corner"
-    },
-    {
-      "path": "/images/capcut-phone-edit.png",
-      "subject": "A hand holding a smartphone in front of a blurred monitor",
-      "purpose": "",
-      "alt": "A hand holds a smartphone in front of a blurred monitor",
-      "source": "https://images.pexels.com/photos/1188750/pexels-photo-1188750.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/black-android-smartphone-1188750/",
-      "license": "pexels-license",
-      "attribution": "Alex Fu via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/capcut-templates/",
-      "sectionId": "template-list",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A wide band beside the template table, kept dim so the checked dates read first"
-    },
-    {
-      "path": "/images/vn-scan.png",
-      "subject": "A woman seen from behind scanning a large printed QR code on a wall with her phone",
-      "purpose": "",
-      "alt": "A woman scans a large printed QR code on a wall with her phone",
-      "source": "https://images.pexels.com/photos/16345589/pexels-photo-16345589.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-taking-photos-of-a-qr-code-with-a-smartphone-16345589/",
-      "license": "pexels-license",
-      "attribution": "Julio Lopez via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/vn-codes/",
-      "sectionId": "how-to-scan",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Beside the scan steps, cut as a tall panel so the scanning gesture reads at a glance",
-      "caption": "The import is one scan — the code carries the whole preset."
-    },
-    {
-      "path": "/images/gemini-selfie.png",
-      "subject": "A woman with curly hair taking a selfie with her phone raised, mirror reflection",
-      "purpose": "",
-      "alt": "A woman with curly hair takes a selfie, her reflection in a mirror",
-      "source": "https://images.pexels.com/photos/7928763/pexels-photo-7928763.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/a-curly-haired-woman-with-leotard-taking-selfie-using-a-mobile-phone-7928763/",
-      "license": "pexels-license",
-      "attribution": "Ron Lach via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/ai-photo-prompts/",
-      "sectionId": "prompt-library",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A warm-lit portrait band above the prompt list, sitting one tone into the ink ground"
-    },
-    {
-      "path": "/images/prompt-portrait.png",
-      "subject": "Close-up of a child's face in warm golden-hour light",
-      "purpose": "",
-      "alt": "A close-up portrait lit by warm golden-hour light",
-      "source": "https://images.pexels.com/photos/12883633/pexels-photo-12883633.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-girl-12883633/",
-      "license": "pexels-license",
-      "attribution": "Amine İspir via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/ai-photo-prompts/{slug}/",
-      "sectionId": "prompt-copy-box",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small square beside the copy box, warm gold matching the accent's own temperature"
-    },
-    {
-      "path": "/images/bio-phone.png",
-      "subject": "A hand holding a smartphone showing a messaging screen",
-      "purpose": "",
-      "alt": "A hand holds a smartphone showing a message being typed",
-      "source": "https://images.pexels.com/photos/9391894/pexels-photo-9391894.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/person-holding-a-smartphone-9391894/",
-      "license": "pexels-license",
-      "attribution": "Erik Mclean via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/instagram-bios/",
-      "sectionId": "bio-list",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A quiet wide band above the bio list"
-    },
-    {
-      "path": "/images/contact-coffee.png",
-      "subject": "Overhead hands typing a message on a smartphone on blue fabric",
-      "purpose": "",
-      "alt": "Overhead view of hands typing a message on a smartphone",
-      "source": "https://images.pexels.com/photos/6669795/pexels-photo-6669795.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/",
-      "license": "pexels-license",
-      "attribution": "RDNE Stock project via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/contact/",
-      "sectionId": "what-to-write",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A small overhead companion above the form, cropped square"
-    },
-    {
-      "path": "/images/pricing-phone.png",
-      "subject": "A hand holding a phone with a yellow case over a payment terminal",
-      "purpose": "",
-      "alt": "A hand holds a phone with a yellow case over a payment terminal",
-      "source": "https://images.pexels.com/photos/7561698/pexels-photo-7561698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/hand-with-cellphone-over-payment-terminal-7561698/",
-      "license": "pexels-license",
-      "attribution": "SHVETS production via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/pricing/",
-      "sectionId": "plans",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "A narrow vertical companion at the plans row's end, its pale tones kept inside a bordered frame"
-    },
-    {
-      "path": "/images/entities/prompt-morning-chai.svg",
-      "subject": "Morning Chai on the Balcony",
-      "purpose": "",
-      "alt": "Morning Chai on the Balcony",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "prompt-morning-chai",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/prompt-festival-courtyard.svg",
-      "subject": "Festival Courtyard Portrait",
-      "purpose": "",
-      "alt": "Festival Courtyard Portrait",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "prompt-festival-courtyard",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/vn-cinematic-code.svg",
-      "subject": "VN cinematic code",
-      "purpose": "",
-      "alt": "VN cinematic code",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "vn-cinematic-code",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/capcut-template-by-vikas-editing.svg",
-      "subject": "Template by Vikas editing",
-      "purpose": "",
-      "alt": "Template by Vikas editing",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "capcut-template-by-vikas-editing",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-compare-price.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-compare-price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-compare-archive.svg",
-      "subject": "Archive access",
-      "purpose": "",
-      "alt": "Archive access",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-compare-archive",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-compare-billing.svg",
-      "subject": "Billing",
-      "purpose": "",
-      "alt": "Billing",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-compare-billing",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/pricing-compare-fit.svg",
-      "subject": "Who it suits",
-      "purpose": "",
-      "alt": "Who it suits",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "pricing-compare-fit",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#12100e;--surface:#1d1916;--surface-2:#26211c;--text:#f5eee2;--text-quiet:#c9bfae;--accent:#f2a71b;--secondary:#3f8f76;--error:#c96a4a;--radius:14px;--radius-small:9px;--space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--font-display:'Space Grotesk',system-ui,sans-serif;--font-body:'Public Sans',system-ui,sans-serif;color-scheme:dark}html{background:var(--background)}body{margin:0;background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.65}h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.15;text-wrap:balance}h1{font-size:clamp(34px,4.6vw,58px)}h2{font-size:clamp(24px,2.6vw,34px)}h3{font-size:20px}.lead{font-size:19px;color:var(--text-quiet);max-width:60ch}p,li,figcaption{text-wrap:pretty}a{color:var(--accent)} .band{background:var(--surface)} .lyric-mark{position:relative;display:inline-block;padding-bottom:8px}.lyric-mark::after{content:\"\";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.3,0,.2,1)}:where(h1,h2).lit .lyric-mark,.lit .lyric-mark{transform:none}.lyric-mark.lit::after{transform:scaleX(1)}button,.btn{font-family:var(--font-body);border-radius:var(--radius-small);min-height:44px;padding:12px 22px;font-size:16px;border:1px solid transparent;cursor:pointer}.btn-primary{background:var(--accent);color:#12100e;font-weight:700;border-color:var(--accent)}.btn-primary:hover{background:#f7b83f;border-color:#f7b83f}.btn-primary:active{background:#d99213;border-color:#d99213}.btn-primary[aria-disabled=true]{background:#5a4c31;border-color:#5a4c31;color:#c9bfae;cursor:not-allowed}.btn-secondary{background:transparent;color:var(--accent);border-color:var(--accent)}.btn-secondary:hover{background:#f2a71b1a;border-width:2px;padding:11px 21px}a.quiet-link{color:var(--accent);text-decoration:underline;text-underline-offset:3px;min-block-size:24px} .card{background:var(--surface);border:none;border-radius:var(--radius);padding:var(--space-3)} input,select,textarea{background:var(--surface-2);color:var(--text);border:1px solid #7d6f5b;border-radius:var(--radius-small);padding:10px 12px;font-size:16px;min-height:44px}input:hover,select:hover,textarea:hover{border-color:#a3917238;border-color:#a39172;border-width:2px;padding:9px 11px}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px} .error-note{background:#2c1a12;border:2px solid var(--error);border-radius:var(--radius-small);padding:12px 14px;font-size:15px;color:var(--text)}.error-note a{color:var(--accent);font-weight:600} .progress{background:var(--surface-2);border-radius:4px;height:8px;overflow:hidden}.progress>i{display:block;height:100%;background:var(--accent);transition:width .3s linear}table{border-collapse:collapse;width:100%}th{text-align:left;font-size:15px;color:var(--text-quiet);border-bottom:1px solid #4a4136;padding:10px 12px}td{padding:12px;border-bottom:1px solid #332d25;font-size:16px}.beat-date{font-variant-numeric:tabular-nums;color:var(--accent)}@media(max-width:700px){.lead{font-size:17px}.hero .prose-after-tool{margin-top:var(--space-3)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lyric-mark::after{transform:scaleX(1)}}",
+  {
+    "path": "/images/hero-creator.png",
+    "subject": "A creator filming herself at night with a phone on a ring light",
+    "purpose": "",
+    "alt": "A woman filming a video of herself with a smartphone mounted in a ring light in a dim room",
+    "source": "https://images.pexels.com/photos/6593779/pexels-photo-6593779.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/",
+    "license": "pexels-license",
+    "attribution": "Anna Shvets via Pexels",
+    "kind": "decorative",
+    "role": "hero-subject",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "set tall in a slim amber-ruled frame inside the sticky aside, slightly dimmed so the tool stays the brightest thing on the screen",
+    "caption": "Shooting tonight's Reel: the moment before the lyrics go in."
+  },
+  {
+    "path": "/images/how-it-works.png",
+    "subject": "Hands holding a phone over a wooden table, a video app on screen",
+    "purpose": "",
+    "alt": "Top-down view of hands holding a phone showing a video app over a wooden table",
+    "source": "https://images.pexels.com/photos/5081405/pexels-photo-5081405.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/looking-for-videos-on-a-smartphone-5081405/",
+    "license": "pexels-license",
+    "attribution": "cottonbro studio via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "how-it-works",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "a wide landscape figure floating beside the four steps, corners at the card radius",
+    "caption": "The whole job happens on the phone you already have."
+  },
+  {
+    "path": "/images/capcut-phone-edit.png",
+    "subject": "A hand holding a smartphone in front of a blurred monitor",
+    "purpose": "",
+    "alt": "A hand holds a smartphone with a lit lock screen in front of a blurred monitor",
+    "source": "https://images.pexels.com/photos/1188750/pexels-photo-1188750.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/black-android-smartphone-1188750/",
+    "license": "pexels-license",
+    "attribution": "Alex Fu via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "what-you-get",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "landscape figure beside the what-you-get cards, one tone-step frame",
+    "caption": "The MP4 lands on the phone you post from."
+  },
+  {
+    "path": "/images/creator-gallery.png",
+    "subject": "A phone on a tripod on a desk playing a concert video, red-lit room",
+    "purpose": "",
+    "alt": "A phone on a small tripod on a desk displaying a video, lit by red light",
+    "source": "https://images.pexels.com/photos/11809800/pexels-photo-11809800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/smart-phone-displaying-a-video-11809800/",
+    "license": "pexels-license",
+    "attribution": "Deybson Mallony via Pexels",
+    "kind": "decorative",
+    "role": "gallery-media",
+    "route": "/",
+    "sectionId": null,
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "full-width strip figure under the closing action, dimmed 10% so it never competes with the tool"
+  },
+  {
+    "path": "/images/pricing-phone.png",
+    "subject": "A hand holds a phone with a yellow case over a payment terminal",
+    "purpose": "",
+    "alt": "A hand holds a smartphone over a payment terminal on a white desk",
+    "source": "https://images.pexels.com/photos/7561698/pexels-photo-7561698.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/hand-with-cellphone-over-payment-terminal-7561698/",
+    "license": "pexels-license",
+    "attribution": "SHVETS production via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/pricing/",
+    "sectionId": "plans",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "small square figure beside the trust line, never above the plan cards"
+  },
+  {
+    "path": "/images/contact-coffee.png",
+    "subject": "Overhead view of hands typing a message on a smartphone",
+    "purpose": "",
+    "alt": "Overhead view of hands typing a message in a chat app on a blue fabric background",
+    "source": "https://images.pexels.com/photos/6669795/pexels-photo-6669795.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/",
+    "license": "pexels-license",
+    "attribution": "RDNE Stock project via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/contact/",
+    "sectionId": "what-to-include",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "landscape figure under the subject cards, quiet caption",
+    "caption": "Write it like a message — say what you were doing and what went wrong."
+  },
+  {
+    "path": "/images/entities/prompt-gemini-wedding-2026.svg",
+    "subject": "Gemini Wedding Photo Editing Prompts 2026",
+    "purpose": "",
+    "alt": "Gemini Wedding Photo Editing Prompts 2026",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-gemini-wedding-2026",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-gemini-saree-2026.svg",
+    "subject": "Gemini Saree Photo Editing Prompts 2026",
+    "purpose": "",
+    "alt": "Gemini Saree Photo Editing Prompts 2026",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-gemini-saree-2026",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-1980s-chatgpt.svg",
+    "subject": "1980s AI Photo Prompt for ChatGPT",
+    "purpose": "",
+    "alt": "1980s AI Photo Prompt for ChatGPT",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-1980s-chatgpt",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-gemini-baby-2026.svg",
+    "subject": "Gemini Baby Photo Editing Prompts 2026",
+    "purpose": "",
+    "alt": "Gemini Baby Photo Editing Prompts 2026",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-gemini-baby-2026",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-nano-banana-linkedin-2026.svg",
+    "subject": "Nano Banana LinkedIn Headshot Prompts 2026",
+    "purpose": "",
+    "alt": "Nano Banana LinkedIn Headshot Prompts 2026",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-nano-banana-linkedin-2026",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/prompt-rainy-day-monsoon-20.svg",
+    "subject": "Rainy Day Photo Editing Prompts: 20 Moody Monsoon Looks",
+    "purpose": "",
+    "alt": "Rainy Day Photo Editing Prompts: 20 Moody Monsoon Looks",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "prompt-rainy-day-monsoon-20",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#14090e;--surface:#201219;--surface-2:#2a1a22;--text:#f5ebdd;--text-dim:#c9b8a6;--accent:#f0a13c;--accent-ink:#1d0e05;--secondary:#e0695a;--edge:#7d616c;--radius-card:16px;--radius-control:10px;--container:1180px;--measure:72ch;}html{background:var(--background);color:var(--text);}body{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:17px;line-height:1.6;margin:0;background:var(--background);}h1,h2,h3{font-family:'Anybody',system-ui,sans-serif;font-weight:700;letter-spacing:-0.01em;text-wrap:balance;line-height:1.15;}a{color:var(--accent);}p,li,figcaption{text-wrap:pretty;}:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}.btn{border-radius:var(--radius-control);min-height:44px;padding:0 20px;font:inherit;font-weight:600;cursor:pointer;}.btn-primary{background:var(--accent);color:var(--accent-ink);}.btn-primary:hover{background:#f4b25c;}.btn-primary:active{background:#d98f2e;}.btn-primary[aria-disabled='true']{opacity:.45;cursor:not-allowed;}.btn-secondary{background:var(--surface);color:var(--text);border:1.5px solid var(--edge);}.btn-secondary:hover{border-color:var(--accent);color:var(--accent);}.btn-secondary:active{background:var(--surface-2);}.card{background:var(--surface);border-radius:var(--radius-card);padding:24px;}input,select,textarea{background:var(--surface-2);color:var(--text);border:1.5px solid var(--edge);border-radius:var(--radius-control);padding:10px 12px;font:inherit;}input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;}.quiet-link{color:var(--text-dim);text-decoration:underline;text-underline-offset:3px;background:none;border:none;cursor:pointer;font:inherit;min-height:24px;}.quiet-link:hover{color:var(--text);}.quiet-link:active{color:var(--accent);}.drop{border:1.5px dashed var(--edge);border-radius:var(--radius-control);background:var(--surface-2);}.drop:hover,.drop.over{border-color:var(--accent);}.small{font-size:15px;color:var(--text-dim);}header,footer{background:#1a0d13;}@media(max-width:900px){.menu-btn{display:flex;}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "lyric-video-maker"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "lyric-video-maker"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"],
   "ogImage": "/images/hero-creator.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Site",
-      "links": [
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Use",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund-policy/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Vikas Editor Video is an independent, third-party library. It has no affiliation with, sponsorship from, or endorsement by the creator known as Vikas editing, CapCut (ByteDance), VN Video Editor, Google or OpenAI. Video exports are rendered on your own device; first export free up to 60 seconds.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Lyric Video Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
     ]
   },
-  "analyticsTags": {
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "vikaseditorvideo.stream"
-    }
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund Policy",
+        "href": "/refund-policy/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of Service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie Policy",
+        "href": "/cookies/"
+      }
+    ]
   }
+],
+  "footerNote": "Vikas Editor Video is an independent site run by its owner, not affiliated with CapCut, VN (VlogNow) or any app it links to. Your lyrics and audio are processed in your browser and are not uploaded. Nothing here is legal or financial advice."
 }

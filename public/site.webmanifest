@@ -1,11 +1,11 @@
 {
   "name": "Vikas Editor Video",
   "short_name": "Vikas Editor Video",
-  "description": "Shipsite generated site for vikas editor video",
+  "description": "Paste your lyrics, pick a beat, and render a vertical lyric video right in your browser — free MP4 download. Plus verified CapCut templates, VN codes and AI photo prompts.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#12100e",
-  "theme_color": "#12100e",
+  "background_color": "#14090e",
+  "theme_color": "#14090e",
   "icons": [
     {
       "src": "/favicon.svg",

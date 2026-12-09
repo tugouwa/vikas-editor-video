@@ -1,43 +1,44 @@
 {
-  "title": "Terms of Use",
-  "description": "The terms of use for Vikas Editor Video: what the site provides, what it is not, and how paid plans and refunds work.",
-  "h1": "Terms of Use",
-  "heroText": "By using Vikas Editor Video you agree to the terms on this page. They are short on purpose.",
+  "title": "Terms of Service — Vikas Editor Video",
+  "description": "The terms for using Vikas Editor Video: your rights to the material you edit, third-party links, subscriptions and liability.",
+  "h1": "Terms of Service",
+  "heroText": "By using this site you agree to the terms below. They are short on purpose: they cover who owns what you make, how subscriptions work, and what the site is and is not responsible for.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-the-site-provides",
-      "title": "What the site provides",
-      "body": "The site lists CapCut templates, VN codes, photo prompts and guides, checked on the day they were published and marked when they stop working. Content is provided as is, with no promise that a listed template or code will keep working in future app versions."
+      "id": "your-material",
+      "title": "The material you edit",
+      "body": "You keep all rights to the lyrics and audio you bring to the tool. You confirm you have permission to use them: if a song is copyrighted, getting the rights to it is your job, and the video you render is your responsibility to publish lawfully."
     },
     {
-      "id": "independence-and-trademarks",
-      "title": "Independence and trademarks",
-      "body": "Vikas Editor Video is an independent site run by its owner and is not affiliated with, endorsed by, or sponsored by CapCut, VN Video Editor, Instagram, Google or any template author. Those names are used only to describe what a page covers. Template and song rights belong to their own creators."
+      "id": "third-party-links",
+      "title": "Links to third-party sites and apps",
+      "body": "Alongside the lyric video maker, this site collects verified links and guides: a trending reel template pick, a vn code that opens a template in an editor app, a gemini photo prompt for portrait edits, or a birthday photo prompt guide for family and friends. These belong to their own owners. Vikas Editor Video is independent and is not affiliated with, sponsored by or endorsed by CapCut, VN or any app it links to."
     },
     {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Paid plans, their prices and what each includes are listed on the [pricing page](/pricing/). Cancelling and refunds follow the terms stated there and on the refund policy page. Use the site lawfully: do not scrape, resell its listings, or use prompts and templates to make content that breaks anyone's rights."
+      "id": "subscriptions",
+      "title": "Subscriptions and cancelling",
+      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel. You can cancel at any time from your account page and keep the benefits to the end of the period you paid for. Refunds follow the [refund policy](/refund-policy/) page."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The site and its tool are provided as they are, without a warranty that every project will render exactly as you expect. To the extent the law allows, the site is not liable for losses that come from videos you make, links you follow or payments handled by a third-party provider."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Article",
-        "@id": "https://vikaseditorvideo.stream/terms/#article",
-        "headline": "Terms of Use",
-        "author": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Vikas Editor Video"
-        },
-        "url": "https://vikaseditorvideo.stream/terms/"
-      }
-    ]
+    "@type": "Article",
+    "name": "Terms of Service — Vikas Editor Video",
+    "url": "https://vikaseditorvideo.stream/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
+    }
   }
 }

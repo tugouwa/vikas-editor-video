@@ -1,0 +1,51 @@
+{
+  "title": "Your Account — Vikas Editor Video",
+  "description": "Sign in to manage your Vikas Editor Video plan, billing and archived lyric video projects.",
+  "h1": "Your Account",
+  "heroText": "Sign in to see the plan you are on, manage billing, and open the lyric video projects Pro keeps in your archive. The tool itself needs no account: you only sign in to manage a subscription.",
+  "ctas": [
+    {
+      "label": "Continue with Google",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    }
+  ],
+  "sections": [
+    {
+      "id": "signin",
+      "title": "Signing in",
+      "body": "One button, one account. Sign in with your Google account and the page opens on your plan and your saved projects. Nothing here is needed to make a lyric video: that works without any account at all."
+    },
+    {
+      "id": "manage",
+      "title": "What you can manage after signing in",
+      "body": "The account page is for plan and project housekeeping, not for editing. Everything you make with the tool stays in your browser.",
+      "items": [
+        {
+          "title": "Your plan and renewal",
+          "body": "See which plan you are on and when it renews next, and cancel a plan you no longer want. Cancelling keeps your benefits to the end of the period you paid for."
+        },
+        {
+          "title": "Your archived projects",
+          "body": "On Pro, the lyric video projects you save are kept for 365 days, so you can reopen one weeks later instead of starting over."
+        },
+        {
+          "title": "Billing questions",
+          "body": "If a charge looks wrong or you want to ask before upgrading, write through the [contact page](/contact/) and include the date of the charge."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account — Vikas Editor Video",
+    "url": "https://vikaseditorvideo.stream/account/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Vikas Editor Video",
+      "url": "https://vikaseditorvideo.stream/"
+    }
+  }
+}

@@ -1,67 +1,104 @@
 {
-  "title": "Vikas Editor Video — CapCut Templates, VN Codes & AI Prompts",
-  "description": "Vikas editor video, checked weekly: working CapCut template links, VN codes and AI photo prompts, each dated. Copy a prompt or open a template now — free, no sign-up.",
-  "h1": "Vikas editor video, verified working today",
-  "heroText": "You came here for a result: a CapCut template that opens, a VN code that scans, or an AI photo prompt you can paste. Vikas Editor Video checks every link, code and prompt before it goes live. Each entry carries the date it was verified, and anything that stops working is removed. Browsing the current week's entries is free, with no account. Pick a collection, copy what you need, and post today.",
-  "ctas": [],
+  "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
+  "description": "Paste your lyrics, add a song, and Vikas Editor Video builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
+  "h1": "Free AI Lyric Video Maker Online",
+  "heroText": "Vikas Editor Video turns your song lyrics into a finished vertical lyric video: paste the lines, add your audio track, and every line is timed across the song, with a style theme matched from your words. The video renders in your browser and downloads as an MP4. It is free to use and there is nothing to install.",
+  "ctas": [
+    {
+      "label": "Make my lyric video",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the lyric video maker works",
-      "body": "The maker on this page turns your written lines into a 9:16 lyric video, rendered on your own device in the browser. Paste your lyrics, pick the music and a text style, press one button, and download the finished MP4. Nothing is uploaded to a server, and you do not need an account to make your first one.",
+      "title": "How it works",
+      "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Here the timing, the format and the look are done for you in four steps.",
       "steps": [
         {
           "title": "Paste your lyrics",
-          "body": "One line per screen; an empty line starts a new verse. A counter shows how many lines are ready as you type or paste."
+          "body": "Paste the lines of your song in order. The maker splits them into captions, one per line, ready to be timed."
         },
         {
-          "title": "Pick the music",
-          "body": "Add your own song — MP3, M4A or WAV — and your lines spread evenly across it, or choose a built-in beat: Lofi chai at 90 BPM, Dhol drop at 128 BPM, or Night Drive at 100 BPM."
+          "title": "Add your audio (optional)",
+          "body": "Attach the song and each line is timed across the track, so captions land on the words. Leave the audio out and the lines still get an even rhythm you can keep."
         },
         {
-          "title": "Choose a text style",
-          "body": "Three styles change how each line lands: Bold pop, Karaoke Fill, where words colour in as the beat moves, and Clean Lines."
+          "title": "Pick a style",
+          "body": "A style theme is matched from your lyrics, so a soft line gets a soft look and a party line gets colour and movement. The video is built vertical, 9:16."
         },
         {
-          "title": "Render, preview and download",
-          "body": "Press Make my lyric video. The frames draw and record on your device with a progress bar; a 9:16 preview plays below with play, pause and a seek bar. Download the MP4 — your first export is free."
+          "title": "Render and download",
+          "body": "The video is rendered in your browser and saved as an MP4 you download straight away. Nothing is stamped on the picture."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "One finished file, ready for the apps you already post with.",
+      "items": [
+        {
+          "title": "A vertical MP4",
+          "body": "9:16, sized for Instagram Reels, YouTube Shorts and WhatsApp status, so it fills the screen with no black bars."
+        },
+        {
+          "title": "Line-by-line timing",
+          "body": "Every caption holds for its own stretch of the song instead of a fixed timer, so the video reads like the words are being sung."
+        },
+        {
+          "title": "A look that fits the song",
+          "body": "The style theme is chosen from the words themselves, so you do not pick fonts and colours by hand."
+        },
+        {
+          "title": "A clean download",
+          "body": "The MP4 is the finished result. Your lyrics and audio stay in your browser; the video is put together on your device."
+        }
+      ]
+    },
+    {
+      "id": "why-here",
+      "title": "Why use this instead of a big editor",
+      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikas Editor Video does only that job, and does it free.",
+      "items": [
+        {
+          "title": "One job, done now",
+          "body": "No timeline, no projects, no render queue on someone else's server. Paste, render, download, post."
+        },
+        {
+          "title": "A verified library beside it",
+          "body": "The same trend has a wider toolset: working CapCut template links, VN template codes ([editingbyvikas.com](https://editingbyvikas.com/vn-cinematic-code/), read 2 Dec 2026), ChatGPT photo prompts and photo editing prompts to paste into Gemini or ChatGPT, Instagram bio ideas and Instagram reel template picks. Every entry in the library carries a verification date, and entries that stop working are taken down instead of left up ([templatebyvikasediting.com](https://templatebyvikasediting.com/), read 2 Dec 2026). The Pro plan at $3.99 a month or $39.99 a year opens the full archive; this week's verified entries are free below."
         }
       ]
     },
     {
       "id": "latest-additions",
-      "title": "Latest additions",
-      "body": "The maker sits beside a checked library: CapCut template links, VN codes and AI photo prompts, each dated the week it was verified. While your video renders, browse the freshest entries — from a birthday photo prompt to a studio headshot — all in the library, dated and checked.",
+      "title": "Latest verified entries",
+      "body": "Recently verified entries from the library, checked before they were listed. Free visitors see the entries verified in the last 7 days.",
       "table": {
-        "caption": "Verified this week",
+        "caption": "Latest verified entries (checked 2 Dec 2026)",
         "columns": [
           "Entry",
-          "What you get",
-          "Checked"
+          "Type",
+          "Tool",
+          "Verified"
         ],
         "rows": [
           {
             "cells": [
-              "Morning Chai on the Balcony",
-              "AI photo prompt for a sunrise chai portrait",
+              "Gemini Wedding Photo Editing Prompts 2026",
+              "Photo editing prompts",
+              "Gemini",
               "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "prompt-morning-chai",
-            "evidenceRefs": [
-              "ev_024"
-            ],
-            "observedAt": "2026-12-02",
-            "sourceUrl": "https://templatebyvikasediting.com/"
-          },
-          {
-            "cells": [
-              "Festival Courtyard Portrait",
-              "Festive portrait prompt with marigold garlands and diyas",
-              "2026-12-02"
-            ],
-            "status": "working",
-            "recordKey": "prompt-festival-courtyard",
+            "recordKey": "prompt-gemini-wedding-2026",
             "evidenceRefs": [
               "ev_021"
             ],
@@ -70,12 +107,43 @@
           },
           {
             "cells": [
-              "VN cinematic code",
-              "One code that imports a cinematic preset into VN",
+              "Gemini Saree Photo Editing Prompts 2026",
+              "Photo editing prompts",
+              "Gemini",
               "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "vn-cinematic-code",
+            "recordKey": "prompt-gemini-saree-2026",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "1980s AI Photo Prompt for ChatGPT",
+              "ChatGPT photo prompt",
+              "ChatGPT",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "prompt-1980s-chatgpt",
+            "evidenceRefs": [
+              "ev_021"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://vikasediting.com/"
+          },
+          {
+            "cells": [
+              "Gemini Baby Photo Editing Prompts 2026",
+              "Photo editing prompts",
+              "Gemini",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "prompt-gemini-baby-2026",
             "evidenceRefs": [
               "ev_024"
             ],
@@ -84,95 +152,137 @@
           },
           {
             "cells": [
-              "Template by Vikas editing",
-              "CapCut template workflow page for a reusable edit structure",
+              "Nano Banana LinkedIn Headshot Prompts 2026",
+              "Photo editing prompts",
+              "Nano Banana",
               "2026-12-02"
             ],
             "status": "working",
-            "recordKey": "capcut-template-by-vikas-editing",
+            "recordKey": "prompt-nano-banana-linkedin-2026",
             "evidenceRefs": [
-              "ev_019"
+              "ev_024"
             ],
             "observedAt": "2026-12-02",
-            "sourceUrl": "https://www.capcut.com/features/template-by-vikas-editing"
+            "sourceUrl": "https://templatebyvikasediting.com/"
+          },
+          {
+            "cells": [
+              "Rainy Day Photo Editing Prompts: 20 Moody Monsoon Looks",
+              "Photo editing prompts",
+              "any AI photo tool",
+              "2026-12-02"
+            ],
+            "status": "working",
+            "recordKey": "prompt-rainy-day-monsoon-20",
+            "evidenceRefs": [
+              "ev_024"
+            ],
+            "observedAt": "2026-12-02",
+            "sourceUrl": "https://templatebyvikasediting.com/"
           }
         ],
         "lastCheckedAt": "2026-12-02"
       }
     },
     {
-      "id": "why-verified",
-      "title": "Why the dates matter",
-      "body": "The free sites that rank for these searches say it themselves: their links stop working before anyone notices. They fix them only after a visitor hits a dead one (Template By Vikas Editing, as of 2 December 2026). This library works the other way round. Entries are opened, scanned and pasted on a weekly schedule, and anything that fails comes off the list instead of waiting for you to find it. The lyric video maker needs no such check: it renders from what you paste, on your own device, every time."
-    },
-    {
       "id": "disclaimer",
-      "title": "Disclaimer",
-      "body": "Vikas Editor Video is an independent, third-party library and tool. It has no affiliation with, sponsorship from, or endorsement by the creator known as Vikas editing, CapCut (ByteDance), VN Video Editor, Google or OpenAI. Templates, codes, prompts and apps named here belong to their original owners. Links and codes can change or stop working when their platforms update. Each entry carries the date it was last checked, and entries that fail the checks are removed. Use these entries and the maker only with content you have the rights to."
+      "title": "Independence and disclaimer",
+      "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN (VlogNow), Google or OpenAI, and it does not host their content or their apps. Product names appear on this page only to describe what people search for. Templates, codes and prompts belong to their original creators. Verified entries can stop working when a rights holder changes or removes them, so each one carries the date it was last checked, and [write to us](/contact/) if you find one that no longer works. How visitor data is handled is set out in the [privacy policy](/privacy/) and the [terms of service](/terms/)."
     },
     {
-      "id": "start-today",
-      "title": "Start today",
-      "body": "Scroll back to the maker, paste the lines you already have, and press Make my lyric video. Your first export is free, no account needed — the finished MP4 is yours while the trend is still moving."
+      "id": "ready",
+      "title": "Ready to post",
+      "body": "Paste your lyrics and have the video before the song ends."
     }
   ],
   "faq": [
     {
-      "question": "What is Vikas Editor Video?",
-      "answer": "A lyric video maker and a verified library for phone-first reel creators. Paste lyrics, pick a song or a built-in beat, and the maker renders a 9:16 lyric video on your device. Beside it, the library collects CapCut template links, VN codes and AI photo prompts, each verified before publication with the date it was last checked."
+      "question": "Do I need to sign up to make a lyric video?",
+      "answer": "No. The maker runs right on this page: paste your lyrics, add the song if you have it, and render. There is no account step before you see a finished video."
     },
     {
-      "question": "Is anything paid?",
-      "answer": "Your first lyric video export is free, no account, no watermark, up to 60 seconds. The library's current week of verified entries is also free. A Pro plan lifts the export cap to 3 minutes per video, opens the full archive beyond the last 7 days, and adds whole-wave packs, a weekly email digest and an ad-free read. The [pricing page](/pricing/) lists the plans and prices."
+      "question": "What does Pro add?",
+      "answer": "Pro costs $3.99 a month or $39.99 a year and opens the full 365-day archive of verified entries — CapCut template links, VN template codes and AI photo prompts — instead of the last 7 days free visitors see. New customers get their first month at $1.99. Details are on the [pricing page](/pricing/)."
     },
     {
-      "question": "Do I need to upload my song?",
-      "answer": "No. Adding your own MP3, M4A or WAV spreads your lines across it, but you can skip it and pick a built-in beat instead — Lofi chai at 90 BPM, Dhol drop at 128 BPM or Night Drive at 100 BPM. Either way the rendering happens in your browser; your files are not uploaded anywhere."
+      "question": "Will my video have a watermark?",
+      "answer": "No. The download is an MP4 export without watermark — no logo, no credit line, nothing added over your words. What you render is what you post."
     },
     {
-      "question": "How long can my lyric video be?",
-      "answer": "As long as your lyrics need. The free export covers the first 60 seconds of the finished video, and Pro raises the export limit to 3 minutes. If your video runs longer than 60 seconds, the maker tells you before it records, and you can trim lines or shorten the beat."
+      "question": "Where does my audio go when I add it?",
+      "answer": "Nowhere. The video is rendered in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
+    },
+    {
+      "question": "Is the output right for Instagram Reels?",
+      "answer": "Yes. The video is rendered 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame. Post the MP4 exactly as it downloads."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Vikas Editor Video",
-    "url": "https://vikaseditorvideo.stream/",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Web",
-    "description": "Verified library of CapCut templates, VN codes and AI photo prompts for phone-first reel creators.",
-    "offers": {
-      "@type": "AggregateOffer",
-      "lowPrice": "0",
-      "highPrice": "39.99",
-      "priceCurrency": "USD",
-      "offers": [
-        {
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Vikas Editor Video",
+        "url": "https://vikaseditorvideo.stream/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Vikas Editor Video",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "url": "https://vikaseditorvideo.stream/",
+        "description": "Free AI lyric video maker: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
+        "offers": {
           "@type": "Offer",
-          "name": "Free",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Pro",
           "price": "3.99",
           "priceCurrency": "USD"
-        },
-        {
-          "@type": "Offer",
-          "name": "Pro (yearly)",
-          "price": "39.99",
-          "priceCurrency": "USD"
         }
-      ]
-    }
-  },
-  "hero": {
-    "src": "/images/hero-creator.png",
-    "alt": "A creator filming a short video on her phone",
-    "credit": "Anna Shvets via Pexels",
-    "sourceUrl": "https://www.pexels.com/photo/woman-filming-vlog-on-smartphone-camera-6593779/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need to sign up to make a lyric video?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The maker runs right on this page: paste your lyrics, add the song if you have it, and render. There is no account step before you see a finished video."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does Pro add?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pro costs $3.99 a month or $39.99 a year and opens the full 365-day archive of verified entries instead of the last 7 days free visitors see. New customers get their first month at $1.99."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will my video have a watermark?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The download is an MP4 export without watermark — no logo, no credit line, nothing added over your words."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where does my audio go when I add it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere. The video is rendered in your browser, so your lyrics and audio stay on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the output right for Instagram Reels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The video is rendered 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame."
+            }
+          }
+        ]
+      }
+    ]
   }
 }
