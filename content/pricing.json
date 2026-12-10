@@ -3,24 +3,6 @@
   "description": "Pro plans for Vikas Editor Video: from $1.99 for your first month. Export without watermark, keep a 365-day archive, use every preset. Cancel anytime.",
   "h1": "Vikas Editor Video Pro pricing",
   "heroText": "Vikas Editor Video is for anyone who wants a Vikas-style reel made from their own photos and one song. The maker runs free in your browser; the Pro plans are for creators who keep making reels and want the full export and library.",
-  "ctas": [
-    {
-      "label": "Start Pro — $1.99 first month",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    }
-  ],
   "sections": [
     {
       "id": "plans",

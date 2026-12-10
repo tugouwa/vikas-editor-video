@@ -11,13 +11,14 @@ import { useState } from "react";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const strings: UiStrings = uiStringsFor(config.language);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
+  const activePath = currentPath ?? pathname;
   const isCurrent = (href: string) => {
-    const base = pathname?.replace(/\/$/, "") || "";
+    const base = activePath?.replace(/\/$/, "") || "";
     const target = href.replace(/\/$/, "");
     return base === target;
   };
