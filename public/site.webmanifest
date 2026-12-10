@@ -1,11 +1,11 @@
 {
   "name": "Vikas Editor Video",
   "short_name": "Vikas Editor Video",
-  "description": "Paste your lyrics, pick a beat, and render a vertical lyric video right in your browser — free MP4 download. Plus verified CapCut templates, VN codes and AI photo prompts.",
+  "description": "Make a Vikas-style vertical reel from your photos and a song, right in your browser. First render free — no app, no sign-in. Plus weekly verified template links.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#14090e",
-  "theme_color": "#14090e",
+  "background_color": "#150a10",
+  "theme_color": "#150a10",
   "icons": [
     {
       "src": "/favicon.svg",

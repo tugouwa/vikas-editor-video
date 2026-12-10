@@ -1,25 +1,29 @@
 {
   "title": "Cookie Policy — Vikas Editor Video",
-  "description": "Cookie Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
-  "h1": "Cookie Policy",
-  "heroText": "This page states the cookie policy for Vikas Editor Video. Practices change only after this page is updated.",
+  "description": "Which cookies Vikas Editor Video uses and why.",
+  "h1": "Cookie policy",
+  "heroText": "What the site stores in your browser, and why.",
   "ctas": [],
   "sections": [
     {
-      "id": "cookies",
-      "title": "Cookies",
-      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated before they go live, and the change will be listed here with the date it was made."
+      "id": "essential-cookies",
+      "title": "Essential cookies",
+      "body": "The site sets only the cookies it needs to work: keeping you signed in if you have a plan, and remembering your reel settings such as the chosen vn editor preset so the maker opens the way you left it."
     },
     {
-      "id": "non-affiliation",
-      "title": "Non-Affiliation",
-      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks referenced belong to their respective owners and are used for identification only."
+      "id": "payment-cookies",
+      "title": "Payment cookies",
+      "body": "When you check out, Stripe may set its own cookies to run the payment securely. Those cookies are covered by Stripe's own policy, and the site does not use them for anything else."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "You can clear or block cookies in your browser settings. Blocking essential cookies may stop sign-in and checkout from working. Questions about data go through the [contact form](/contact/); see also the [privacy policy](/privacy/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "dateModified": "2026-12-09"
+    "@type": "Article",
+    "name": "Cookie Policy — Vikas Editor Video"
   }
 }

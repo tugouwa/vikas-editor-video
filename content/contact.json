@@ -1,67 +1,83 @@
 {
-  "title": "Contact Vikas Editor Video",
-  "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
-  "h1": "Contact Vikas Editor Video",
-  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in — say what you were doing and what went wrong, and you will get a reply.",
-  "ctas": [],
+  "title": "Contact & Dead Link Reports — Vikas Editor Video",
+  "description": "Reach the Vikas Editor Video team through the message form: report a dead link or a wrong result, ask about billing or Pro, or send a privacy request.",
+  "h1": "Contact & dead link reports",
+  "heroText": "This site is run by one owner, and the form below goes straight to that owner's inbox. Write about anything the site got wrong, anything missing, or anything about your account or data. You do not need an account to write.",
+  "ctas": [
+    {
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-to-write",
+      "id": "what-to-write-about",
       "title": "What to write about",
-      "body": "One subject per message works best.",
+      "body": "Any of these five subjects gets a real answer. One message per subject keeps the reply fast.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "If a lyric video comes out with the wrong timing or a broken look, include the lyrics you pasted and the result you expected, so the problem can be reproduced."
+          "body": "If a reel came out with mistimed cuts, a broken overlay or a track that drifts, tell the owner what went wrong."
         },
         {
-          "title": "A broken link or expired code",
-          "body": "Tell us the entry name from the library and what happens when you open it. Entries that stop working are taken down, not left up."
+          "title": "A dead link or dead code",
+          "body": "When a template link, VN code or prompt page stops working, report it. Every entry carries a check date, so a report pins down which entry broke."
         },
         {
-          "title": "A missing feature or trend",
-          "body": "Say what you were trying to make and what tool or entry you wished existed. Requests steer what gets built next."
+          "title": "A missing feature or new trend",
+          "body": "Ask for a preset, a new style or a trend you want covered. Requests shape what ships after launch."
         },
         {
-          "title": "Billing or a refund",
-          "body": "For a Pro payment or a cancellation question, include your order reference. Refund terms are on the [refund policy](/refund-policy/) page."
+          "title": "A billing or Pro question",
+          "body": "Questions about the Pro plan, a charge, a renewal or a refund, answered against the terms on the refund and cancellation policy page."
         },
         {
-          "title": "A privacy request",
-          "body": "Ask for what you need — a copy of your data or a deletion — and it will be handled. What is collected and kept is listed in the [privacy policy](/privacy/)."
+          "title": "A privacy or data request",
+          "body": "Ask what is stored or ask for deletion, as described in the privacy policy."
         }
       ]
     },
     {
       "id": "what-to-include",
-      "title": "What helps us answer faster",
-      "body": "A few details turn a reply-around into a fix: what page you were on, what you put in, what you got instead, and whether you were on a phone or a computer. For anything about Pro, add your order reference.",
+      "title": "What to include",
+      "body": "The more specific the message, the faster the fix. Three details cover most cases.",
+      "items": [
+        {
+          "title": "For a wrong result",
+          "body": "The inputs you used, the preset you chose, and the result you expected instead."
+        },
+        {
+          "title": "For a dead link",
+          "body": "The page you were on and the entry that failed, copied exactly."
+        },
+        {
+          "title": "For billing",
+          "body": "The date of the charge and the email you paid with, so the payment can be found."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What this site cannot help with",
+      "body": "The site does not edit your footage by hand, restore lost files, or settle disputes between you and Instagram, YouTube, CapCut or VN. It also cannot recover a reel you closed without downloading; once the browser tab is gone, the render is gone. For anything in those lanes, use the app that made the file.",
       "image": {
         "src": "/images/contact-coffee.png",
-        "alt": "Overhead view of hands typing a message on a phone resting on a blue fabric background",
-        "caption": "Write it like a message to a friend: what you were doing, and what went wrong.",
-        "credit": "Photo: RDNE Stock project via Pexels"
+        "alt": "Hands typing a message on a smartphone",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/thumbs-typing-on-smartphone-6669795/"
       }
     },
     {
-      "id": "cannot-help",
-      "title": "What this site cannot help with",
-      "body": "Questions about the CapCut, VN, Gemini or ChatGPT apps themselves go to those apps' own support, since this site is not part of any of them. Permission to use a song or a template is a question for its rights holder: no one here can grant rights to someone else's work. And reports about an entry's look belong with the entry — say the entry name, not just the link."
-    },
-    {
-      "id": "back-to-work",
-      "title": "Back to making videos",
-      "body": "If the question was only in the way of a lyric video, the maker is still free on the home page."
+      "id": "response-time",
+      "title": "When to expect a reply",
+      "body": "Messages are read most days and answered in order, usually within a few days. Billing messages about an active subscription are answered first."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Contact Vikas Editor Video",
-    "author": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
-    },
+    "headline": "Contact & dead link reports",
     "publisher": {
       "@type": "Organization",
       "name": "Vikas Editor Video",

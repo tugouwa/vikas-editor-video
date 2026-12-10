@@ -13,12 +13,10 @@
     "/images/prompt-portrait.png",
     "/images/vision-manifest.json",
     "/images/vn-scan.png",
-    "/images/entities/prompt-gemini-wedding-2026.svg",
-    "/images/entities/prompt-gemini-saree-2026.svg",
-    "/images/entities/prompt-1980s-chatgpt.svg",
-    "/images/entities/prompt-gemini-baby-2026.svg",
-    "/images/entities/prompt-nano-banana-linkedin-2026.svg",
-    "/images/entities/prompt-rainy-day-monsoon-20.svg"
+    "/images/entities/pricing-exports.svg",
+    "/images/entities/pricing-watermark.svg",
+    "/images/entities/pricing-archive.svg",
+    "/images/entities/pricing-library.svg"
   ],
   "missing": []
 }

@@ -12,70 +12,13 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
+//
+// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  skipLabel: "Skip to content",
-  menuLabel: "Menu",
-  closeLabel: "Close menu",
-  homeLabel: "Home",
-
-  // Lyric video maker
-  toolRegionLabel: "Lyric video maker",
-  lyricsLabel: "Your lyrics",
-  lyricsPlaceholder: "Paste your lines here — one line per screen…",
-  lyricsHint: "One line per screen; an empty line starts a new verse.",
-  lineCount: "{count} lines ready",
-  audioLabel: "Your song (optional)",
-  lengthLabel: "Video length in seconds (used when no audio)",
-  lengthHint: "No song? Set how long the video runs.",
-  captionCount: "{count} captions",
-  audioHint: "MP3, M4A or WAV — your lines spread evenly across it.",
-  audioChosen: "Using your song: {name}",
-  beatLabel: "Beat",
-  beatHint: "No song? Pick a built-in beat and the lines ride it.",
-  styleLabel: "Text style",
-  makeReady: "Make my lyric video",
-  makeNeedLyrics: "Paste your lyrics first",
-  workingLabel: "Rendering your video…",
-  progressAria: "Rendering progress",
-  stageLyrics: "Timing your lines",
-  stageDraw: "Drawing the frames",
-  stageRecord: "Recording the video",
-  previewLabel: "9:16 preview",
-  play: "Play preview",
-  pause: "Pause preview",
-  seekLabel: "Preview position",
-  exportLabel: "Download MP4",
-  exportWorking: "Recording… {percent}%",
-  resetLabel: "Start over",
-  resultNote: "Rendered on your own device · first export free",
-  errorNoLyrics: "Paste your lyrics first.",
-  errorNoAudio: "That file can't be decoded — try an MP3, M4A or WAV.",
-  errorNoBeat: "Pick a beat or add your song.",
-  errorExport: "The recording didn't finish. Try again.",
-  exampleLabel: "Try with sample lyrics",
-  exampleCredit: "Sample lyrics written for this site's examples, released under CC0 (no rights reserved; free for commercial use and adaptation).",
-  trialTitle: "Your free export is used",
-  trialWorkaround: "Your last video is still above — download it any time.",
-  offerButton: "Try Pro — $1.99 first month",
-  offerTerms: "then $3.99/month · cancel anytime",
-  offerBulletArchive: "The full archive, not just the last 7 days",
-  offerBulletPack: "One-tap copy of a whole template wave",
-  offerBulletAdFree: "Pages without ads",
-  seePricing: "See pricing",
-
-  // Contact form
-  contactHeading: "Send us a message",
-  contactIntro: "Questions about the tool, a plan or a charge — write here and we reply by email.",
-  emailLabel: "Your email",
-  emailPlaceholder: "you@example.com",
-  messageLabel: "Your message",
-  messagePlaceholder: "What do you need help with?",
-  sendLabel: "Send message",
-  statusSending: "Sending…",
-  statusStored: "Message received — we'll reply to your email.",
-  statusError: "That didn't send. Check your connection and try again.",
+  // toolStart: "Start",
+  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

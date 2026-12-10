@@ -1,44 +1,29 @@
 {
-  "title": "Terms of Service — Vikas Editor Video",
-  "description": "The terms for using Vikas Editor Video: your rights to the material you edit, third-party links, subscriptions and liability.",
-  "h1": "Terms of Service",
-  "heroText": "By using this site you agree to the terms below. They are short on purpose: they cover who owns what you make, how subscriptions work, and what the site is and is not responsible for.",
+  "title": "Terms of Use — Vikas Editor Video",
+  "description": "The rules for using Vikas Editor Video.",
+  "h1": "Terms of use",
+  "heroText": "Plain rules for using this site and the reel maker.",
   "ctas": [],
   "sections": [
     {
-      "id": "your-material",
-      "title": "The material you edit",
-      "body": "You keep all rights to the lyrics and audio you bring to the tool. You confirm you have permission to use them: if a song is copyrighted, getting the rights to it is your job, and the video you render is your responsibility to publish lawfully."
+      "id": "using-the-site",
+      "title": "Using the site",
+      "body": "Vikas Editor Video is an independent site run by its owner. You may use the reel maker and read the library of guides for your own videos. Use only photos and music you have the right to use: the maker renders what you give it, and what you publish with the result is your responsibility."
     },
     {
-      "id": "third-party-links",
-      "title": "Links to third-party sites and apps",
-      "body": "Alongside the lyric video maker, this site collects verified links and guides: a trending reel template pick, a vn code that opens a template in an editor app, a gemini photo prompt for portrait edits, or a birthday photo prompt guide for family and friends. These belong to their own owners. Vikas Editor Video is independent and is not affiliated with, sponsored by or endorsed by CapCut, VN or any app it links to."
+      "id": "content-and-trademarks",
+      "title": "Content, prompts and trademarks",
+      "body": "The site's guides cover AI photo editing with a Gemini photo prompt or a birthday photo prompt, VN code import, and trending reel templates. CapCut and VN are trademarks of their owners; this site is not affiliated with them and does not speak for them. The written guides and prompt texts on this site belong to the site."
     },
     {
-      "id": "subscriptions",
-      "title": "Subscriptions and cancelling",
-      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel. You can cancel at any time by writing to us through the [contact form](/contact/) and keep the benefits to the end of the period you paid for. Refunds follow the [refund policy](/refund-policy/) page."
-    },
-    {
-      "id": "liability",
-      "title": "Liability",
-      "body": "The site and its tool are provided as they are, without a warranty that every project will render exactly as you expect. To the extent the law allows, the site is not liable for losses that come from videos you make, links you follow or payments handled by a third-party provider."
+      "id": "payments",
+      "title": "Payments and accounts",
+      "body": "Pro is a subscription billed monthly or yearly through Stripe. It renews until you cancel, and cancelling is described on the [refund and cancellation page](/refund-policy/). Prices and plan limits are on the [pricing page](/pricing/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Terms of Service — Vikas Editor Video",
-    "url": "https://vikaseditorvideo.stream/terms/",
-    "author": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video",
-      "url": "https://vikaseditorvideo.stream/"
-    }
+    "name": "Terms of Use — Vikas Editor Video"
   }
 }

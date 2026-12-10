@@ -58,9 +58,6 @@ export type Dataset = { columns: string[]; rows: DatasetRow[]; lastCheckedAt?: s
 export type CapabilityRunContext = {
   params: Record<string, string | number | boolean | string[]>;
   dataset?: Dataset;
-  /** Host hooks a client surface (the tool component) lends the runner: the
-   * recording itself stays in the component, the runner shapes the result. */
-  host?: { record: () => Promise<CapabilityResult["file"] | null> };
 };
 
 export type CapabilityResult = {

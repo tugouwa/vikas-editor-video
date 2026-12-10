@@ -1,39 +1,29 @@
 {
-  "title": "Refund Policy — Vikas Editor Video",
-  "description": "When and how to ask Vikas Editor Video for a refund: wrong or duplicate charges, a tool that did not work, and how cancelling works.",
-  "h1": "Refund Policy",
-  "heroText": "Plans can be cancelled at any time, and cancelling always keeps your benefits to the end of the period you already paid for. A refund is for the rarer cases below: a charge that went wrong, or a tool that did not do its job for you.",
+  "title": "Refund & Cancellation Policy — Vikas Editor Video",
+  "description": "How to cancel Pro and when a refund applies.",
+  "h1": "Refunds and cancellation",
+  "heroText": "How to stop a Pro plan, and when money comes back.",
   "ctas": [],
   "sections": [
     {
-      "id": "when-refund",
-      "title": "When you can ask for a refund",
-      "body": "Ask if you were charged twice, charged after you had already cancelled, or if the tool failed to produce your lyric video and the problem turned out to be on our side. The discounted first month counts like any other period: if it qualifies, we refund what you actually paid, not the regular price."
-    },
-    {
-      "id": "how-refund",
-      "title": "How to ask",
-      "body": "Write through the contact form on the [contact page](/contact/). Include the date and amount of the charge and what went wrong, described in a sentence or two. We read every message and reply, and if a refund is due we send it back to the payment method you used."
-    },
-    {
       "id": "cancelling",
-      "title": "Cancelling instead of refunding",
-      "body": "Most of the time the right move is to cancel rather than ask for money back. Cancelling stops the next renewal immediately, and you keep the archive and everything else your plan covers until the end of the period you paid for."
+      "title": "Cancelling",
+      "body": "You can cancel Pro at any time. Cancelling stops the next charge; your plan keeps working to the end of the period you paid for. Write through the [contact form](/contact/) with the email on the plan and we will cancel it for you if you cannot do it in your account."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, or the tool failed and support could not fix it, write through the [contact form](/contact/) and we will refund the charge. The $1.99 first-month offer is one per customer and is not refunded once the month has run, because the plan was delivered. Renewal charges after a period you used are not refunded; cancel before the renewal date instead."
+    },
+    {
+      "id": "related",
+      "title": "Related pages",
+      "body": "Plan limits and prices are on the [pricing page](/pricing/). Refunds are handled by our payment provider Stripe once approved. The wider rules are in the [terms of use](/terms/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Refund Policy — Vikas Editor Video",
-    "url": "https://vikaseditorvideo.stream/refund-policy/",
-    "author": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Vikas Editor Video",
-      "url": "https://vikaseditorvideo.stream/"
-    }
+    "name": "Refund & Cancellation Policy — Vikas Editor Video"
   }
 }
