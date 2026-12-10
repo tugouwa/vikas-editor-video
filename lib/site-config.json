@@ -1262,8 +1262,7 @@
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
-      "google_sign_in",
-      "live_payment_keys"
+      "google_sign_in"
     ]
   },
   "analyticsTags": {

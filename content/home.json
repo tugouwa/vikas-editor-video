@@ -41,7 +41,7 @@
         },
         {
           "title": "Render and download",
-          "body": "The finished file is saved as an MP4 you download straight away. Nothing is stamped on the picture."
+          "body": "The finished file is saved as an MP4 you download straight away. Nothing is stamped on the picture. No third-party AI model is involved: your browser's own encoder writes the MP4."
         }
       ]
     },
@@ -241,6 +241,10 @@
     {
       "question": "Where does my audio go when I add it?",
       "answer": "Nowhere. The video is rendered in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
+    },
+    {
+      "question": "Which AI model generates the video?",
+      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. The [privacy policy](/privacy/) lists the little the site itself collects."
     },
     {
       "question": "Is the output right for Instagram Reels?",

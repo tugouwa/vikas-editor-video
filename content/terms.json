@@ -11,6 +11,16 @@
       "body": "You keep all rights to the lyrics and audio you bring to the tool. You confirm you have permission to use them: if a song is copyrighted, getting the rights to it is your job, and the video you render is your responsibility to publish lawfully."
     },
     {
+      "id": "breach-and-termination",
+      "title": "Breach and termination",
+      "body": "You confirm you hold the legal rights to any lyrics and audio you upload or use with the tool. If you break these terms — for example by using copyrighted music or lyrics you have no licence for, or by misusing the service — Vikas Editor Video may suspend or terminate your access to the service, stop providing paid features, remove the content concerned, and cancel your subscription without a refund under these terms. Any legal consequences of infringing use, such as copyright claims over videos you publish, are yours to bear."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use and prohibited content",
+      "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers — but the service may still not be used with unlawful material, whether rendered here or posted afterwards. You may not use the tool with: sexual or explicit (NSFW) content; violence or gore; hate speech directed at a person or group; any sexual content involving minors, which we report to the authorities without notice; deepfakes or anything that impersonates a real person without their consent; or music, lyrics or other material whose copyright or trademark you have no licence for. The site acts on reports sent through the [contact form](/contact/): a reported use is reviewed by a person, and material that breaks these terms can lead to the measures in the breach and termination section above. Because your projects never leave your device, the check you run before you post is the one that matters — use the service as if everything you make with it will be read."
+    },
+    {
       "id": "third-party-links",
       "title": "Links to third-party sites and apps",
       "body": "Alongside the lyric video maker, this site collects verified links and guides: a trending reel template pick, a vn code that opens a template in an editor app, a gemini photo prompt for portrait edits, or a birthday photo prompt guide for family and friends. These belong to their own owners. Vikas Editor Video is independent and is not affiliated with, sponsored by or endorsed by CapCut, VN or any app it links to."
