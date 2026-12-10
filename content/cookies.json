@@ -1,29 +1,25 @@
 {
   "title": "Cookie Policy — Vikas Editor Video",
-  "description": "Which cookies Vikas Editor Video uses and why.",
-  "h1": "Cookie policy",
-  "heroText": "What the site stores in your browser, and why.",
+  "description": "Cookie Policy for Vikas Editor Video: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Vikas Editor Video. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "essential-cookies",
-      "title": "Essential cookies",
-      "body": "The site sets only the cookies it needs to work: keeping you signed in if you have a plan, and remembering your reel settings such as the chosen vn editor preset so the maker opens the way you left it."
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "payment-cookies",
-      "title": "Payment cookies",
-      "body": "When you check out, Stripe may set its own cookies to run the payment securely. Those cookies are covered by Stripe's own policy, and the site does not use them for anything else."
-    },
-    {
-      "id": "managing-cookies",
-      "title": "Managing cookies",
-      "body": "You can clear or block cookies in your browser settings. Blocking essential cookies may stop sign-in and checkout from working. Questions about data go through the [contact form](/contact/); see also the [privacy policy](/privacy/)."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "name": "Cookie Policy — Vikas Editor Video"
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-10"
   }
 }
