@@ -121,6 +121,11 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
   );
 
   const sampleMode = useRef(false);
+  // A click on the primary button while the sample set is still loading queues
+  // the render instead of being dropped: the button reads "Add a song to start"
+  // until the sample track finishes decoding, so an immediate second click must
+  // not be lost.
+  const queuedStart = useRef(false);
 
   const removePhoto = useCallback((index: number) => {
     setPhotos((prev) => {
@@ -180,6 +185,7 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
       setStage("idle");
       setStageText("");
     } catch {
+      queuedStart.current = false;
       setTrackReading(false);
       setStage("idle");
       setStageText("");
@@ -304,7 +310,7 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
       setTrack(currentTrack);
 
       const startSec = grid.beats[0] ?? 0;
-      const lengthSec = sampleMode.current ? Math.min(reelLengthSec(grid), 6) : reelLengthSec(grid);
+      const lengthSec = sampleMode.current ? Math.min(reelLengthSec(grid), 4.5) : reelLengthSec(grid);
       const cuts = planCuts(grid, photos.length, preset.cutEvery, startSec, lengthSec);
 
       const imgs = await Promise.all(
@@ -320,7 +326,15 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
       );
       drawsRef.current = imgs;
       planRef.current = { cuts, lengthMs: Math.round(lengthSec * 1000), preset };
-      const canvas = canvasRef.current;
+      // The canvas mounts only once the "working" stage commits; give it a few
+      // frames before the recorder grabs it (a queued start fires immediately
+      // after the sample load, before React has flushed the stage change).
+      let canvas = canvasRef.current;
+      for (let i = 0; i < 90 && !canvas; i++) {
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        canvas = canvasRef.current;
+      }
+      if (!canvas) throw new Error("no-canvas");
       if (canvas) {
         canvas.width = REEL_W;
         canvas.height = REEL_H;
@@ -368,6 +382,7 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
     }
   }, [busy, photos, track, preset, strings, drawAt, mimes]);
 
+
   const togglePlay = useCallback(() => {
     const v = videoRef.current;
     if (!v) return;
@@ -386,6 +401,15 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
       v.removeEventListener("pause", on);
     };
   });
+
+  // A queued start (the visitor pressed "Make my reel" while the sample set was
+  // still loading) fires once the load has finished and the component has
+  // re-rendered, so it sees the idle stage and the loaded photos.
+  useEffect(() => {
+    if (stage !== "idle" || !queuedStart.current) return;
+    queuedStart.current = false;
+    void start();
+  }, [stage, start]);
 
   const showProgress = stage === "analyzing" || stage === "rendering";
   const hasStage = Boolean(result || showProgress || stage === "error");
@@ -549,7 +573,10 @@ export default function ReelMakerTool({ strings }: { strings: ReelMakerStrings }
             className={`btn-primary reel-start ${missing || limitHit ? "is-not-ready" : ""}`}
             aria-disabled={limitHit ? "true" : undefined}
             data-task-reason={taskReason}
-            onClick={start}
+            onClick={() => {
+              if (stage === "loading-sample") queuedStart.current = true;
+              else void start();
+            }}
           >
             {startLabel}
           </button>
