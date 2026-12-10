@@ -7,6 +7,7 @@
 // so no page has to pass its own path.
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 
 type ChromeProps = {
   config?: SiteConfig;
@@ -29,7 +30,9 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
   const seen = new Set<string>();
   const nav = links.filter((l: { href: string }) => (seen.has(l.href) ? false : (seen.add(l.href), true)));
   return (
-    <header className="chrome-header">
+    <>
+      <a href="#main" className="skip-link">{uiStringsFor(siteConfig.language).skipLabel}</a>
+      <header className="chrome-header">
       <div className="chrome-inner chrome-header-row">
         <a href="/" className="chrome-brand" aria-label={config.brandName}>
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={34} height={34} className="brand-logo" />
@@ -50,7 +53,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
           </div>
         </details>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 

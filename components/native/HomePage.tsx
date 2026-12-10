@@ -79,6 +79,12 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
+        {galleryMedia ? (
+          <figure className="home-gallery-strip">
+            <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
+            {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
+          </figure>
+        ) : null}
         <Faq items={content.faq} />
         {closing ? (
           <Closing
@@ -91,12 +97,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
               </a>
             }
           />
-        ) : null}
-        {galleryMedia ? (
-          <figure className="home-gallery-strip">
-            <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
-            {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
-          </figure>
         ) : null}
       </main>
       <SiteFooter path={route.path} />
