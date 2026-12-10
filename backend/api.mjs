@@ -436,6 +436,44 @@ async function siteContact(request, env) {
   return json({ ok: true });
 }
 
+// The site's own event record: the page reports each key event the moment it
+// happens (page_view with entrance on the visit's first page, task_start,
+// task_complete/task_error, export) so the visit, the run and the take-away
+// are countable afterwards. One row per event in D1.
+async function siteEvents(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "bad_request", detail: "a JSON body with name and path" }, 400);
+  }
+  const name = text(body.name).trim().slice(0, 64);
+  if (!/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)?$/.test(name)) return json({ error: "bad_request", detail: "an event name is required" }, 400);
+  let path = text(body.path).trim().slice(0, 200);
+  if (!path.startsWith("/")) {
+    try {
+      path = new URL(request.headers.get("Referer") ?? "").pathname;
+    } catch {
+      path = "";
+    }
+  }
+  let props = null;
+  if (body.props != null) {
+    try {
+      props = JSON.stringify(body.props).slice(0, 2000);
+    } catch {
+      props = null;
+    }
+  }
+  const sid = text(body.sid).trim().slice(0, 64) || null;
+  await dbRun(
+    env,
+    `INSERT INTO shipsite_events (id, name, path, props, sid) VALUES (?1, ?2, ?3, ?4, ?5)`,
+    ["evt_" + randomToken(8), name, path || null, props, sid]
+  );
+  return new Response(null, { status: 204 });
+}
+
 // --- Pro entitlements: full-pack copy + digest status ------------------------
 
 import { fullPackText, promptPackCount } from "./fullpack.mjs";
@@ -486,7 +524,7 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/pro/full-pack" && method === "POST") return fullPackRoute(request, env);
     if (path === "/api/digest/status" && method === "GET") return digestStatusRoute(request, env);
     if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
-    if (path === "/api/_site/events" && method === "POST") return new Response(null, { status: 204 });
+    if (path === "/api/_site/events" && method === "POST") return siteEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);
