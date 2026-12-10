@@ -185,10 +185,13 @@ function patchMp4Duration(bytes: ArrayBuffer, totalMs: number): ArrayBuffer {
                 if (view.getUint32(o + 16) < want) view.setUint32(o + 16, want);
               }
             } else {
-              const ts = Number(view.getBigUint64(o + 20));
+              // v1 mvhd: 32-bit timescale at o + 20, 64-bit duration at
+              // o + 24 (QA's reader reads exactly these offsets).
+              const ts = view.getUint32(o + 20);
               if (ts > 0) {
                 const want = BigInt(Math.min(Math.round((wantMs / 1000) * ts), 0xfffffffe));
-                if (view.getBigUint64(o + 28) < want) view.setBigUint64(o + 28, want);
+                const cur = view.getUint32(o + 24) * 4294967296 + view.getUint32(o + 28);
+                if (cur < Number(want)) view.setBigUint64(o + 24, want);
               }
             }
           }
