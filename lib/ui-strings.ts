@@ -55,7 +55,7 @@ const primary = {
   errorNoBeat: "Pick a beat or add your song.",
   errorExport: "The recording didn't finish. Try again.",
   exampleLabel: "Try with sample lyrics",
-  exampleCredit: "Sample lyrics written for this site's examples, released under CC0 (no rights reserved; free for commercial use and adaptation).",
+  exampleCredit: "Sample lyrics — CC0, free to use and adapt.",
   trialTitle: "Your free export is used",
   trialWorkaround: "Your last video is still above — download it any time.",
   offerButton: "Try Pro — $1.99 first month",
