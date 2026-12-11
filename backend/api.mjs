@@ -474,6 +474,28 @@ async function siteEvents(request, env) {
   return new Response(null, { status: 204 });
 }
 
+// The trust figures the pricing page shows beside the offer, counted from the
+// site's own event record over the last 7 days: entrances (a visit's first
+// page_view, props.entrance=true) and results (an export of a finished lyric
+// video). A 0 is a real answer and is sent as one; no number is ever filled in.
+async function siteSummary(env) {
+  if (!env.DB) return json({ week: null });
+  try {
+    const [visits, results] = await Promise.all([
+      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND props LIKE '%"entrance":true%' AND created_at >= datetime('now', '-7 days')`, []),
+      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'export' AND created_at >= datetime('now', '-7 days')`, []),
+    ]);
+    return json({
+      week: {
+        visits: visits ? Number(visits.n) : 0,
+        results: results ? Number(results.n) : 0,
+      },
+    });
+  } catch {
+    return json({ week: null });
+  }
+}
+
 // --- Pro entitlements: full-pack copy + digest status ------------------------
 
 import { fullPackText, promptPackCount } from "./fullpack.mjs";
@@ -525,6 +547,7 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/digest/status" && method === "GET") return digestStatusRoute(request, env);
     if (path === "/api/_site/contact" && method === "POST") return siteContact(request, env);
     if (path === "/api/_site/events" && method === "POST") return siteEvents(request, env);
+    if (path === "/api/_site/summary" && method === "GET") return siteSummary(env);
     return json({ error: "not_found" }, 404);
   } catch (err) {
     console.error(`api-error ${method} ${path}: ${err?.message ?? err}`);

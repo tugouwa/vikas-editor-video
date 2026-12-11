@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Container } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
+import WeeklyResults from "./WeeklyResults.tsx";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
 
@@ -125,7 +126,12 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
               {pricingCredit ? <figcaption>{pricingCredit}</figcaption> : null}
             </figure>
           ) : null}
-          <p className="pricing-fineprint">Prices in USD. Cancel anytime from the billing portal in your account email.</p>
+          <WeeklyResults />
+          <p className="pricing-fineprint">
+            Prices in USD. Cancel anytime — cancelling keeps your plan to the end of the period you already paid for.
+            If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and
+            we send the refund back to your payment method; full terms on the <a href="/refund-policy/">refund policy</a>.
+          </p>
           </Container>
         </div>
         {compare ? <CopySection section={compare} /> : null}

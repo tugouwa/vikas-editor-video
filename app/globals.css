@@ -346,10 +346,10 @@ table.data td.num {
 }
 
 /* ---- the tool ------------------------------------------------------ */
+/* The tool box itself (padding, border, radius, surface) is the layout kit's
+   .ss-tool frame — the same class the measurement watcher watches — so the
+   site styles only its inner pieces. */
 .tool {
-  background: var(--surface);
-  border-radius: var(--radius);
-  padding: var(--space-3);
   margin-top: 8px;
 }
 .tool-grid {
