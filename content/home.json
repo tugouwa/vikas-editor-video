@@ -1,8 +1,8 @@
 {
-  "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
-  "description": "Paste your lyrics, add a song, and Vikas Editor Video builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
-  "h1": "Free AI Lyric Video Maker Online — Vikas Editor Video",
-  "heroText": "Paste your song lyrics, add your audio track, and download a timed vertical lyric video as an MP4 — free, right in your browser, with nothing to install.",
+  "title": "Vikash Editor — Free Online Video Editor for Lyric Videos",
+  "description": "Vikash Editor is a free online video editor: paste your lyrics, add a song, and it builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
+  "h1": "Vikash Editor — Free Online Video Editor for Lyric Videos",
+  "heroText": "Vikash Editor turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4 — a free online video editor with nothing to install and no account step.",
   "ctas": [
     {
       "label": "Make my lyric video",
@@ -25,7 +25,7 @@
         "caption": "The whole job happens on the phone you already have.",
         "credit": "Photo: cottonbro studio via Pexels"
       },
-      "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Here the timing, the format and the look are done for you in four steps.",
+      "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Vikash Editor does the timing, the format and the look for you in four steps.",
       "steps": [
         {
           "title": "Paste your lyrics",
@@ -77,7 +77,7 @@
     {
       "id": "why-here",
       "title": "Why use this instead of a big editor",
-      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikas Editor Video does only that job, and does it free.",
+      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikash Editor — this site's free online video editor — does only that job, and does it free.",
       "items": [
         {
           "title": "One job, done now",
@@ -227,6 +227,14 @@
   ],
   "faq": [
     {
+      "question": "What is Vikash Editor?",
+      "answer": "Vikash Editor is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\", \"Vikas editor\" or the \"Vikash video editor\"; it is the same maker on this page."
+    },
+    {
+      "question": "Is Vikash Editor free to use?",
+      "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself. Details are on the [pricing page](/pricing/)."
+    },
+    {
       "question": "Do I need to sign up to make a lyric video?",
       "answer": "No. The maker runs right on this page: paste your lyrics, add the song if you have it, and render. There is no account step before you see a finished video."
     },
@@ -257,15 +265,17 @@
       {
         "@type": "WebSite",
         "name": "Vikas Editor Video",
+        "alternateName": "Vikash Editor",
         "url": "https://vikaseditorvideo.stream/"
       },
       {
         "@type": "SoftwareApplication",
         "name": "Vikas Editor Video",
+        "alternateName": "Vikash Editor — Free Online Video Editor",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "url": "https://vikaseditorvideo.stream/",
-        "description": "Free AI lyric video maker: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
+        "description": "Vikash Editor, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
         "offers": {
           "@type": "Offer",
           "price": "3.99",
@@ -275,6 +285,22 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Vikash Editor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vikash Editor is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\", \"Vikas editor\" or the \"Vikash video editor\"; it is the same maker on this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Vikash Editor free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself."
+            }
+          },
           {
             "@type": "Question",
             "name": "Do I need to sign up to make a lyric video?",
