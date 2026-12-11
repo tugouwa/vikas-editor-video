@@ -48,7 +48,14 @@ function Plan({ plan }: { plan: PlanCard }) {
         ))}
       </ul>
       {plan.paid ? (
-        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
+        <a
+          className={plan.featured ? "btn btn-primary btn-wide" : "btn btn-ghost btn-wide"}
+          href={`/api/pay/checkout?plan=${plan.id}`}
+          data-shipsite-checkout=""
+          data-product={plan.id}
+        >
+          {plan.id === "pro-annual" ? "Get Pro yearly" : "Get Pro monthly"}
+        </a>
       ) : (
         <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
       )}

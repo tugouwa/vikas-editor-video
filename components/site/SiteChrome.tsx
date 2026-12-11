@@ -41,6 +41,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
           ))}
         </nav>
         <a className="btn btn-primary chrome-cta" href="/#maker">Make a lyric video</a>
+        <a className="chrome-signin" href="/api/auth/google/start" data-shipsite-google-login>Sign in with Google</a>
         <details className="chrome-menu">
           <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
           <div className="chrome-menu-sheet">

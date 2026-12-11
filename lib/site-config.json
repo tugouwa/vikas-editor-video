@@ -962,9 +962,9 @@
       "Turn pasted song lyrics and an optional audio track into a finished vertical lyric video: lines are timed across the track, a style theme is matched from the lyrics, and the video is rendered in the browser as a downloadable MP4."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1264,12 +1264,6 @@
     }
   ],
   "footerNote": "Vikas Editor Video is an independent site run by its owner, not affiliated with CapCut, VN (VlogNow) or any app it links to. Your lyrics and audio are processed in your browser and are not uploaded. Nothing here is legal or financial advice.",
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-420167702",
     "cloudflare": "85713566a3de458ba971812ee814c06f",
