@@ -2,6 +2,7 @@
   "title": "Vikas Editor Video — Free AI Lyric Video Maker Online",
   "description": "Paste your lyrics, pick a beat, and render a vertical lyric video right in your browser — free MP4 download. Plus verified CapCut templates, VN codes and AI photo prompts.",
   "brandName": "Vikas Editor Video",
+  "contactEmail": "contact@vikaseditorvideo.stream",
   "domain": "vikaseditorvideo.stream",
   "language": "en",
   "locales": [],
@@ -1237,6 +1238,10 @@
         {
           "label": "Refund Policy",
           "href": "/refund-policy/"
+        },
+        {
+          "label": "contact@vikaseditorvideo.stream",
+          "href": "mailto:contact@vikaseditorvideo.stream"
         }
       ]
     },
