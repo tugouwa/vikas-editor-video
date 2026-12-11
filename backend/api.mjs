@@ -482,8 +482,10 @@ async function siteSummary(env) {
   if (!env.DB) return json({ week: null });
   try {
     const [visits, results] = await Promise.all([
-      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND props LIKE '%"entrance":true%' AND created_at >= datetime('now', '-7 days')`, []),
-      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'export' AND created_at >= datetime('now', '-7 days')`, []),
+      // Probe/QA traffic marks itself props.probe:1; it is not a visitor, so the
+      // public 7-day figure counts real visits and real exports only.
+      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'page_view' AND props LIKE '%"entrance":true%' AND props NOT LIKE '%"probe":1%' AND created_at >= datetime('now', '-7 days')`, []),
+      dbFirst(env, `SELECT COUNT(*) AS n FROM shipsite_events WHERE name = 'export' AND props NOT LIKE '%"probe":1%' AND created_at >= datetime('now', '-7 days')`, []),
     ]);
     return json({
       week: {
