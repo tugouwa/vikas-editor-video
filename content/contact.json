@@ -2,7 +2,7 @@
   "title": "Contact Vikas Editor Video",
   "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
   "h1": "Contact Vikas Editor Video",
-  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in — say what you were doing and what went wrong, and you will get a reply.",
+  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in — say what you were doing and what went wrong, and you will get a reply. Prefer email? Write to [contact@vikaseditorvideo.stream](mailto:contact@vikaseditorvideo.stream) — it reaches the same inbox as the form.",
   "ctas": [],
   "sections": [
     {
@@ -65,7 +65,8 @@
     "publisher": {
       "@type": "Organization",
       "name": "Vikas Editor Video",
-      "url": "https://vikaseditorvideo.stream/"
+      "url": "https://vikaseditorvideo.stream/",
+      "email": "contact@vikaseditorvideo.stream"
     }
   }
 }
