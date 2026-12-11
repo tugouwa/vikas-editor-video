@@ -14,6 +14,11 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: isPreviewDeployment()
       ? { index: false, follow: false }
       : { index: homeRoute.index, follow: true },
+    // Waffo (the owner's payment platform) domain-verification meta tag, per
+    // docs.waffo.ai/settings/domain-verification — Method 3. The value is the
+    // one-time challenge from the owner's own DNS TXT record
+    // (_waffo-challenge.vikaseditorvideo.stream), re-read at the time of writing.
+    other: { "waffo-verify": "waffo-domain-verify=894c037cd905d95745fe5b46995c856e" },
   };
 }
 
