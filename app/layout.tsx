@@ -5,6 +5,7 @@
 // the site's recipe sheet.
 import "./globals.css";
 import AnalyticsTags from "../components/AnalyticsTags";
+import { SiteEvents } from "../components/SiteEvents";
 
 export const metadata = {
   title: "Shipsite Generated Site",
@@ -16,6 +17,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <>
       {children}
       <AnalyticsTags />
+      {/* The measurement kit's watcher: renders nothing; however many chrome parts render, one watches.
+          This site's chrome (components/site/SiteChrome.tsx) does not mount the kit's Header/Footer, so
+          the RootLayout is the one place that covers every page with page_view and the tool's steps. */}
+      <SiteEvents />
     </>
   );
 }
