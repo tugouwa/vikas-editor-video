@@ -50,21 +50,9 @@ function googleReady(env) {
 }
 
 function paymentCredentials(env) {
-  // Preview charges with the test credentials and the test store's product
-  // ids; production with the live ones. The pair is picked by the environment
-  // the Worker runs in, never by which key is found first.
-  if (text(env.SHIPSITE_ENVIRONMENT) === "preview") {
-    return {
-      mode: "test",
-      merchant: text(env.PAYMENT_TEST_MERCHANT_ID),
-      key: text(env.PAYMENT_TEST_PRIVATE_KEY),
-      products: {
-        pro: text(env.PAYMENT_TEST_PRODUCT_PRO),
-        "pro-annual": text(env.PAYMENT_TEST_PRODUCT_PRO_ANNUAL),
-      },
-      promoPro: text(env.PAYMENT_TEST_PROMO_PRO),
-    };
-  }
+  // Real selling (owner request orq_r1i6jyls17): the checkout charges with
+  // the live Waffo credentials on every environment. The PAYMENT_TEST_* pair
+  // is not bound on any Worker and no longer read.
   return {
     mode: "live",
     merchant: text(env.PAYMENT_MERCHANT_ID),
@@ -296,7 +284,15 @@ async function waffoClient(env) {
 }
 
 async function payCheckout(request, env) {
-  if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
+  // An address a visitor opens by clicking must give a page, never a raw JSON
+  // error: while payments are not connected a browser navigation is sent to
+  // the pricing page instead. The page's own fetch calls keep the JSON answer.
+  if (!paymentsConnected(env)) {
+    if (wantsHtml(request)) {
+      return new Response(null, { status: 302, headers: { Location: `${requestOrigin(request)}/pricing/#plans`, "Cache-Control": "no-store" } });
+    }
+    return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
+  }
   const plan = new URL(request.url).searchParams.get("plan") ?? "";
   const cred = paymentCredentials(env);
   const productId = cred.products[plan];
@@ -375,7 +371,9 @@ const WAFFO_ACTIVE_EVENTS = new Set([
 const WAFFO_ENDED_EVENTS = new Set(["subscription.canceled", "subscription.past_due", "refund.succeeded"]);
 
 async function payWebhook(request, env) {
-  if (!paymentsConnected(env)) return json({ error: "payments_not_connected" }, 503);
+  // Signature first: a request that does not verify is refused (400), never a
+  // 503 the provider would keep retrying. Events are recorded whether or not
+  // checkout is connected, so a valid delivery is never lost.
   const payload = await request.text();
   const header = request.headers.get("X-Waffo-Signature");
   if (!header) return json({ error: "webhook_invalid_signature" }, 400);
