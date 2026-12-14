@@ -48,7 +48,17 @@ function Plan({ plan }: { plan: PlanCard }) {
         ))}
       </ul>
       {plan.paid ? (
-        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
+        <a
+          className="btn btn-primary btn-wide"
+          href={`/api/pay/checkout?plan=${plan.id}`}
+          data-shipsite-checkout
+          data-product={plan.id}
+          data-shipsite-cta
+          data-shipsite-moment="page"
+          rel="nofollow"
+        >
+          Get Pro
+        </a>
       ) : (
         <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
       )}
@@ -71,9 +81,9 @@ const FREE: PlanCard = {
 const PRO_MONTH: PlanCard = {
   id: "pro",
   name: "Pro monthly",
-  price: "$1.99",
-  priceNote: "for your first month, then $3.99/mo",
-  wasPrice: "$3.99",
+  price: "$9.99",
+  priceNote: "for your first month, then $15.99/mo",
+  wasPrice: "$15.99",
   featured: true,
   perks: [
     "Everything in Free, for makers who come back",
@@ -86,8 +96,8 @@ const PRO_MONTH: PlanCard = {
 const PRO_YEAR: PlanCard = {
   id: "pro-annual",
   name: "Pro yearly",
-  price: "$3.33",
-  priceNote: "per month, billed yearly ($39.99)",
+  price: "$13.33",
+  priceNote: "per month, billed yearly ($159.90)",
   perks: PRO_MONTH.perks,
   paid: true,
 };
