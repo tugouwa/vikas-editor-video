@@ -49,7 +49,7 @@ const primary = {
   exportLabel: "Download MP4",
   exportWorking: "Recording… {percent}%",
   resetLabel: "Start over",
-  resultNote: "Rendered on your own device · free plan: 1 lyric video, full 3-minute MP4 export",
+  resultNote: "Rendered on your own device · free plan: 1 lyric video",
   errorNoLyrics: "Paste your lyrics first.",
   errorNoAudio: "That file can't be decoded — try an MP3, M4A or WAV.",
   errorNoBeat: "Pick a beat or add your song.",

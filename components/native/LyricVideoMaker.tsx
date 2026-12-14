@@ -793,7 +793,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
           >
             {t.exampleLabel}
           </button>
-          <p className="tool-hint" data-shipsite-example-credit>{t.exampleCredit}</p>
 
           <div className="tool-row">
             <div>

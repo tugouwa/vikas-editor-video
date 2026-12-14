@@ -232,19 +232,31 @@ body { font-family: var(--font-text); }
   height: 10px;
 }
 
+/* The home lede sits under the tool (HeroTool's intro position), at a readable measure. */
+.home-hero-intro {
+  margin-top: 28px;
+}
 /* Reading leads and any other lead keep a scannable measure (45-90 characters). */
 .lead {
   max-width: 80ch;
   text-wrap: balance;
 }
+.doc-head .lead + .lead {
+  margin-top: 14px;
+}
 button:not(:disabled) {
   cursor: pointer;
 }
-section.page-section {
-  padding: 56px 0;
-}
 section.page-section + section.page-section {
   border-top: 1px solid var(--line);
+}
+/* Every pair of same-level sections is spaced from the kit's one section token
+   (.ss-section already sets padding-block: var(--ss-section)); no per-section padding. */
+/* Doc pages keep one reading measure: leads and their section heads share it. */
+.doc-head .lead,
+section.page-section .lead,
+section.page-section .ss-head {
+  max-width: 762px;
 }
 /* FAQ keeps the container's left edge (not a centred 80ch column) while its items keep the reading measure. */
 section.page-faq.ss-section[data-reading] > .ss-container {

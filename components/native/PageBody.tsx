@@ -124,7 +124,16 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
       <main id="main" className="doc-page">
         <div className="doc-head">
           <h1>{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
+          {content.heroText
+            ? content.heroText
+                .split(/\n{2,}/)
+                .filter((text) => text.trim())
+                .map((text, index) => (
+                  <p key={index} className="lead">
+                    {renderCopy(text)}
+                  </p>
+                ))
+            : null}
         </div>
         {(content.sections ?? []).map((section) => (
           <CopySection key={section.id} section={section} />

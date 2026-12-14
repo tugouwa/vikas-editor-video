@@ -5,6 +5,8 @@
 // checkout route answers 503 payments_not_connected), the contact form store
 // and the analytics event sink. No second auth method, no second pay path.
 
+import { PLANS } from "./pricing.mjs";
+
 const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
 const ENTRY_TYPES = ["capcut_template", "vn_code", "prompt", "bio"];
@@ -556,9 +558,6 @@ export async function handleApiRequest(request, env) {
     return json({ error: "internal_error" }, 500);
   }
 }
-
-// Imported last so the file reads routes-first; PLANS mirrors the approved
-// pricing copy (content/pricing.json) and must change with it.
 
 // The grabber's primary action ("Show this week's entries"): a public,
 // sessionless query over the same checked entries the library pages
