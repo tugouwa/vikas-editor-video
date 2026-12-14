@@ -1,6 +1,6 @@
 // The plans this site sells, in one place. /api/pay/plan answers them; the
-// checkout route maps tier id -> Stripe price; the numbers mirror the approved
-// pricing copy (content/pricing.json) exactly and must change with it.
+// checkout route maps tier id -> Waffo product; the numbers mirror the
+// approved pricing copy (content/pricing.json) exactly and must change with it.
 
 export const PLANS = [
   {
@@ -8,41 +8,37 @@ export const PLANS = [
     name: "Free",
     price_usd: 0,
     period: "month",
-    archive_days: 7,
+    archive_days: 0,
     benefits: [
-      "Every entry verified in the last 7 days",
-      "Copy, open and scan actions with no account",
+      "1 free lyric video, full 3-minute MP4 export",
+      "No account needed — it runs in your browser",
     ],
   },
   {
     id: "pro",
     name: "Pro monthly",
-    price_usd: 3.99,
-    intro_price_usd: 1.99,
-    intro_terms: "First month $1.99 for new customers, once",
+    price_usd: 15.99,
+    intro_price_usd: 9.99,
+    intro_terms: "First month $9.99 for new customers, once",
     period: "month",
     archive_days: 365,
     benefits: [
-      "The full 365-day verified archive",
-      "Full-pack copy: grab every prompt of a trend in one tap",
-      "Weekly verified digest email",
-      "Library pages with no ads",
+      "Project archive: your lyrics and track kept 365 days",
+      "Everything the free maker does stays yours",
       "Cancel anytime",
     ],
   },
   {
     id: "pro-annual",
     name: "Pro yearly",
-    price_usd: 39.99,
-    monthly_equivalent_usd: 3.33,
+    price_usd: 159.9,
+    monthly_equivalent_usd: 13.33,
     period: "year",
     archive_days: 365,
     benefits: [
-      "The full 365-day verified archive",
-      "Full-pack copy: grab every prompt of a trend in one tap",
-      "Weekly verified digest email",
-      "Library pages with no ads",
-      "Two months free against the monthly plan",
+      "Project archive: your lyrics and track kept 365 days",
+      "Everything the free maker does stays yours",
+      "Cancel anytime",
     ],
   },
 ];

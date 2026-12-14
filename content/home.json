@@ -240,7 +240,7 @@
     },
     {
       "question": "What does Pro add?",
-      "answer": "Pro costs $3.99 a month or $39.99 a year and opens the full 365-day archive of verified entries — CapCut template links, VN template codes and AI photo prompts — instead of the last 7 days free visitors see. New customers get their first month at $1.99. Details are on the [pricing page](/pricing/)."
+      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Will my video have a watermark?",
@@ -278,7 +278,7 @@
         "description": "Vikash Editor, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
         "offers": {
           "@type": "Offer",
-          "price": "3.99",
+          "price": "15.99",
           "priceCurrency": "USD"
         }
       },
@@ -314,7 +314,7 @@
             "name": "What does Pro add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro costs $3.99 a month or $39.99 a year and opens the full 365-day archive of verified entries instead of the last 7 days free visitors see. New customers get their first month at $1.99."
+              "text": "Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days. Cancel anytime."
             }
           },
           {

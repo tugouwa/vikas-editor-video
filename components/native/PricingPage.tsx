@@ -71,9 +71,9 @@ const FREE: PlanCard = {
 const PRO_MONTH: PlanCard = {
   id: "pro",
   name: "Pro monthly",
-  price: "$1.99",
-  priceNote: "for your first month, then $3.99/mo",
-  wasPrice: "$3.99",
+  price: "$9.99",
+  priceNote: "for your first month, then $15.99/mo",
+  wasPrice: "$15.99",
   featured: true,
   perks: [
     "Everything in Free, for makers who come back",
@@ -86,8 +86,8 @@ const PRO_MONTH: PlanCard = {
 const PRO_YEAR: PlanCard = {
   id: "pro-annual",
   name: "Pro yearly",
-  price: "$3.33",
-  priceNote: "per month, billed yearly ($39.99)",
+  price: "$159.90",
+  priceNote: "per year (about $13.33 a month)",
   perks: PRO_MONTH.perks,
   paid: true,
 };
@@ -130,7 +130,7 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
           <p className="pricing-fineprint">
             Prices in USD. Cancel anytime — cancelling keeps your plan to the end of the period you already paid for.
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and
-            we send the refund back to your payment method; full terms on the <a href="/refund-policy/">refund policy</a>.
+            we will sort it out.
           </p>
           </Container>
         </div>
