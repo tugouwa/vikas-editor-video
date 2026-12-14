@@ -58,7 +58,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           <Container className="home-hero-grid">
           <div className="home-hero-copy">
             <Headline text={content.h1} />
-            {content.heroText ? <p className="home-lede">{renderCopy(content.heroText)}</p> : null}
             {heroMedia ? (
               <figure className="home-hero-figure">
                 <img src={heroMedia.path} alt={heroMedia.alt} loading="lazy" />
@@ -73,8 +72,14 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           </div>
           <div className="home-tool">
             <LyricVideoMaker strings={t} offer={offer} />
+            <p className="tool-hint home-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           </div>
           </Container>
+          {content.heroText ? (
+            <Container className="home-hero-intro">
+              <p className="home-lede">{renderCopy(content.heroText)}</p>
+            </Container>
+          ) : null}
         </section>
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
