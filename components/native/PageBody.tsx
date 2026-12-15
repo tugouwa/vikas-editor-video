@@ -1,4 +1,5 @@
 import type { PageSection, PageTable } from "@/lib/content";
+import { imageDerivatives, imageDimensions } from "@/lib/images";
 
 type PageFaq = { question: string; answer: string };
 import type { ReactNode } from "react";
@@ -55,11 +56,32 @@ export function TableBlock({ table }: { table: PageTable }) {
   );
 }
 
+/** A content image served in the modern formats the prebuild derives, with the
+    size the manifest recorded so the page does not jump as it loads. */
+export function PageImage({ src, alt, eager = false }: { src: string; alt: string; eager?: boolean }) {
+  const derived = imageDerivatives(src);
+  const dims = imageDimensions(src);
+  return (
+    <picture>
+      {(derived?.sources ?? []).map((source) => (
+        <source key={source.type} type={source.type} srcSet={source.srcSet} />
+      ))}
+      <img
+        src={src}
+        alt={alt}
+        {...(dims ? { width: dims.width, height: dims.height } : {})}
+        loading={eager ? "eager" : "lazy"}
+        {...(eager ? { fetchPriority: "high" as const } : {})}
+      />
+    </picture>
+  );
+}
+
 /** The one image a section carries, with the credit the copy gives it. */
 function SectionImage({ image }: { image: NonNullable<PageSection["image"]> }) {
   return (
     <figure className="page-figure">
-      <img src={image.src} alt={image.alt} loading="lazy" />
+      <PageImage src={image.src} alt={image.alt} />
       <figcaption>
         {image.caption ? <span>{image.caption}</span> : null}
         {image.sourceUrl ? (
@@ -101,10 +123,10 @@ export function CopySection({ section, level = 2 }: { section: PageSection; leve
 }
 
 /** The page's questions and answers, from the approved copy. */
-export function Faq({ items, title }: { items?: PageFaq[]; title?: string }) {
+export function Faq({ items, title, aside }: { items?: PageFaq[]; title?: string; aside?: ReactNode }) {
   if (!items?.length) return null;
   return (
-    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq">
+    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq" aside={aside}>
       {items.map((item) => (
         <details key={item.question} className="faq-item">
           <summary>{item.question}</summary>

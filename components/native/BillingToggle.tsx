@@ -9,7 +9,7 @@ export function BillingToggle({ labels, sets }: { labels: { month: string; annua
   const [billing, setBilling] = useState<"month" | "annual">("month");
   return (
     <div className="billing-toggle">
-      <div className="billing-toggle-switch" role="tablist" aria-label={labels.month}>
+      <div className="billing-toggle-switch" role="tablist" aria-label="Billing period">
         <button
           type="button"
           role="tab"

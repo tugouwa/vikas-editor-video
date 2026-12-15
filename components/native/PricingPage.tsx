@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
-import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
+import { Container, Section } from "@/components/Layout";
+import { CopySection, Faq, MarkdownText, PageImage } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
 import { siteConfig } from "@/lib/site-config";
@@ -36,7 +36,7 @@ function Plan({ plan }: { plan: PlanCard }) {
   return (
     <article className={plan.featured ? "plan-card plan-featured" : "plan-card"}>
       {plan.featured ? <p className="plan-flag">Most popular</p> : null}
-      <h2>{plan.name}</h2>
+      <h3>{plan.name}</h3>
       <p className="plan-price">
         <span className="plan-price-big">{plan.price}</span>
         {plan.wasPrice ? <s className="plan-price-was">{plan.wasPrice}</s> : null}
@@ -98,19 +98,22 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
   const faq = content.faq;
   const pricingMedia = mediaFor("/images/pricing-phone.png");
   const pricingCredit = pricingMedia ? mediaCredit(pricingMedia) : null;
+  const pricingFigure = pricingMedia ? (
+    <figure className="pricing-figure">
+      <PageImage src={pricingMedia.path} alt={pricingMedia.alt} />
+      {pricingMedia.caption ? <figcaption>{pricingMedia.caption}</figcaption> : null}
+      {pricingCredit ? <figcaption>{pricingCredit}</figcaption> : null}
+    </figure>
+  ) : undefined;
   return (
     <>
       <SiteHeader path={route.path} />
       <main id="main" className="pricing-page">
-        <div className="pricing-head">
-          <Container>
-          <h1 className="text-display">{content.h1}</h1>
+        <Section id="pricing" level={1} className="page-section pricing-head" title={content.h1} aside={pricingFigure}>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
-          </Container>
-        </div>
-        <div className="pricing-plans">
-          <Container>
+        </Section>
+        <Section className="page-section pricing-plans">
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
             sets={[
@@ -118,21 +121,13 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
               { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
             ]}
           />
-          {pricingMedia ? (
-            <figure className="pricing-figure">
-              <img src={pricingMedia.path} alt={pricingMedia.alt} loading="lazy" />
-              {pricingMedia.caption ? <figcaption>{pricingMedia.caption}</figcaption> : null}
-              {pricingCredit ? <figcaption>{pricingCredit}</figcaption> : null}
-            </figure>
-          ) : null}
           <WeeklyResults />
           <p className="pricing-fineprint">
             Prices in USD. Cancel anytime — cancelling keeps your plan to the end of the period you already paid for.
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and
             we will sort it out.
           </p>
-          </Container>
-        </div>
+        </Section>
         {compare ? <CopySection section={compare} /> : null}
         <Faq items={faq} />
       </main>

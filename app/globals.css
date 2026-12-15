@@ -525,16 +525,14 @@ table.data td.num {
   gap: 36px;
   align-items: start;
 }
-.home-hero-copy h1 {
-  font-size: clamp(30px, 3.2vw, 44px);
-  line-height: 1.08;
-  text-wrap: balance;
+.home-hero h1 {
   overflow-wrap: break-word;
-  margin: 0 0 16px;
+  max-inline-size: 100%;
+  margin: 0 0 24px;
 }
-.home-hero-copy h1 em {
+.home-hero h1 em {
   font-style: normal;
-  color: var(--accent, #f26b2a);
+  color: var(--accent);
 }
 .home-lede {
   max-width: var(--reading);
@@ -578,5 +576,162 @@ p.lead + p.lead {
   .page-table table {
     min-inline-size: max-content;
     max-inline-size: none;
+  }
+}
+
+/* ---- display headings ------------------------------------------------
+   The recipe's display scale (--text-display, the kit's step-4) is the one
+   size every page's h1 uses; .text-display carries it where a heading sits
+   outside a Section. */
+.text-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---- content figures --------------------------------------------------
+   Derived images keep their intrinsic size (no layout jump) and render in
+   the modern formats the prebuild writes to /images/derived/. */
+.page-figure {
+  margin: 24px 0;
+}
+.page-figure img,
+picture > img {
+  display: block;
+  max-inline-size: 100%;
+  height: auto;
+  border-radius: var(--radius-card);
+}
+.page-figure figcaption,
+.home-hero-figure figcaption,
+.pricing-figure figcaption {
+  font-size: 13.5px;
+  color: var(--text-quiet);
+  margin-top: 8px;
+}
+.home-hero-figure {
+  margin: 0;
+}
+.home-gallery-strip {
+  margin: 0;
+}
+.home-glance {
+  margin: 0;
+}
+.home-glance table {
+  min-inline-size: 0;
+}
+
+/* ---- pricing ---------------------------------------------------------- */
+.billing-toggle {
+  margin: 0 0 28px;
+}
+.billing-toggle-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.billing-toggle-switch button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0 26px;
+  min-height: 44px;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  color: var(--text-quiet);
+  cursor: pointer;
+}
+.billing-toggle-switch button:hover {
+  color: var(--text);
+}
+.billing-toggle-switch button.is-on {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.plan-featured {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.plan-flag {
+  margin: 0;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 14px;
+}
+.plan-card h3 {
+  margin: 0;
+  font-size: 22px;
+}
+.plan-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+}
+.plan-price-big {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 700;
+}
+.plan-price-was {
+  color: var(--text-quiet);
+}
+.plan-price-note {
+  font-size: 14px;
+  color: var(--text-quiet);
+}
+.plan-perks {
+  margin: 0;
+  padding-inline-start: 20px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-quiet);
+}
+.plan-card .btn {
+  margin-top: auto;
+}
+.btn-wide {
+  inline-size: 100%;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--text-quiet);
+}
+.pricing-figure {
+  margin: 0;
+}
+.pricing-fineprint {
+  max-width: var(--reading);
+  color: var(--text-quiet);
+  font-size: 14.5px;
+  margin: 24px 0 0;
+}
+@media (max-width: 860px) {
+  .plan-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

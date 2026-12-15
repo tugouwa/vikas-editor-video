@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Closing, Container } from "@/components/Layout";
-import { CopySection, Faq } from "./PageBody.tsx";
+import { CopySection, Faq, PageImage } from "./PageBody.tsx";
 import LyricVideoMaker from "./LyricVideoMaker.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
@@ -25,9 +25,9 @@ function mediaCredit(m: MediaBinding): string | null {
 function Headline({ text }: { text: string }) {
   const mark = ", verified working today";
   const at = text.indexOf(mark);
-  if (at < 0) return <h1>{text}</h1>;
+  if (at < 0) return <h1 className="text-display">{text}</h1>;
   return (
-    <h1>
+    <h1 className="text-display">
       {text.slice(0, at)}
       <em>{text.slice(at)}</em>
     </h1>
@@ -50,17 +50,43 @@ export default function HomePage({ content, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const closing = sections[sections.length - 1];
   const body = closing ? sections.slice(0, -1) : sections;
+  const glance = (
+    <figure className="page-table home-glance">
+      <table>
+        <caption>The free tool, at a glance</caption>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td>$0 — the tool is free</td>
+          </tr>
+          <tr>
+            <th scope="row">First export</th>
+            <td>One free lyric video, full 3-minute MP4</td>
+          </tr>
+          <tr>
+            <th scope="row">Account</th>
+            <td>None needed</td>
+          </tr>
+          <tr>
+            <th scope="row">Where it runs</th>
+            <td>Entirely in your browser</td>
+          </tr>
+        </tbody>
+      </table>
+    </figure>
+  );
   return (
     <>
       <SiteHeader path={route.path} />
       <main id="main">
         <section className="home-hero" id="maker">
-          <Container className="home-hero-grid">
+          <Container>
+          <Headline text={content.h1} />
+          <div className="home-hero-grid">
           <div className="home-hero-copy">
-            <Headline text={content.h1} />
             {heroMedia ? (
               <figure className="home-hero-figure">
-                <img src={heroMedia.path} alt={heroMedia.alt} loading="lazy" />
+                <PageImage src={heroMedia.path} alt={heroMedia.alt} eager />
                 {heroMedia.caption || heroCredit ? (
                   <figcaption>
                     {heroMedia.caption ? <span>{heroMedia.caption}</span> : null}
@@ -74,6 +100,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <LyricVideoMaker strings={t} offer={offer} />
             <p className="tool-hint home-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           </div>
+          </div>
           </Container>
           {content.heroText ? (
             <Container className="home-hero-intro">
@@ -86,11 +113,11 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         ))}
         {galleryMedia ? (
           <figure className="home-gallery-strip">
-            <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
+            <PageImage src={galleryMedia.path} alt={galleryMedia.alt} />
             {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
           </figure>
         ) : null}
-        <Faq items={content.faq} />
+        <Faq items={content.faq} aside={glance} />
         {closing ? (
           <Closing
             id="start"

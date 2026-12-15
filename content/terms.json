@@ -45,7 +45,16 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and cancelling",
-      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel. You can cancel at any time by writing to us through the [contact form](/contact/) and keep the benefits to the end of the period you paid for. Refunds follow the [refund policy](/refund-policy/) page."
+      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel. You can cancel at any time by writing to us through the [contact form](/contact/) and keep the benefits to the end of the period you paid for. Refunds follow the [refund policy](/refund-policy/) page.",
+      "table": {
+        "caption": "Renewing, cancelling and refunds",
+        "columns": ["You want to", "How it works"],
+        "rows": [
+          { "cells": ["Stop the plan renewing", "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel — you can cancel at any time by writing to us through the [contact form](/contact/)"] },
+          { "cells": ["Keep what you paid for", "You keep the benefits to the end of the period you paid for"] },
+          { "cells": ["Get money back", "Refunds follow the [refund policy](/refund-policy/) page"] }
+        ]
+      }
     },
     {
       "id": "liability",

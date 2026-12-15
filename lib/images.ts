@@ -14,6 +14,11 @@ export type DerivedImage = {
   sources: { type: string; srcSet: string }[];
 };
 
+export function imageDimensions(src: string): { width: number; height: number } | null {
+  const entry = manifest[src];
+  return entry ? { width: entry.width, height: entry.height } : null;
+}
+
 export function imageDerivatives(src: string): DerivedImage | null {
   const entry = manifest[src];
   if (!entry || !entry.variants?.length) return null;
