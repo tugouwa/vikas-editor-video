@@ -567,10 +567,16 @@ p.lead + p.lead {
   font-size: 15px;
 }
 
-/* On narrow screens a page table's label column keeps its words on one line. */
+/* On narrow screens a page table's label column keeps its words on one line,
+   and the table takes its min-content width (scrolling in its own overflow)
+   instead of letting a long sibling squeeze a column to one word a line. */
 @media (max-width: 700px) {
   .page-table th:first-child,
   .page-table td:first-child {
     min-width: 9em;
+  }
+  .page-table table {
+    min-inline-size: max-content;
+    max-inline-size: none;
   }
 }
