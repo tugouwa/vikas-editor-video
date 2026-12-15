@@ -71,8 +71,8 @@ const FREE: PlanCard = {
 const PRO_MONTH: PlanCard = {
   id: "pro",
   name: "Pro monthly",
-  price: "$9.99",
-  priceNote: "for your first month, then $15.99/mo",
+  price: "$1.99",
+  priceNote: "for your first month, then $3.99/mo",
   featured: true,
   perks: [
     "Everything in Free, for makers who come back",
@@ -85,8 +85,8 @@ const PRO_MONTH: PlanCard = {
 const PRO_YEAR: PlanCard = {
   id: "pro-annual",
   name: "Pro yearly",
-  price: "$159.90",
-  priceNote: "per year (about $13.33 a month)",
+  price: "$39.99",
+  priceNote: "per year (about $3.33 a month)",
   perks: PRO_MONTH.perks,
   paid: true,
 };
@@ -104,7 +104,7 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
       <main id="main" className="pricing-page">
         <div className="pricing-head">
           <Container>
-          <h1>{content.h1}</h1>
+          <h1 className="text-display">{content.h1}</h1>
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
           </Container>

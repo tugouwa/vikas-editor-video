@@ -15,7 +15,7 @@ export default function ContactPage({ content, route }: NativeRouteProps) {
       <main id="main" className="contact-page">
         <div className="contact-grid">
           <div className="contact-write">
-            <h1>{content.h1}</h1>
+            <h1 className="text-display">{content.h1}</h1>
             <p className="lead">{content.heroText ?? t.contactIntro}</p>
             <ContactForm strings={t} />
           </div>

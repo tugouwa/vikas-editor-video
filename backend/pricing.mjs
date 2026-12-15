@@ -17,9 +17,9 @@ export const PLANS = [
   {
     id: "pro",
     name: "Pro monthly",
-    price_usd: 15.99,
-    intro_price_usd: 9.99,
-    intro_terms: "First month $9.99 for new customers, once",
+    price_usd: 3.99,
+    intro_price_usd: 1.99,
+    intro_terms: "First month $1.99 for new customers, once",
     period: "month",
     archive_days: 365,
     benefits: [
@@ -31,8 +31,8 @@ export const PLANS = [
   {
     id: "pro-annual",
     name: "Pro yearly",
-    price_usd: 159.9,
-    monthly_equivalent_usd: 13.33,
+    price_usd: 39.99,
+    monthly_equivalent_usd: 3.33,
     period: "year",
     archive_days: 365,
     benefits: [

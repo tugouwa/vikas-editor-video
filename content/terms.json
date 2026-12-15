@@ -18,7 +18,24 @@
     {
       "id": "acceptable-use",
       "title": "Acceptable use and prohibited content",
-      "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers — but the service may still not be used with unlawful material, whether rendered here or posted afterwards. You may not use the tool with: sexual or explicit (NSFW) content; violence or gore; hate speech directed at a person or group; any sexual content involving minors, which we report to the authorities without notice; deepfakes or anything that impersonates a real person without their consent; or music, lyrics or other material whose copyright or trademark you have no licence for. The site acts on reports sent through the [contact form](/contact/): a reported use is reviewed by a person, and material that breaks these terms can lead to the measures in the breach and termination section above. Because your projects never leave your device, the check you run before you post is the one that matters — use the service as if everything you make with it will be read."
+      "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers — but the service may still not be used with unlawful material, whether rendered here or posted afterwards. Because your projects never leave your device, the check you run before you post is the one that matters — use the service as if everything you make with it will be read.",
+      "steps": [
+        { "title": "Sexual or explicit content", "body": "You may not use the tool with sexual or explicit (NSFW) content." },
+        { "title": "Violence or gore", "body": "You may not use the tool with violence or gore." },
+        { "title": "Hate speech", "body": "You may not use the tool with hate speech directed at a person or group." },
+        { "title": "Sexual content involving minors", "body": "Never. Any sexual content involving minors is reported to the authorities without notice." },
+        { "title": "Deepfakes or impersonation", "body": "You may not use the tool with deepfakes or anything that impersonates a real person without their consent." },
+        { "title": "Unlicensed music or lyrics", "body": "You may not use the tool with music, lyrics or other material whose copyright or trademark you have no licence for." }
+      ],
+      "table": {
+        "caption": "What happens when a use is reported",
+        "columns": ["What the site receives", "What the site does"],
+        "rows": [
+          { "cells": ["A report sent through the [contact form](/contact/)", "A person reviews it — no automated action"] },
+          { "cells": ["A use that breaks the list above", "The measures in the breach and termination section above can follow"] },
+          { "cells": ["Sexual content involving minors", "Reported to the authorities without notice"] }
+        ]
+      }
     },
     {
       "id": "third-party-links",

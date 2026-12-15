@@ -8,6 +8,7 @@
    approved palette: dark maroon ground, marigold accent, Anybody display
    type, Hanken Grotesk text. */
 :root {
+  --reading: 72ch;
   --font-display: "Anybody", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --muted: var(--text-dim);
@@ -209,7 +210,7 @@ body { font-family: var(--font-text); }
   color: var(--accent);
 }
 .lede {
-  max-width: 62ch;
+  max-width: var(--reading);
   color: var(--text-quiet);
   font-size: 18px;
   margin: 18px 0 0;
@@ -238,7 +239,7 @@ body { font-family: var(--font-text); }
 }
 /* Reading leads and any other lead keep a scannable measure (45-90 characters). */
 .lead {
-  max-width: 80ch;
+  max-width: var(--reading);
   text-wrap: balance;
 }
 .doc-head .lead + .lead {
@@ -256,21 +257,21 @@ section.page-section + section.page-section {
 .doc-head .lead,
 section.page-section .lead,
 section.page-section .ss-head {
-  max-width: 762px;
+  max-width: var(--reading);
 }
 /* FAQ keeps the container's left edge (not a centred 80ch column) while its items keep the reading measure. */
 section.page-faq.ss-section[data-reading] > .ss-container {
   max-width: var(--container, 1200px);
 }
 section.page-faq .ss-flow {
-  max-width: 80ch;
+  max-width: var(--reading);
 }
 section.page-section h2 {
   font-size: clamp(26px, 3vw, 38px);
   margin: 0 0 16px;
 }
 .prose {
-  max-width: 78ch;
+  max-width: var(--reading);
 }
 .prose p + p {
   margin-top: 12px;
@@ -330,7 +331,7 @@ section.page-section h2 {
 .faq-list dd {
   color: var(--text-quiet);
   margin: 6px 0 0;
-  max-width: 78ch;
+  max-width: var(--reading);
 }
 .table-wrap {
   overflow-x: auto;
@@ -536,7 +537,7 @@ table.data td.num {
   color: var(--accent, #f26b2a);
 }
 .home-lede {
-  max-width: 52ch;
+  max-width: var(--reading);
   line-height: 1.55;
   margin: 0;
   color: var(--muted, #b9b2aa);
@@ -547,4 +548,29 @@ table.data td.num {
 }
 @media (max-width: 640px) {
   .chrome-cta { display: none; }
+}
+
+/* Adjacent leads read as separate paragraphs, on every page. */
+p.lead + p.lead {
+  margin-top: 14px;
+}
+
+/* The sample-lyrics action is a real button: same height and affordance as the tool's controls. */
+.tool-example {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+/* On narrow screens a page table's label column keeps its words on one line. */
+@media (max-width: 700px) {
+  .page-table th:first-child,
+  .page-table td:first-child {
+    min-width: 9em;
+  }
 }
