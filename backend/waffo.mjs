@@ -50,7 +50,7 @@ export function productIds(env) {
  */
 export async function createCheckoutSession(env, params) {
   const client = waffo(env);
-  return client.checkout.createSession(params);
+  return client.checkout.anonymous.create(params);
 }
 
 /**
@@ -58,24 +58,32 @@ export async function createCheckoutSession(env, params) {
  * { id, eventType, eventId, storeId, mode, data } or null when the signature
  * does not verify. The Waffo SDK carries the environment's public keys.
  */
-export async function verifyWebhookEvent(event) {
+export async function verifyWebhookEvent(rawBody, signatureHeader, mode) {
   try {
-    const mode = event && event.mode === "prod" ? "prod" : "test";
-    return await verifyWaffo(event, mode);
+    return await verifyWaffo(rawBody, signatureHeader, { environment: mode });
   } catch {
     return null;
   }
 }
 
-import { verifyWebhook as verifyWaffo } from "@waffo/pancake-ts";
+/** This environment's coupon id for the Pro first-month intro price. */
+export function couponIds(env) {
+  return {
+    pro: env.WAFFO_COUPON_PRO_FIRST_MONTH || null,
+  };
+}
 
-/** A customer-portal session for one of the site's orders. */
+import { verifyWebhook as verifyWaffo } from "@waffo/pancake-ts"; // hoisted: module-level import at the file's bottom still works
+
+// Waffo is the payment provider for every mode: the credentials carry the
+// mode (PAYMENT_TEST_* on preview, live PAYMENT_* in production).
+
+/** A customer-portal session for one of the site's buyers. */
 export async function createPortalSession(env, orderId, email) {
   const client = waffo(env);
-  const token = await client.customerPortal.createToken({
+  const link = await client.auth.createCustomerPortalLink({
     storeId: env.WAFFO_STORE_ID,
-    orderId,
-    email,
+    buyerIdentity: email,
   });
-  return token;
+  return { url: link.portalUrl, expiresAt: link.expiresAt };
 }

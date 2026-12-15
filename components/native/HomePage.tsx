@@ -40,13 +40,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
   const heroCredit = heroMedia ? mediaCredit(heroMedia) : null;
   const galleryMedia = mediaFor("/images/creator-gallery.png");
   const galleryCredit = galleryMedia ? mediaCredit(galleryMedia) : null;
-  const offer = {
-    id: "return-pro",
-    tierId: "pro",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
-  };
   const sections = content.sections ?? [];
   const closing = sections[sections.length - 1];
   const body = closing ? sections.slice(0, -1) : sections;
@@ -71,7 +64,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             ) : null}
           </div>
           <div className="home-tool">
-            <LyricVideoMaker strings={t} offer={offer} />
+            <LyricVideoMaker strings={t} />
             <p className="tool-hint home-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           </div>
           </Container>

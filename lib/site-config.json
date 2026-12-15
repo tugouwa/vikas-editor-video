@@ -10,8 +10,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vikas Editor Video — Free Online Lyric Video Maker",
-      "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4 — free, right in your browser, no install or account.",
+      "title": "Vikash Editor — Free Online Video Editor for Lyric Videos",
+      "description": "Vikash Editor is a free online video editor: paste your lyrics, add a song, and it builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
       "index": true,
       "canonical": "/",
       "navLabel": "Lyric Video Maker",
@@ -43,13 +43,13 @@
       "copyContractRef": "copy:29628406b1b1e30faa4e9f94999fb2e356d5d9250913da7d6f074fbf65b6fa09",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-15"
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Vikas Editor Video",
-      "description": "Free AI lyric video maker online: 1 free lyric video, full 3-minute MP4 export, no account needed. Pro keeps your projects for 365 days, from $1.99 for your first month. Cancel anytime.",
+      "description": "Free AI lyric video maker online: 1 free lyric video, full 3-minute MP4 export, no account needed. Pro keeps your projects for 365 days, from $9.99 for your first month. Cancel anytime.",
       "index": true,
       "canonical": "/pricing/",
       "navLabel": "Pricing",
@@ -1270,7 +1270,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-420167702",
     "cloudflare": "85713566a3de458ba971812ee814c06f",

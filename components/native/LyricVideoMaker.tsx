@@ -5,13 +5,12 @@
 // built-in beat — drawn frame by frame on a canvas and recorded to MP4 with
 // MediaRecorder, all on the visitor's own device. No upload, no server.
 //
-// The free plan's one free export is kept in local storage (the privacy page
-// documents this key). After it is used, the export moment shows the entry
-// offer instead of a second export.
+// The site launches free first: every export on this page is free, kept on the
+// visitor's own device (the privacy page documents the local-storage key the
+// tool writes). No sign-in and no checkout control appear anywhere yet.
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrayBufferTarget, Muxer } from "mp4-muxer";
-import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { capabilityRunners } from "@/lib/capabilities";
 
@@ -42,7 +41,7 @@ const DISPLAY_STACK = '"Space Grotesk", system-ui, sans-serif';
 
 type Phase = "idle" | "working" | "done" | "recording" | "recorded";
 
-type Props = { strings: UiStrings; offer: PaywallOffer };
+type Props = { strings: UiStrings };
 
 function pickMimeType(): string | null {
   const wanted = [
@@ -141,7 +140,7 @@ function fmtClock(secs: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export default function LyricVideoMaker({ strings: t, offer }: Props) {
+export default function LyricVideoMaker({ strings: t }: Props) {
   const [lyrics, setLyrics] = useState(STARTER_LYRICS);
   const [beatId, setBeatId] = useState(BEATS[0].id);
   const [styleId, setStyleId] = useState(STYLES[0].id);
@@ -153,8 +152,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const [result, setResult] = useState<{ url: string; type: string; bytes: number; duration: number } | null>(null);
   const [playing, setPlaying] = useState(false);
   const [position, setPosition] = useState(0);
-  const [showOffer, setShowOffer] = useState(false);
-  const [trialUsed, setTrialUsed] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
@@ -184,11 +181,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const ready = phase === "done" || phase === "recording" || phase === "recorded";
 
   useEffect(() => {
-    try {
-      setTrialUsed(window.localStorage.getItem(TRIAL_KEY) === "1");
-    } catch {
-      /* private mode: the visitor simply always gets a fresh trial */
-    }
     return () => {
       cancelAnimationFrame(rafRef.current);
       sourceRef.current?.stop();
@@ -612,10 +604,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
 
   const handleExport = useCallback(async () => {
     if (phase === "recording") return; // already running; the progress bar reports it
-    if (trialUsed) {
-      setShowOffer(true);
-      return;
-    }
     // The export runs through the capability runner: it validates the input,
     // drives the in-browser recording through the host hook and shapes the
     // CapabilityResult the tool surface reports.
@@ -644,11 +632,10 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     } catch {
       /* ignore */
     }
-    setTrialUsed(true);
     setResult({ url: run.file.url, type: run.file.mimeType, bytes: run.file.bytes, duration: durationRef.current });
     setPhase("recorded");
     triggerDownload(run.file.url, run.file.name);
-  }, [beat.bpm, beat.id, lyrics, record, styleId, t.errorExport, triggerDownload, trialUsed]);
+  }, [beat.bpm, beat.id, lyrics, record, styleId, t.errorExport, triggerDownload]);
 
   const handlePlay = useCallback(() => {
     const ctx = audioCtxRef.current;
@@ -691,7 +678,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     setPlaying(false);
     setPhase("idle");
     setResult(null);
-    setShowOffer(false);
     setPosition(0);
     offsetRef.current = 0;
     setProgress(0);
@@ -934,15 +920,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
               </li>
             ))}
           </ol>
-          {showOffer ? (
-            <OfferCard
-              moment="return"
-              offer={offer}
-              title={t.trialTitle}
-              bullets={[t.offerBulletArchive, t.offerBulletPack, t.offerBulletAdFree]}
-              workaround={t.trialWorkaround}
-            />
-          ) : null}
         </div>
       ) : null}
     </div>

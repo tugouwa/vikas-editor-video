@@ -1,7 +1,7 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
+import { Container, Plans, PlanCard } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
-import { BillingToggle } from "./BillingToggle.tsx";
+import CheckoutCta from "./CheckoutCta.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
@@ -21,75 +21,47 @@ function mediaCredit(m: MediaBinding): string | null {
   return m.attribution ?? null;
 }
 
-type PlanCard = {
-  id: string;
-  name: string;
-  price: string;
-  priceNote: string;
-  wasPrice?: string;
-  perks: string[];
-  paid?: boolean;
-  featured?: boolean;
-};
+const FREE_FEATURES = [
+  "One free lyric video: full 3-minute export in MP4",
+  "Paste lyrics, add a track, download — no account needed",
+  "Runs entirely in your browser",
+] as const;
 
-function Plan({ plan }: { plan: PlanCard }) {
-  return (
-    <article className={plan.featured ? "plan-card plan-featured" : "plan-card"}>
-      {plan.featured ? <p className="plan-flag">Most popular</p> : null}
-      <h2>{plan.name}</h2>
-      <p className="plan-price">
-        <span className="plan-price-big">{plan.price}</span>
-        {plan.wasPrice ? <s className="plan-price-was">{plan.wasPrice}</s> : null}
-        <span className="plan-price-note">{plan.priceNote}</span>
-      </p>
-      <ul className="plan-perks">
-        {plan.perks.map((perk) => (
-          <li key={perk}>{perk}</li>
-        ))}
-      </ul>
-      {plan.paid ? (
-        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
-      ) : (
-        <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
-      )}
-    </article>
-  );
-}
+const PRO_FEATURES = [
+  "Everything in Free, for makers who come back",
+  "Project archive: your lyrics and track kept 365 days",
+  "Stop the month your project is done — cancel anytime",
+] as const;
 
-const FREE: PlanCard = {
-  id: "free",
-  name: "Free",
-  price: "$0",
-  priceNote: "forever",
-  perks: [
-    "One free lyric video: full 3-minute export in MP4",
-    "Paste lyrics, add a track, download — no account needed",
-    "Runs entirely in your browser",
-  ],
-};
-
-const PRO_MONTH: PlanCard = {
-  id: "pro",
-  name: "Pro monthly",
-  price: "$1.99",
-  priceNote: "for your first month, then $3.99/mo",
-  featured: true,
-  perks: [
-    "Everything in Free, for makers who come back",
-    "Project archive: your lyrics and track kept 365 days",
-    "Stop the month your project is done — cancel anytime",
-  ],
-  paid: true,
-};
-
-const PRO_YEAR: PlanCard = {
-  id: "pro-annual",
-  name: "Pro yearly",
-  price: "$39.99",
-  priceNote: "per year (about $3.33 a month)",
-  perks: PRO_MONTH.perks,
-  paid: true,
-};
+const PLANS = [
+  <PlanCard
+    key="free"
+    name="Free"
+    price="$0"
+    period="forever"
+    features={FREE_FEATURES}
+    action={<a className="btn btn-primary btn-wide" href="/">Try the tool free</a>}
+  />,
+  <PlanCard
+    key="pro-month"
+    name="Pro monthly"
+    price="$9.99"
+    period="for your first month, then $15.99/mo"
+    features={PRO_FEATURES}
+    featured
+    billing="month"
+    action={<CheckoutCta planId="pro" planName="Pro monthly" />}
+  />,
+  <PlanCard
+    key="pro-year"
+    name="Pro yearly"
+    price="$159.90"
+    period="per year (about $13.33 a month)"
+    features={PRO_FEATURES}
+    billing="year"
+    action={<CheckoutCta planId="pro-annual" planName="Pro yearly" />}
+  />,
+];
 
 export default function PricingPage({ content, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
@@ -111,13 +83,9 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
         </div>
         <div className="pricing-plans">
           <Container>
-          <BillingToggle
-            labels={{ month: "Monthly", annual: "Yearly" }}
-            sets={[
-              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_MONTH} /></div> },
-              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
-            ]}
-          />
+          <Plans periods={{ month: "Monthly", year: "Yearly", label: "Billing period" }} defaultPeriod="month">
+            {PLANS}
+          </Plans>
           {pricingMedia ? (
             <figure className="pricing-figure">
               <img src={pricingMedia.path} alt={pricingMedia.alt} loading="lazy" />
