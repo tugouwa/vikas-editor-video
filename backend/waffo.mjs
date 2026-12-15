@@ -58,24 +58,28 @@ export async function createCheckoutSession(env, params) {
  * { id, eventType, eventId, storeId, mode, data } or null when the signature
  * does not verify. The Waffo SDK carries the environment's public keys.
  */
-export async function verifyWebhookEvent(event) {
+import { verifyWebhook as verifyWaffo } from "@waffo/pancake-ts";
+
+/**
+ * Verify a webhook request's signature. `payload` is the raw request body,
+ * `signatureHeader` the request's signature header, `mode` "test"|"prod".
+ * Answers the verified event { id, eventType, eventId, storeId, mode, data }
+ * or null when the signature does not verify. The Waffo SDK carries the
+ * environment's public keys.
+ */
+export async function verifyWebhookEvent(payload, signatureHeader, mode) {
   try {
-    const mode = event && event.mode === "prod" ? "prod" : "test";
-    return await verifyWaffo(event, mode);
+    return await verifyWaffo(payload, signatureHeader, { environment: mode });
   } catch {
     return null;
   }
 }
 
-import { verifyWebhook as verifyWaffo } from "@waffo/pancake-ts";
-
-/** A customer-portal session for one of the site's orders. */
-export async function createPortalSession(env, orderId, email) {
+/** A customer-portal link for one of the site's buyers. */
+export async function createPortalSession(env, buyerIdentity) {
   const client = waffo(env);
-  const token = await client.customerPortal.createToken({
+  return client.auth.createCustomerPortalLink({
     storeId: env.WAFFO_STORE_ID,
-    orderId,
-    email,
+    buyerIdentity,
   });
-  return token;
 }
