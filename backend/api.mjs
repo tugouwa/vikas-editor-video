@@ -6,6 +6,14 @@
 // and the analytics event sink. No second auth method, no second pay path.
 
 import { PLANS } from "./pricing.mjs";
+import {
+  paymentCredentials,
+  paymentsConnected,
+  productIds,
+  createCheckoutSession,
+  verifyWebhookEvent,
+  createPortalSession,
+} from "./waffo.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
@@ -55,10 +63,6 @@ const clearSessionCookie = () =>
 
 function googleReady(env) {
   return Boolean(text(env.GOOGLE_CLIENT_ID) && text(env.GOOGLE_CLIENT_SECRET));
-}
-
-function paymentsConnected(env) {
-  return Boolean(text(env.PAYMENT_SECRET_KEY));
 }
 
 async function dbFirst(env, sql, params = []) {
@@ -258,43 +262,24 @@ async function archiveEntries(request, env) {
 
 // --- payments ----------------------------------------------------------------
 
-function stripePriceEnv(env, plan) {
-  if (plan === "pro") return text(env.PAYMENT_PRICE_PRO_MONTHLY);
-  if (plan === "pro-annual") return text(env.PAYMENT_PRICE_PRO_ANNUAL);
-  return "";
-}
-
-async function stripePost(env, path, params) {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${text(env.PAYMENT_SECRET_KEY)}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams(params).toString(),
-  });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message ?? `stripe_${res.status}`);
-  return data;
-}
-
 async function payCheckout(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
   const plan = new URL(request.url).searchParams.get("plan") ?? "";
-  const price = stripePriceEnv(env, plan);
-  if (!price) return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
+  const productId = productIds(env)[plan];
+  if (!productId) return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
   const origin = requestOrigin(request);
   let session;
   try {
-    session = await stripePost(env, "checkout/sessions", {
-      mode: "subscription",
-      "line_items[0][price]": price,
-      "line_items[0][quantity]": "1",
-      success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/pricing/`,
-      "subscription_data[metadata][shipsite_tier_id]": plan,
-      "metadata[shipsite_tier_id]": plan,
-      allow_promotion_codes: "true",
+    session = await createCheckoutSession(env, {
+      productId,
+      currency: "USD",
+      successUrl: `${origin}/api/pay/return`,
+      cancelUrl: `${origin}/pricing/`,
+      buyerEmail: null,
+      metadata: {
+        shipsite_project_id: text(env.SHIPSITE_PROJECT_ID),
+        shipsite_tier_id: plan,
+      },
     });
   } catch (err) {
     return json(
@@ -302,7 +287,9 @@ async function payCheckout(request, env) {
       502
     );
   }
-  return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "no-store" } });
+  const url = session?.checkoutUrl ?? null;
+  if (!url) return json({ error: "checkout_upstream_failed", detail: "the payment platform did not return a checkout URL" }, 502);
+  return new Response(null, { status: 302, headers: { Location: url, "Cache-Control": "no-store" } });
 }
 
 async function payReturn(request, env) {
@@ -313,63 +300,58 @@ async function payReturn(request, env) {
   return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
 }
 
+const ACTIVE_ORDER_STATUSES = new Set(["paid", "completed", "succeeded", "active"]);
+
+/** The USD figure an event's amount block carries, or null when none does. */
+function webhookAmountUsd(data) {
+  const block = data?.chargedAmount ?? data?.listPrice ?? data?.planPrice ?? data?.originalPayment ?? null;
+  const n = Number(block?.total);
+  return Number.isFinite(n) ? n : null;
+}
+
+/** The tier the event's metadata tags this project's product with. */
+function webhookTier(data) {
+  const tier = text(data?.orderMetadata?.shipsite_tier_id || data?.productMetadata?.shipsite_tier_id);
+  return tier === "pro-annual" ? "pro-annual" : "pro";
+}
+
+async function upsertSubscription(env, { id, email, tier, status, amountUsd, periodEnd }) {
+  if (!id || !email) return;
+  await dbRun(
+    env,
+    `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd, current_period_end)
+     VALUES (?1, ?2, 'waffo', ?3, ?4, ?5, ?6, ?7)
+     ON CONFLICT(provider_subscription_id) DO UPDATE SET
+       email = ?2, tier = ?4, status = ?5, amount_usd = ?6, current_period_end = ?7, updated_at = datetime('now')`,
+    [randomToken(12), email, id, tier, status, amountUsd, periodEnd]
+  );
+}
+
 async function payWebhook(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected" }, 503);
   const payload = await request.text();
-  const header = request.headers.get("stripe-signature") ?? "";
-  const parts = {};
-  for (const piece of header.split(",")) {
-    const i = piece.indexOf("=");
-    if (i > -1) parts[piece.slice(0, i).trim()] = piece.slice(i + 1).trim();
-  }
-  const secret = text(env.PAYMENT_WEBHOOK_SECRET);
-  if (!parts.t || !parts.v1 || !secret) return json({ error: "webhook_invalid_signature" }, 400);
-  const expected = await hmacSha256Hex(secret, `${parts.t}.${payload}`);
-  if (expected !== parts.v1) return json({ error: "webhook_invalid_signature" }, 400);
-
-  let event;
-  try {
-    event = JSON.parse(payload);
-  } catch {
-    return json({ error: "webhook_invalid_payload", detail: "body must be JSON" }, 400);
-  }
-  const object = event?.data?.object ?? {};
-  if (event.type === "checkout.session.completed" && object.subscription && object.customer_details?.email) {
-    await dbRun(
-      env,
-      `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd)
-       VALUES (?1, ?2, 'stripe', ?3, ?4, 'active', ?5)
-       ON CONFLICT(provider_subscription_id) DO UPDATE SET email = ?2, tier = ?4, status = 'active', updated_at = datetime('now')`,
-      [randomToken(12), object.customer_details.email, object.subscription, object.metadata?.shipsite_tier_id ?? "pro", (object.amount_total ?? 0) / 100]
-    );
-  }
-  if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
-    const email = object.metadata?.email ?? (await subscriptionEmail(env, object.id));
-    if (email) {
-      await dbRun(
-        env,
-        `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd, current_period_end)
-         VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, ?7)
-         ON CONFLICT(provider_subscription_id) DO UPDATE SET
-           status = ?5, amount_usd = ?6, current_period_end = ?7, updated_at = datetime('now')`,
-        [
-          randomToken(12),
-          email,
-          object.id,
-          object.metadata?.shipsite_tier_id ?? "pro",
-          object.status ?? "canceled",
-          ((object.items?.data?.[0]?.price?.unit_amount ?? 0) || 0) / 100,
-          object.current_period_end ? new Date(object.current_period_end * 1000).toISOString().slice(0, 10) : null,
-        ]
-      );
-    }
+  const event = await verifyWebhookEvent(payload, request.headers.get("x-waffo-signature"));
+  if (!event) return json({ error: "webhook_invalid_signature" }, 400);
+  const data = event?.data ?? {};
+  const email = text(data.buyerEmail).trim().toLowerCase();
+  if (!email) return json({ received: true });
+  const tier = webhookTier(data);
+  const providerId = text(data.subscriptionId || data.orderId || event.eventId);
+  const periodEnd = text(data.currentPeriodEnd).slice(0, 10) || null;
+  const amountUsd = webhookAmountUsd(data);
+  const type = text(event.eventType);
+  if (type === "order.completed") {
+    const orderStatus = text(data.orderStatus).toLowerCase();
+    const status = orderStatus && !ACTIVE_ORDER_STATUSES.has(orderStatus) ? "incomplete" : "active";
+    await upsertSubscription(env, { id: providerId, email, tier, status, amountUsd, periodEnd });
+  } else if (type === "subscription.activated" || type === "subscription.renewed" || type === "subscription.recovered" || type === "subscription.uncanceled" || type === "subscription.canceling") {
+    await upsertSubscription(env, { id: providerId, email, tier, status: "active", amountUsd, periodEnd });
+  } else if (type === "subscription.past_due") {
+    await upsertSubscription(env, { id: providerId, email, tier, status: "past_due", amountUsd, periodEnd });
+  } else if (type === "subscription.canceled") {
+    await upsertSubscription(env, { id: providerId, email, tier, status: "canceled", amountUsd, periodEnd });
   }
   return json({ received: true });
-}
-
-async function subscriptionEmail(env, providerSubscriptionId) {
-  const row = await dbFirst(env, `SELECT email FROM subscriptions WHERE provider_subscription_id = ?1`, [providerSubscriptionId]);
-  return row?.email ?? null;
 }
 
 function payPlan(env) {
@@ -385,17 +367,16 @@ async function payPortal(request, env) {
   const origin = requestOrigin(request);
   let portal;
   try {
-    portal = await stripePost(env, "billing_portal/sessions", {
-      customer: plan.provider_customer_id ?? session.email,
-      return_url: `${origin}/`,
-    });
+    portal = await createPortalSession(env, plan.provider_subscription_id, session.email);
   } catch (err) {
     return json(
       { error: "portal_upstream_failed", detail: String(err?.message ?? err) },
       502
     );
   }
-  return new Response(null, { status: 302, headers: { Location: portal.url, "Cache-Control": "no-store" } });
+  const portalUrl = portal?.url ?? portal?.portalUrl ?? null;
+  if (!portalUrl) return json({ error: "portal_upstream_failed", detail: "the payment platform did not return a portal URL" }, 502);
+  return new Response(null, { status: 302, headers: { Location: portalUrl, "Cache-Control": "no-store" } });
 }
 
 // --- contact + events ---------------------------------------------------------
@@ -528,6 +509,19 @@ async function digestStatusRoute(request, env) {
   return json(await digestStatus(env));
 }
 
+// The payment platform's status, read by Shipsite's setup check: the mode the
+// checkout charges with (this environment's keys), the project the products
+// are tagged with and the product ids checkout charges with.
+async function payStatus(env) {
+  const ids = productIds(env);
+  return json({
+    keysBound: paymentsConnected(env),
+    mode: paymentCredentials(env).mode === "prod" ? "live" : "test",
+    project: text(env.SHIPSITE_PROJECT_ID) || null,
+    products: [ids.pro, ids["pro-annual"]].filter(Boolean),
+  });
+}
+
 // --- router -------------------------------------------------------------------
 
 export async function handleApiRequest(request, env) {
@@ -543,6 +537,7 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/library/stats" && method === "GET") return grabStatsRoute(env);
     if (path === "/api/library/grab" && method === "POST") return grabEventRoute(request, env);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
+    if (path === "/api/pay/status" && method === "GET") return payStatus(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);

@@ -58,10 +58,12 @@ export async function createCheckoutSession(env, params) {
  * { id, eventType, eventId, storeId, mode, data } or null when the signature
  * does not verify. The Waffo SDK carries the environment's public keys.
  */
-export async function verifyWebhookEvent(event) {
+export async function verifyWebhookEvent(payload, signature) {
   try {
-    const mode = event && event.mode === "prod" ? "prod" : "test";
-    return await verifyWaffo(event, mode);
+    // The SDK verifies against the environment's own public keys (it tries the
+    // prod key first, then test) and answers the parsed event; it throws on an
+    // invalid or replayed signature.
+    return await verifyWaffo(payload, signature);
   } catch {
     return null;
   }
