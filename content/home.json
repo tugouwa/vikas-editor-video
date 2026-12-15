@@ -1,6 +1,6 @@
 {
-  "title": "Vikash Editor — Free Online Video Editor for Lyric Videos",
-  "description": "Vikash Editor is a free online video editor: paste your lyrics, add a song, and it builds a timed vertical lyric video you download as an MP4. Free to use, right in your browser.",
+  "title": "Vikas Editor Video — Free Online Lyric Video Maker",
+  "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4 — free, right in your browser, no install or account.",
   "h1": "Vikash Editor — Free Online Video Editor for Lyric Videos",
   "heroText": "Vikash Editor turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4 — a free online video editor with nothing to install and no account step.",
   "ctas": [
@@ -55,16 +55,39 @@
         "credit": "Photo: Alex Fu via Pexels"
       },
       "body": "One finished file from Vikas Editor Video, ready for the apps you already post with.",
- "table": {
-  "caption": "The file the maker exports",
-  "columns": ["Output", "Detail"],
-  "rows": [
-   { "cells": ["File", "A finished MP4 video with your song as its soundtrack"] },
-   { "cells": ["Shape", "Vertical 9:16"] },
-   { "cells": ["Length", "Up to 3 minutes on the free plan"] },
-   { "cells": ["Fits", "Instagram Reels, YouTube Shorts and WhatsApp status"] }
-  ]
- },
+      "table": {
+        "caption": "The file the maker exports",
+        "columns": [
+          "Output",
+          "Detail"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "File",
+              "A finished MP4 video with your song as its soundtrack"
+            ]
+          },
+          {
+            "cells": [
+              "Shape",
+              "Vertical 9:16"
+            ]
+          },
+          {
+            "cells": [
+              "Length",
+              "Up to 3 minutes on the free plan"
+            ]
+          },
+          {
+            "cells": [
+              "Fits",
+              "Instagram Reels, YouTube Shorts and WhatsApp status"
+            ]
+          }
+        ]
+      },
       "items": [
         {
           "title": "A vertical MP4",
@@ -90,12 +113,40 @@
       "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikash Editor — this site's free online video editor — does only that job, and does it free: Vikas Editor Video was built for exactly this.",
       "table": {
         "caption": "The one job, side by side",
-        "columns": ["", "A full editing suite", "Vikas Editor Video"],
+        "columns": [
+          "",
+          "A full editing suite",
+          "Vikas Editor Video"
+        ],
         "rows": [
-          { "cells": ["Made for", "Everything: timelines, projects, effects", "Turning lyrics into a lyric video"] },
-          { "cells": ["Setup", "Install or sign up first", "Nothing to install, right on this page"] },
-          { "cells": ["Cost", "EUR 29.99 a month for Pro (CapCut's pricing page, read 2 Dec 2026)", "Free to render and download"] },
-          { "cells": ["Output", "A project you still have to export", "A finished vertical MP4"] }
+          {
+            "cells": [
+              "Made for",
+              "Everything: timelines, projects, effects",
+              "Turning lyrics into a lyric video"
+            ]
+          },
+          {
+            "cells": [
+              "Setup",
+              "Install or sign up first",
+              "Nothing to install, right on this page"
+            ]
+          },
+          {
+            "cells": [
+              "Cost",
+              "EUR 29.99 a month for Pro (CapCut's pricing page, read 2 Dec 2026)",
+              "Free to render and download"
+            ]
+          },
+          {
+            "cells": [
+              "Output",
+              "A project you still have to export",
+              "A finished vertical MP4"
+            ]
+          }
         ]
       },
       "items": [
@@ -224,20 +275,32 @@
       "title": "Independence and disclaimer",
       "body": "Vikas Editor Video is an independent site run by its owner. It is not affiliated with, endorsed by or connected to the creator known as Vikas editing, CapCut or ByteDance, VN (VlogNow), Google or OpenAI, and it does not host their content or their apps.",
       "table": {
-  "caption": "If you are wondering",
-  "columns": ["If you are wondering", "The short answer"],
-  "rows": [
-   {
-    "cells": ["Who owns what", "Product names appear on this page only to describe what people search for. Templates, codes and prompts belong to their original creators."]
-   },
-   {
-    "cells": ["Entries can expire", "A verified entry can stop working when a rights holder changes or removes it, so each one carries the date it was last checked. [Write to us](/contact/) if you find one that no longer works."]
-   },
-   {
-    "cells": ["Your data", "How visitor data is handled is set out in the [privacy policy](/privacy/) and the [terms of service](/terms/)."]
-   }
-  ]
- }
+        "caption": "If you are wondering",
+        "columns": [
+          "If you are wondering",
+          "The short answer"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Who owns what",
+              "Product names appear on this page only to describe what people search for. Templates, codes and prompts belong to their original creators."
+            ]
+          },
+          {
+            "cells": [
+              "Entries can expire",
+              "A verified entry can stop working when a rights holder changes or removes it, so each one carries the date it was last checked. [Write to us](/contact/) if you find one that no longer works."
+            ]
+          },
+          {
+            "cells": [
+              "Your data",
+              "How visitor data is handled is set out in the [privacy policy](/privacy/) and the [terms of service](/terms/)."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "ready",
