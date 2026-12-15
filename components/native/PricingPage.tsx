@@ -1,5 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
+import { Container, Section } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
@@ -31,6 +31,20 @@ type PlanCard = {
   paid?: boolean;
   featured?: boolean;
 };
+
+const pricingGlance = (
+  <figure className="page-table pricing-glance">
+    <table>
+      <caption>Pricing at a glance</caption>
+      <tbody>
+        <tr><th scope="row">Free</th><td>$0 — one full 3-minute MP4 export, no account</td></tr>
+        <tr><th scope="row">Pro monthly</th><td>$9.99 for your first month, then $15.99/mo</td></tr>
+        <tr><th scope="row">Pro yearly</th><td>$159.90 a year (about $13.33 a month)</td></tr>
+        <tr><th scope="row">Cancel anytime</th><td>The plan runs to the end of the period you paid for</td></tr>
+      </tbody>
+    </table>
+  </figure>
+);
 
 function Plan({ plan }: { plan: PlanCard }) {
   return (
@@ -102,13 +116,16 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
     <>
       <SiteHeader path={route.path} />
       <main id="main" className="pricing-page">
-        <div className="pricing-head">
-          <Container>
-          <h1 className="text-display">{content.h1}</h1>
+        <Section
+          id="pricing-overview"
+          level={1}
+          className="pricing-head"
+          title={content.h1}
+          aside={pricingGlance}
+        >
           {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
           {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
-          </Container>
-        </div>
+        </Section>
         <div className="pricing-plans">
           <Container>
           <BillingToggle

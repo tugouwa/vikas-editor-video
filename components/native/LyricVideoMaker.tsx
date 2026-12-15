@@ -11,7 +11,6 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrayBufferTarget, Muxer } from "mp4-muxer";
-import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { capabilityRunners } from "@/lib/capabilities";
 
@@ -42,7 +41,7 @@ const DISPLAY_STACK = '"Space Grotesk", system-ui, sans-serif';
 
 type Phase = "idle" | "working" | "done" | "recording" | "recorded";
 
-type Props = { strings: UiStrings; offer: PaywallOffer };
+type Props = { strings: UiStrings };
 
 function pickMimeType(): string | null {
   const wanted = [
@@ -141,7 +140,7 @@ function fmtClock(secs: number): string {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export default function LyricVideoMaker({ strings: t, offer }: Props) {
+export default function LyricVideoMaker({ strings: t }: Props) {
   const [lyrics, setLyrics] = useState(STARTER_LYRICS);
   const [beatId, setBeatId] = useState(BEATS[0].id);
   const [styleId, setStyleId] = useState(STYLES[0].id);
@@ -935,13 +934,17 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             ))}
           </ol>
           {showOffer ? (
-            <OfferCard
-              moment="return"
-              offer={offer}
-              title={t.trialTitle}
-              bullets={[t.offerBulletArchive, t.offerBulletPack, t.offerBulletAdFree]}
-              workaround={t.trialWorkaround}
-            />
+            <section className="paywall-soon" data-shipsite-paywall data-shipsite-moment="return">
+              <h3>{t.trialTitle}</h3>
+              <ul>
+                <li>{t.offerBulletArchive}</li>
+                <li>{t.offerBulletPack}</li>
+                <li>{t.offerBulletAdFree}</li>
+              </ul>
+              <a className="btn btn-primary btn-wide" href="/pricing/">{t.seePricing}</a>
+              <p>{t.offerSoonNote}</p>
+              <p>{t.trialWorkaround}</p>
+            </section>
           ) : null}
         </div>
       ) : null}

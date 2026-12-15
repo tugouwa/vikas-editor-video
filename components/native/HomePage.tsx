@@ -2,6 +2,7 @@ import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Closing, Container } from "@/components/Layout";
 import { CopySection, Faq } from "./PageBody.tsx";
 import LyricVideoMaker from "./LyricVideoMaker.tsx";
+import { Picture } from "./Picture.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
@@ -20,6 +21,21 @@ function mediaFor(path: string): MediaBinding | undefined {
 function mediaCredit(m: MediaBinding): string | null {
   return m.attribution ?? null;
 }
+
+/** Key numbers beside the FAQ, restating what the tool and the pricing page already state. */
+const faqGlance = (
+  <figure className="page-table home-faq-glance">
+    <table>
+      <caption>The free video at a glance</caption>
+      <tbody>
+        <tr><th scope="row">Export</th><td>One full 3-minute MP4</td></tr>
+        <tr><th scope="row">Account</th><td>None needed</td></tr>
+        <tr><th scope="row">Where it runs</th><td>Entirely in your browser</td></tr>
+        <tr><th scope="row">Your lyrics and track</th><td>Stay on your device</td></tr>
+      </tbody>
+    </table>
+  </figure>
+);
 
 /** The h1 with the phrase the design accents ("verified working today") in the accent colour. */
 function Headline({ text }: { text: string }) {
@@ -40,13 +56,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
   const heroCredit = heroMedia ? mediaCredit(heroMedia) : null;
   const galleryMedia = mediaFor("/images/creator-gallery.png");
   const galleryCredit = galleryMedia ? mediaCredit(galleryMedia) : null;
-  const offer = {
-    id: "return-pro",
-    tierId: "pro",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
-  };
   const sections = content.sections ?? [];
   const closing = sections[sections.length - 1];
   const body = closing ? sections.slice(0, -1) : sections;
@@ -60,7 +69,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <Headline text={content.h1} />
             {heroMedia ? (
               <figure className="home-hero-figure">
-                <img src={heroMedia.path} alt={heroMedia.alt} loading="lazy" />
+                <Picture src={heroMedia.path} alt={heroMedia.alt} width={1880} height={1253} sizes="(min-width: 961px) 470px, 92vw" />
                 {heroMedia.caption || heroCredit ? (
                   <figcaption>
                     {heroMedia.caption ? <span>{heroMedia.caption}</span> : null}
@@ -71,7 +80,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             ) : null}
           </div>
           <div className="home-tool">
-            <LyricVideoMaker strings={t} offer={offer} />
+            <LyricVideoMaker strings={t} />
             <p className="tool-hint home-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           </div>
           </Container>
@@ -86,11 +95,11 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         ))}
         {galleryMedia ? (
           <figure className="home-gallery-strip">
-            <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
+            <Picture src={galleryMedia.path} alt={galleryMedia.alt} width={867} height={1300} sizes="(min-width: 961px) 640px, 92vw" />
             {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
           </figure>
         ) : null}
-        <Faq items={content.faq} />
+        <Faq items={content.faq} aside={faqGlance} />
         {closing ? (
           <Closing
             id="start"

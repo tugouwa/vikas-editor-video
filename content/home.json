@@ -23,7 +23,9 @@
         "src": "/images/how-it-works.png",
         "alt": "Top-down view of hands holding a phone showing a video app over a wooden table",
         "caption": "The whole job happens on the phone you already have.",
-        "credit": "Photo: cottonbro studio via Pexels"
+        "credit": "Photo: cottonbro studio via Pexels",
+        "width": 867,
+        "height": 1300
       },
       "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Vikash Editor does the timing, the format and the look for you in four steps.",
       "steps": [
@@ -52,7 +54,9 @@
         "src": "/images/capcut-phone-edit.png",
         "alt": "A hand holds a smartphone with a lit lock screen in front of a blurred monitor",
         "caption": "The MP4 lands on the phone you post from.",
-        "credit": "Photo: Alex Fu via Pexels"
+        "credit": "Photo: Alex Fu via Pexels",
+        "width": 1880,
+        "height": 1155
       },
       "body": "One finished file from Vikas Editor Video, ready for the apps you already post with.",
       "table": {

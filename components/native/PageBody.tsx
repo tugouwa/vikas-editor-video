@@ -3,6 +3,7 @@ import type { PageSection, PageTable } from "@/lib/content";
 type PageFaq = { question: string; answer: string };
 import type { ReactNode } from "react";
 import { Cards, Points, Section } from "@/components/Layout";
+import { Picture } from "./Picture.tsx";
 
 /** A body paragraph with the copy's [markdown links](href) rendered as real anchors. */
 export function MarkdownText({ text }: { text: string }) {
@@ -59,7 +60,7 @@ export function TableBlock({ table }: { table: PageTable }) {
 function SectionImage({ image }: { image: NonNullable<PageSection["image"]> }) {
   return (
     <figure className="page-figure">
-      <img src={image.src} alt={image.alt} loading="lazy" />
+      <Picture src={image.src} alt={image.alt} loading="lazy" width={image.width} height={image.height} sizes="(min-width: 961px) 520px, 92vw" />
       <figcaption>
         {image.caption ? <span>{image.caption}</span> : null}
         {image.sourceUrl ? (
@@ -101,10 +102,10 @@ export function CopySection({ section, level = 2 }: { section: PageSection; leve
 }
 
 /** The page's questions and answers, from the approved copy. */
-export function Faq({ items, title }: { items?: PageFaq[]; title?: string }) {
+export function Faq({ items, title, aside }: { items?: PageFaq[]; title?: string; aside?: ReactNode }) {
   if (!items?.length) return null;
   return (
-    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq">
+    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq" aside={aside}>
       {items.map((item) => (
         <details key={item.question} className="faq-item">
           <summary>{item.question}</summary>

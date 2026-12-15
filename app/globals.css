@@ -515,6 +515,36 @@ table.data td.num {
   font-size: 15px;
 }
 
+/* "Pro opens soon" card: shown when the free video has been used.
+   Free-first launch — the card links to /pricing/, never to a checkout. */
+.paywall-soon {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2, transparent);
+  display: grid;
+  gap: 10px;
+}
+.paywall-soon h3 {
+  margin: 0;
+  font-family: var(--font-display);
+}
+.paywall-soon ul {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+}
+.paywall-soon p {
+  margin: 0;
+  color: var(--text-quiet);
+  font-size: 14.5px;
+}
+.paywall-soon .btn {
+  justify-self: start;
+}
+
 /* --- home hero: copy left, tool right; stacked on small screens --- */
 .home-hero {
   padding: 44px 0 60px;
@@ -579,4 +609,45 @@ p.lead + p.lead {
     min-inline-size: max-content;
     max-inline-size: none;
   }
+}
+
+/* One section rhythm across the site (QA site-consistency): consecutive
+   .page-sections keep the kit's room above their content — on /, /pricing/
+   and every inner page alike — instead of sitting against their top edge. */
+section.page-section.page-section + section.page-section.page-section {
+  padding-block-start: var(--ss-section);
+}
+
+/* Billing toggle (QA pricing-layout): a segmented control with room between
+   the two labels and a contrasting pressed state. */
+.billing-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-block-end: 4px;
+}
+.billing-toggle-switch {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+.billing-toggle-switch button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-quiet);
+  padding: 8px 22px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.billing-toggle-switch button.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
 }

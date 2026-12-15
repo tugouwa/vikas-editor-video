@@ -19,7 +19,7 @@
       "id": "acceptable-use",
       "title": "Acceptable use and prohibited content",
       "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers — but the service may still not be used with unlawful material, whether rendered here or posted afterwards. Because your projects never leave your device, the check you run before you post is the one that matters — use the service as if everything you make with it will be read.",
-      "steps": [
+      "items": [
         { "title": "Sexual or explicit content", "body": "You may not use the tool with sexual or explicit (NSFW) content." },
         { "title": "Violence or gore", "body": "You may not use the tool with violence or gore." },
         { "title": "Hate speech", "body": "You may not use the tool with hate speech directed at a person or group." },
