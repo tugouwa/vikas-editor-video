@@ -123,7 +123,7 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
       {header}
       <main id="main" className="doc-page">
         <div className="doc-head">
-          <h1>{content.h1}</h1>
+          <h1 className="text-display">{content.h1}</h1>
           {content.heroText
             ? content.heroText
                 .split(/\n{2,}/)

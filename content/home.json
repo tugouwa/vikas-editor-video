@@ -54,7 +54,7 @@
         "caption": "The MP4 lands on the phone you post from.",
         "credit": "Photo: Alex Fu via Pexels"
       },
-      "body": "One finished file, ready for the apps you already post with.",
+      "body": "One finished file from Vikas Editor Video, ready for the apps you already post with.",
  "table": {
   "caption": "The file the maker exports",
   "columns": ["Output", "Detail"],
@@ -87,7 +87,17 @@
     {
       "id": "why-here",
       "title": "Why use this instead of a big editor",
-      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikash Editor — this site's free online video editor — does only that job, and does it free.",
+      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikash Editor — this site's free online video editor — does only that job, and does it free: Vikas Editor Video was built for exactly this.",
+      "table": {
+        "caption": "The one job, side by side",
+        "columns": ["", "A full editing suite", "Vikas Editor Video"],
+        "rows": [
+          { "cells": ["Made for", "Everything: timelines, projects, effects", "Turning lyrics into a lyric video"] },
+          { "cells": ["Setup", "Install or sign up first", "Nothing to install, right on this page"] },
+          { "cells": ["Cost", "EUR 29.99 a month for Pro (CapCut's pricing page, read 2 Dec 2026)", "Free to render and download"] },
+          { "cells": ["Output", "A project you still have to export", "A finished vertical MP4"] }
+        ]
+      },
       "items": [
         {
           "title": "One job, done now",
@@ -108,7 +118,7 @@
       "title": "Latest verified entries",
       "body": "Recently verified entries from the library, checked before they were listed. Free visitors see the entries verified in the last 7 days.",
       "table": {
-        "caption": "Latest verified entries (checked 2 Dec 2026)",
+        "caption": "Latest verified entries",
         "columns": [
           "Entry",
           "Type",
@@ -206,8 +216,7 @@
             "observedAt": "2026-12-02",
             "sourceUrl": "https://templatebyvikasediting.com/"
           }
-        ],
-        "lastCheckedAt": "2026-12-02"
+        ]
       }
     },
     {
@@ -251,7 +260,7 @@
     },
     {
       "question": "What does Pro add?",
-      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
+      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $1.99 for your first month, then $3.99 a month, or $39.99 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Will my video have a watermark?",
@@ -259,7 +268,7 @@
     },
     {
       "question": "Where does my audio go when I add it?",
-      "answer": "Nowhere. The video is rendered in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
+      "answer": "Nowhere. Vikas Editor Video renders in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
     },
     {
       "question": "Which AI model generates the video?",
@@ -267,7 +276,7 @@
     },
     {
       "question": "Is the output right for Instagram Reels?",
-      "answer": "Yes. The video is rendered 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame. Post the MP4 exactly as it downloads."
+      "answer": "Yes. Vikas Editor Video renders 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame. Post the MP4 exactly as it downloads."
     }
   ],
   "schema": {
@@ -289,7 +298,7 @@
         "description": "Vikash Editor, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
         "offers": {
           "@type": "Offer",
-          "price": "15.99",
+          "price": "3.99",
           "priceCurrency": "USD"
         }
       },
@@ -325,7 +334,7 @@
             "name": "What does Pro add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days. Cancel anytime."
+              "text": "Pro costs $1.99 for your first month, then $3.99 a month, or $39.99 a year, and keeps your project archive for 365 days. Cancel anytime."
             }
           },
           {
