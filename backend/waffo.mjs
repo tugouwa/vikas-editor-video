@@ -54,14 +54,15 @@ export async function createCheckoutSession(env, params) {
 }
 
 /**
- * Verify a webhook request's signature. Answers the verified event payload
+ * Verify a webhook request's signature. Takes the Worker env (the public keys
+ * are per mode: test on preview/dev, prod in production), the RAW request body
+ * text and the x-waffo-signature header. Answers the verified event payload
  * { id, eventType, eventId, storeId, mode, data } or null when the signature
  * does not verify. The Waffo SDK carries the environment's public keys.
  */
-export async function verifyWebhookEvent(event) {
+export async function verifyWebhookEvent(env, rawBody, sigHeader) {
   try {
-    const mode = event && event.mode === "prod" ? "prod" : "test";
-    return await verifyWaffo(event, mode);
+    return await verifyWaffo(rawBody, sigHeader ?? "", { environment: paymentMode(env) });
   } catch {
     return null;
   }
