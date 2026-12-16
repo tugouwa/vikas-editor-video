@@ -23,6 +23,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-742c40b9-f55-vikas-editor-vi.shipsite-previe
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_742c40b9-f55"
 WAFFO_STORE_ID = "STO_4742AjLFqh2Hi4tqDtqmU3"
+WAFFO_PRODUCT_PRO = "PROD_0TNQ963yjmU0vui2WANQxh"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_5sbOhCp5SCzGZ8Lsqoy0Ob"
 
 [env.preview]
 name = "shipsite-site-prj-742c40b9-f55-vikas-editor-vi-preview"
@@ -45,6 +47,8 @@ NEXT_PUBLIC_SITE_URL = "https://prj-742c40b9-f55-vikas-editor-vi.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_742c40b9-f55"
 WAFFO_STORE_ID = "STO_4742AjLFqh2Hi4tqDtqmU3"
+WAFFO_PRODUCT_PRO = "PROD_0TNQ963yjmU0vui2WANQxh"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_5sbOhCp5SCzGZ8Lsqoy0Ob"
 
 [[env.preview.d1_databases]]
 binding = "DB"
@@ -72,6 +76,8 @@ NEXT_PUBLIC_SITE_URL = "https://vikaseditorvideo.stream"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_742c40b9-f55"
 WAFFO_STORE_ID = "STO_4742AjLFqh2Hi4tqDtqmU3"
+WAFFO_PRODUCT_PRO = "PROD_0TNQ963yjmU0vui2WANQxh"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_5sbOhCp5SCzGZ8Lsqoy0Ob"
 
 [[env.production.d1_databases]]
 binding = "DB"
