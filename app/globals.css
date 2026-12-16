@@ -539,7 +539,7 @@ table.data td.num {
 .home-lede {
   max-width: var(--reading);
   line-height: 1.55;
-  margin: 0;
+  margin: 0 0 14px;
   color: var(--muted, #b9b2aa);
 }
 @media (max-width: 960px) {
@@ -578,5 +578,89 @@ p.lead + p.lead {
   .page-table table {
     min-inline-size: max-content;
     max-inline-size: none;
+  }
+}
+
+/* --- ready-made style starting points ------------------------------- */
+/* One scenario heading, then its presets: one click each, one line of
+   description beside it. Buttons mirror the kit's secondary control. */
+.starter-group {
+  margin-top: 28px;
+}
+.starter-group h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+.starter-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.starter-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.btn-starter {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-starter:where(:hover, :focus-visible) {
+  border-color: var(--accent);
+}
+.starter-line {
+  font-size: 15px;
+  color: var(--text-quiet);
+  max-width: var(--reading);
+  min-width: 220px;
+  flex: 1;
+}
+.starter-example {
+  margin: 32px 0 0;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-small);
+  background: var(--surface-2);
+}
+.starter-example blockquote {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.starter-after {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: var(--reading);
+}
+.starter-credit {
+  display: block;
+  margin-top: 10px;
+}
+@media (max-width: 700px) {
+  .starter-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .starter-line {
+    min-width: 0;
   }
 }

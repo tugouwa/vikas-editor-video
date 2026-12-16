@@ -1,8 +1,8 @@
 {
   "title": "Vikas Editor Video — Free Online Lyric Video Maker",
   "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4 — free, right in your browser, no install or account.",
-  "h1": "Vikash Editor — Free Online Video Editor for Lyric Videos",
-  "heroText": "Vikash Editor turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4 — a free online video editor with nothing to install and no account step.",
+  "h1": "Vikas Editor Video",
+  "heroText": "Vikas Editor Video turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4 — a free online video editor with nothing to install and no account step.",
   "ctas": [
     {
       "label": "Make my lyric video",
@@ -17,6 +17,66 @@
   ],
   "sections": [
     {
+      "id": "starting-points",
+      "title": "Ready-made style starting points",
+      "body": "Each starting point below is a preset the maker above already ships. Click one and it is set on the first screen — a pulse, a look, or both — then press Make my lyric video.",
+      "startingPoints": [
+        {
+          "scenario": "Slow, mellow songs",
+          "points": [
+            {
+              "label": "Lofi chai — 90 BPM",
+              "beatId": "lofi-chai",
+              "line": "A 90 BPM lofi pulse: each line holds four steady beats, so soft, reflective lyrics get room."
+            },
+            {
+              "label": "Night Drive — 100 BPM",
+              "beatId": "night-drive",
+              "line": "A 100 BPM late-night groove for moody verses and city imagery."
+            }
+          ]
+        },
+        {
+          "scenario": "High-energy drops",
+          "points": [
+            {
+              "label": "Dhol drop — 128 BPM",
+              "beatId": "dhol-drop",
+              "line": "A 128 BPM dhol pulse for celebration lines and hook drops — captions land fast."
+            }
+          ]
+        },
+        {
+          "scenario": "A look for the words",
+          "points": [
+            {
+              "label": "Bold pop",
+              "styleId": "bold-pop",
+              "line": "Heavy type in big colour for upbeat, party lines."
+            },
+            {
+              "label": "Karaoke Fill",
+              "styleId": "karaoke-fill",
+              "line": "Fills each caption as the line is sung — the classic karaoke read."
+            },
+            {
+              "label": "Clean Lines",
+              "styleId": "clean-lines",
+              "line": "Plain captions on a calm background when the words should carry everything."
+            }
+          ]
+        }
+      ],
+      "example": {
+        "before": [
+          "City lights are calling",
+          "We are not going home",
+          "Tonight the beat carries us"
+        ],
+        "after": "Apply the Dhol drop — 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen — the same three lines, now a finished vertical MP4."
+      }
+    },
+    {
       "id": "how-it-works",
       "title": "How it works",
       "image": {
@@ -25,7 +85,7 @@
         "caption": "The whole job happens on the phone you already have.",
         "credit": "Photo: cottonbro studio via Pexels"
       },
-      "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Vikash Editor does the timing, the format and the look for you in four steps.",
+      "body": "Making a lyric video by hand means dropping every line onto a timeline and nudging it into place. Vikas Editor Video does the timing, the format and the look for you in four steps.",
       "steps": [
         {
           "title": "Paste your lyrics",
@@ -54,7 +114,7 @@
         "caption": "The MP4 lands on the phone you post from.",
         "credit": "Photo: Alex Fu via Pexels"
       },
-      "body": "One finished file from Vikas Editor Video, ready for the apps you already post with.",
+      "body": "One finished file, ready for the apps you already post with.",
       "table": {
         "caption": "The file the maker exports",
         "columns": [
@@ -110,7 +170,7 @@
     {
       "id": "why-here",
       "title": "Why use this instead of a big editor",
-      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikash Editor — this site's free online video editor — does only that job, and does it free: Vikas Editor Video was built for exactly this.",
+      "body": "Full editing suites are built for everything, and they price AI features accordingly: CapCut's own pricing page lists Pro at EUR 29.99 a month ([CapCut pricing](https://www.capcut.com/pricing), read 2 Dec 2026). For the one job of turning lyrics into a video, that is a lot of software for a small task. Vikas Editor Video does only that job, and does it free.",
       "table": {
         "caption": "The one job, side by side",
         "columns": [
@@ -305,17 +365,21 @@
     {
       "id": "ready",
       "title": "Ready to post",
-      "body": "Paste your lyrics and have the video before the song ends."
+      "body": "Pick a ready-made starting point above, paste your lyrics, and have the video before the song ends."
     }
   ],
   "faq": [
     {
-      "question": "What is Vikash Editor?",
-      "answer": "Vikash Editor is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\", \"Vikas editor\" or the \"Vikash video editor\"; it is the same maker on this page."
+      "question": "What is Vikas Editor Video?",
+      "answer": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
     },
     {
-      "question": "Is Vikash Editor free to use?",
+      "question": "Is Vikas Editor Video free to use?",
       "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself. Details are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Can I start from a template starting point?",
+      "answer": "Yes. The [ready-made starting points](#starting-points) above are the maker's own presets — the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
     },
     {
       "question": "Do I need to sign up to make a lyric video?",
@@ -331,7 +395,7 @@
     },
     {
       "question": "Where does my audio go when I add it?",
-      "answer": "Nowhere. Vikas Editor Video renders in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
+      "answer": "Nowhere. The maker renders in your browser, so your lyrics and audio stay on your device. The [privacy policy](/privacy/) lists what the site itself collects, which is little more than the messages you send."
     },
     {
       "question": "Which AI model generates the video?",
@@ -339,7 +403,7 @@
     },
     {
       "question": "Is the output right for Instagram Reels?",
-      "answer": "Yes. Vikas Editor Video renders 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame. Post the MP4 exactly as it downloads."
+      "answer": "Yes. Videos render 9:16 vertical, which fills a Reel, a Short or a WhatsApp status frame. Post the MP4 exactly as it downloads."
     }
   ],
   "schema": {
@@ -358,7 +422,7 @@
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "url": "https://vikaseditorvideo.stream/",
-        "description": "Vikash Editor, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
+        "description": "Vikas Editor Video, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
         "offers": {
           "@type": "Offer",
           "price": "3.99",
@@ -370,18 +434,26 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is Vikash Editor?",
+            "name": "What is Vikas Editor Video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Vikash Editor is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\", \"Vikas editor\" or the \"Vikash video editor\"; it is the same maker on this page."
+              "text": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
             }
           },
           {
             "@type": "Question",
-            "name": "Is Vikash Editor free to use?",
+            "name": "Is Vikas Editor Video free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I start from a template starting point?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The ready-made starting points above are the maker's own presets — the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
             }
           },
           {

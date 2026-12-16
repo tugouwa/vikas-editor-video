@@ -200,6 +200,19 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const [lengthSecs, setLengthSecs] = useState("");
   const [summary, setSummary] = useState<string | null>(null);
 
+  // A "ready-made style starting point" chosen further down the page fills the
+  // first screen in one click; the first screen itself is unchanged.
+  useEffect(() => {
+    const onPrefill = (event: Event) => {
+      const detail = (event as CustomEvent<{ beatId?: string; styleId?: string }>).detail;
+      if (!detail) return;
+      if (detail.beatId && BEATS.some((beat) => beat.id === detail.beatId)) setBeatId(detail.beatId);
+      if (detail.styleId && STYLES.some((style) => style.id === detail.styleId)) setStyleId(detail.styleId);
+    };
+    window.addEventListener("vev-prefill", onPrefill);
+    return () => window.removeEventListener("vev-prefill", onPrefill);
+  }, []);
+
   // ---- drawing --------------------------------------------------------
   const drawFrame = useCallback(
     (time: number, withBars: boolean) => {

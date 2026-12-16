@@ -1,9 +1,11 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Closing, Container } from "@/components/Layout";
+import { Closing, Container, Section } from "@/components/Layout";
 import { CopySection, Faq } from "./PageBody.tsx";
 import LyricVideoMaker from "./LyricVideoMaker.tsx";
+import StartingPoints from "./StartingPoints.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
+import type { PageSection } from "@/lib/content";
 import type { NativeRouteProps } from "./registry.tsx";
 
 /** The plan's photo bindings, read from the one place they are recorded. */
@@ -34,6 +36,13 @@ function Headline({ text }: { text: string }) {
   );
 }
 
+/** One ready-made starting point: a preset the maker above really ships. */
+type StarterPoint = { label: string; line: string; beatId?: string; styleId?: string };
+type StarterSection = PageSection & {
+  startingPoints?: { scenario: string; points: StarterPoint[] }[];
+  example?: { before: string[]; after: string };
+};
+
 export default function HomePage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);
   const heroMedia = mediaFor("/images/hero-creator.png");
@@ -49,7 +58,10 @@ export default function HomePage({ content, route }: NativeRouteProps) {
   };
   const sections = content.sections ?? [];
   const closing = sections[sections.length - 1];
-  const body = closing ? sections.slice(0, -1) : sections;
+  const starter = sections.find((section) => section.id === "starting-points") as StarterSection | undefined;
+  const body = (closing ? sections.slice(0, -1) : sections).filter(
+    (section) => section.id !== "starting-points",
+  );
   return (
     <>
       <SiteHeader path={route.path} />
@@ -79,11 +91,12 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <Container className="home-hero-intro">
               <p className="home-lede">{renderCopy(content.heroText)}</p>
               <p className="tool-hint">
-                Searching with the spelling “Vikash”? The <a href="/vikash-editor/">Vikash Editor</a> page is this introduction in one place.
+                Want the long version? The <a href="/vikash-editor/">editor guide page</a> is this introduction in one place.
               </p>
             </Container>
           ) : null}
         </section>
+        {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
