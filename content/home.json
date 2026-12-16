@@ -375,7 +375,7 @@
     },
     {
       "question": "Is Vikas Editor Video free to use?",
-      "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself. Details are on the [pricing page](/pricing/)."
+      "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself."
     },
     {
       "question": "Can I start from a template starting point?",
@@ -387,7 +387,7 @@
     },
     {
       "question": "What does Pro add?",
-      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $1.99 for your first month, then $3.99 a month, or $39.99 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
+      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Will my video have a watermark?",
@@ -399,7 +399,7 @@
     },
     {
       "question": "Which AI model generates the video?",
-      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. The [privacy policy](/privacy/) lists the little the site itself collects."
+      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device."
     },
     {
       "question": "Is the output right for Instagram Reels?",
@@ -425,7 +425,7 @@
         "description": "Vikas Editor Video, this site's free online video editor: paste lyrics and an optional audio track, get a timed vertical lyric video as a downloadable MP4, rendered in the browser.",
         "offers": {
           "@type": "Offer",
-          "price": "3.99",
+          "price": "15.99",
           "priceCurrency": "USD"
         }
       },
@@ -469,7 +469,7 @@
             "name": "What does Pro add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro costs $1.99 for your first month, then $3.99 a month, or $39.99 a year, and keeps your project archive for 365 days. Cancel anytime."
+              "text": "Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days. Cancel anytime."
             }
           },
           {

@@ -1,5 +1,4 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
@@ -79,8 +78,8 @@ const FREE: PlanCard = {
 const PRO_MONTH: PlanCard = {
   id: "pro",
   name: "Pro monthly",
-  price: "$1.99",
-  priceNote: "for your first month, then $3.99/mo",
+  price: "$9.99",
+  priceNote: "for your first month, then $15.99/mo",
   featured: true,
   perks: [
     "Everything in Free, for makers who come back",
@@ -93,8 +92,8 @@ const PRO_MONTH: PlanCard = {
 const PRO_YEAR: PlanCard = {
   id: "pro-annual",
   name: "Pro yearly",
-  price: "$39.99",
-  priceNote: "per year (about $3.33 a month)",
+  price: "$159.90",
+  priceNote: "per year (about $13.33 a month)",
   perks: PRO_MONTH.perks,
   paid: true,
 };
@@ -110,15 +109,32 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
     <>
       <SiteHeader path={route.path} />
       <main id="main" className="pricing-page">
-        <div className="pricing-head">
-          <Container>
-          <h1 className="text-display">{content.h1}</h1>
-          {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
-          {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
-          </Container>
-        </div>
-        <div className="pricing-plans">
-          <Container>
+        <section className="ss-section pricing-head">
+          <div className="ss-container">
+            <div className="ss-body" data-aside="">
+              <div className="ss-flow">
+                <h1 className="text-display">{content.h1}</h1>
+                {content.heroText ? <p className="lead">{renderCopy(content.heroText)}</p> : null}
+                {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
+              </div>
+              <aside className="ss-flow pricing-glance" aria-label="Plans at a glance">
+                <figure className="page-table">
+                  <table>
+                    <caption>Plans at a glance</caption>
+                    <tbody>
+                      <tr><th scope="row">Free</th><td>{FREE.price} {FREE.priceNote}</td></tr>
+                      <tr><th scope="row">Pro monthly</th><td>{PRO_MONTH.price} {PRO_MONTH.priceNote}</td></tr>
+                      <tr><th scope="row">Pro yearly</th><td>{PRO_YEAR.price} {PRO_YEAR.priceNote}</td></tr>
+                      <tr><th scope="row">Pro archive</th><td>Lyrics and track kept 365 days</td></tr>
+                    </tbody>
+                  </table>
+                </figure>
+              </aside>
+            </div>
+          </div>
+        </section>
+        <section className="ss-section pricing-plans">
+          <div className="ss-container">
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
             sets={[
@@ -139,8 +155,8 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and
             we will sort it out.
           </p>
-          </Container>
-        </div>
+          </div>
+        </section>
         {compare ? <CopySection section={compare} /> : null}
         <Faq items={faq} />
       </main>

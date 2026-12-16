@@ -1,5 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Anybody:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap");
 @import "tailwindcss";
+/* The design recipe's utilities (text-display, text-lead, max-w-content…):
+   the kit's theme tokens as Tailwind theme variables, so pages' text-display
+   headings and measured columns actually resolve. */
+@import "./frame-theme.css";
 
 /* ---- token bridge ---------------------------------------------------
    The page classes below were written against the site's own token names;
@@ -555,8 +559,75 @@ p.lead + p.lead {
   margin-top: 14px;
 }
 
+/* The pricing page's billing switch: two labels with room between them; the
+   selected one is the accent-filled, heavier control (one look, both states). */
+.billing-toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.billing-toggle-switch {
+  display: inline-flex;
+  gap: 14px;
+  min-height: 44px;
+}
+.billing-toggle-switch button {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.billing-toggle-switch button.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink, var(--surface));
+  font-weight: 700;
+}
+
+/* The contact page: the form at a reading measure on the left, the page's own
+   guidance sections beside it; stacked below 960px. */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+  gap: 40px;
+  align-items: start;
+}
+.contact-aside .ss-container {
+  inline-size: 100%;
+  padding-inline: 0;
+}
+.contact-aside .page-section h2 {
+  font-size: 20px;
+}
+/* Its "what to write" cards: one full-width card per row, so each item's text
+   keeps a 45–90-character line instead of a three-up sliver. */
+.contact-page .ss-cards[data-columns="3"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.contact-page .ss-cards[data-columns="3"][data-lone] > :last-child {
+  grid-column: auto;
+}
+@media (max-width: 960px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The pricing page's prose: 62ch keeps every body paragraph at a 45–75-character
+   line (the kit's 72ch measure sets this page's type at ~84 characters). */
+.pricing-page .lead,
+.pricing-page .pricing-fineprint {
+  max-width: 62ch;
+}
+
 /* The sample-lyrics action is a real button: same height and affordance as the tool's controls. */
 .tool-example {
+  width: 100%;
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid var(--line);
