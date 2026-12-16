@@ -278,6 +278,21 @@ async function stripePost(env, path, params) {
   return data;
 }
 
+// Server-side funnel events (selling-funnel contract, experiment meas-paywall-events-20261216): written where the
+// server itself knows the fact — a checkout session opened, a verified webhook granted a paid plan — so the
+// measurement does not depend on the visitor's browser reporting it. Never breaks the request it rides on.
+async function recordEvent(env, name, path, props = {}) {
+  try {
+    await dbRun(
+      env,
+      `INSERT INTO shipsite_events (id, name, path, props, sid) VALUES (?1, ?2, ?3, ?4, NULL)`,
+      ["evt_" + randomToken(8), name, path, JSON.stringify(props)]
+    );
+  } catch {
+    // The event log is measurement only; a failed write must not fail the checkout or webhook.
+  }
+}
+
 async function payCheckout(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
   const plan = new URL(request.url).searchParams.get("plan") ?? "";
@@ -302,6 +317,16 @@ async function payCheckout(request, env) {
       502
     );
   }
+  const query = new URL(request.url).searchParams;
+  await recordEvent(env, "checkout_started", "/api/pay/checkout", {
+    plan_id: plan,
+    offer_id: query.get("offer") || plan,
+    order_id: session.id,
+    provider: "stripe",
+    ...(query.get("variant") ? { variant: query.get("variant") } : {}),
+    ...(query.get("moment") ? { moment: query.get("moment") } : {}),
+    ...(query.get("sfr") ? { sfr: query.get("sfr") } : {}),
+  });
   return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "no-store" } });
 }
 
@@ -342,6 +367,27 @@ async function payWebhook(request, env) {
        ON CONFLICT(provider_subscription_id) DO UPDATE SET email = ?2, tier = ?4, status = 'active', updated_at = datetime('now')`,
       [randomToken(12), object.customer_details.email, object.subscription, object.metadata?.shipsite_tier_id ?? "pro", (object.amount_total ?? 0) / 100]
     );
+    // The signature-verified first payment of this customer is the funnel's
+    // first_paid_use; recorded once per customer email.
+    if ((object.amount_total ?? 0) > 0) {
+      const email = object.customer_details.email;
+      const seen = await dbFirst(
+        env,
+        `SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND json_extract(props, '$.customer_email') IS ?1 LIMIT 1`,
+        [email]
+      );
+      if (!seen) {
+        const tier = object.metadata?.shipsite_tier_id ?? "pro";
+        await recordEvent(env, "first_paid_use", "/api/pay/webhook", {
+          plan_id: tier,
+          offer_id: tier,
+          order_id: object.id ?? object.subscription,
+          provider: "stripe",
+          customer_email: email,
+          amount_usd: (object.amount_total ?? 0) / 100,
+        });
+      }
+    }
   }
   if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
     const email = object.metadata?.email ?? (await subscriptionEmail(env, object.id));

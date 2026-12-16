@@ -32,9 +32,17 @@ type PlanCard = {
   featured?: boolean;
 };
 
-function Plan({ plan }: { plan: PlanCard }) {
+function Plan({ plan, variant }: { plan: PlanCard; variant: string }) {
   return (
-    <article className={plan.featured ? "plan-card plan-featured" : "plan-card"}>
+    <article
+      className={plan.featured ? "plan-card plan-featured" : "plan-card"}
+      // Measurement: the funnel counts paywall_shown when a paid offer card
+      // first shows and cta_click when its purchase control is pressed.
+      // moment/offer/variant live here so every button inside inherits them.
+      {...(plan.paid
+        ? { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": plan.id, "data-shipsite-variant": variant }
+        : {})}
+    >
       {plan.featured ? <p className="plan-flag">Most popular</p> : null}
       <h2>{plan.name}</h2>
       <p className="plan-price">
@@ -48,7 +56,7 @@ function Plan({ plan }: { plan: PlanCard }) {
         ))}
       </ul>
       {plan.paid ? (
-        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true">Paid plan opens soon</span>
+        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true" data-shipsite-cta="">Paid plan opens soon</span>
       ) : (
         <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
       )}
@@ -114,8 +122,8 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
             sets={[
-              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_MONTH} /></div> },
-              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
+              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} variant="month" /><Plan plan={PRO_MONTH} variant="month" /></div> },
+              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} variant="annual" /><Plan plan={PRO_YEAR} variant="annual" /></div> },
             ]}
           />
           {pricingMedia ? (
