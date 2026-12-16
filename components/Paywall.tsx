@@ -36,8 +36,16 @@
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
+import { siteConfig } from "@/lib/site-config";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
+
+// Free-first launch: while the payment platform is not connected for this site
+// (lib/site-config.json publicSalesAllowed: false) no checkout control renders
+// anywhere — every card built on an offer renders nothing, and the pricing page
+// carries the paid plans as "Coming soon" only. The platform's change sets the
+// flag true when payments connect, which turns these moments back on by itself.
+const salesOpen = siteConfig.publicSalesAllowed !== false;
 
 /** The entry offer, every field from the pricing contract. */
 export type PaywallOffer = {
@@ -72,7 +80,7 @@ export function offerIsShowable(offer: PaywallOffer | null | undefined): offer i
 // The entry contract supplies a plan URL and a separate offer id. Carry
 // introductory terms through a plain link even without analytics or JS.
 function checkoutOffer(offer: PaywallOffer | null | undefined): PaywallOffer | null {
-  if (!offer || typeof offer.id !== "string" || !TAG.test(offer.id) || !TAG.test(offer.tierId)
+  if (!salesOpen || !offer || typeof offer.id !== "string" || !TAG.test(offer.id) || !TAG.test(offer.tierId)
     || typeof offer.button !== "string" || !offer.button.trim() || !/^\/api\/pay\/checkout\/?\?/.test(offer.href)) return null;
   const url = new URL(offer.href, "https://site.invalid");
   const plans = [...url.searchParams.getAll("plan"), ...url.searchParams.getAll("product")];
