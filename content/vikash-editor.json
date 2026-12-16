@@ -1,0 +1,50 @@
+{
+  "title": "Vikash Editor — Free Online Lyric Video Maker",
+  "description": "Searching for the Vikash editor? This is it: the free online lyric video maker that runs in your browser. Make lyric and edited videos with no download.",
+  "h1": "Vikash Editor — You Found It",
+  "heroText": "If you searched with the spelling \"Vikash\", you are in the right place. This is the same Vikas Editor Video free online lyric video maker — it runs entirely in your browser, and the editor behind it is one click away.",
+  "ctas": [
+    {
+      "label": "Open the editor and make your video",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-makes",
+      "title": "What the editor makes",
+      "body": "The tool makes lyric videos and edited videos online. There is nothing to download or install: you paste your lyrics, add a track, and the finished MP4 comes back to you through the browser. It is built for the phone first, so it works wherever you work — no desktop, no app, no account needed to try it."
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "It serves mobile creators making Reels and Shorts-style videos who have never learned professional editing software. If you can paste text and pick a track, you can use it."
+    },
+    {
+      "id": "free-and-where-it-ends",
+      "title": "Free, and where free ends",
+      "body": "Everything on this page is free to use. The free plan covers the whole maker — lyric videos, edited videos, and the MP4 download. The one thing free does not do is keep your projects after you close the tab; that is what the paid Pro archive adds, and it matters only if you come back to the same project across days or weeks. The details are on the [pricing page](/pricing/), and they never stand between you and the free tool."
+    },
+    {
+      "id": "independent-tool",
+      "title": "An independent tool",
+      "body": "Vikas Editor Video is an independent tool, not made by or affiliated with the creator Vikas and not an official app. We built it for the same style of videos his work inspired, and nothing here is connected to his channel or his team."
+    },
+    {
+      "id": "start-your-video",
+      "title": "Make your lyric video now",
+      "body": "The editor itself lives on the homepage — that is where you paste your lyrics and start making. Everything above was the introduction; the making happens here: [make your lyric video](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Where is the step-by-step walkthrough?",
+      "answer": "On the homepage, next to the editor itself, so you can follow it while you work. This page is the introduction; the making happens on [the editor page](/)."
+    },
+    {
+      "question": "Is \"Vikash Editor\" a different product?",
+      "answer": "No. It is the same tool under a different spelling of the same name. Whatever way you reached this page, the editor you open is the one Vikas Editor Video runs."
+    }
+  ]
+}

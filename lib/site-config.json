@@ -213,6 +213,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-09"
+    },
+    {
+      "path": "/vikash-editor/",
+      "contentKey": "vikash-editor",
+      "role": "landing_variant",
+      "title": "Vikash Editor — Free Online Lyric Video Maker",
+      "description": "Searching for the Vikash editor? This is it: the free online lyric video maker that runs in your browser. Make lyric and edited videos with no download.",
+      "index": true,
+      "navLabel": "Vikash Editor",
+      "lastModified": "2026-12-16",
+      "canonical": "/vikash-editor/"
     }
   ],
   "nav": [
@@ -223,6 +234,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Vikash Editor",
+      "href": "/vikash-editor/"
     }
   ],
   "navGroups": [],
@@ -1225,6 +1240,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Vikash Editor",
+          "href": "/vikash-editor/"
         }
       ]
     },
@@ -1264,13 +1283,13 @@
     }
   ],
   "footerNote": "Vikas Editor Video is an independent site run by its owner, not affiliated with CapCut, VN (VlogNow) or any app it links to. Your lyrics and audio are processed in your browser and are not uploaded. Nothing here is legal or financial advice.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-420167702",
     "cloudflare": "85713566a3de458ba971812ee814c06f",

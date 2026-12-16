@@ -146,7 +146,7 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
 }
 
 
-function renderCopy(value: string) {
+export function renderCopy(value: string) {
   const text = String(value ?? "");
   const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
   return chunks.map((chunk, index) => {
