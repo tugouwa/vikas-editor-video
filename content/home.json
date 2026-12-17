@@ -399,7 +399,7 @@
     },
     {
       "question": "Which AI model generates the video?",
-      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. The [privacy policy](/privacy/) lists the little the site itself collects."
+      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. One limit to know: the render lives in the tab, so closing it mid-job stops the encode — keep the tab open until your download starts."
     },
     {
       "question": "Is the output right for Instagram Reels?",
