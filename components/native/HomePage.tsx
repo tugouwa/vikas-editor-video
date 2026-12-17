@@ -84,7 +84,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           </div>
           <div className="home-tool">
             <LyricVideoMaker strings={t} offer={offer} />
-            <p className="tool-hint home-example-credit" data-shipsite-example-credit>{t.exampleCredit}</p>
           </div>
           </Container>
           {content.heroText ? (
