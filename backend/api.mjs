@@ -497,6 +497,9 @@ async function siteEvents(request, env) {
   }
   const name = text(body.name).trim().slice(0, 64);
   if (!/^[a-z][a-z0-9_]*(\.[a-z0-9_]+)?$/.test(name)) return json({ error: "bad_request", detail: "an event name is required" }, 400);
+  // trial_task is settled server-side only (backend/trial-task.mjs, from
+  // reliable server evidence): a browser may never write it.
+  if (name === "trial_task") return json({ error: "bad_request", detail: "trial_task is settled server-side only" }, 400);
   let path = text(body.path).trim().slice(0, 200);
   if (!path.startsWith("/")) {
     try {
