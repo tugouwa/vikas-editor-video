@@ -35,7 +35,6 @@ body { font-family: var(--font-text); }
 
 /* ---- chrome -------------------------------------------------------- */
 .chrome-header {
-  border-bottom: 1px solid var(--line);
   background: var(--background);
 }
 .chrome-inner {
@@ -248,11 +247,8 @@ body { font-family: var(--font-text); }
 button:not(:disabled) {
   cursor: pointer;
 }
-section.page-section + section.page-section {
-  border-top: 1px solid var(--line);
-}
-/* Every pair of same-level sections is spaced from the kit's one section token
-   (.ss-section already sets padding-block: var(--ss-section)); no per-section padding. */
+/* Section pairs separate with the kit's section spacing and the tone change
+   between them; no rules between sections. */
 /* Doc pages keep one reading measure: leads and their section heads share it. */
 .doc-head .lead,
 section.page-section .lead,
@@ -428,7 +424,9 @@ table.data td.num {
   background: var(--background);
   border: 1px solid var(--line);
   border-radius: 12px;
-  max-width: 240px;
+  /* 9:16 preview kept within the one-screen loop (1440x900): width drives the
+     canvas height, so the tighter width is what buys the vertical room. */
+  max-width: 220px;
   margin: 0 auto;
   position: relative;
   overflow: hidden;
@@ -451,9 +449,9 @@ table.data td.num {
   margin: 0;
 }
 .tool-result {
-  margin-top: 24px;
+  margin-top: 12px;
   border-top: 1px solid var(--line);
-  padding-top: 20px;
+  padding-top: 12px;
 }
 .tool-result-controls {
   display: flex;
@@ -493,14 +491,14 @@ table.data td.num {
 }
 .tool-lines {
   list-style: none;
-  margin: 20px 0 0;
+  margin: 12px 0 0;
   padding: 0;
   columns: 2;
   gap: 32px;
   font-size: 15px;
 }
 .tool-lines li {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   break-inside: avoid;
 }
 .tool-lines .beat-date {
@@ -663,4 +661,35 @@ p.lead + p.lead {
   .starter-line {
     min-width: 0;
   }
+}
+
+/* ---- pricing billing switch ----------------------------------------- */
+/* Two labelled periods with room between them; the selected one carries the
+   accent fill and the heavier weight so the pressed state is unmistakable. */
+.billing-toggle {
+  margin: 0 0 22px;
+}
+.billing-toggle-switch {
+  display: inline-flex;
+  gap: 8px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface-2, var(--background));
+}
+.billing-toggle-switch button {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-quiet);
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 20px;
+}
+.billing-toggle-switch button.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
 }
