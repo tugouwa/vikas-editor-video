@@ -9,6 +9,11 @@ import type { NativeRouteProps } from "./registry.tsx";
 export default function ContactPage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);
   const sections = content.sections ?? [];
+  // The page closes on the site's own job — the free maker back on the home
+  // page — not on the form: the back-to-work section renders below the grid
+  // as the last block of main.
+  const closing = sections.find((section) => section.id === "back-to-work");
+  const asideSections = closing ? sections.filter((section) => section !== closing) : sections;
   return (
     <>
       <SiteHeader path={route.path} />
@@ -20,11 +25,12 @@ export default function ContactPage({ content, route }: NativeRouteProps) {
             <ContactForm strings={t} />
           </div>
           <aside className="contact-aside">
-            {sections.map((section) => (
+            {asideSections.map((section) => (
               <CopySection key={section.id} section={section} level={3} />
             ))}
           </aside>
         </div>
+        {closing ? <CopySection section={closing} /> : null}
       </main>
       <SiteFooter path={route.path} />
     </>
