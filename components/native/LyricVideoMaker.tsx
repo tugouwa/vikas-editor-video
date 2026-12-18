@@ -1,8 +1,8 @@
 "use client";
 
 // The lyric video maker: the site's tool. It turns pasted lyric lines into an
-// animated 9:16 lyric video — timed evenly across the visitor's own song or a
-// built-in beat — drawn frame by frame on a canvas and recorded to MP4 with
+// animated 9:16 lyric video: timed evenly across the visitor's own song or a
+// built-in beat: drawn frame by frame on a canvas and recorded to MP4 with
 // MediaRecorder, all on the visitor's own device. No upload, no server.
 //
 // The free plan's one free export is kept in local storage (the privacy page
@@ -20,9 +20,9 @@ type Beat = { id: string; label: string; bpm: number };
 type Style = { id: string; label: string };
 
 const BEATS: Beat[] = [
-  { id: "lofi-chai", label: "Lofi chai — 90 BPM", bpm: 90 },
-  { id: "dhol-drop", label: "Dhol drop — 128 BPM", bpm: 128 },
-  { id: "night-drive", label: "Night Drive — 100 BPM", bpm: 100 },
+  { id: "lofi-chai", label: "Lofi chai, 90 BPM", bpm: 90 },
+  { id: "dhol-drop", label: "Dhol drop, 128 BPM", bpm: 128 },
+  { id: "night-drive", label: "Night Drive, 100 BPM", bpm: 100 },
 ];
 const STYLES: Style[] = [
   { id: "bold-pop", label: "Bold pop" },
@@ -32,7 +32,7 @@ const STYLES: Style[] = [
 const BEATS_PER_LINE = 4;
 const TRIAL_KEY = "vev:free-export-used";
 // A starter lyric so the tool is never a blank box: the visitor edits it or
-// clears it — the Make button still explains itself when it is empty.
+// clears it: the Make button still explains itself when it is empty.
 const STARTER_LYRICS = "City lights are calling\nWe are not going home\nTonight the beat carries us";
 // Longer sample lines the example control loads: enough to time across bars.
 const SAMPLE_LYRICS = "City lights are calling out my name\nWe are not going home tonight\nThe bassline keeps the evening moving slow\nEvery corner hums a different song\nMorning finds us still wide awake\nThe last train left without a sound\nSo we dance until the floor gives way";
@@ -129,7 +129,7 @@ async function renderBeat(bpm: number, seconds: number, sampleRate: number): Pro
   bf.type = "lowpass";
   bf.frequency.value = 220;
   bass.type = "triangle";
-  bass.frequency.value = 55 * Math.pow(2, 3 / 12); // A above a low D — a warm root
+  bass.frequency.value = 55 * Math.pow(2, 3 / 12); // A above a low D: a warm root
   bg.gain.value = 0.25;
   bass.connect(bf).connect(bg).connect(master);
   bass.start(0);
@@ -225,7 +225,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
       const h = canvas.height;
       ctx.fillStyle = COLORS.bg;
       ctx.fillRect(0, 0, w, h);
-      // A quiet equalizer floor, moving with the beat — the tool's own pulse.
+      // A quiet equalizer floor, moving with the beat: the tool's own pulse.
       if (withBars) {
         const barW = w / 14;
         for (let i = 0; i < 14; i++) {

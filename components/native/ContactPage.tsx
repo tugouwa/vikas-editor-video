@@ -26,7 +26,7 @@ export default function ContactPage({ content, route }: NativeRouteProps) {
           </div>
           <aside className="contact-aside">
             {asideSections.map((section) => (
-              <CopySection key={section.id} section={section} level={3} />
+              <CopySection key={section.id} section={section} level={3} cardClassName="ss-cards-two" />
             ))}
           </aside>
         </div>

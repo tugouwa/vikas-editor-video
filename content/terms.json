@@ -1,5 +1,5 @@
 {
-  "title": "Terms of Service — Vikas Editor Video",
+  "title": "Terms of Service: Vikas Editor Video",
   "description": "The terms for using Vikas Editor Video: your rights to the material you edit, third-party links, subscriptions and liability.",
   "h1": "Terms of Service",
   "heroText": "By using this site you agree to the terms below. They are short on purpose: they cover who owns what you make, how subscriptions work, and what the site is and is not responsible for.",
@@ -56,7 +56,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Terms of Service — Vikas Editor Video",
+    "name": "Terms of Service: Vikas Editor Video",
     "url": "https://vikaseditorvideo.stream/terms/",
     "author": {
       "@type": "Organization",

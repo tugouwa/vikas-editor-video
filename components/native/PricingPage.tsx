@@ -71,7 +71,7 @@ const FREE: PlanCard = {
   priceNote: "forever",
   perks: [
     "One free lyric video: full 3-minute export in MP4",
-    "Paste lyrics, add a track, download — no account needed",
+    "Paste lyrics, add a track, download: no account needed",
     "Runs entirely in your browser",
   ],
 };
@@ -85,7 +85,7 @@ const PRO_MONTH: PlanCard = {
   perks: [
     "Everything in Free, for makers who come back",
     "Project archive: your lyrics and track kept 365 days",
-    "Stop the month your project is done — cancel anytime",
+    "Stop the month your project is done: cancel anytime",
   ],
   paid: true,
 };
@@ -135,7 +135,7 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
           ) : null}
           <WeeklyResults />
           <p className="pricing-fineprint">
-            Prices in USD. Cancel anytime — cancelling keeps your plan to the end of the period you already paid for.
+            Prices in USD. Cancel anytime: cancelling keeps your plan to the end of the period you already paid for.
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and
             we will sort it out.
           </p>

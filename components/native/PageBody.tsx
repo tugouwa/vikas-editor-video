@@ -75,7 +75,7 @@ function SectionImage({ image }: { image: NonNullable<PageSection["image"]> }) {
 }
 
 /** One section of approved copy, in the page's own body styles. */
-export function CopySection({ section, level = 2 }: { section: PageSection; level?: 1 | 2 | 3 }) {
+export function CopySection({ section, level = 2, cardClassName }: { section: PageSection; level?: 1 | 2 | 3; cardClassName?: string }) {
   const hasAside = Boolean(section.image || section.table);
   return (
     <Section id={section.id} title={section.title} lead={section.body && !section.items && !section.table && !section.image ? undefined : undefined} level={level} aside={hasAside ? undefined : undefined} className="page-section">
@@ -83,7 +83,7 @@ export function CopySection({ section, level = 2 }: { section: PageSection; leve
       {section.image ? <SectionImage image={section.image} /> : null}
       {section.table ? <TableBlock table={section.table} /> : null}
       {section.items ? (
-        <Cards>
+        <Cards className={cardClassName}>
           {section.items.map((item) => (
             <article key={item.title} className="page-card">
               <h3>{item.title}</h3>

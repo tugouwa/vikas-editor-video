@@ -66,7 +66,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
     <>
       <SiteHeader path={route.path} />
       <main id="main">
-        <section className="home-hero" id="maker">
+        <section className="home-hero ss-lines" id="maker">
           <Container className="home-hero-grid">
           <div className="home-hero-copy">
             <Headline text={content.h1} />

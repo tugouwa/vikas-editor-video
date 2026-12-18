@@ -23,7 +23,7 @@ const primary = {
   // Lyric video maker
   toolRegionLabel: "Lyric video maker",
   lyricsLabel: "Your lyrics",
-  lyricsPlaceholder: "Paste your lines here — one line per screen…",
+  lyricsPlaceholder: "Paste your lines here: one line per screen…",
   lyricsHint: "One line per screen.",
   lineCount: "{count} lines ready",
   audioLabel: "Your song (optional)",
@@ -51,13 +51,13 @@ const primary = {
   resetLabel: "Start over",
   resultNote: "Rendered on your device · free plan: 1 video",
   errorNoLyrics: "Paste your lyrics first.",
-  errorNoAudio: "That file can't be decoded — try an MP3, M4A or WAV.",
+  errorNoAudio: "That file can't be decoded: try an MP3, M4A or WAV.",
   errorNoBeat: "Pick a beat or add your song.",
   errorExport: "The recording didn't finish. Try again.",
   exampleLabel: "Try with sample lyrics",
   exampleCredit: "Sample lyrics written for this site's examples, released under CC0 (no rights reserved; free for commercial use and adaptation).",
   trialTitle: "Your free video is used",
-  trialWorkaround: "Your last video is still above — download it any time.",
+  trialWorkaround: "Your last video is still above: download it any time.",
   offerButton: "Try Pro — $9.99 first month",
   offerTerms: "then $15.99/month · cancel anytime",
   offerBulletArchive: "Project archive: your lyrics and track kept 365 days",
@@ -67,14 +67,14 @@ const primary = {
 
   // Contact form
   contactHeading: "Send us a message",
-  contactIntro: "Questions about the tool, a plan or a charge — write here and we reply by email.",
+  contactIntro: "Questions about the tool, a plan or a charge: write here and we reply by email.",
   emailLabel: "Your email",
   emailPlaceholder: "you@example.com",
   messageLabel: "Your message",
   messagePlaceholder: "What do you need help with?",
   sendLabel: "Send message",
   statusSending: "Sending…",
-  statusStored: "Message received — we'll reply to your email.",
+  statusStored: "Message received: we'll reply to your email.",
   statusError: "That didn't send. Check your connection and try again.",
 } satisfies Record<string, string>;
 

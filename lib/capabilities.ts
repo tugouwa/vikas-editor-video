@@ -19,7 +19,7 @@ const lyricVideoRunner: CapabilityRunner = async (values, context) => {
   if (!lyrics.trim()) {
     return {
       status: "error",
-      message: "Paste your lyrics first — one line per screen.",
+      message: "Paste your lyrics first: one line per screen.",
     };
   }
   if (new TextEncoder().encode(lyrics).length > MAX_LYRICS_BYTES) {

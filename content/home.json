@@ -26,12 +26,12 @@
           "scenario": "Slow, mellow songs",
           "points": [
             {
-              "label": "Lofi chai — 90 BPM",
+              "label": "Lofi chai, 90 BPM",
               "beatId": "lofi-chai",
               "line": "A 90 BPM lofi pulse: each line holds four steady beats, so soft, reflective lyrics get room."
             },
             {
-              "label": "Night Drive — 100 BPM",
+              "label": "Night Drive, 100 BPM",
               "beatId": "night-drive",
               "line": "A 100 BPM late-night groove for moody verses and city imagery."
             }
@@ -41,7 +41,7 @@
           "scenario": "High-energy drops",
           "points": [
             {
-              "label": "Dhol drop — 128 BPM",
+              "label": "Dhol drop, 128 BPM",
               "beatId": "dhol-drop",
               "line": "A 128 BPM dhol pulse for celebration lines and hook drops: captions land fast."
             }
@@ -74,7 +74,7 @@
           "We are not going home",
           "Tonight the beat carries us"
         ],
-        "after": "Apply the Dhol drop — 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen: the same three lines, now a finished vertical MP4."
+        "after": "Apply the Dhol drop, 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen: the same three lines, now a finished vertical MP4."
       }
     },
     {
