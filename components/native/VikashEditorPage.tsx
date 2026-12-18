@@ -1,5 +1,4 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
 import { CopySection, Faq, renderCopy } from "./PageBody.tsx";
 import type { NativeRouteProps } from "./registry.tsx";
 
@@ -14,7 +13,7 @@ export default function VikashEditorPage({ content, route }: NativeRouteProps) {
     <>
       <SiteHeader path={route.path} />
       <main id="main" className="doc-page">
-        <Container className="doc-head">
+        <div className="doc-head">
           <h1>{content.h1}</h1>
           <p className="lead">{renderCopy(content.heroText ?? "")}</p>
           {cta ? (
@@ -22,7 +21,7 @@ export default function VikashEditorPage({ content, route }: NativeRouteProps) {
               <a className="btn btn-primary" href={cta.href}>{cta.label}</a>
             </p>
           ) : null}
-        </Container>
+        </div>
         {sections.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
