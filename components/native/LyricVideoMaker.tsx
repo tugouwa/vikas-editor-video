@@ -14,6 +14,7 @@ import { ArrayBufferTarget, Muxer } from "mp4-muxer";
 import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { capabilityRunners } from "@/lib/capabilities";
+import { track } from "@/lib/shipsite-events";
 
 type Beat = { id: string; label: string; bpm: number };
 type Style = { id: string; label: string };
@@ -660,6 +661,11 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     setTrialUsed(true);
     setResult({ url: run.file.url, type: run.file.mimeType, bytes: run.file.bytes, duration: durationRef.current });
     setPhase("recorded");
+    // The export moment is a key funnel event: report it explicitly so the
+    // site's own record holds it even when the kit's click watcher misses
+    // this programmatic download. The kit's own report of the same click
+    // dedupes against this one (same key inside REPEAT_MS).
+    track("export", { format: run.file.name.split(".").pop() ?? "mp4" });
     triggerDownload(run.file.url, run.file.name);
   }, [beat.bpm, beat.id, lyrics, record, styleId, t.errorExport, triggerDownload, trialUsed]);
 

@@ -2,7 +2,7 @@
   "title": "Contact Vikas Editor Video",
   "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
   "h1": "Contact Vikas Editor Video",
-  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in — say what you were doing and what went wrong, and you will get a reply. Prefer email? Write to [hello@vikaseditorvideo.stream](mailto:hello@vikaseditorvideo.stream) — it reaches the same inbox as the form.",
+  "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in: say what you were doing and what went wrong, and you will get a reply. Prefer email? Write to [hello@vikaseditorvideo.stream](mailto:hello@vikaseditorvideo.stream); it reaches the same inbox as the form.",
   "ctas": [],
   "sections": [
     {
@@ -28,7 +28,7 @@
         },
         {
           "title": "A privacy request",
-          "body": "Ask for what you need — a copy of your data or a deletion — and it will be handled. What is collected and kept is listed in the [privacy policy](/privacy/)."
+          "body": "Ask for what you need, a copy of your data or a deletion, and it will be handled. What is collected and kept is listed in the [privacy policy](/privacy/)."
         }
       ]
     },
@@ -46,12 +46,12 @@
     {
       "id": "cannot-help",
       "title": "What this site cannot help with",
-      "body": "Questions about the CapCut, VN, Gemini or ChatGPT apps themselves go to those apps' own support, since this site is not part of any of them. Permission to use a song or a template is a question for its rights holder: no one here can grant rights to someone else's work. And reports about an entry's look belong with the entry — say the entry name, not just the link."
+      "body": "Questions about the CapCut, VN, Gemini or ChatGPT apps themselves go to those apps' own support, since this site is not part of any of them. Permission to use a song or a template is a question for its rights holder: no one here can grant rights to someone else's work. And reports about an entry's look belong with the entry: say the entry name, not just the link."
     },
     {
       "id": "back-to-work",
       "title": "Back to making videos",
-      "body": "If the question was only in the way of a lyric video, the maker is still free on the [home page](/) — paste lyrics, pick a look, and the video comes back in seconds."
+      "body": "If the question was only in the way of a lyric video, the maker is still free on the [home page](/): paste lyrics, pick a look, and the video comes back in seconds."
     }
   ],
   "schema": {

@@ -30,6 +30,7 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
   const nav = links.filter((l: { href: string }) => (seen.has(l.href) ? false : (seen.add(l.href), true)));
   return (
     <header className="chrome-header">
+      <a href="#main" className="chrome-skip">Skip to main content</a>
       <div className="chrome-inner chrome-header-row">
         <a href="/" className="chrome-brand" aria-label={config.brandName}>
           <img src={config.brandLogo ?? "/brand/logo.svg"} alt="" width={34} height={34} className="brand-logo" />
