@@ -8,7 +8,7 @@
    approved palette: dark maroon ground, marigold accent, Anybody display
    type, Hanken Grotesk text. */
 :root {
-  --reading: 72ch;
+  --reading: 64ch;
   --font-display: "Anybody", system-ui, sans-serif;
   --font-text: "Hanken Grotesk", system-ui, sans-serif;
   --muted: var(--text-dim);
@@ -291,6 +291,15 @@ section.page-faq .ss-flow {
 section.page-section h2 {
   font-size: clamp(26px, 3vw, 38px);
   margin: 0 0 16px;
+}
+/* A card group whose bodies are prose (the contact page's help cards) reads
+   at two per row: three-up leaves every card about 31 characters a line,
+   under the 45-75 a prose line wants. The kit's odd-count full-span (which
+   3- and 4-up rows cancel at the wide breakpoint) is cancelled here too, so
+   a lone fifth card keeps the two-per-row measure instead of a 1200px line. */
+@container (min-width: 36rem) {
+  .ss-cards.ss-cards-two:not([data-columns="1"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ss-cards.ss-cards-two:not([data-columns="1"])[data-odd] > :last-child { grid-column: auto; }
 }
 .prose {
   max-width: var(--reading);

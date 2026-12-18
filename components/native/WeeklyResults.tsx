@@ -1,7 +1,7 @@
 "use client";
 // The real-results count the pricing page shows beside the offer. It reads the
 // site's own event record through /api/_site/summary (last 7 days of real
-// exports counted in D1) and prints exactly that number, 0 included — nothing
+// exports counted in D1) and prints exactly that number, 0 included: nothing
 // here is ever filled in or rounded up (owner: 展示近 7 天的真实结果数).
 import { useEffect, useState } from "react";
 

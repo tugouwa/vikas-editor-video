@@ -1,5 +1,5 @@
 {
-  "title": "Privacy Policy — Vikas Editor Video",
+  "title": "Privacy Policy: Vikas Editor Video",
   "description": "How Vikas Editor Video handles your lyrics, audio and messages: browser-only editing, minimal stored data, and how to ask for deletion.",
   "h1": "Privacy Policy",
   "heroText": "This page explains what happens to what you give the site.\n\nThe short version: the lyric video maker runs in your browser, so your lyrics and audio never leave your device, and the only thing we hold is what you send us yourself.",
@@ -29,7 +29,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Privacy Policy — Vikas Editor Video",
+    "name": "Privacy Policy: Vikas Editor Video",
     "url": "https://vikaseditorvideo.stream/privacy/",
     "author": {
       "@type": "Organization",
