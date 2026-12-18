@@ -27,7 +27,8 @@ export function MarkdownText({ text }: { text: string }) {
 export function TableBlock({ table }: { table: PageTable }) {
   return (
     <figure className="page-table">
-      <table>
+      <div className="ss-scroll">
+        <table>
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
           <tr>
@@ -46,6 +47,7 @@ export function TableBlock({ table }: { table: PageTable }) {
           ))}
         </tbody>
       </table>
+      </div>
       {table.lastCheckedAt ? (
         <figcaption className="page-table-note">
           Checked <time dateTime={table.lastCheckedAt.slice(0, 10)}>{table.lastCheckedAt.slice(0, 10)}</time>

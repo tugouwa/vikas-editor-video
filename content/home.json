@@ -1,8 +1,9 @@
 {
   "title": "Vikas Editor Video — Free Online Lyric Video Maker",
-  "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4 — free, right in your browser, no install or account.",
+  "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4: free, right in your browser, no install or account.",
   "h1": "Vikas Editor Video",
-  "heroText": "Vikas Editor Video turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4 — a free online video editor with nothing to install and no account step.",
+  "dateModified": "2026-12-18",
+  "heroText": "Vikas Editor Video turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4: a free online video editor with nothing to install and no account step.",
   "ctas": [
     {
       "label": "Make my lyric video",
@@ -19,7 +20,7 @@
     {
       "id": "starting-points",
       "title": "Ready-made style starting points",
-      "body": "Each starting point below is a preset the maker above already ships. Click one and it is set on the first screen — a pulse, a look, or both — then press Make my lyric video.",
+      "body": "Each starting point below is a preset the maker above already ships. Click one and it is set on the first screen, a pulse, a look, or both, then press Make my lyric video.",
       "startingPoints": [
         {
           "scenario": "Slow, mellow songs",
@@ -42,7 +43,7 @@
             {
               "label": "Dhol drop — 128 BPM",
               "beatId": "dhol-drop",
-              "line": "A 128 BPM dhol pulse for celebration lines and hook drops — captions land fast."
+              "line": "A 128 BPM dhol pulse for celebration lines and hook drops: captions land fast."
             }
           ]
         },
@@ -57,7 +58,7 @@
             {
               "label": "Karaoke Fill",
               "styleId": "karaoke-fill",
-              "line": "Fills each caption as the line is sung — the classic karaoke read."
+              "line": "Fills each caption as the line is sung, the classic karaoke read."
             },
             {
               "label": "Clean Lines",
@@ -73,7 +74,7 @@
           "We are not going home",
           "Tonight the beat carries us"
         ],
-        "after": "Apply the Dhol drop — 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen — the same three lines, now a finished vertical MP4."
+        "after": "Apply the Dhol drop — 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen: the same three lines, now a finished vertical MP4."
       }
     },
     {
@@ -371,15 +372,15 @@
   "faq": [
     {
       "question": "What is Vikas Editor Video?",
-      "answer": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
+      "answer": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4, all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
     },
     {
       "question": "Is Vikas Editor Video free to use?",
-      "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself."
+      "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts; it never gates the video editor itself."
     },
     {
       "question": "Can I start from a template starting point?",
-      "answer": "Yes. The [ready-made starting points](#starting-points) above are the maker's own presets — the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
+      "answer": "Yes. The [ready-made starting points](#starting-points) above are the maker's own presets: the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
     },
     {
       "question": "Do I need to sign up to make a lyric video?",
@@ -387,11 +388,11 @@
     },
     {
       "question": "What does Pro add?",
-      "answer": "The free plan gives you 1 lyric video — a full 3-minute MP4 export, no account needed. Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
+      "answer": "The free plan gives you 1 lyric video: a full 3-minute MP4 export, no account needed. Pro costs $9.99 for your first month, then $15.99 a month, or $159.90 a year, and keeps your project archive for 365 days instead of ending when you close the tab. Cancel anytime. Details are on the [pricing page](/pricing/)."
     },
     {
       "question": "Will my video have a watermark?",
-      "answer": "No. The download is an MP4 export without watermark — no logo, no credit line, nothing added over your words. What you render is what you post."
+      "answer": "No. The download is an MP4 export without watermark: no logo, no credit line, nothing added over your words. What you render is what you post."
     },
     {
       "question": "Where does my audio go when I add it?",
@@ -399,7 +400,7 @@
     },
     {
       "question": "Which AI model generates the video?",
-      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. One limit to know: the render lives in the tab, so closing it mid-job stops the encode — keep the tab open until your download starts."
+      "answer": "None, and no cloud model touches your project. The maker times your lines against the track, draws each caption frame on a canvas and encodes the frames with your browser's built-in video encoder, so the whole MP4 is put together on your device. One limit to know: the render lives in the tab, so closing it mid-job stops the encode; keep the tab open until your download starts."
     },
     {
       "question": "Is the output right for Instagram Reels?",
@@ -408,6 +409,7 @@
   ],
   "schema": {
     "@context": "https://schema.org",
+    "dateModified": "2026-12-18",
     "@graph": [
       {
         "@type": "WebSite",
@@ -437,7 +439,7 @@
             "name": "What is Vikas Editor Video?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4 — all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
+              "text": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4, all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
             }
           },
           {
@@ -445,7 +447,7 @@
             "name": "Is Vikas Editor Video free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts — it never gates the video editor itself."
+              "text": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts; it never gates the video editor itself."
             }
           },
           {
@@ -453,7 +455,7 @@
             "name": "Can I start from a template starting point?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The ready-made starting points above are the maker's own presets — the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
+              "text": "Yes. The ready-made starting points above are the maker's own presets: the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
             }
           },
           {
@@ -477,7 +479,7 @@
             "name": "Will my video have a watermark?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The download is an MP4 export without watermark — no logo, no credit line, nothing added over your words."
+              "text": "No. The download is an MP4 export without watermark: no logo, no credit line, nothing added over your words."
             }
           },
           {

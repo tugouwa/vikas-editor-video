@@ -13,12 +13,12 @@
     {
       "id": "breach-and-termination",
       "title": "Breach and termination",
-      "body": "You confirm you hold the legal rights to any lyrics and audio you upload or use with the tool. If you break these terms — for example by using copyrighted music or lyrics you have no licence for, or by misusing the service — Vikas Editor Video may suspend or terminate your access to the service, stop providing paid features, remove the content concerned, and cancel your subscription without a refund under these terms. Any legal consequences of infringing use, such as copyright claims over videos you publish, are yours to bear."
+      "body": "You confirm you hold the legal rights to any lyrics and audio you upload or use with the tool. If you break these terms (for example by using copyrighted music or lyrics you have no licence for, or by misusing the service), Vikas Editor Video may suspend or terminate your access to the service, stop providing paid features, remove the content concerned, and cancel your subscription without a refund under these terms. Any legal consequences of infringing use, such as copyright claims over videos you publish, are yours to bear."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use and prohibited content",
-      "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers — but the service may still not be used with unlawful material, whether rendered here or posted afterwards. Because your projects never leave your device, the check you run before you post is the one that matters — use the service as if everything you make with it will be read.",
+      "body": "The lyric video maker runs in your browser, so nothing you render is stored on our servers; but the service may still not be used with unlawful material, whether rendered here or posted afterwards. Because your projects never leave your device, the check you run before you post is the one that matters: use the service as if everything you make with it will be read.",
       "steps": [
         { "title": "Sexual or explicit content", "body": "You may not use the tool with sexual or explicit (NSFW) content." },
         { "title": "Violence or gore", "body": "You may not use the tool with violence or gore." },
@@ -31,7 +31,7 @@
         "caption": "What happens when a use is reported",
         "columns": ["What the site receives", "What the site does"],
         "rows": [
-          { "cells": ["A report sent through the [contact form](/contact/)", "A person reviews it — no automated action"] },
+          { "cells": ["A report sent through the [contact form](/contact/)", "A person reviews it, no automated action"] },
           { "cells": ["A use that breaks the list above", "The measures in the breach and termination section above can follow"] },
           { "cells": ["Sexual content involving minors", "Reported to the authorities without notice"] }
         ]

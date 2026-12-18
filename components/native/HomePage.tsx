@@ -108,7 +108,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         <Faq items={content.faq} />
         {closing ? (
           <Closing
-            id="start"
+            id={closing.id ?? "start"}
             title={closing.title}
             line={closing.body}
             action={
@@ -117,6 +117,14 @@ export default function HomePage({ content, route }: NativeRouteProps) {
               </a>
             }
           />
+        ) : null}
+        {content.dateModified ? (
+          <p className="home-updated">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
         ) : null}
       </main>
       <SiteFooter path={route.path} />
