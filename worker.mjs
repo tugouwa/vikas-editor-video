@@ -116,8 +116,71 @@ export function productionHostRedirect(requestUrl, configuredOrigin, environment
   return url.toString();
 }
 
+// A static public page reached on the www twin of the configured canonical
+// host moves to the canonical host. Only plain page paths over https GET/HEAD
+// in production: the helper itself skips API, payment, auth, account and
+// callback paths, any query carrying an oauth or checkout parameter, and
+// every host or configured origin it cannot verify. Where it returns null
+// the rules above (workers.dev and unknown-host moves) stay in charge.
+export function publicHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !["GET", "HEAD"].includes(request.method)) return null;
+  const url = new URL(request.url);
+  let site;
+  try { site = new URL(env.NEXT_PUBLIC_SITE_URL); } catch { return null; }
+  if (site.protocol !== "https:" || site.port || site.pathname !== "/" || url.port || url.protocol !== "https:" ||
+      !site.hostname.includes(".") || /(?:^|\.)(?:workers\.dev|pages\.dev|localhost)$/.test(site.hostname)) return null;
+  const twin = site.hostname.startsWith("www.") ? site.hostname.slice(4) : "www." + site.hostname;
+  if (url.hostname !== twin || !/^\/(?:[a-z0-9-]+\/)*[a-z0-9-]*$|^\/(?:robots\.txt|sitemap\.xml)$/i.test(url.pathname) ||
+      /\/(?:api|auth|oauth|callback|login|logout|sign-?in|sign-?up|account|billing|checkout|pay|payment|webhook|admin)(?:\/|$)/i.test(url.pathname) ||
+      /(?:^|[?&])(?:code|token|state|session_id)=/i.test(url.search)) return null;
+  url.hostname = site.hostname;
+  return url.href;
+}
+
+// On production, a public hashed CSS file the current build no longer ships
+// (the assets layer answers 404) is restored from the edge cache when this
+// Worker cached the exact bytes of that same URL before, so long-lived pages
+// keep their stylesheet for a month after a deploy. Fresh 200 text/css
+// answers are put into the cache for later through ctx.waitUntil — never
+// awaited on the request path. Any cache failure leaves delivery untouched.
+export async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
+// The existing static public path, after the custom routes above: an alias
+// host on a plain page path moves to the canonical one, the assets binding
+// serves the file, and retainedStyle layers the production CSS restore on
+// the result. Awaiting it keeps the restore decision made before the caller
+// applies response headers to whatever answer leaves this branch.
+async function servePublicAsset(request, env, ctx) {
+  const aliasTarget = publicHostRedirect(request, env);
+  if (aliasTarget) {
+    return new Response(null, { status: 301, headers: { Location: aliasTarget, "Cache-Control": "public, max-age=3600" } });
+  }
+  return retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) {
       return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
@@ -129,7 +192,11 @@ export default {
 
     const url = new URL(request.url);
     const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
-    const response = isApi ? await handleApiRequest(request, env) : await env.ASSETS.fetch(request);
+    // Custom routes first; a redirect only ever applies to the static public
+    // pages this branch serves. API, payment, auth and previews never reach it.
+    const response = isApi
+      ? await handleApiRequest(request, env)
+      : await servePublicAsset(request, env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(url.pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -154,8 +221,8 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
-    // A preview keeps every address out of search, API answers included.
-    if (isApi && preview) headers.set("X-Robots-Tag", "noindex, nofollow");
+    // A preview keeps every page, redirect and API answer out of search.
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (!isApi && enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
