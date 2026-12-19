@@ -222,8 +222,10 @@
       "description": "Searching for the Vikash editor? This is it: the free online lyric video maker that runs in your browser. Make lyric and edited videos with no download.",
       "index": true,
       "navLabel": "Vikash Editor",
-      "lastModified": "2026-12-16",
-      "canonical": "/vikash-editor/"
+      "canonical": "/vikash-editor/",
+      "coverageMode": "redirect",
+      "redirectTo": "/",
+      "publicExposure": false
     }
   ],
   "nav": [
@@ -234,10 +236,6 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
-    },
-    {
-      "label": "Vikash Editor",
-      "href": "/vikash-editor/"
     }
   ],
   "navGroups": [],
@@ -1240,10 +1238,6 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
-        },
-        {
-          "label": "Vikash Editor",
-          "href": "/vikash-editor/"
         }
       ]
     },

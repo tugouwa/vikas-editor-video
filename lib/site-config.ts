@@ -10,6 +10,10 @@ export type Route = {
   navLabel: string;
   routeArchetype?: "home_tool" | "tool" | "article_guide" | "pricing" | "auth" | "account" | "billing" | "purchase_status" | "legal";
   coverageMode?: "direct_screen" | "inherited_template" | "redirect";
+  /** Set when the page was merged into another one: the route stays registered
+   *  (so its URL is part of the site's record) but the Worker answers it with a
+   *  permanent redirect to this path and the build publishes no page for it. */
+  redirectTo?: string;
   representativeScreenId?: string | null;
   designIrHash?: string | null;
   publicExposure?: boolean;

@@ -89,9 +89,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           {content.heroText ? (
             <Container className="home-hero-intro">
               <p className="home-lede">{renderCopy(content.heroText)}</p>
-              <p className="tool-hint">
-                Want the long version? The <a href="/vikash-editor/">editor guide page</a> is this introduction in one place.
-              </p>
             </Container>
           ) : null}
         </section>
