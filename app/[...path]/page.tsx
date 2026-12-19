@@ -10,7 +10,7 @@ export async function generateStaticParams() {
   // Primary inner pages plus every locale page. The locale homepage is an
   // inner path here ("/es/" -> ["es"]), so it is never filtered out.
   const primary = siteConfig.routes
-    .filter((r) => normalizeRoutePath(r.path) !== "/")
+    .filter((r) => normalizeRoutePath(r.path) !== "/" && !r.redirectTo)
     .map((r) => ({ path: r.path.split("/").filter(Boolean) }));
   const locales = (siteConfig.locales ?? []).flatMap((locale) =>
     locale.routes.map((r) => ({ path: localePublicPath(locale.code, r.path).split("/").filter(Boolean) })));
@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 export default async function CatchAllPage({ params }: { params: Promise<Params> }) {
   const { path } = await params;
   const resolved = resolveRoute("/" + (path?.join("/") ?? ""));
-  if (!resolved) return notFound();
+  // A merged route (redirectTo) is answered by the Worker's permanent
+  // redirect; no static page is published for it, so never render one here.
+  if (!resolved || resolved.route.redirectTo) return notFound();
   const content = await loadPageContent(resolved.route.contentKey, resolved.route);
   return <PageRenderer route={resolved.route} content={content} config={siteConfig} locale={resolved.locale ?? undefined} />;
 }
