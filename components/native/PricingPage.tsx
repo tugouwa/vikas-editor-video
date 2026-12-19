@@ -143,6 +143,14 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
         </div>
         {compare ? <CopySection section={compare} /> : null}
         <Faq items={faq} />
+        {content.dateModified ? (
+          <p className="page-updated">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter path={route.path} />
     </>

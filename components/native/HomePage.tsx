@@ -116,7 +116,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           />
         ) : null}
         {content.dateModified ? (
-          <p className="home-updated">
+          <p className="page-updated">
             Last updated{" "}
             <time dateTime={content.dateModified}>
               {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
