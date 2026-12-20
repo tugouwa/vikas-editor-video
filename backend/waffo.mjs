@@ -24,6 +24,44 @@ export function paymentsConnected(env) {
   return Boolean(merchantId && privateKey && env.WAFFO_STORE_ID);
 }
 
+/** What GET /api/pay/status and /api/pay/plan report about this environment's payments. */
+export async function paymentsReady(env) {
+  const base = {
+    mode: paymentMode(env),
+    project: env.SHIPSITE_PROJECT_ID || "",
+    storeId: env.WAFFO_STORE_ID || null,
+    keysBound: paymentsConnected(env),
+  };
+  if (!base.keysBound) return { ...base, ready: false, products: {} };
+  const ids = productIds(env);
+  const products = {};
+  for (const [tier, id] of Object.entries(ids)) {
+    if (!id) { products[tier] = null; continue; }
+    try {
+      const { data } = await waffo(env).graphql.query({
+        query: `query ($id: String!) {
+          subscriptionProduct(id: $id) {
+            id
+            name
+            status
+            metadata
+          }
+        }`,
+        variables: { id },
+      });
+      products[tier] = data?.subscriptionProduct ?? null;
+    } catch {
+      products[tier] = null;
+    }
+  }
+  const ready = Object.values(products).some(
+    (p) => p && p.status === "published" &&
+      p.metadata?.shipsite_project_id === base.project,
+  );
+  return { ...base, ready, products };
+}
+
+
 let cachedClient = null;
 let cachedFor = "";
 function waffo(env) {

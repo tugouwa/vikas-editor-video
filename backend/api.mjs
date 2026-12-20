@@ -57,8 +57,26 @@ function googleReady(env) {
   return Boolean(text(env.GOOGLE_CLIENT_ID) && text(env.GOOGLE_CLIENT_SECRET));
 }
 
-function paymentsConnected(env) {
-  return Boolean(text(env.PAYMENT_SECRET_KEY));
+// Payments run on Waffo Pancake (this site's one store). The Worker picks its
+// credentials and product ids from the environment it runs in ([env.preview]
+// test, [env.production] prod) — never by which keys it finds.
+import {
+  paymentsConnected,
+  paymentsReady,
+  paymentMode,
+  productIds,
+  createCheckoutSession,
+  getSubscriptionOrder,
+  verifyWebhookEvent,
+  createPortalLink,
+} from "./waffo.mjs";
+
+// The approved first-period amount per tier (the pricing contract): pro's
+// intro is $9.99 for the first month, the yearly plan bills $159.90 at once.
+const FIRST_PERIOD_USD = { pro: 9.99, "pro-annual": 159.9 };
+
+function redirect(location) {
+  return new Response(null, { status: 302, headers: { Location: location, "Cache-Control": "no-store" } });
 }
 
 async function dbFirst(env, sql, params = []) {
@@ -118,6 +136,17 @@ function wantsHtml(request) {
   return accept.includes("text/html");
 }
 
+// The site's public origin. OAuth redirect URIs and checkout return URLs must
+// be the origin the provider registered, so the configured NEXT_PUBLIC_SITE_URL
+// wins when the Worker has it (a production var only — the preview uses its own
+// origin and never redirects to the domain); the request's own origin stands in
+// when it is not set (local dev, wrangler dev).
+function requestOrigin(request, env) {
+  const configured = String(env?.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (configured) return configured.replace(/\/+$/, "");
+  return new URL(request.url).origin;
+}
+
 async function googleStart(request, env) {
   if (!googleReady(env)) {
     // A browser never gets a raw error body: send it to the site's own
@@ -132,7 +161,7 @@ async function googleStart(request, env) {
   }
   const state = randomToken(16);
   await dbRun(env, `INSERT INTO auth_states (state, expires_at) VALUES (?1, datetime('now', '+10 minutes'))`, [state]);
-  const redirectUri = `${requestOrigin(request)}/api/auth/google/callback`;
+  const redirectUri = `${requestOrigin(request, env)}/api/auth/google/callback`;
   const auth = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   auth.searchParams.set("client_id", text(env.GOOGLE_CLIENT_ID));
   auth.searchParams.set("redirect_uri", redirectUri);
@@ -161,7 +190,7 @@ async function googleCallback(request, env) {
       client_secret: text(env.GOOGLE_CLIENT_SECRET),
       code,
       grant_type: "authorization_code",
-      redirect_uri: `${requestOrigin(request)}/api/auth/google/callback`,
+      redirect_uri: `${requestOrigin(request, env)}/api/auth/google/callback`,
     }).toString(),
   });
   const tokenData = await tokenRes.json();
@@ -258,24 +287,72 @@ async function archiveEntries(request, env) {
 
 // --- payments ----------------------------------------------------------------
 
-function stripePriceEnv(env, plan) {
-  if (plan === "pro") return text(env.PAYMENT_PRICE_PRO_MONTHLY);
-  if (plan === "pro-annual") return text(env.PAYMENT_PRICE_PRO_ANNUAL);
-  return "";
+// One atomic, idempotent grant keyed by store, mode and provider order id.
+// Shared by the signed webhook and the return path, so a webhook retry, a
+// duplicate callback or a return replay can never grant twice. A pending,
+// refunded, mismatched or unverifiable order stays ungranted.
+async function grantPro(env, { storeId, mode, orderId, email, tier, amountUsd, meta }) {
+  if (!email || !orderId) return false;
+  if (tier !== "pro" && tier !== "pro-annual") return false;
+  if (text(meta?.shipsite_project_id ?? "") !== text(env.SHIPSITE_PROJECT_ID ?? "")) return false;
+  try {
+    await dbRun(
+      env,
+      `INSERT OR IGNORE INTO pay_webhook_events (provider, store_id, mode, event_type, event_id, order_id)
+       VALUES ('waffo', ?1, ?2, 'grant', ?3, ?3)`,
+      [storeId, mode, orderId]
+    );
+    await dbRun(
+      env,
+      `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd)
+       VALUES (?1, ?2, 'waffo', ?3, ?4, 'active', ?5)
+       ON CONFLICT(provider_subscription_id) DO UPDATE SET email = ?2, tier = ?4, status = 'active', amount_usd = ?5, updated_at = datetime('now')`,
+      [randomToken(12), email, orderId, tier, amountUsd]
+    );
+  } catch {
+    return false;
+  }
+  // The verified first payment of this customer is the funnel's
+  // first_paid_use; recorded once per customer email.
+  try {
+    if (amountUsd > 0) {
+      const seen = await dbFirst(
+        env,
+        `SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND json_extract(props, '$.customer_email') IS ?1 LIMIT 1`,
+        [email]
+      );
+      if (!seen) {
+        await recordEvent(env, "first_paid_use", "/api/pay/webhook", {
+          plan_id: tier,
+          offer_id: tier,
+          order_id: orderId,
+          provider: "waffo",
+          customer_email: email,
+          amount_usd: amountUsd,
+        });
+      }
+    }
+  } catch {
+    // Measurement only; never fails the grant.
+  }
+  return true;
 }
 
-async function stripePost(env, path, params) {
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${text(env.PAYMENT_SECRET_KEY)}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams(params).toString(),
+// What GET /api/pay/status answers: the mode read from the credentials this
+// environment charges with, the project, and the public product ids checkout
+// charges with.
+async function payStatus(env) {
+  const status = await paymentsReady(env);
+  return json({
+    keysBound: status.keysBound,
+    mode: status.mode,
+    ready: status.ready,
+    project: status.project,
+    storeId: status.storeId,
+    products: Object.fromEntries(
+      Object.entries(status.products ?? {}).map(([tier, p]) => [tier, p ? { id: p.id, status: p.status } : null])
+    ),
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message ?? `stripe_${res.status}`);
-  return data;
 }
 
 // Server-side funnel events (selling-funnel contract, experiment meas-paywall-events-20261216): written where the
@@ -294,132 +371,183 @@ async function recordEvent(env, name, path, props = {}) {
 }
 
 async function payCheckout(request, env) {
-  if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "checkout opens once the owner connects the payment platform" }, 503);
-  const plan = new URL(request.url).searchParams.get("plan") ?? "";
-  const price = stripePriceEnv(env, plan);
-  if (!price) return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
-  const origin = requestOrigin(request);
-  let session;
+  const url = new URL(request.url);
+  const html = wantsHtml(request);
+  const notReady = () => {
+    // A browser navigation never meets a raw error: it goes to the site's own
+    // page that says what happened and links back to pricing. The page's own
+    // fetch calls keep the JSON answer.
+    if (html) return redirect("/billing-unavailable/");
+    return json({ error: "payments_not_connected", detail: "checkout opens once the payment platform is connected" }, 503);
+  };
+  const ready = await paymentsReady(env);
+  if (!ready) return notReady();
+  const plan = url.searchParams.get("plan") ?? "";
+  if (plan !== "pro" && plan !== "pro-annual") {
+    if (html) return redirect("/pricing/");
+    return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
+  }
+  const product = ready.products?.[plan];
+  if (!product || product.status !== "published" || product.metadata?.shipsite_project_id !== ready.project) {
+    return notReady();
+  }
+  const session = await getSession(request, env);
+  let result;
   try {
-    session = await stripePost(env, "checkout/sessions", {
-      mode: "subscription",
-      "line_items[0][price]": price,
-      "line_items[0][quantity]": "1",
-      success_url: `${origin}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/pricing/`,
-      "subscription_data[metadata][shipsite_tier_id]": plan,
-      "metadata[shipsite_tier_id]": plan,
-      allow_promotion_codes: "true",
+    result = await createCheckoutSession(env, {
+      productId: product.id,
+      currency: "USD",
+      successUrl: `${requestOrigin(request)}/api/pay/return`,
+      metadata: { shipsite_project_id: ready.project, shipsite_tier_id: plan },
+      ...(session?.email ? { buyerEmail: session.email, lockBuyerEmail: true } : {}),
     });
   } catch (err) {
-    return json(
-      { error: "checkout_upstream_failed", detail: String(err?.message ?? err) },
-      502
-    );
+    return json({ error: "checkout_upstream_failed", detail: String(err?.message ?? err) }, 502);
   }
-  const query = new URL(request.url).searchParams;
+  // The opaque order the site saves before it redirects the buyer to the
+  // hosted checkout; the return path retrieves this exact checkout again.
+  try {
+    await dbRun(
+      env,
+      `INSERT OR IGNORE INTO pay_orders (session_id, project_id, store_id, mode, tier, amount_usd, currency, buyer_email)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, 'USD', ?7)`,
+      [result.sessionId, ready.project, text(env.WAFFO_STORE_ID), paymentMode(env), plan, FIRST_PERIOD_USD[plan] ?? 0, session?.email ?? null]
+    );
+  } catch {
+    // The order row is for the return's cross-check; checkout_started below
+    // and the webhook still carry the session id if this write fails.
+  }
+  const query = url.searchParams;
   await recordEvent(env, "checkout_started", "/api/pay/checkout", {
     plan_id: plan,
     offer_id: query.get("offer") || plan,
-    order_id: session.id,
-    provider: "stripe",
+    order_id: result.sessionId,
+    provider: "waffo",
     ...(query.get("variant") ? { variant: query.get("variant") } : {}),
     ...(query.get("moment") ? { moment: query.get("moment") } : {}),
     ...(query.get("sfr") ? { sfr: query.get("sfr") } : {}),
   });
-  return new Response(null, { status: 302, headers: { Location: session.url, "Cache-Control": "no-store" } });
+  return redirect(result.checkoutUrl);
 }
 
 async function payReturn(request, env) {
-  // The webhook records the subscription; the return lands the buyer on the
-  // home page — always a page, never JSON. The account page (which reads the
-  // live plan state) returns together with billing.
-  const target = paymentsConnected(env) ? "/" : "/?billing=unavailable";
-  return new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } });
+  // The buyer comes back from Waffo's hosted checkout. Always a page, never
+  // JSON: retrieve that exact original checkout server-side and grant here,
+  // so a grant never depends on the webhook arriving. Whatever the outcome,
+  // land on the home page with a billing message that says what happened.
+  if (!paymentsConnected(env)) return redirect("/?billing=unavailable");
+  const url = new URL(request.url);
+  const orderId = url.searchParams.get("orderId") || url.searchParams.get("order") || "";
+  let granted = false;
+  if (orderId) {
+    const order = await getSubscriptionOrder(env, orderId);
+    const tierId = Object.entries(productIds(env)).find(([, id]) => id && id === order?.subscriptionProduct?.id)?.[0];
+    const paid = order && (order.status === "active" || order.status === "canceling");
+    if (paid && tierId && order.buyerEmail) {
+      granted = await grantPro(env, {
+        storeId: text(env.WAFFO_STORE_ID),
+        mode: paymentMode(env),
+        orderId: order.id,
+        email: order.buyerEmail,
+        tier: tierId,
+        amountUsd: Number(order.priceSnapshot?.subtotal ?? 0),
+        meta: order.metadata ?? {},
+      });
+    }
+  }
+  return redirect(granted ? "/?billing=success" : "/?billing=pending");
 }
 
 async function payWebhook(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected" }, 503);
   const payload = await request.text();
-  const header = request.headers.get("stripe-signature") ?? "";
-  const parts = {};
-  for (const piece of header.split(",")) {
-    const i = piece.indexOf("=");
-    if (i > -1) parts[piece.slice(0, i).trim()] = piece.slice(i + 1).trim();
+  const header = request.headers.get("waffo-signature") ?? request.headers.get("x-signature") ?? "";
+  const mode = paymentMode(env);
+  const event = verifyWebhookEvent(payload, header, mode);
+  if (!event || text(event.storeId ?? "") !== text(env.WAFFO_STORE_ID) || event.mode !== mode) {
+    return json({ error: "webhook_invalid_signature" }, 400);
   }
-  const secret = text(env.PAYMENT_WEBHOOK_SECRET);
-  if (!parts.t || !parts.v1 || !secret) return json({ error: "webhook_invalid_signature" }, 400);
-  const expected = await hmacSha256Hex(secret, `${parts.t}.${payload}`);
-  if (expected !== parts.v1) return json({ error: "webhook_invalid_signature" }, 400);
 
-  let event;
-  try {
-    event = JSON.parse(payload);
-  } catch {
-    return json({ error: "webhook_invalid_payload", detail: "body must be JSON" }, 400);
-  }
-  const object = event?.data?.object ?? {};
-  if (event.type === "checkout.session.completed" && object.subscription && object.customer_details?.email) {
-    await dbRun(
-      env,
-      `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd)
-       VALUES (?1, ?2, 'stripe', ?3, ?4, 'active', ?5)
-       ON CONFLICT(provider_subscription_id) DO UPDATE SET email = ?2, tier = ?4, status = 'active', updated_at = datetime('now')`,
-      [randomToken(12), object.customer_details.email, object.subscription, object.metadata?.shipsite_tier_id ?? "pro", (object.amount_total ?? 0) / 100]
-    );
-    // The signature-verified first payment of this customer is the funnel's
-    // first_paid_use; recorded once per customer email.
-    if ((object.amount_total ?? 0) > 0) {
-      const email = object.customer_details.email;
-      const seen = await dbFirst(
-        env,
-        `SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND json_extract(props, '$.customer_email') IS ?1 LIMIT 1`,
-        [email]
-      );
-      if (!seen) {
-        const tier = object.metadata?.shipsite_tier_id ?? "pro";
-        await recordEvent(env, "first_paid_use", "/api/pay/webhook", {
-          plan_id: tier,
-          offer_id: tier,
-          order_id: object.id ?? object.subscription,
-          provider: "stripe",
-          customer_email: email,
-          amount_usd: (object.amount_total ?? 0) / 100,
-        });
-      }
-    }
-  }
-  if (event.type === "customer.subscription.created" || event.type === "customer.subscription.updated" || event.type === "customer.subscription.deleted") {
-    const email = object.metadata?.email ?? (await subscriptionEmail(env, object.id));
-    if (email) {
+  // Deduplicate retries by provider order and event kind: the second delivery
+  // of the same event id is acknowledged with no side effects.
+  const seen = await dbFirst(
+    env,
+    `SELECT 1 AS seen FROM pay_webhook_events WHERE store_id = ?1 AND mode = ?2 AND event_type = ?3 AND event_id = ?4 LIMIT 1`,
+    [text(env.WAFFO_STORE_ID), mode, event.eventType ?? "", event.eventId ?? ""]
+  );
+  if (seen) return json({ received: true, duplicate: true });
+  await dbRun(
+    env,
+    `INSERT INTO pay_webhook_events (provider, store_id, mode, event_type, event_id, order_id, processed_at)
+     VALUES ('waffo', ?1, ?2, ?3, ?4, ?5, datetime('now'))`,
+    [text(env.WAFFO_STORE_ID), mode, event.eventType ?? "", event.eventId ?? "", event.data?.orderId ?? null]
+  );
+
+  const data = event.data ?? {};
+  const meta = data.orderMetadata ?? {};
+  const tier = text(meta.shipsite_tier_id ?? "");
+  const tierKnown = tier === "pro" || tier === "pro-annual";
+
+  // The grant itself only ever comes from subscription.activated (first
+  // payment succeeded), through the same atomic grantPro the return path
+  // uses, so a webhook retry or a return replay can never grant twice.
+  // Status changes keep the subscriptions table current; pending, refunded,
+  // mismatched or unverifiable orders stay ungranted.
+  const statusByEvent = {
+    "subscription.activated": "active",
+    "subscription.renewed": "active",
+    "subscription.recovered": "active",
+    "subscription.uncanceled": "active",
+    "subscription.canceling": "canceling",
+    "subscription.past_due": "past_due",
+    "subscription.canceled": "canceled",
+    "refund.succeeded": "refunded",
+  };
+  const status = statusByEvent[event.eventType];
+  if (status && data.orderId && data.buyerEmail && tierKnown) {
+    if (status === "active") {
+      await grantPro(env, {
+        storeId: text(env.WAFFO_STORE_ID),
+        mode,
+        orderId: data.orderId,
+        email: data.buyerEmail,
+        tier,
+        amountUsd: Number(data.listPrice?.subtotal ?? data.subtotal ?? data.amount ?? 0),
+        meta,
+      });
+    } else {
       await dbRun(
         env,
-        `INSERT INTO subscriptions (id, email, provider, provider_subscription_id, tier, status, amount_usd, current_period_end)
-         VALUES (?1, ?2, 'stripe', ?3, ?4, ?5, ?6, ?7)
-         ON CONFLICT(provider_subscription_id) DO UPDATE SET
-           status = ?5, amount_usd = ?6, current_period_end = ?7, updated_at = datetime('now')`,
-        [
-          randomToken(12),
-          email,
-          object.id,
-          object.metadata?.shipsite_tier_id ?? "pro",
-          object.status ?? "canceled",
-          ((object.items?.data?.[0]?.price?.unit_amount ?? 0) || 0) / 100,
-          object.current_period_end ? new Date(object.current_period_end * 1000).toISOString().slice(0, 10) : null,
-        ]
+        `UPDATE subscriptions SET status = ?1, updated_at = datetime('now') WHERE provider_subscription_id = ?2`,
+        [status, data.orderId]
       );
     }
   }
+  // checkout.completed / checkout.expired and every unrelated notification are
+  // acknowledged without side effects: the grant never depends on the webhook.
   return json({ received: true });
 }
 
-async function subscriptionEmail(env, providerSubscriptionId) {
-  const row = await dbFirst(env, `SELECT email FROM subscriptions WHERE provider_subscription_id = ?1`, [providerSubscriptionId]);
-  return row?.email ?? null;
+async function payStatusRoute(env) {
+  const ready = await paymentsReady(env);
+  return json({
+    keysBound: ready.keysBound,
+    ready: ready.ready,
+    mode: ready.mode,
+    project: ready.project,
+    products: productIds(env),
+  });
 }
 
-function payPlan(env) {
-  return json({ payments_connected: paymentsConnected(env), plans: PLANS });
+async function payPlan(env) {
+  const ready = await paymentsReady(env);
+  return json({
+    payments_connected: paymentsConnected(env),
+    ready: ready.ready,
+    mode: ready.mode,
+    project: ready.project,
+    plans: PLANS,
+  });
 }
 
 async function payPortal(request, env) {
@@ -428,20 +556,16 @@ async function payPortal(request, env) {
   if (!session) return json({ error: "auth_required", detail: "sign in to manage your plan" }, 401);
   const plan = await activeSubscription(env, session.email);
   if (!plan) return json({ error: "no_subscription", detail: "no active subscription on this account" }, 404);
-  const origin = requestOrigin(request);
-  let portal;
+  let portalUrl;
   try {
-    portal = await stripePost(env, "billing_portal/sessions", {
-      customer: plan.provider_customer_id ?? session.email,
-      return_url: `${origin}/`,
-    });
+    portalUrl = await createPortalLink(env, session.email);
   } catch (err) {
     return json(
       { error: "portal_upstream_failed", detail: String(err?.message ?? err) },
       502
     );
   }
-  return new Response(null, { status: 302, headers: { Location: portal.url, "Cache-Control": "no-store" } });
+  return redirect(portalUrl);
 }
 
 // --- contact + events ---------------------------------------------------------
@@ -591,6 +715,7 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/archive/entries" && method === "GET") return archiveEntries(request, env);
     if (path === "/api/library/stats" && method === "GET") return grabStatsRoute(env);
     if (path === "/api/library/grab" && method === "POST") return grabEventRoute(request, env);
+    if (path === "/api/pay/status" && method === "GET") return payStatusRoute(env);
     if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
