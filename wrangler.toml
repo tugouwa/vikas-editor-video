@@ -45,6 +45,9 @@ NEXT_PUBLIC_SITE_URL = "https://prj-742c40b9-f55-vikas-editor-vi.shipsite-previe
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_742c40b9-f55"
 WAFFO_STORE_ID = "STO_4742AjLFqh2Hi4tqDtqmU3"
+# Verified test-store product for the pro tier: $15.99/mo, intro $9.99,
+# metadata shipsite_project_id=prj_742c40b9-f55, shipsite_tier_id=pro.
+WAFFO_PRODUCT_PRO = "PROD_0TNQ963yjmU0vui2WANQxh"
 
 [[env.preview.d1_databases]]
 binding = "DB"
