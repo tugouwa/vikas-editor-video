@@ -555,9 +555,19 @@ async function payPlan(env) {
 async function payPortal(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected", detail: "the billing portal opens once the owner connects the payment platform" }, 503);
   const session = await getSession(request, env);
-  if (!session) return json({ error: "auth_required", detail: "sign in to manage your plan" }, 401);
+  // A browser visit (a link or menu item, never a fetch) is redirected, not
+  // answered with JSON: signed out it goes to sign-in and comes straight back
+  // here; signed in without a subscription it lands back on the pricing page.
+  const wantsPage = (request.headers.get("accept") ?? "").includes("text/html") && request.headers.get("x-requested-with") !== "fetch";
+  if (!session) {
+    if (wantsPage) return redirect(`/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`);
+    return json({ error: "auth_required", detail: "sign in to manage your plan" }, 401);
+  }
   const plan = await activeSubscription(env, session.email);
-  if (!plan) return json({ error: "no_subscription", detail: "no active subscription on this account" }, 404);
+  if (!plan) {
+    if (wantsPage) return redirect("/pricing/");
+    return json({ error: "no_subscription", detail: "no active subscription on this account" }, 404);
+  }
   let portalUrl;
   try {
     portalUrl = await createPortalLink(env, session.email);

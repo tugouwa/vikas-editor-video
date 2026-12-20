@@ -145,6 +145,13 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
             </figure>
           ) : null}
           <WeeklyResults />
+          <p className="pricing-manage">
+            Already on Pro?{" "}
+            <a href="/api/pay/portal" data-shipsite-billing-portal="true">
+              Manage or cancel your subscription
+            </a>{" "}
+            — it opens the billing portal for your account (sign in first if you are asked).
+          </p>
           <p className="pricing-fineprint">
             Prices in USD. Cancel anytime: cancelling keeps your plan to the end of the period you already paid for.
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and

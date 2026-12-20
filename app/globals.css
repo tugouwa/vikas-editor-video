@@ -728,3 +728,7 @@ p.lead + p.lead {
   color: var(--accent-ink);
   font-weight: 700;
 }
+.pricing-manage {
+  margin: 20px 0 0;
+  font-weight: 600;
+}
