@@ -3,6 +3,8 @@ import { Container } from "@/components/Layout";
 import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
+import PlanAllowance from "./PlanAllowance.tsx";
+import RestorePurchase from "./RestorePurchase.tsx";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry.tsx";
@@ -30,7 +32,7 @@ type PlanCard = {
   price: string;
   priceNote: string;
   wasPrice?: string;
-  perks: string[];
+  perks: React.ReactNode[];
   paid?: boolean;
   featured?: boolean;
 };
@@ -54,8 +56,8 @@ function Plan({ plan, variant }: { plan: PlanCard; variant: string }) {
         <span className="plan-price-note">{plan.priceNote}</span>
       </p>
       <ul className="plan-perks">
-        {plan.perks.map((perk) => (
-          <li key={perk}>{perk}</li>
+        {plan.perks.map((perk, index) => (
+          <li key={index}>{perk}</li>
         ))}
       </ul>
       {plan.paid ? (
@@ -81,7 +83,11 @@ const FREE: PlanCard = {
   price: "$0",
   priceNote: "forever",
   perks: [
-    "One free lyric video: full 3-minute export in MP4",
+    <PlanAllowance
+      key="free-allowance"
+      planId="free"
+      fallback="One free lyric video: full 3-minute export in MP4"
+    />,
     "Paste lyrics, add a track, download: no account needed",
     "Runs entirely in your browser",
   ],
@@ -95,7 +101,11 @@ const PRO_MONTH: PlanCard = {
   featured: true,
   perks: [
     "Everything in Free, for makers who come back",
-    "Project archive: your lyrics and track kept 365 days",
+    <PlanAllowance
+      key="pro-archive"
+      planId="pro"
+      fallback="Project archive: your lyrics and track kept 365 days"
+    />,
     "Stop the month your project is done: cancel anytime",
   ],
   paid: true,
@@ -106,7 +116,15 @@ const PRO_YEAR: PlanCard = {
   name: "Pro yearly",
   price: "$159.90",
   priceNote: "per year (about $13.33 a month)",
-  perks: PRO_MONTH.perks,
+  perks: [
+    "Everything in Free, for makers who come back",
+    <PlanAllowance
+      key="pro-annual-archive"
+      planId="pro-annual"
+      fallback="Project archive: your lyrics and track kept 365 days"
+    />,
+    "Stop the month your project is done: cancel anytime",
+  ],
   paid: true,
 };
 
@@ -152,6 +170,7 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
             </a>{" "}
             — it opens the billing portal for your account (sign in first if you are asked).
           </p>
+          <RestorePurchase />
           <p className="pricing-fineprint">
             Prices in USD. Cancel anytime: cancelling keeps your plan to the end of the period you already paid for.
             If a charge went wrong or the tool failed on our side, ask through the <a href="/contact/">contact form</a> and

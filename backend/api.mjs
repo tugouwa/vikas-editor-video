@@ -5,7 +5,7 @@
 // checkout route answers 503 payments_not_connected), the contact form store
 // and the analytics event sink. No second auth method, no second pay path.
 
-import { PLANS } from "./pricing.mjs";
+import { PLANS, resolveCheckoutPlan } from "./pricing.mjs";
 
 const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
@@ -374,11 +374,17 @@ async function payCheckout(request, env) {
   };
   const ready = await paymentsReady(env);
   if (!ready) return notReady();
-  const plan = url.searchParams.get("plan") ?? "";
-  if (plan !== "pro" && plan !== "pro-annual") {
-    if (html) return redirect("/pricing/");
-    return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
+  // One mapping through resolveCheckoutPlan: unknown plans, wrong billing
+  // periods and missing prices are rejected here, never charged.
+  const resolved = resolveCheckoutPlan(
+    url.searchParams.get("plan") ?? "",
+    url.searchParams.get("period") ?? url.searchParams.get("interval") ?? ""
+  );
+  if (!resolved.ok) {
+    if (html && resolved.reason === "unknown_plan") return redirect("/pricing/");
+    return json({ error: resolved.reason, detail: resolved.detail }, 400);
   }
+  const plan = resolved.tier;
   const product = ready.products?.[plan];
   // "active" is Waffo's published state (ProductStatus active|inactive).
   if (!product || product.status !== "active" || product.metadata?.shipsite_project_id !== ready.project) {
@@ -543,14 +549,54 @@ async function payStatusRoute(env) {
   });
 }
 
-async function payPlan(env) {
+async function payPlan(request, env) {
   const ready = await paymentsReady(env);
+  // Every caller gets the limits of their own plan — a signed-out visitor and
+  // a signed-in free user get the free plan's numbers — read from the same
+  // PLANS the checkout route and the archive route enforce, never a second
+  // set of numbers the page writes itself.
+  const session = await getSession(request, env);
+  const paid = session ? await activeSubscription(env, session.email) : null;
+  const tier = paid && PLANS.some((p) => p.id === paid.tier) ? paid.tier : "free";
+  const row = PLANS.find((p) => p.id === tier) ?? PLANS.find((p) => p.id === "free");
   return json({
     payments_connected: paymentsConnected(env),
     ready: ready.ready,
     mode: ready.mode,
     project: ready.project,
     plans: PLANS,
+    plan: row.id,
+    limits: { archive_days: row.archive_days, lyric_videos: row.lyric_videos ?? null },
+  });
+}
+
+// Restore a purchase on another device. The entitlement lives on the buyer's
+// email, never on a device or a query parameter: the visitor signs in with the
+// same Google account they paid with and the server matches that verified
+// session email to the subscription row. Nothing is granted from a return URL.
+async function payRestore(request, env) {
+  const session = await getSession(request, env);
+  if (!session) {
+    return json(
+      { error: "auth_required", detail: "sign in with the Google account you paid with to restore your purchase" },
+      401
+    );
+  }
+  if (!paymentsConnected(env)) {
+    return json(
+      { error: "payments_not_connected", detail: "entitlements cannot be checked until the payment platform is connected" },
+      503
+    );
+  }
+  const plan = await activeSubscription(env, session.email);
+  if (!plan || (plan.tier !== "pro" && plan.tier !== "pro-annual")) {
+    return json({ error: "no_purchase", detail: "no active purchase found on this account" }, 404);
+  }
+  const row = PLANS.find((p) => p.id === plan.tier) ?? PLANS.find((p) => p.id === "free");
+  return json({
+    restored: true,
+    plan: row.id,
+    limits: { archive_days: row.archive_days, lyric_videos: row.lyric_videos ?? null },
   });
 }
 
@@ -730,7 +776,8 @@ export async function handleApiRequest(request, env) {
     if (path === "/api/library/stats" && method === "GET") return grabStatsRoute(env);
     if (path === "/api/library/grab" && method === "POST") return grabEventRoute(request, env);
     if (path === "/api/pay/status" && method === "GET") return payStatusRoute(env);
-    if (path === "/api/pay/plan" && method === "GET") return payPlan(env);
+    if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
+    if (path === "/api/pay/restore" && method === "POST") return payRestore(request, env);
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);
     if (path === "/api/pay/webhook" && method === "POST") return payWebhook(request, env);
