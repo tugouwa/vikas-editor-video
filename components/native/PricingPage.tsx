@@ -97,6 +97,7 @@ const PRO_MONTH: PlanCard = {
   id: "pro",
   name: "Pro monthly",
   price: "$9.99",
+  wasPrice: "$15.99",
   priceNote: "for your first month, then $15.99/mo",
   featured: true,
   perks: [
