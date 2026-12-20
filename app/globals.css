@@ -267,7 +267,7 @@ body { font-family: var(--font-text); }
   margin: 0 0 12px;
 }
 .home-hero-intro {
-  margin-top: 28px;
+  margin-top: 0;
 }
 /* Reading leads and any other lead keep a scannable measure (45-90 characters). */
 .lead {
@@ -749,7 +749,7 @@ p.lead + p.lead {
   font-weight: 700;
 }
 .pricing-manage {
-  margin: 20px 0 var(--space-xs);
+  margin: 20px 0 var(--space-m);
   font-weight: 600;
 }
 .link-button {

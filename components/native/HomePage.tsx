@@ -86,15 +86,15 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <LyricVideoMaker strings={t} offer={offer} />
           </div>
           </Container>
-          {(content.hint || content.heroText) ? (
-            <Container className="home-hero-intro">
-              {content.hint ? <p className="home-hint">{content.hint}</p> : null}
-              {content.heroText ? (
-                <p className="home-lede">{renderCopy(content.heroText)}</p>
-              ) : null}
-            </Container>
-          ) : null}
         </section>
+        {(content.hint || content.heroText) ? (
+          <Container className="home-hero-intro">
+            {content.hint ? <p className="home-hint">{content.hint}</p> : null}
+            {content.heroText ? (
+              <p className="home-lede">{renderCopy(content.heroText)}</p>
+            ) : null}
+          </Container>
+        ) : null}
         {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
