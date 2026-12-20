@@ -52,7 +52,10 @@ function productMetadata(p) {
 /** What GET /api/pay/status and /api/pay/plan report about this environment's payments. */
 export async function paymentsReady(env) {
   const base = {
-    mode: paymentMode(env),
+    // /api/pay/status reports "live"|"test" (the payments contract, and what
+    // lib/shipsite-funnel.js checks); the internal mode string stays "prod"
+    // for key selection, DB rows and webhook signature verification.
+    mode: paymentMode(env) === "prod" ? "live" : "test",
     project: env.SHIPSITE_PROJECT_ID || "",
     storeId: env.WAFFO_STORE_ID || null,
     keysBound: paymentsConnected(env),
