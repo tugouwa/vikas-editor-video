@@ -118,7 +118,7 @@ export function Faq({ items, title }: { items?: PageFaq[]; title?: string }) {
 }
 
 /** A text-and-questions page (privacy, terms, cookies, refunds): the page's own copy, nothing else. */
-export function DocPage({ content, path, header, footer }: { content: { h1: string; heroText?: string; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode }) {
+export function DocPage({ content, path, header, footer }: { content: { h1: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode }) {
   void path;
   return (
     <>
@@ -136,6 +136,19 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
                   </p>
                 ))
             : null}
+          {content.ctas?.length ? (
+            <div className="doc-ctas">
+              {content.ctas.map((cta, index) => (
+                <a
+                  key={index}
+                  className={index === 0 && content.ctas!.length === 1 ? "btn btn-primary btn-wide" : "btn btn-secondary"}
+                  href={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
         </div>
         {(content.sections ?? []).map((section) => (
           <CopySection key={section.id} section={section} />

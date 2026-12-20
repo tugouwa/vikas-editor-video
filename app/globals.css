@@ -270,6 +270,19 @@ body { font-family: var(--font-text); }
 .doc-head .lead + .lead {
   margin-top: 14px;
 }
+/* A doc page's call-to-action row sits under its lead, wrapping at the
+   container edge; the buttons keep the kit's control height. */
+.doc-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+.doc-ctas .btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 button:not(:disabled) {
   cursor: pointer;
 }
