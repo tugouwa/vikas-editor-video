@@ -223,9 +223,9 @@
       "index": true,
       "navLabel": "Vikash Editor",
       "canonical": "/vikash-editor/",
-      "coverageMode": "redirect",
-      "redirectTo": "/",
-      "publicExposure": false
+      "coverageMode": "inherited_template",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
     },
     {
       "path": "/vikesh-editor/",

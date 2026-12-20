@@ -1,5 +1,6 @@
 {
   "title": "Contact Vikas Editor Video",
+  "dateModified": "2026-12-09",
   "description": "Message the owner of Vikas Editor Video: report a result that looks wrong, a broken link or expired code, ask about Pro billing, or send a privacy request.",
   "h1": "Contact Vikas Editor Video",
   "heroText": "Use the message form on this page to reach the owner. Every message is read, and the form is the fastest way in: say what you were doing and what went wrong, and you will get a reply. Prefer email? Write to [hello@vikaseditorvideo.stream](mailto:hello@vikaseditorvideo.stream); it reaches the same inbox as the form.",
@@ -57,6 +58,7 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
+    "dateModified": "2026-12-09",
     "headline": "Contact Vikas Editor Video",
     "author": {
       "@type": "Organization",

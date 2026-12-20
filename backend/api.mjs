@@ -556,14 +556,28 @@ async function payPlan(request, env) {
   // PLANS the checkout route and the archive route enforce, never a second
   // set of numbers the page writes itself.
   const session = await getSession(request, env);
-  const paid = session ? await activeSubscription(env, session.email) : null;
+  // A cookie-free visitor (no verified session) gets only the free plan and
+  // the public limit figures — never the paid catalog's purchase details,
+  // project/mode internals, or any buyer identity or private grant: those are
+  // answered only to a verified session.
+  if (!session) {
+    const free = PLANS.find((p) => p.id === "free");
+    return json({
+      payments_connected: paymentsConnected(env),
+      ready: ready.ready,
+      plan: "free",
+      limits: {
+        archive_days: free?.archive_days ?? 0,
+        lyric_videos: free?.lyric_videos ?? null,
+      },
+    });
+  }
+  const paid = await activeSubscription(env, session.email);
   const tier = paid && PLANS.some((p) => p.id === paid.tier) ? paid.tier : "free";
   const row = PLANS.find((p) => p.id === tier) ?? PLANS.find((p) => p.id === "free");
   return json({
     payments_connected: paymentsConnected(env),
     ready: ready.ready,
-    mode: ready.mode,
-    project: ready.project,
     plans: PLANS,
     plan: row.id,
     limits: { archive_days: row.archive_days, lyric_videos: row.lyric_videos ?? null },
