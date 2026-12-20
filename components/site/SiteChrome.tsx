@@ -7,6 +7,7 @@
 // so no page has to pass its own path.
 import { usePathname } from "next/navigation";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
+import { AccountArea } from "@/components/AccountArea";
 
 type ChromeProps = {
   config?: SiteConfig;
@@ -42,12 +43,14 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
           ))}
         </nav>
         <a className="btn btn-primary chrome-cta" href="/#maker">Make a lyric video</a>
+        <AccountArea layout="menu" />
         <details className="chrome-menu">
           <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
           <div className="chrome-menu-sheet">
             {nav.map((link) => (
               <a key={link.href} href={link.href} aria-current={isCurrent(link.href, path) ? "page" : undefined}>{link.label}</a>
             ))}
+            <AccountArea layout="list" />
           </div>
         </details>
       </div>
