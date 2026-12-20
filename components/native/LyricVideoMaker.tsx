@@ -201,14 +201,17 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
   const [lengthSecs, setLengthSecs] = useState("");
   const [summary, setSummary] = useState<string | null>(null);
 
-  // A "ready-made style starting point" chosen further down the page fills the
-  // first screen in one click; the first screen itself is unchanged.
+  // A "Ready-made templates" click further down the page applies the template
+  // in one click: the beat and style pick up, then Make re-runs so the result
+  // on the first screen shows that template straight away.
+  const [templateNonce, setTemplateNonce] = useState(0);
   useEffect(() => {
     const onPrefill = (event: Event) => {
       const detail = (event as CustomEvent<{ beatId?: string; styleId?: string }>).detail;
       if (!detail) return;
       if (detail.beatId && BEATS.some((beat) => beat.id === detail.beatId)) setBeatId(detail.beatId);
       if (detail.styleId && STYLES.some((style) => style.id === detail.styleId)) setStyleId(detail.styleId);
+      setTemplateNonce((n) => n + 1);
     };
     window.addEventListener("vev-prefill", onPrefill);
     return () => window.removeEventListener("vev-prefill", onPrefill);
@@ -458,6 +461,16 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     setPhase("done");
     drawFrame(0, true);
   }, [beat.bpm, drawFrame, lyrics, lines.length, t]);
+
+  // A template click re-runs Make after the new beat and style are committed,
+  // so the first screen renders that template's result straight away. The
+  // applied-nonce guard keeps ordinary Make rebuilds from re-triggering it.
+  const appliedTemplateRef = useRef(0);
+  useEffect(() => {
+    if (templateNonce === appliedTemplateRef.current) return;
+    appliedTemplateRef.current = templateNonce;
+    void handleMake();
+  }, [templateNonce, handleMake]);
 
   // ---- export ---------------------------------------------------------
   const triggerDownload = useCallback((url: string, name: string) => {
