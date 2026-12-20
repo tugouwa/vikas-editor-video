@@ -4,6 +4,7 @@
   "h1": "Vikas Editor Video",
   "dateModified": "2026-12-18",
   "heroText": "Vikas Editor Video turns your song lyrics and audio track into a timed vertical lyric video you download as an MP4: a free online video editor with nothing to install and no account step.",
+  "hint": "Click any ready-made template below: the tool instantly renders a vertical 9:16 lyrics video MP4 with that beat and text style.",
   "ctas": [
     {
       "label": "Make my lyric video",
@@ -19,62 +20,76 @@
   "sections": [
     {
       "id": "starting-points",
-      "title": "Ready-made style starting points",
-      "body": "Each starting point below is a preset the maker above already ships. Click one and it is set on the first screen, a pulse, a look, or both, then press Make my lyric video.",
+      "title": "Ready-made templates",
+      "body": "Every Vikas editor video template below pairs one of the maker's beat pulses with one of its caption looks, and both are presets the tool already ships. Click a template by Vikas Editing and it applies at once: the Vikas editing video tool instantly renders the sample lyrics as a vertical 9:16 lyrics video with that beat and text style. Keep it, edit the lyrics, or click another template — nothing to install.",
       "startingPoints": [
         {
-          "scenario": "Slow, mellow songs",
+          "scenario": "Slow-song templates",
           "points": [
             {
               "label": "Lofi chai, 90 BPM",
               "beatId": "lofi-chai",
-              "line": "A 90 BPM lofi pulse: each line holds four steady beats, so soft, reflective lyrics get room."
+              "styleId": "clean-lines",
+              "line": "A 90 BPM lofi pulse with the Clean Lines look: each line holds four steady beats, so soft, reflective lyrics get room."
             },
             {
               "label": "Night Drive, 100 BPM",
               "beatId": "night-drive",
-              "line": "A 100 BPM late-night groove for moody verses and city imagery."
+              "styleId": "karaoke-fill",
+              "line": "A 100 BPM late-night groove whose captions fill in as each line is sung, for moody verses and city imagery."
             }
           ]
         },
         {
-          "scenario": "High-energy drops",
+          "scenario": "High-energy templates",
           "points": [
             {
               "label": "Dhol drop, 128 BPM",
               "beatId": "dhol-drop",
-              "line": "A 128 BPM dhol pulse for celebration lines and hook drops: captions land fast."
-            }
-          ]
-        },
-        {
-          "scenario": "A look for the words",
-          "points": [
-            {
-              "label": "Bold pop",
               "styleId": "bold-pop",
-              "line": "Heavy type in big colour for upbeat, party lines."
+              "line": "A 128 BPM dhol pulse under heavy Bold pop type: celebration lines and hook drops, captions landing fast."
             },
             {
-              "label": "Karaoke Fill",
+              "label": "Dhol drop karaoke, 128 BPM",
+              "beatId": "dhol-drop",
               "styleId": "karaoke-fill",
-              "line": "Fills each caption as the line is sung, the classic karaoke read."
-            },
-            {
-              "label": "Clean Lines",
-              "styleId": "clean-lines",
-              "line": "Plain captions on a calm background when the words should carry everything."
+              "line": "The same fast dhol pulse with captions that fill as they are sung: the party karaoke read."
             }
           ]
         }
       ],
+      "templateTry": {
+        "title": "Try a template on the sample lyrics",
+        "body": "The sample lyrics are already in the box on the tool above — the three starter lines you see on arrival. Click any template and those lines render straight away with that beat and text style, timed and stacked vertically at 9:16; press Export to save the MP4. Switch templates as often as you like: your lyrics and any song you added stay exactly as they are."
+      },
+      "templateFaq": {
+        "title": "FAQ: how templates work",
+        "items": [
+          {
+            "question": "What is a template by Vikas Editing?",
+            "answer": "A ready-made pair of a beat pulse and a text style that the Vikas editor video tool ships on this page. One click sets both and the tool renders your lyrics with them straight away; no third-party template file is downloaded and nothing extra is installed."
+          },
+          {
+            "question": "Does a template change my lyrics or my song?",
+            "answer": "No. A template only sets the beat track and the text style. The lyrics in the box and any audio you attached stay exactly as they are, and you can type over the sample lyrics before or after applying one."
+          },
+          {
+            "question": "Can I switch templates after applying one?",
+            "answer": "Yes. The beat and style picks stay live on the first screen after a template applies, so you can click another template or set them yourself and press Make again."
+          },
+          {
+            "question": "Which template suits my song?",
+            "answer": "Match the tempo to the words: slow, mellow verses read best on Lofi chai, 90 BPM or Night Drive, 100 BPM, while hooks, celebration lines and party drops land on Dhol drop, 128 BPM."
+          }
+        ]
+      },
       "example": {
         "before": [
           "City lights are calling",
           "We are not going home",
           "Tonight the beat carries us"
         ],
-        "after": "Apply the Dhol drop, 128 BPM starting point to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the look you picked on the first screen: the same three lines, now a finished vertical MP4."
+        "after": "Apply the Dhol drop, 128 BPM template to these three starter lines and the maker spaces each line across four beats at 128 BPM, lays its generated beat track underneath and renders the captions in the Bold pop look: the same three lines, now a finished vertical 9:16 lyrics video."
       }
     },
     {
@@ -366,7 +381,7 @@
     {
       "id": "ready",
       "title": "Ready to post",
-      "body": "Pick a ready-made starting point above, paste your lyrics, and have the video before the song ends."
+      "body": "Pick a ready-made template above, paste your lyrics, and have the video before the song ends."
     }
   ],
   "faq": [
@@ -379,8 +394,8 @@
       "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts; it never gates the video editor itself."
     },
     {
-      "question": "Can I start from a template starting point?",
-      "answer": "Yes. The [ready-made starting points](#starting-points) above are the maker's own presets: the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
+      "question": "Can I start from a template?",
+      "answer": "Yes. The [ready-made templates](#starting-points) above pair a beat pulse with a text style — the Lofi chai, Night Drive and Dhol drop beats under the Clean Lines, Karaoke Fill and Bold pop looks. Click one and the tool renders the sample lyrics with it straight away; you can still change the beat or the style on the first screen. They are not third-party template files and nothing extra is installed."
     },
     {
       "question": "Do I need to sign up to make a lyric video?",
@@ -452,10 +467,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I start from a template starting point?",
+            "name": "Can I start from a template?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The ready-made starting points above are the maker's own presets: the Lofi chai, Dhol drop and Night Drive pulses and the Bold pop, Karaoke Fill and Clean Lines looks. Click one and it is set on the first screen; you can still change it or type over it before you render. They are not third-party template files and nothing extra is installed."
+              "text": "Yes. The ready-made templates above pair a beat pulse with a text style — the Lofi chai, Night Drive and Dhol drop beats under the Clean Lines, Karaoke Fill and Bold pop looks. Click one and the tool renders the sample lyrics with it straight away; you can still change the beat or the style on the first screen. They are not third-party template files and nothing extra is installed."
             }
           },
           {
