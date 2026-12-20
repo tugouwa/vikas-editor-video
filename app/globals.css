@@ -258,7 +258,14 @@ body { font-family: var(--font-text); }
   height: 10px;
 }
 
-/* The home lede sits under the tool (HeroTool's intro position), at a readable measure. */
+/* The tool's one hint line and the lede sit under the tool (HeroTool's intro
+   position), at a readable measure. */
+.home-hint {
+  font-size: 13.5px;
+  color: var(--text-quiet);
+  max-width: var(--reading);
+  margin: 0 0 12px;
+}
 .home-hero-intro {
   margin-top: 28px;
 }
@@ -742,7 +749,7 @@ p.lead + p.lead {
   font-weight: 700;
 }
 .pricing-manage {
-  margin: 20px 0 0;
+  margin: 20px 0 var(--space-xs);
   font-weight: 600;
 }
 .link-button {
