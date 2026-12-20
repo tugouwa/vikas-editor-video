@@ -10,8 +10,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Vikas Editor Video — Free Online Lyric Video Maker",
-      "description": "Paste your lyrics, add your song, and download a timed vertical 9:16 MP4 — free, right in your browser, no install or account.",
+      "title": "Vikas Editor Video — Free Lyric Video Maker & Vikash Editor Templates",
+      "description": "Free online lyric video maker: paste lyrics, add a song, download a timed vertical 9:16 MP4. Vikash editor templates built in — no install, no account.",
       "index": true,
       "canonical": "/",
       "navLabel": "Lyric Video Maker",
@@ -43,7 +43,7 @@
       "copyContractRef": "copy:29628406b1b1e30faa4e9f94999fb2e356d5d9250913da7d6f074fbf65b6fa09",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-15"
+      "lastModified": "2026-12-20"
     },
     {
       "path": "/pricing/",
@@ -1247,19 +1247,19 @@
           "href": "/"
         },
         {
-    "label": "Pricing",
-    "href": "/pricing/"
-   },
-   {
-    "label": "Vikesh Editor",
-    "href": "/vikesh-editor/"
-   },
-   {
-    "label": "Vikash Editor",
-    "href": "/vikash-editor/"
-   }
-  ]
- },
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "Vikesh Editor",
+          "href": "/vikesh-editor/"
+        },
+        {
+          "label": "Vikash Editor",
+          "href": "/vikash-editor/"
+        }
+      ]
+    },
     {
       "title": "Support",
       "links": [
