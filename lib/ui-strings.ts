@@ -60,6 +60,8 @@ const primary = {
   trialWorkaround: "Your last video is still above: download it any time.",
   offerButton: "Try Pro — $9.99 first month",
   offerTerms: "then $15.99/month · cancel anytime",
+  offerButtonYear: "Get Pro yearly — $159.90 a year",
+  offerTermsYear: "about $13.33 a month · cancel anytime",
   offerBulletArchive: "Project archive: your lyrics and track kept 365 days",
   offerBulletPack: "Everything the free maker does stays yours",
   offerBulletAdFree: "Cancel anytime",

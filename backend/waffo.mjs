@@ -1,9 +1,10 @@
-// Waffo Pancake payments for this site. The site sells as a guest: the buyer
-// pays at Waffo's hosted checkout (which collects their email), the webhook
-// grants the plan, and the buyer carries it in a signed cookie on this device.
+// Waffo Pancake payments for this site. The buyer pays at Waffo's hosted
+// checkout (which collects their email), the webhook grants the plan, and the
+// return path re-verifies the exact original checkout server-side so a grant
+// never depends on the webhook arriving.
 // Keys and product ids are picked by the environment the Worker runs in
 // ([env.preview] test, [env.production] prod) — never by which keys it finds.
-import { WaffoPancake } from "@waffo/pancake-ts";
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
 
 /** "test" on preview/dev Workers, "prod" in production. */
 export function paymentMode(env) {
@@ -44,38 +45,62 @@ export function productIds(env) {
 }
 
 /**
- * Create a hosted checkout session. `params` carries productId, currency,
- * successUrl, cancelUrl, buyerEmail (null for guests) and metadata.
- * Answers { sessionId, checkoutUrl, expiresAt } or throws.
+ * Create a hosted checkout session. `params` carries productId, successUrl,
+ * buyerEmail (null for guests) and orderMetadata. Answers
+ * { sessionId, checkoutUrl } or throws.
  */
 export async function createCheckoutSession(env, params) {
   const client = waffo(env);
-  return client.checkout.createSession(params);
+  return client.checkout.anonymous.create(params);
 }
 
 /**
- * Verify a webhook request's signature. Answers the verified event payload
- * { id, eventType, eventId, storeId, mode, data } or null when the signature
- * does not verify. The Waffo SDK carries the environment's public keys.
+ * Retrieve a subscription order server-side (the return path's grant uses it
+ * to verify the exact original checkout before granting). Answers the order
+ * or null when it cannot be read.
  */
-export async function verifyWebhookEvent(event) {
+export async function getSubscriptionOrder(env, orderId) {
   try {
-    const mode = event && event.mode === "prod" ? "prod" : "test";
-    return await verifyWaffo(event, mode);
+    const { data } = await waffo(env).graphql.query({
+      query: `query ($id: String!) {
+        subscriptionOrder(id: $id) {
+          id
+          buyerEmail
+          currency
+          status
+          priceSnapshot { currency subtotal taxAmount total taxCategory }
+          subscriptionProduct { id }
+          createdAt
+        }
+      }`,
+      variables: { id: orderId },
+    });
+    return data?.subscriptionOrder ?? null;
   } catch {
     return null;
   }
 }
 
-import { verifyWebhook as verifyWaffo } from "@waffo/pancake-ts";
+/**
+ * Verify a webhook request's signature. Answers the verified event
+ * { id, eventType, eventId, storeId, mode, data } or null when the signature
+ * does not verify. The Waffo SDK carries the environment's public keys.
+ */
+export function verifyWebhookEvent(rawBody, signatureHeader, mode) {
+  try {
+    const event = verifyWebhook(rawBody, signatureHeader, { environment: mode === "prod" ? "prod" : "test" });
+    return event ?? null;
+  } catch {
+    return null;
+  }
+}
 
-/** A customer-portal session for one of the site's orders. */
-export async function createPortalSession(env, orderId, email) {
+/** A customer-portal link for one signed-in buyer of this store. */
+export async function createPortalLink(env, buyerEmail) {
   const client = waffo(env);
-  const token = await client.customerPortal.createToken({
+  const link = await client.auth.createCustomerPortalLink({
     storeId: env.WAFFO_STORE_ID,
-    orderId,
-    email,
+    buyerIdentity: buyerEmail,
   });
-  return token;
+  return link.portalUrl;
 }

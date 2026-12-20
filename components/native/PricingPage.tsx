@@ -4,7 +4,10 @@ import { CopySection, Faq, MarkdownText } from "./PageBody.tsx";
 import { BillingToggle } from "./BillingToggle.tsx";
 import WeeklyResults from "./WeeklyResults.tsx";
 import { siteConfig } from "@/lib/site-config";
+import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry.tsx";
+
+const T = uiStringsFor("en");
 
 /** The plan's photo bindings, read from the one place they are recorded. */
 type MediaBinding = {
@@ -56,7 +59,15 @@ function Plan({ plan, variant }: { plan: PlanCard; variant: string }) {
         ))}
       </ul>
       {plan.paid ? (
-        <span className="btn btn-ghost btn-wide plan-soon" aria-disabled="true" data-shipsite-cta="">Paid plan opens soon</span>
+        <a
+          className="btn btn-primary btn-wide"
+          href={`/api/pay/checkout?plan=${plan.id}`}
+          data-shipsite-checkout=""
+          data-product={plan.id}
+          data-shipsite-cta=""
+        >
+          {plan.id === "pro-annual" ? T.offerButtonYear : T.offerButton}
+        </a>
       ) : (
         <a className="btn btn-primary btn-wide" href="/">Try the tool free</a>
       )}
