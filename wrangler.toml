@@ -78,6 +78,14 @@ NEXT_PUBLIC_SITE_URL = "https://vikaseditorvideo.stream"
 SHIPSITE_ENVIRONMENT = "production"
 SHIPSITE_PROJECT_ID = "prj_742c40b9-f55"
 WAFFO_STORE_ID = "STO_4742AjLFqh2Hi4tqDtqmU3"
+# Verified live-store product for the pro tier: $15.99/mo, first-period trial
+# $9.99 (the intro as the preview makes it), active, hasProdVersion, metadata
+# shipsite_project_id=prj_742c40b9-f55, shipsite_tier_id=pro.
+WAFFO_PRODUCT_PRO = "PROD_0TNQ963yjmU0vui2WANQxh"
+# Verified live-store product for the pro-annual tier: $159.90/year, active,
+# hasProdVersion, metadata shipsite_project_id=prj_742c40b9-f55,
+# shipsite_tier_id=pro-annual.
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_4nrdVoqNtGimrwRtpbqCXU"
 
 [[env.production.d1_databases]]
 binding = "DB"

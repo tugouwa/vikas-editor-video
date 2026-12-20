@@ -454,7 +454,9 @@ async function payReturn(request, env) {
 async function payWebhook(request, env) {
   if (!paymentsConnected(env)) return json({ error: "payments_not_connected" }, 503);
   const payload = await request.text();
-  const header = request.headers.get("waffo-signature") ?? request.headers.get("x-signature") ?? "";
+  // Waffo signs deliveries in X-Waffo-Signature (t=<ts>,v1=<base64>); the
+  // signed event is verified against Waffo's own public key for this mode.
+  const header = request.headers.get("x-waffo-signature") ?? request.headers.get("waffo-signature") ?? request.headers.get("x-signature") ?? "";
   const mode = paymentMode(env);
   const event = verifyWebhookEvent(payload, header, mode);
   if (!event || text(event.storeId ?? "") !== text(env.WAFFO_STORE_ID) || event.mode !== mode) {
