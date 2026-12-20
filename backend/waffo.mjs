@@ -19,9 +19,34 @@ export function paymentCredentials(env) {
   return { mode, merchantId, privateKey };
 }
 
-export function paymentsConnected(env) {
+/**
+ * Which of this environment's three payment bindings are present. Booleans
+ * only, never values, so a missing binding is diagnosable from /api/pay/status
+ * and the checkout 503 body without touching credentials.
+ */
+export function paymentBindingState(env) {
   const { merchantId, privateKey } = paymentCredentials(env);
-  return Boolean(merchantId && privateKey && env.WAFFO_STORE_ID);
+  return {
+    merchantIdBound: Boolean(merchantId),
+    privateKeyBound: Boolean(privateKey),
+    storeIdBound: Boolean(env.WAFFO_STORE_ID),
+  };
+}
+
+export function paymentsConnected(env) {
+  const binding = paymentBindingState(env);
+  return binding.merchantIdBound && binding.privateKeyBound && binding.storeIdBound;
+}
+
+/**
+ * Waffo's GraphQL returns product metadata as a JSON-encoded string (REST
+ * returns it parsed), so a metadata read like metadata?.shipsite_project_id
+ * silently fails on the raw shape. Normalize to an object.
+ */
+function productMetadata(p) {
+  if (!p || p.metadata == null) return null;
+  if (typeof p.metadata === "object") return p.metadata;
+  try { return JSON.parse(p.metadata); } catch { return null; }
 }
 
 /** What GET /api/pay/status and /api/pay/plan report about this environment's payments. */
@@ -31,6 +56,7 @@ export async function paymentsReady(env) {
     project: env.SHIPSITE_PROJECT_ID || "",
     storeId: env.WAFFO_STORE_ID || null,
     keysBound: paymentsConnected(env),
+    ...paymentBindingState(env),
   };
   if (!base.keysBound) return { ...base, ready: false, products: {} };
   const ids = productIds(env);
@@ -49,13 +75,16 @@ export async function paymentsReady(env) {
         }`,
         variables: { id },
       });
-      products[tier] = data?.subscriptionProduct ?? null;
+      const raw = data?.subscriptionProduct ?? null;
+      products[tier] = raw ? { ...raw, metadata: productMetadata(raw) } : null;
     } catch {
       products[tier] = null;
     }
   }
+  // Waffo's ProductStatus enum is active|inactive (verified against the SDK
+  // and this store's real products, 2026-12); "active" is its published state.
   const ready = Object.values(products).some(
-    (p) => p && p.status === "published" &&
+    (p) => p && p.status === "active" &&
       p.metadata?.shipsite_project_id === base.project,
   );
   return { ...base, ready, products };

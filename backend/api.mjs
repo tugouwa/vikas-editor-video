@@ -70,6 +70,7 @@ import {
   verifyWebhookEvent,
   createPortalLink,
 } from "./waffo.mjs";
+import { paymentBindingState } from "./waffo.mjs";
 
 // The approved first-period amount per tier (the pricing contract): pro's
 // intro is $9.99 for the first month, the yearly plan bills $159.90 at once.
@@ -338,23 +339,6 @@ async function grantPro(env, { storeId, mode, orderId, email, tier, amountUsd, m
   return true;
 }
 
-// What GET /api/pay/status answers: the mode read from the credentials this
-// environment charges with, the project, and the public product ids checkout
-// charges with.
-async function payStatus(env) {
-  const status = await paymentsReady(env);
-  return json({
-    keysBound: status.keysBound,
-    mode: status.mode,
-    ready: status.ready,
-    project: status.project,
-    storeId: status.storeId,
-    products: Object.fromEntries(
-      Object.entries(status.products ?? {}).map(([tier, p]) => [tier, p ? { id: p.id, status: p.status } : null])
-    ),
-  });
-}
-
 // Server-side funnel events (selling-funnel contract, experiment meas-paywall-events-20261216): written where the
 // server itself knows the fact — a checkout session opened, a verified webhook granted a paid plan — so the
 // measurement does not depend on the visitor's browser reporting it. Never breaks the request it rides on.
@@ -373,12 +357,20 @@ async function recordEvent(env, name, path, props = {}) {
 async function payCheckout(request, env) {
   const url = new URL(request.url);
   const html = wantsHtml(request);
+  const binding = paymentBindingState(env);
   const notReady = () => {
     // A browser navigation never meets a raw error: it goes to the site's own
     // page that says what happened and links back to pricing. The page's own
-    // fetch calls keep the JSON answer.
+    // fetch calls keep the JSON answer, with the per-credential booleans (never
+    // values) so a binding gap is diagnosable without touching credentials.
     if (html) return redirect("/billing-unavailable/");
-    return json({ error: "payments_not_connected", detail: "checkout opens once the payment platform is connected" }, 503);
+    return json({
+      error: "payments_not_connected",
+      detail: "checkout opens once the payment platform is connected",
+      merchantIdBound: binding.merchantIdBound,
+      privateKeyBound: binding.privateKeyBound,
+      storeIdBound: binding.storeIdBound,
+    }, 503);
   };
   const ready = await paymentsReady(env);
   if (!ready) return notReady();
@@ -388,7 +380,8 @@ async function payCheckout(request, env) {
     return json({ error: "unknown_plan", detail: `plan must be pro or pro-annual` }, 400);
   }
   const product = ready.products?.[plan];
-  if (!product || product.status !== "published" || product.metadata?.shipsite_project_id !== ready.project) {
+  // "active" is Waffo's published state (ProductStatus active|inactive).
+  if (!product || product.status !== "active" || product.metadata?.shipsite_project_id !== ready.project) {
     return notReady();
   }
   const session = await getSession(request, env);
@@ -528,13 +521,22 @@ async function payWebhook(request, env) {
   return json({ received: true });
 }
 
+// What GET /api/pay/status answers: the mode read from the credentials this
+// environment charges with, which credential is bound (booleans only, never
+// values), and the public product ids checkout charges with.
 async function payStatusRoute(env) {
   const ready = await paymentsReady(env);
+  const binding = paymentBindingState(env);
   return json({
     keysBound: ready.keysBound,
+    // Per-credential booleans (never values): which binding is missing.
+    merchantIdBound: binding.merchantIdBound,
+    privateKeyBound: binding.privateKeyBound,
+    storeIdBound: binding.storeIdBound,
     ready: ready.ready,
     mode: ready.mode,
     project: ready.project,
+    storeId: ready.storeId,
     products: productIds(env),
   });
 }
