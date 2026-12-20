@@ -70,7 +70,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
           <Container className="home-hero-grid">
           <div className="home-hero-copy">
             <Headline text={content.h1} />
-            {content.hint ? <p className="tool-hint">{content.hint}</p> : null}
             {heroMedia ? (
               <figure className="home-hero-figure">
                 <img src={heroMedia.path} alt={heroMedia.alt} loading="lazy" />
@@ -87,9 +86,12 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <LyricVideoMaker strings={t} offer={offer} />
           </div>
           </Container>
-          {content.heroText ? (
+          {(content.hint || content.heroText) ? (
             <Container className="home-hero-intro">
-              <p className="home-lede">{renderCopy(content.heroText)}</p>
+              {content.hint ? <p className="home-hint">{content.hint}</p> : null}
+              {content.heroText ? (
+                <p className="home-lede">{renderCopy(content.heroText)}</p>
+              ) : null}
             </Container>
           ) : null}
         </section>
