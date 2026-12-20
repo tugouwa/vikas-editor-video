@@ -21,7 +21,7 @@
     {
       "id": "starting-points",
       "title": "Ready-made templates",
-      "body": "Every Vikas editor video template below pairs one of the maker's beat pulses with one of its caption looks, and both are presets the tool already ships. Click a template by Vikas Editing and it applies at once: the Vikas editing video tool instantly renders the sample lyrics as a vertical 9:16 lyrics video with that beat and text style. Keep it, edit the lyrics, or click another template — nothing to install.",
+      "body": "Every Vikas editor video template below pairs one of the maker's beat pulses with one of its caption looks, and both are presets the Vikas editing video tool already ships. Click a template by Vikas Editing and that pair is set for your lyrics: keep it, edit the lyrics, or click another template — nothing to install.",
       "startingPoints": [
         {
           "scenario": "Slow-song templates",
@@ -67,7 +67,7 @@
         "items": [
           {
             "question": "What is a template by Vikas Editing?",
-            "answer": "A ready-made pair of a beat pulse and a text style that the Vikas editor video tool ships on this page. One click sets both and the tool renders your lyrics with them straight away; no third-party template file is downloaded and nothing extra is installed."
+            "answer": "A ready-made pair of a beat pulse and a text style that the Vikas editor video tool ships on this page. One click sets both; no third-party template file is downloaded and nothing extra is installed."
           },
           {
             "question": "Does a template change my lyrics or my song?",
