@@ -732,3 +732,20 @@ p.lead + p.lead {
   margin: 20px 0 0;
   font-weight: 600;
 }
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.link-button:where(:hover, :focus-visible) {
+  text-decoration-thickness: 2px;
+}
+.pricing-restore-result {
+  font-weight: 400;
+  color: var(--text-quiet);
+}
