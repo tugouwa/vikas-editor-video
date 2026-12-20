@@ -60,14 +60,9 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
 
 export function SiteFooter({ config = siteConfig }: ChromeProps) {
   // Every published route must stay reachable from the site chrome (build
-  // floor unlinked_pages): the /vikash-editor/ landing variant is served by
-  // the homepage since the two merged, and the footer's first group carries
-  // its link so visitors reach it from every page.
-  const groups = (config.footerGroups ?? []).map((group, index) =>
-    index === 0 && !group.links.some((link) => link.href === "/vikash-editor/")
-      ? { ...group, links: [...group.links, { label: "Vikash Editor", href: "/vikash-editor/" }] }
-      : group
-  );
+  // floor unlinked_pages): config.footerGroups' Product group carries both
+  // editor landing variants (/vikesh-editor/ and /vikash-editor/).
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="chrome-footer">
       <div className="chrome-inner chrome-footer-grid">
