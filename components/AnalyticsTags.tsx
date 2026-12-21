@@ -84,12 +84,20 @@ export default function AnalyticsTags() {
       });
     }
 
-    // Plausible: the src is read from the config, never written here.
+    // Plausible: the src is read from the config, never written here. An
+    // invalid or non-https address is skipped, never appended.
     if (tags.plausible?.src) {
-      appendScript(
-        tags.plausible.src,
-        tags.plausible.domain ? { "data-domain": tags.plausible.domain } : undefined,
-      );
+      try {
+        const src = new URL(tags.plausible.src);
+        if (src.protocol === "https:") {
+          appendScript(
+            tags.plausible.src,
+            tags.plausible.domain ? { "data-domain": tags.plausible.domain } : undefined,
+          );
+        }
+      } catch {
+        // An unparseable src contributes no script.
+      }
     }
   }, []);
 
