@@ -767,8 +767,14 @@ p.lead + p.lead {
 }
 
 /* ---- pricing billing switch ----------------------------------------- */
-/* Two labelled periods with room between them; the selected one carries the
-   accent fill and the heavier weight so the pressed state is unmistakable. */
+/* The plans block sits between the page head and the copy sections: it takes
+   its top spacing from the kit's own section token (--ss-section, the same
+   value that spaces each .ss-section pair), so every pair of same-level
+   sections on the page is spaced from one scale. Its bottom edge stays
+   padding-free: the next .ss-section brings its own top padding. */
+.pricing-plans {
+  padding-block-start: var(--ss-section);
+}
 .billing-toggle {
   margin: 0 0 22px;
 }
