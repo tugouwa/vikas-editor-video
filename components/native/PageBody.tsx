@@ -102,11 +102,11 @@ export function CopySection({ section, level = 2, cardClassName }: { section: Pa
   );
 }
 
-/** The page's questions and answers, from the approved copy. */
-export function Faq({ items, title }: { items?: PageFaq[]; title?: string }) {
+/** The page's questions and answers, from the approved copy, with an optional drawn figure beside them. */
+export function Faq({ items, title, aside }: { items?: PageFaq[]; title?: string; aside?: ReactNode }) {
   if (!items?.length) return null;
   return (
-    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq">
+    <Section id="faq" title={title ?? "Questions people ask"} className="page-section page-faq" aside={aside}>
       {items.map((item) => (
         <details key={item.question} className="faq-item">
           <summary>{item.question}</summary>
@@ -114,6 +114,43 @@ export function Faq({ items, title }: { items?: PageFaq[]; title?: string }) {
         </details>
       ))}
     </Section>
+  );
+}
+
+/**
+ * What the tool does, drawn in code (no photograph): pasted lyrics and an added song go in,
+ * captions land on the beat, a vertical MP4 comes out. Sits beside the page's questions.
+ */
+export function FaqFigure() {
+  return (
+    <figure className="page-figure faq-figure">
+      <svg viewBox="0 0 340 200" role="img" aria-label="From pasted lyrics and your song to a vertical MP4 with captions on the beat" style={{ inlineSize: "100%", maxInlineSize: "380px", height: "auto", display: "block", marginInline: "auto" }}>
+        <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.85">
+          {/* lyrics sheet in */}
+          <rect x="8" y="34" width="58" height="76" rx="6" />
+          <path d="M18 50h38M18 62h38M18 74h26" strokeOpacity="0.55" />
+          <text x="37" y="130" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" style={{ fontFamily: "inherit" }}>Lyrics</text>
+          {/* song note in */}
+          <circle cx="128" cy="88" r="26" />
+          <path d="M121 96V76l14-4v20" />
+          <circle cx="121" cy="96" r="3.5" />
+          <circle cx="135" cy="92" r="3.5" />
+          <text x="128" y="130" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" style={{ fontFamily: "inherit" }}>Your song</text>
+          {/* arrows */}
+          <path d="M72 72h22m0 0-6-5m6 5-6 5M160 72h22m0 0-6-5m6 5-6 5M252 72h22m0 0-6-5m6 5-6 5" />
+          {/* phone out: vertical frame with caption bars on a beat */}
+          <rect x="192" y="26" width="52" height="92" rx="8" />
+          <path d="M200 44h36M200 58h28M200 72h34" strokeWidth="4" strokeOpacity="0.6" />
+          <path d="M200 102v-8m8 8V90m8 12V84m8 16V92m8 8v-6" />
+          <text x="218" y="138" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" style={{ fontFamily: "inherit" }}>Captions on the beat</text>
+          {/* MP4 out */}
+          <rect x="284" y="40" width="48" height="64" rx="6" />
+          <path d="M300 64l14 8-14 8z" fill="currentColor" stroke="none" />
+          <text x="308" y="130" textAnchor="middle" fontSize="11" fill="currentColor" stroke="none" style={{ fontFamily: "inherit" }}>Vertical MP4</text>
+        </g>
+      </svg>
+      <figcaption>One pass: paste the lyrics, add the song, get a vertical MP4 with captions landing on the beat.</figcaption>
+    </figure>
   );
 }
 

@@ -1,6 +1,6 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { Closing, Container, Section } from "@/components/Layout";
-import { CopySection, Faq } from "./PageBody.tsx";
+import { CopySection, Faq, FaqFigure } from "./PageBody.tsx";
 import LyricVideoMaker from "./LyricVideoMaker.tsx";
 import StartingPoints from "./StartingPoints.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -105,7 +105,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
           </figure>
         ) : null}
-        <Faq items={content.faq} />
+        <Faq items={content.faq} aside={<FaqFigure />} />
         {closing ? (
           <Closing
             id={closing.id ?? "start"}
