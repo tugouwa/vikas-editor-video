@@ -390,6 +390,10 @@
       "answer": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4, all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
     },
     {
+      "question": "Is the Vikesh editor an official app?",
+      "answer": "No. It is this independent browser tool — the same maker you see on this page — reached through one of its spellings, \"Vikesh editor\". It is not an app from the creator known as Vikas editing, CapCut, VN, Google or OpenAI, and nothing is installed; the disclaimer above sets out who owns what."
+    },
+    {
       "question": "Is Vikas Editor Video free to use?",
       "answer": "Yes. Making and downloading lyric videos is free and needs no account: no sign-up step and no watermark on the MP4. The paid Pro plan only opens the 365-day archive of verified CapCut templates, VN codes and photo prompts; it never gates the video editor itself."
     },
@@ -429,7 +433,7 @@
       {
         "@type": "WebSite",
         "name": "Vikas Editor Video",
-        "alternateName": "Vikash Editor",
+        "alternateName": ["Vikash Editor", "Vikesh Editor"],
         "url": "https://vikaseditorvideo.stream/"
       },
       {
@@ -455,6 +459,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Vikas Editor Video is this site's free online video editor: paste your song lyrics, add your audio track, and it builds a timed vertical lyric video you download as an MP4, all in your browser. Some people search for it as \"Vikash editor\" or \"Vikesh editor\"; it is the same maker on this page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the Vikesh editor an official app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It is this independent browser tool — the same maker you see on this page — reached through one of its spellings, \"Vikesh editor\". It is not an app from the creator known as Vikas editing, CapCut, VN, Google or OpenAI, and nothing is installed; the disclaimer above sets out who owns what."
             }
           },
           {

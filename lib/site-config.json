@@ -229,14 +229,13 @@
     },
     {
       "path": "/vikesh-editor/",
-      "contentKey": "vikesh-editor",
       "role": "landing_variant",
       "title": "Vikesh Editor — Free Online Lyric Video Maker",
       "description": "Looking for the Vikesh editor? This is the same free online lyric video maker: paste your lyrics, add a song, and download a 9:16 MP4 right in your browser.",
-      "index": true,
+      "redirectTo": "/",
+      "index": false,
       "navLabel": "Vikesh Editor",
-      "lastModified": "2026-12-20",
-      "canonical": "/vikesh-editor/"
+      "lastModified": "2026-12-21"
     }
   ],
   "nav": [
@@ -1249,10 +1248,6 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
-        },
-        {
-          "label": "Vikesh Editor",
-          "href": "/vikesh-editor/"
         },
         {
           "label": "Vikash Editor",

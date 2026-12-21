@@ -11,7 +11,6 @@ import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPolicyPage from "./RefundPolicyPage";
 import TermsPage from "./TermsPage";
-import VikeshEditorPage from "./VikeshEditorPage";
 import VikashEditorPage from "./VikashEditorPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
@@ -32,7 +31,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
   "/terms/": TermsPage,
-  "/vikesh-editor/": VikeshEditorPage,
   "/vikash-editor/": VikashEditorPage,
 };
 

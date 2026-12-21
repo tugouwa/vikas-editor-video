@@ -60,8 +60,8 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
 
 export function SiteFooter({ config = siteConfig }: ChromeProps) {
   // Every published route must stay reachable from the site chrome (build
-  // floor unlinked_pages): config.footerGroups' Product group carries both
-  // editor landing variants (/vikesh-editor/ and /vikash-editor/).
+  // floor unlinked_pages): config.footerGroups' Product group carries the
+  // /vikash-editor/ landing variant; /vikesh-editor/ is a merged redirect.
   const groups = config.footerGroups ?? [];
   return (
     <footer className="chrome-footer">

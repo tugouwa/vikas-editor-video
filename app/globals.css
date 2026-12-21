@@ -267,7 +267,11 @@ body { font-family: var(--font-text); }
   margin: 0 0 12px;
 }
 .home-hero-intro {
-  margin-top: 0;
+  /* Sections set their containers full-width inside the page container
+     (.ss-lines > .ss-container in frame.css); the hero intro is a standalone
+     container, so it must match their left edge here — not re-centre itself. */
+  inline-size: 100%;
+  margin: 0;
 }
 /* Reading leads and any other lead keep a scannable measure (45-90 characters). */
 .lead {
@@ -608,8 +612,11 @@ p.lead + p.lead {
   margin-top: 14px;
 }
 
-/* The sample-lyrics action is a real button: same height and affordance as the tool's controls. */
+/* The sample-lyrics action is a real button: same height and affordance as the
+   tool's controls, and the same width as the tool's primary action next to it
+   (one stacked group, one width). */
 .tool-example {
+  width: 100%;
   min-height: 44px;
   padding: 10px 16px;
   border: 1px solid var(--line);

@@ -132,7 +132,6 @@ const PRO_YEAR: PlanCard = {
 export default function PricingPage({ content, route }: NativeRouteProps) {
   const sections = content.sections ?? [];
   const lead = sections[0];
-  const compare = sections.find((s) => s.table);
   const faq = content.faq;
   const pricingMedia = mediaFor("/images/pricing-phone.png");
   const pricingCredit = pricingMedia ? mediaCredit(pricingMedia) : null;
@@ -147,7 +146,9 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
           {lead?.body ? <p className="lead"><MarkdownText text={lead.body} /></p> : null}
           </Container>
         </div>
-        <div className="pricing-plans">
+        {/* The plans block is the "plans" copy section; its id keeps
+            /pricing/#plans links landing on the plan cards. */}
+        <section id="plans" className="pricing-plans">
           <Container>
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
@@ -178,8 +179,12 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
             we will sort it out.
           </p>
           </Container>
-        </div>
-        {compare ? <CopySection section={compare} /> : null}
+        </section>
+        {/* The guidance sections after the plans (e.g. "choosing") keep their
+            copy-section ids so /pricing/#choosing lands on them. */}
+        {sections.slice(1).map((section) => (
+          <CopySection key={section.id} section={section} />
+        ))}
         <Faq items={faq} />
         {content.dateModified ? (
           <p className="page-updated">

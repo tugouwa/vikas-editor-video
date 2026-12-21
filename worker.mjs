@@ -194,10 +194,11 @@ export default {
     const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
     // Custom routes first; a redirect only ever applies to the static public
     // pages this branch serves. API, payment, auth and previews never reach it.
-    // The legacy /vikash-editor page merged into the homepage: it moves
-    // permanently to "/" (301 for GET/HEAD, 308 so a POST keeps its method
-    // and body). It is a static-page redirect only; API routes never reach it.
-    const legacyRedirect = !isApi && /^\/vikash-editor\/?$/.test(url.pathname) ? "/" : null;
+    // The legacy /vikash-editor and /vikesh-editor landing pages merged into
+    // the homepage: they move permanently to "/" (301 for GET/HEAD, 308 so a
+    // POST keeps its method and body). It is a static-page redirect only; API
+    // routes never reach it.
+    const legacyRedirect = !isApi && /^\/vik(?:ash|esh)-editor\/?$/.test(url.pathname) ? "/" : null;
     const response = legacyRedirect
       ? new Response(null, {
           status: httpsRedirectStatus(request.method),
