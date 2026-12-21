@@ -194,17 +194,10 @@ export default {
     const isApi = url.pathname === "/api" || url.pathname.startsWith("/api/");
     // Custom routes first; a redirect only ever applies to the static public
     // pages this branch serves. API, payment, auth and previews never reach it.
-    // The legacy /vikash-editor and /vikesh-editor landing pages merged into
-    // the homepage: they move permanently to "/" (301 for GET/HEAD, 308 so a
-    // POST keeps its method and body). It is a static-page redirect only; API
-    // routes never reach it.
-    const legacyRedirect = !isApi && /^\/vik(?:ash|esh)-editor\/?$/.test(url.pathname) ? "/" : null;
-    const response = legacyRedirect
-      ? new Response(null, {
-          status: httpsRedirectStatus(request.method),
-          headers: { Location: legacyRedirect, "Cache-Control": "public, max-age=3600" },
-        })
-      : isApi
+    // Both landing-variant spellings (/vikash-editor/, /vikesh-editor/) are
+    // real rendered pages of this branch — each carries its own frozen
+    // sections with anchor ids, so both are served, never redirected.
+    const response = isApi
       ? await handleApiRequest(request, env)
       : await servePublicAsset(request, env, ctx);
     const headers = new Headers(response.headers);

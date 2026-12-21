@@ -34,7 +34,11 @@ export default function StartingPoints({
   const example = section.example;
   const exampleFigure = example ? (
     <figure className="starter-example" data-shipsite-example>
-      <blockquote>
+      <blockquote
+        className="starter-phone"
+        aria-label="The sample lyrics rendered as a vertical 9:16 lyric video with the Dhol drop, 128 BPM beat and the Bold pop caption look"
+      >
+        <span className="starter-phone-chip">Dhol drop, 128 BPM · Bold pop</span>
         {example.before.map((line) => (
           <span key={line}>{line}</span>
         ))}
@@ -70,15 +74,13 @@ export default function StartingPoints({
           </ul>
         </div>
       ))}
+      {exampleFigure}
       {section.templateTry ? (
         <div className="starter-group starter-try">
           <h3>{section.templateTry.title}</h3>
           <p><MarkdownText text={section.templateTry.body} /></p>
-          {exampleFigure}
         </div>
-      ) : (
-        exampleFigure
-      )}
+      ) : null}
       {section.templateFaq ? (
         <div className="starter-group starter-faq">
           <h3>{section.templateFaq.title}</h3>
