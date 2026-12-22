@@ -313,45 +313,7 @@ async function grantPro(env, { storeId, mode, orderId, email, tier, amountUsd, m
   } catch {
     return false;
   }
-  // The verified first payment of this customer is the funnel's
-  // first_paid_use; recorded once per customer email.
-  try {
-    if (amountUsd > 0) {
-      const seen = await dbFirst(
-        env,
-        `SELECT id FROM shipsite_events WHERE name = 'first_paid_use' AND json_extract(props, '$.customer_email') IS ?1 LIMIT 1`,
-        [email]
-      );
-      if (!seen) {
-        await recordEvent(env, "first_paid_use", "/api/pay/webhook", {
-          plan_id: tier,
-          offer_id: tier,
-          order_id: orderId,
-          provider: "waffo",
-          customer_email: email,
-          amount_usd: amountUsd,
-        });
-      }
-    }
-  } catch {
-    // Measurement only; never fails the grant.
-  }
   return true;
-}
-
-// Server-side funnel events (selling-funnel contract, experiment meas-paywall-events-20261216): written where the
-// server itself knows the fact — a checkout session opened, a verified webhook granted a paid plan — so the
-// measurement does not depend on the visitor's browser reporting it. Never breaks the request it rides on.
-async function recordEvent(env, name, path, props = {}) {
-  try {
-    await dbRun(
-      env,
-      `INSERT INTO shipsite_events (id, name, path, props, sid) VALUES (?1, ?2, ?3, ?4, NULL)`,
-      ["evt_" + randomToken(8), name, path, JSON.stringify(props)]
-    );
-  } catch {
-    // The event log is measurement only; a failed write must not fail the checkout or webhook.
-  }
 }
 
 async function payCheckout(request, env) {
@@ -413,19 +375,9 @@ async function payCheckout(request, env) {
       [result.sessionId, ready.project, text(env.WAFFO_STORE_ID), paymentMode(env), plan, FIRST_PERIOD_USD[plan] ?? 0, session?.email ?? null]
     );
   } catch {
-    // The order row is for the return's cross-check; checkout_started below
-    // and the webhook still carry the session id if this write fails.
+    // The order row is for the return's cross-check; the webhook still
+    // carries the session id if this write fails.
   }
-  const query = url.searchParams;
-  await recordEvent(env, "checkout_started", "/api/pay/checkout", {
-    plan_id: plan,
-    offer_id: query.get("offer") || plan,
-    order_id: result.sessionId,
-    provider: "waffo",
-    ...(query.get("variant") ? { variant: query.get("variant") } : {}),
-    ...(query.get("moment") ? { moment: query.get("moment") } : {}),
-    ...(query.get("sfr") ? { sfr: query.get("sfr") } : {}),
-  });
   return redirect(result.checkoutUrl);
 }
 

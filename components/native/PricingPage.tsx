@@ -37,16 +37,10 @@ type PlanCard = {
   featured?: boolean;
 };
 
-function Plan({ plan, variant }: { plan: PlanCard; variant: string }) {
+function Plan({ plan }: { plan: PlanCard }) {
   return (
     <article
       className={plan.featured ? "plan-card plan-featured" : "plan-card"}
-      // Measurement: the funnel counts paywall_shown when a paid offer card
-      // first shows and cta_click when its purchase control is pressed.
-      // moment/offer/variant live here so every button inside inherits them.
-      {...(plan.paid
-        ? { "data-shipsite-paywall": "", "data-shipsite-moment": "page", "data-shipsite-offer": plan.id, "data-shipsite-variant": variant }
-        : {})}
     >
       {plan.featured ? <p className="plan-flag">Most popular</p> : null}
       <h2>{plan.name}</h2>
@@ -66,7 +60,6 @@ function Plan({ plan, variant }: { plan: PlanCard; variant: string }) {
           href={`/api/pay/checkout?plan=${plan.id}`}
           data-shipsite-checkout=""
           data-product={plan.id}
-          data-shipsite-cta=""
         >
           {plan.id === "pro-annual" ? T.offerButtonYear : T.offerButton}
         </a>
@@ -153,8 +146,8 @@ export default function PricingPage({ content, route }: NativeRouteProps) {
           <BillingToggle
             labels={{ month: "Monthly", annual: "Yearly" }}
             sets={[
-              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} variant="month" /><Plan plan={PRO_MONTH} variant="month" /></div> },
-              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} variant="annual" /><Plan plan={PRO_YEAR} variant="annual" /></div> },
+              { id: "month", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_MONTH} /></div> },
+              { id: "annual", node: <div className="plan-grid"><Plan plan={FREE} /><Plan plan={PRO_YEAR} /></div> },
             ]}
           />
           {pricingMedia ? (
