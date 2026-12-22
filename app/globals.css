@@ -772,6 +772,14 @@ p.lead + p.lead {
    value that spaces each .ss-section pair), so every pair of same-level
    sections on the page is spaced from one scale. Its bottom edge stays
    padding-free: the next .ss-section brings its own top padding. */
+/* The pricing page's head and plans read in the standalone container, which
+   the kit insets by one gutter from the feature line (its left edge, x=156 at
+   1440). Its copy sections and FAQ are kit sections (.ss-lines), whose
+   container sits flush on the feature line; give them the same inset so the
+   whole page starts on one edge. */
+.pricing-page > .ss-section.ss-lines:not(.page-faq) > .ss-container {
+  padding-inline: var(--ss-gutter);
+}
 .pricing-plans {
   padding-block-start: var(--ss-section);
 }

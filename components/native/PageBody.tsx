@@ -155,7 +155,7 @@ export function FaqFigure() {
 }
 
 /** A text-and-questions page (privacy, terms, cookies, refunds): the page's own copy, nothing else. */
-export function DocPage({ content, path, header, footer }: { content: { h1: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode }) {
+export function DocPage({ content, path, header, footer }: { content: { h1: string; dateModified?: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode }) {
   void path;
   return (
     <>
@@ -191,6 +191,14 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
           <CopySection key={section.id} section={section} />
         ))}
         <Faq items={content.faq} />
+        {content.dateModified ? (
+          <p className="page-updated">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       {footer}
     </>
