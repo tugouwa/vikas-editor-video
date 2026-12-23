@@ -2,13 +2,13 @@
   "title": "Instagram Text Video Generator — Vertical 9:16 MP4",
   "description": "Turn text lines into a vertical Instagram video: paste your lines, pick a style, and render a 9:16 MP4 right on the page in your browser. No install.",
   "h1": "Instagram Text Video Generator",
-  "heroText": "Paste your lines, pick a vertical template, set the length in seconds, and render — no audio needed. The tool is right here; everything else on this page answers questions you might have after your first look.",
+  "heroText": "Paste your lines, pick a vertical template, set the length in seconds, and render — no audio needed. This guide walks those steps and hands you to the maker on its own page, so you can start the moment you are ready.",
   "ctas": [],
   "sections": [
     {
       "id": "steps",
       "title": "Three steps to a finished video",
-      "body": "Nothing to learn before you start — the flow is three controls in this order, and the tool on this page teaches the rest as you use it.",
+      "body": "Nothing to learn before you start — the flow is three controls in this order, and the maker teaches the rest as you use it.",
       "items": [
         {
           "title": "Paste your text",
@@ -27,12 +27,12 @@
     {
       "id": "vertical-and-style",
       "title": "Vertical 9:16 and caption styles",
-      "body": "The preset on this page fixes the format before you touch anything: vertical 9:16, the shape a phone screen plays in, so the video fills the whole screen on Instagram Reels with no black bars above or below. The caption look — how each line appears, moves and fades — comes from the template you pick, not from hand-picking fonts, so there is no styling step to get stuck on."
+      "body": "The maker fixes the format before you touch anything: vertical 9:16, the shape a phone screen plays in, so the video fills the whole screen on Instagram Reels with no black bars above or below. The caption look — how each line appears, moves and fades — comes from the template you pick, not from hand-picking fonts, so there is no styling step to get stuck on."
     },
     {
       "id": "example",
-      "title": "A real render from this page",
-      "body": "Not a mock-up: the example below was produced by running the tool at the top of this page, with its own presets, before this page went live.",
+      "title": "A real render from the maker",
+      "body": "Not a mock-up: the example below was produced by running the maker with its own presets before this page went live.",
       "items": [
         {
           "title": "Before: the lines as pasted",
@@ -47,7 +47,12 @@
     {
       "id": "make-one-now",
       "title": "Make one now",
-      "body": "You have seen the steps, the format and a real result — everything you need is already on screen at the [tool at the top of this page](#tool). Paste your lines, pick a template, and render your video."
+      "body": "You have seen the steps, the format and a real result — the maker itself lives on [its own page](/), one tap away. Paste your lines, pick a template, and render your video."
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "The maker lives on its own page: open it, paste your lines, pick a template, and render there."
     }
   ],
   "faq": [

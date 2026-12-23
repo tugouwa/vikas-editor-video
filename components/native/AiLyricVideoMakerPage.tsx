@@ -1,25 +1,17 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
+import { Closing, Container } from "@/components/Layout";
 import { CopySection, Faq, FaqFigure, renderCopy } from "./PageBody.tsx";
-import LyricVideoMaker from "./LyricVideoMaker.tsx";
-import LyricTemplateSwitch from "./LyricTemplateSwitch.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
 
-/** The /ai-lyric-video-maker/ variant: the same copy contract as the site's
- * other content pages, with the maker itself first (the copy opens
- * template-first) and a quiet template switch beside the presets. */
+/** The /ai-lyric-video-maker/ variant: a guide that teaches the task, handing
+ * the reader to the maker on its own page (/) — the tool lives in one place. */
 export default function AiLyricVideoMakerPage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);
-  const offer = {
-    id: "return-pro",
-    tierId: "pro",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
-  };
   const sections = content.sections ?? [];
+  const closing = sections[sections.length - 1];
+  const body = closing ? sections.slice(0, -1) : sections;
   return (
     <>
       <SiteHeader path={route.path} />
@@ -37,14 +29,21 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
               ))
           ) : null}
         </div>
-        {/* The tool at the top of this page, as the copy's #tool anchors promise. */}
-        <section id="tool" className="page-section ss-lines" aria-label={t.toolRegionLabel}>
+        {/* The hand-off to the maker's own page (/), as the copy's #tool anchors promise. */}
+        <section id="tool" className="page-section ss-lines">
           <Container className="page-tool-wrap">
-            <LyricTemplateSwitch />
-            <LyricVideoMaker strings={t} offer={offer} />
+            <p className="lead">
+              This guide teaches the task; the maker itself lives on its own page — open it, pick a
+              template, paste your lyrics, and render your first video there.
+            </p>
+            <p>
+              <a className="btn btn-primary" href="/">
+                {t.makeReady}
+              </a>
+            </p>
           </Container>
         </section>
-        {sections.map((section) => (
+        {body.map((section) => (
           <CopySection
             key={section.id}
             section={section}
@@ -73,6 +72,18 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
           </p>
         </Container>
         <Faq items={content.faq} aside={<FaqFigure />} />
+        {closing ? (
+          <Closing
+            id={closing.id ?? "start"}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="btn btn-primary" href="#tool">
+                {t.makeReady}
+              </a>
+            }
+          />
+        ) : null}
         {content.dateModified ?? route.lastModified ? (
           <p className="page-updated">
             Last updated{" "}

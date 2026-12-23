@@ -1,25 +1,18 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
-import { Container } from "@/components/Layout";
+import { Closing, Container } from "@/components/Layout";
 import { CopySection, Faq, FaqFigure, renderCopy } from "./PageBody.tsx";
-import LyricVideoMaker from "./LyricVideoMaker.tsx";
-import LyricTemplateSwitch from "./LyricTemplateSwitch.tsx";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
 
 /** The /instagram-text-video/ variant: the same family as
- * /ai-lyric-video-maker/ — the maker itself first, a quiet template switch
- * beside the presets, and the page's own copy rendered as approved. */
+ * /ai-lyric-video-maker/ — a guide that teaches the task and hands the reader
+ * to the maker on its own page (/), where the tool lives. */
 export default function InstagramTextVideoPage({ content, route }: NativeRouteProps) {
   const t = uiStringsFor(siteConfig.language);
-  const offer = {
-    id: "return-pro",
-    tierId: "pro",
-    button: t.offerButton,
-    terms: t.offerTerms,
-    href: "/api/pay/checkout?plan=pro",
-  };
   const sections = content.sections ?? [];
+  const closing = sections[sections.length - 1];
+  const body = closing ? sections.slice(0, -1) : sections;
   return (
     <>
       <SiteHeader path={route.path} />
@@ -37,14 +30,21 @@ export default function InstagramTextVideoPage({ content, route }: NativeRoutePr
               ))
           ) : null}
         </div>
-        {/* The tool at the top of this page, as the copy's #tool anchors promise. */}
-        <section id="tool" className="page-section ss-lines" aria-label={t.toolRegionLabel}>
+        {/* The hand-off to the maker's own page (/), as the copy's #tool anchors promise. */}
+        <section id="tool" className="page-section ss-lines">
           <Container className="page-tool-wrap">
-            <LyricTemplateSwitch />
-            <LyricVideoMaker strings={t} offer={offer} />
+            <p className="lead">
+              This guide teaches the task; the maker itself lives on its own page — open it, paste
+              your lines, pick a template, and render there.
+            </p>
+            <p>
+              <a className="btn btn-primary" href="/">
+                {t.makeReady}
+              </a>
+            </p>
           </Container>
         </section>
-        {sections.map((section) => (
+        {body.map((section) => (
           <CopySection
             key={section.id}
             section={section}
@@ -73,7 +73,19 @@ export default function InstagramTextVideoPage({ content, route }: NativeRoutePr
           </p>
         </Container>
         <Faq items={content.faq} aside={<FaqFigure />} />
-                {(content.dateModified ?? route.lastModified) ? (
+        {closing ? (
+          <Closing
+            id={closing.id ?? "start"}
+            title={closing.title}
+            line={closing.body}
+            action={
+              <a className="btn btn-primary" href="#tool">
+                {t.makeReady}
+              </a>
+            }
+          />
+        ) : null}
+        {(content.dateModified ?? route.lastModified) ? (
           <p className="page-updated">
             Last updated{" "}
             <time dateTime={content.dateModified ?? route.lastModified}>

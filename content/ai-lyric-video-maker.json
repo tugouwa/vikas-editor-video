@@ -2,7 +2,7 @@
   "title": "AI Lyric Video Maker Free Online — Vertical 9:16 MP4",
   "description": "Paste your lyrics, add a song, pick a template and render a vertical 9:16 lyric video MP4 free, right in your browser — see a real render before you start.",
   "h1": "AI Lyric Video Maker — Free Online, Vertical 9:16",
-  "heroText": "This AI lyric video maker opens template-first: pick a template, paste your lyrics, add your song, render. The tool sits at the top of this page and answers sit below it, so you can start before you read a single word more.",
+  "heroText": "This AI lyric video maker opens template-first: pick a template, paste your lyrics, add your song, render. This guide walks those steps and hands you to the maker on its own page, so you can start the moment you are ready.",
   "dateModified": "2026-12-21",
   "ctas": [],
   "sections": [
@@ -28,12 +28,12 @@
     {
       "id": "vertical-and-style",
       "title": "Vertical 9:16 and the caption look",
-      "body": "The preset on this page fixes the format before you touch anything: the canvas is vertical 9:16, the shape a phone screen plays in, so nothing needs resizing later. The caption look comes from the template you pick — how each lyric line appears, moves and fades while your song plays. This page's preset times text to a song; if you want a text video that stands on its own, with no audio track, the [Instagram text video generator](/instagram-text-video/) renders pasted lines onto the same vertical canvas. The controls you actually see are the template picker, the lyrics box, the audio upload and the render button; there is nothing else to learn before your first render."
+      "body": "The maker fixes the format before you touch anything: the canvas is vertical 9:16, the shape a phone screen plays in, so nothing needs resizing later. The caption look comes from the template you pick — how each lyric line appears, moves and fades while your song plays. This guide's maker times text to a song; if you want a text video that stands on its own, with no audio track, the [Instagram text video generator](/instagram-text-video/) renders pasted lines onto the same vertical canvas. The controls you meet are the template picker, the lyrics box, the audio upload and the render button; there is nothing else to learn before your first render."
     },
     {
       "id": "example",
-      "title": "A real render from this page",
-      "body": "This is not a mock-up. The example below was produced by running the tool at the top of this page, on the version you are using now, with the slow-song template.",
+      "title": "A real render from the maker",
+      "body": "This is not a mock-up. The example below was produced by running the maker with the slow-song template — the same render you get when you open it.",
       "items": [
         {
           "title": "Before: the lyrics as pasted",
@@ -53,13 +53,18 @@
     {
       "id": "make-one-now",
       "title": "Make one now",
-      "body": "You have seen the steps, the format and a real result — everything this AI lyric video generator free online needs is already on screen at the [tool at the top of this page](#tool). Pick a template, paste your lyrics, add your song, and make one now."
+      "body": "You have seen the steps, the format and a real result — the maker itself lives on [its own page](/), one tap away. Pick a template, paste your lyrics, add your song, and make one now."
+    },
+    {
+      "id": "start",
+      "title": "Ready when you are",
+      "body": "The maker lives on its own page: open it, pick a template, paste your lyrics, and your first lyric video is minutes away."
     }
   ],
   "faq": [
     {
       "question": "Is it really free?",
-      "answer": "Yes. Pasting lyrics, rendering and downloading the MP4 all run free in your browser, and no sign-up is asked for. If you ever want more than the tool on this page does, the [pricing page](/pricing/) lays out the plans."
+      "answer": "Yes. Pasting lyrics, rendering and downloading the MP4 all run free in your browser, and no sign-up is asked for. If you ever want more than the free maker does, the [pricing page](/pricing/) lays out the plans."
     },
     {
       "question": "Do I need to install anything?",
@@ -67,7 +72,7 @@
     },
     {
       "question": "What size is the video for Reels and Shorts?",
-      "answer": "Vertical 9:16, which is what Reels and Shorts play in. The preset on this page sets that format before you start, so the MP4 drops straight into either app."
+      "answer": "Vertical 9:16, which is what Reels and Shorts play in. The maker sets that format before you start, so the MP4 drops straight into either app."
     },
     {
       "question": "Can I keep my own song?",
