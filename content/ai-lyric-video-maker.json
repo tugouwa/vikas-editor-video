@@ -28,7 +28,21 @@
     {
       "id": "vertical-and-style",
       "title": "Vertical 9:16 and the caption look",
-      "body": "The maker fixes the format before you touch anything: the canvas is vertical 9:16, the shape a phone screen plays in, so nothing needs resizing later. The caption look comes from the template you pick — how each lyric line appears, moves and fades while your song plays. This guide's maker times text to a song; if you want a text video that stands on its own, with no audio track, the [Instagram text video generator](/instagram-text-video/) renders pasted lines onto the same vertical canvas. The controls you meet are the template picker, the lyrics box, the audio upload and the render button; there is nothing else to learn before your first render."
+      "body": "The maker fixes the format before you touch anything: the canvas is vertical 9:16, the shape a phone screen plays in, so nothing needs resizing later.",
+      "items": [
+        {
+          "title": "The caption look comes from the template",
+          "body": "The template you pick decides how each lyric line appears, moves and fades while your song plays."
+        },
+        {
+          "title": "A text video with no audio track",
+          "body": "This guide's maker times text to a song. If you want text that stands on its own, the [Instagram text video generator](/instagram-text-video/) renders pasted lines onto the same vertical canvas."
+        },
+        {
+          "title": "Nothing else to learn",
+          "body": "The template picker, the lyrics box, the audio upload and the render button — there is nothing else to learn before your first render."
+        }
+      ]
     },
     {
       "id": "example",

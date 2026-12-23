@@ -315,6 +315,9 @@ button:not(:disabled) {
 /* Section pairs separate with the kit's section spacing and the tone change
    between them; no rules between sections. */
 /* Doc pages keep one reading measure: leads and their section heads share it. */
+/* Every block in main is spaced from its neighbours by the one section
+   token, including the page's doc-head before its first section. */
+.doc-head { padding-bottom: var(--ss-section); }
 .doc-head .lead,
 section.page-section .lead,
 section.page-section .ss-head,
@@ -591,7 +594,7 @@ table.data td.num {
 
 /* --- home hero: copy left, tool right; stacked on small screens --- */
 .home-hero {
-  padding: 44px 0 60px;
+  padding: 44px 0 var(--ss-section);
 }
 .home-hero-grid {
   display: grid;
@@ -618,7 +621,7 @@ table.data td.num {
 }
 @media (max-width: 960px) {
   .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .home-hero { padding: 28px 0 44px; }
+  .home-hero { padding: 28px 0 var(--ss-section); }
 }
 @media (max-width: 640px) {
   .chrome-cta { display: none; }
@@ -899,10 +902,24 @@ p.lead + p.lead {
   font-size: var(--step--1);
   color: var(--text-quiet);
 }
-/* The variant page's related-pages line sits under the last section. */
+/* The variant page's related-pages line sits under the last section.
+   The two interstitials that break section adjacency (the home gallery
+   strip and the related line) take the same one token of block spacing
+   as the sections do, so every same-level pair is spaced by that token. */
+main > .home-gallery-strip {
+  margin-block: 0;
+  padding-block: var(--ss-section);
+}
+main > .ss-section:not(.ss-band) + .home-gallery-strip { padding-block-start: 0; }
+main > .page-related + .ss-section:not(.ss-band) { padding-block-start: 0; }
+main > .page-related + .ss-section.ss-band { padding-block-start: 0; }
+main > .doc-head + .ss-section:not(.ss-band) { padding-block-start: 0; }
+/* A closing band after a section is a same-level pair too: the kit's
+   adjacency rule excludes bands, so cancel the band's top padding here. */
+.ss-section:not(.ss-band) + .ss-section.ss-band { padding-block-start: 0; }
 .page-related {
   margin: 0;
-  padding: 6px 0 18px;
+  padding: 0 0 var(--ss-section);
 }
 .page-related p {
   color: var(--text-quiet);
