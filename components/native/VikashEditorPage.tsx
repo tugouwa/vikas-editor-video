@@ -1,9 +1,30 @@
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
+import { Container } from "@/components/Layout";
 import { DocPage } from "./PageBody.tsx";
+import { uiStringsFor } from "@/lib/ui-strings";
+import { siteConfig } from "@/lib/site-config";
 import type { NativeRouteProps } from "./registry.tsx";
 
 /** The /vikash-editor/ landing variant: the same copy contract as the site's
  * other content pages, with its call to action under the lead. */
 export default function VikashEditorPage({ content, route }: NativeRouteProps) {
-  return <DocPage content={content} path={route.path} header={<SiteHeader path={route.path} />} footer={<SiteFooter path={route.path} />} />;
+  const t = uiStringsFor(siteConfig.language);
+  const related = (
+    <Container className="page-related">
+      <p>
+        <strong>{t.relatedLabel}:</strong>{" "}
+        <a href="/">Lyric Video Maker</a> · <a href="/ai-lyric-video-maker/">AI Lyric Video</a> ·{" "}
+        <a href="/pricing/">Pricing</a>
+      </p>
+    </Container>
+  );
+  return (
+    <DocPage
+      content={content}
+      path={route.path}
+      header={<SiteHeader path={route.path} />}
+      footer={<SiteFooter path={route.path} />}
+      related={related}
+    />
+  );
 }

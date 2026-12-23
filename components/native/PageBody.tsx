@@ -75,7 +75,7 @@ function SectionImage({ image }: { image: NonNullable<PageSection["image"]> }) {
 }
 
 /** One section of approved copy, in the page's own body styles. */
-export function CopySection({ section, level = 2, cardClassName }: { section: PageSection; level?: 1 | 2 | 3; cardClassName?: string }) {
+export function CopySection({ section, level = 2, cardClassName, cardMedia }: { section: PageSection; level?: 1 | 2 | 3; cardClassName?: string; cardMedia?: Record<string, { src: string; alt: string }> }) {
   const hasAside = Boolean(section.image || section.table);
   return (
     <Section id={section.id} title={section.title} lead={section.body && !section.items && !section.table && !section.image ? undefined : undefined} level={level} aside={hasAside ? undefined : undefined} className="page-section">
@@ -84,12 +84,16 @@ export function CopySection({ section, level = 2, cardClassName }: { section: Pa
       {section.table ? <TableBlock table={section.table} /> : null}
       {section.items ? (
         <Cards className={cardClassName}>
-          {section.items.map((item) => (
-            <article key={item.title} className="page-card">
-              <h3>{item.title}</h3>
-              <p><MarkdownText text={item.body} /></p>
-            </article>
-          ))}
+          {section.items.map((item) => {
+            const media = cardMedia?.[item.title];
+            return (
+              <article key={item.title} className="page-card">
+                {media ? <img className="page-card-media" src={media.src} alt={media.alt} loading="lazy" /> : null}
+                <h3>{item.title}</h3>
+                <p><MarkdownText text={item.body} /></p>
+              </article>
+            );
+          })}
         </Cards>
       ) : null}
       {section.steps ? (
@@ -155,7 +159,7 @@ export function FaqFigure() {
 }
 
 /** A text-and-questions page (privacy, terms, cookies, refunds): the page's own copy, nothing else. */
-export function DocPage({ content, path, header, footer }: { content: { h1: string; dateModified?: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode }) {
+export function DocPage({ content, path, header, footer, related }: { content: { h1: string; dateModified?: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode; related?: ReactNode }) {
   void path;
   return (
     <>
@@ -191,6 +195,7 @@ export function DocPage({ content, path, header, footer }: { content: { h1: stri
           <CopySection key={section.id} section={section} />
         ))}
         <Faq items={content.faq} />
+        {related ?? null}
         {content.dateModified ? (
           <p className="page-updated">
             Last updated{" "}

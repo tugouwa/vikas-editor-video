@@ -859,3 +859,51 @@ p.lead + p.lead {
   font-size: var(--step--1);
   color: var(--text-quiet);
 }
+
+/* ---- the lyric-video variant page's quiet template switch --------------- */
+/* The page's copy opens template-first, so the switch sits above the maker,
+   beside the tool's own preset selects, as one row of quiet chips. It applies
+   a beat + style through the maker's `vev-prefill` event; the note wraps to
+   its own last row and the chips keep the kit's 44px control height. */
+.page-tool-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lyric-templates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.lyric-templates-label {
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+.lyric-templates-note {
+  flex-basis: 100%;
+  font-size: var(--step--1);
+  color: var(--text-quiet);
+}
+/* The variant page's related-pages line sits under the last section. */
+.page-related {
+  margin: 0;
+  padding: 6px 0 18px;
+}
+.page-related p {
+  color: var(--text-quiet);
+  font-size: var(--step--1);
+  max-width: var(--reading);
+}
+.page-related a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+/* Real rendered results inside the example gallery's cards (equal-width Cards). */
+.page-card-media {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  margin: 0 0 10px;
+  border-radius: var(--radius, 8px);
+}

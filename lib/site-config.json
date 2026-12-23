@@ -237,12 +237,27 @@
       "navLabel": "Vikesh Editor",
       "lastModified": "2026-12-21",
       "canonical": "/vikesh-editor/"
+    },
+    {
+      "path": "/ai-lyric-video-maker/",
+      "contentKey": "ai-lyric-video-maker",
+      "role": "tool_variant",
+      "title": "AI Lyric Video Maker Free Online — Vertical 9:16 MP4",
+      "description": "Paste your lyrics, add a song, pick a template and render a vertical 9:16 lyric video MP4 free, right in your browser — see a real render before you start.",
+      "index": true,
+      "navLabel": "AI Lyric Video",
+      "lastModified": "2026-12-23",
+      "canonical": "/ai-lyric-video-maker/"
     }
   ],
   "nav": [
     {
       "label": "Lyric Video Maker",
       "href": "/"
+    },
+    {
+      "label": "AI Lyric Video",
+      "href": "/ai-lyric-video-maker/"
     },
     {
       "label": "Pricing",
@@ -1245,6 +1260,10 @@
         {
           "label": "Lyric Video Maker",
           "href": "/"
+        },
+        {
+          "label": "AI Lyric Video",
+          "href": "/ai-lyric-video-maker/"
         },
         {
           "label": "Pricing",

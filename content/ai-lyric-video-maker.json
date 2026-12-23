@@ -1,0 +1,76 @@
+{
+  "title": "AI Lyric Video Maker Free Online — Vertical 9:16 MP4",
+  "description": "Paste your lyrics, add a song, pick a template and render a vertical 9:16 lyric video MP4 free, right in your browser — see a real render before you start.",
+  "h1": "AI Lyric Video Maker — Free Online, Vertical 9:16",
+  "heroText": "This AI lyric video maker opens template-first: pick a template, paste your lyrics, add your song, render. The tool sits at the top of this page and answers sit below it, so you can start before you read a single word more.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Three steps to a finished video",
+      "body": "A lyric video maker free online should not need a manual, and this one does not: three controls, in this order. The lyrics box and the audio upload stay on screen while you work, on a phone as well as a desktop.",
+      "items": [
+        {
+          "title": "Paste your lyrics",
+          "body": "Copy the lines from your song and paste them into the lyrics box, one line per line. Each pasted line becomes one caption on screen."
+        },
+        {
+          "title": "Choose a template",
+          "body": "The template picker opens first, before anything else. Scroll the looks, tap the one that fits your song, and it applies straight away."
+        },
+        {
+          "title": "Render and download",
+          "body": "Add your audio, press render, and when the progress bar finishes you download the finished vertical MP4. Nothing else stands between you and the file."
+        }
+      ]
+    },
+    {
+      "id": "vertical-and-style",
+      "title": "Vertical 9:16 and the caption look",
+      "body": "The preset on this page fixes the format before you touch anything: the canvas is vertical 9:16, the shape a phone screen plays in, so nothing needs resizing later. The caption look comes from the template you pick — how each lyric line appears, moves and fades while your song plays. The controls you actually see are the template picker, the lyrics box, the audio upload and the render button; there is nothing else to learn before your first render."
+    },
+    {
+      "id": "example",
+      "title": "A real render from this page",
+      "body": "This is not a mock-up. The example below was produced by running the tool at the top of this page, on the version you are using now, with the slow-song template.",
+      "items": [
+        {
+          "title": "Before: the lyrics as pasted",
+          "body": "Plain pasted lines of a slow song, sitting in the lyrics box — no styling, no timing, just text."
+        },
+        {
+          "title": "After: a frame from the finished render",
+          "body": "The same song in the finished vertical MP4: the current line styled by the slow-song template, centred on the 9:16 frame, timed to the audio as it plays."
+        }
+      ]
+    },
+    {
+      "id": "what-free-does",
+      "title": "What free actually does",
+      "body": "Everything here is a free lyric video maker: pasting lyrics, rendering and the MP4 download all run in your browser, on your device, with no account. While the render works you see a progress bar and an estimate, and the page stays usable meanwhile. The styling is automatic — the maker matches each lyric line to your audio and times it line by line as the song plays. That matching is the tool's own work, not a borrowed third-party AI model. If you ever want projects kept between sessions, the [pricing page](/pricing/) explains what Pro adds; nothing on this page asks for payment."
+    },
+    {
+      "id": "make-one-now",
+      "title": "Make one now",
+      "body": "You have seen the steps, the format and a real result — everything this AI lyric video generator free online needs is already on screen at the [tool at the top of this page](#tool). Pick a template, paste your lyrics, add your song, and make one now."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes. Pasting lyrics, rendering and downloading the MP4 all run free in your browser, and no sign-up is asked for. If you ever want more than the tool on this page does, the [pricing page](/pricing/) lays out the plans."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No. The maker runs entirely in your browser tab, on your phone or your computer — there is no app to download and nothing to install."
+    },
+    {
+      "question": "What size is the video for Reels and Shorts?",
+      "answer": "Vertical 9:16, which is what Reels and Shorts play in. The preset on this page sets that format before you start, so the MP4 drops straight into either app."
+    },
+    {
+      "question": "Can I keep my own song?",
+      "answer": "Yes. Add your own audio track at the upload step and the maker works from your file — your song, your lyrics, your video."
+    }
+  ]
+}

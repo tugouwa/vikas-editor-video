@@ -105,6 +105,13 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             {galleryCredit ? <figcaption>{galleryCredit}</figcaption> : null}
           </figure>
         ) : null}
+        <Container className="page-related">
+          <p>
+            <strong>{t.relatedLabel}:</strong>{" "}
+            <a href="/ai-lyric-video-maker/">AI Lyric Video</a> · <a href="/pricing/">Pricing</a> ·{" "}
+            <a href="/vikesh-editor/">Vikesh Editor</a> · <a href="/vikash-editor/">Vikash Editor</a>
+          </p>
+        </Container>
         <Faq items={content.faq} aside={<FaqFigure />} />
         {closing ? (
           <Closing

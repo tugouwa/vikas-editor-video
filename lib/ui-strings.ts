@@ -67,6 +67,14 @@ const primary = {
   offerBulletAdFree: "Cancel anytime",
   seePricing: "See pricing",
 
+  // Template switch on the lyric-video variant pages
+  templatesLabel: "Templates",
+  templateSlowSong: "Slow song",
+  templateClubDrop: "Club drop",
+  templateNightDrive: "Night drive",
+  templateNote: "Sets the beat and text style; your lyrics stay.",
+  relatedLabel: "Related pages",
+
   // Contact form
   contactHeading: "Send us a message",
   contactIntro: "Questions about the tool, a plan or a charge: write here and we reply by email.",

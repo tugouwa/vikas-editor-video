@@ -13,6 +13,7 @@ import RefundPolicyPage from "./RefundPolicyPage";
 import TermsPage from "./TermsPage";
 import VikashEditorPage from "./VikashEditorPage";
 import VikeshEditorPage from "./VikeshEditorPage";
+import AiLyricVideoMakerPage from "./AiLyricVideoMakerPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -34,5 +35,5 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/vikash-editor/": VikashEditorPage,
   "/vikesh-editor/": VikeshEditorPage,
+  "/ai-lyric-video-maker/": AiLyricVideoMakerPage,
 };
-
