@@ -159,7 +159,7 @@ export function FaqFigure() {
 }
 
 /** A text-and-questions page (privacy, terms, cookies, refunds): the page's own copy, nothing else. */
-export function DocPage({ content, path, header, footer, related }: { content: { h1: string; dateModified?: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode; related?: ReactNode }) {
+export function DocPage({ content, path, header, footer, related, closing }: { content: { h1: string; dateModified?: string; heroText?: string; ctas?: { label: string; href: string }[]; sections?: PageSection[]; faq?: PageFaq[] }; path?: string; header: ReactNode; footer: ReactNode; related?: ReactNode; closing?: ReactNode }) {
   void path;
   return (
     <>
@@ -196,6 +196,7 @@ export function DocPage({ content, path, header, footer, related }: { content: {
         ))}
         <Faq items={content.faq} />
         {related ?? null}
+        {closing ?? null}
         {content.dateModified ? (
           <p className="page-updated">
             Last updated{" "}
