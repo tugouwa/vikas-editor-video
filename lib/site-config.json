@@ -248,6 +248,17 @@
       "navLabel": "AI Lyric Video",
       "lastModified": "2026-12-23",
       "canonical": "/ai-lyric-video-maker/"
+    },
+    {
+      "path": "/instagram-text-video/",
+      "contentKey": "instagram-text-video",
+      "role": "tool_variant",
+      "title": "Instagram Text Video Generator — Vertical 9:16 MP4",
+      "description": "Turn text lines into a vertical Instagram video: paste your lines, pick a style, and render a 9:16 MP4 right on the page in your browser. No install.",
+      "index": true,
+      "navLabel": "Instagram text video",
+      "lastModified": "2026-12-23",
+      "canonical": "/instagram-text-video/"
     }
   ],
   "nav": [
@@ -258,6 +269,10 @@
     {
       "label": "AI Lyric Video",
       "href": "/ai-lyric-video-maker/"
+    },
+    {
+      "label": "Instagram text video",
+      "href": "/instagram-text-video/"
     },
     {
       "label": "Pricing",
@@ -1264,6 +1279,10 @@
         {
           "label": "AI Lyric Video",
           "href": "/ai-lyric-video-maker/"
+        },
+        {
+          "label": "Instagram text video",
+          "href": "/instagram-text-video/"
         },
         {
           "label": "Pricing",

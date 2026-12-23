@@ -68,15 +68,16 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
           <p>
             <strong>{t.relatedLabel}:</strong>{" "}
             <a href="/">Lyric Video Maker</a> · <a href="/pricing/">Pricing</a> ·{" "}
-            <a href="/vikesh-editor/">Vikesh Editor</a> · <a href="/vikash-editor/">Vikash Editor</a>
+            <a href="/vikesh-editor/">Vikesh Editor</a> · <a href="/vikash-editor/">Vikash Editor</a> ·{" "}
+            <a href="/instagram-text-video/">Instagram text video</a>
           </p>
         </Container>
         <Faq items={content.faq} aside={<FaqFigure />} />
-        {content.dateModified ? (
+        {content.dateModified ?? route.lastModified ? (
           <p className="page-updated">
             Last updated{" "}
-            <time dateTime={content.dateModified}>
-              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
+            <time dateTime={content.dateModified ?? route.lastModified}>
+              {new Date(`${content.dateModified ?? route.lastModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
             </time>
           </p>
         ) : null}

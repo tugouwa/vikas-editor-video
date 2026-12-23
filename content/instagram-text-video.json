@@ -1,0 +1,71 @@
+{
+  "title": "Instagram Text Video Generator — Vertical 9:16 MP4",
+  "description": "Turn text lines into a vertical Instagram video: paste your lines, pick a style, and render a 9:16 MP4 right on the page in your browser. No install.",
+  "h1": "Instagram Text Video Generator",
+  "heroText": "Paste your lines, pick a vertical template, set the length in seconds, and render — no audio needed. The tool is right here; everything else on this page answers questions you might have after your first look.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "Three steps to a finished video",
+      "body": "Nothing to learn before you start — the flow is three controls in this order, and the tool on this page teaches the rest as you use it.",
+      "items": [
+        {
+          "title": "Paste your text",
+          "body": "Drop your lines into the text box, one line per line. Each line is split into its own caption, kept in the order you pasted them, ready to appear one after another — the same engine that drives the [home video maker](/)."
+        },
+        {
+          "title": "Pick a vertical template",
+          "body": "The templates are built for the 9:16 frame from the start, and the style themes are matched from your text itself: soft lines get a soft look, lively lines get colour and movement. Scroll the looks and tap one — it applies straight away."
+        },
+        {
+          "title": "Render and download",
+          "body": "Set the length in seconds, press render, and your browser assembles the MP4 itself — no watermark stamped on the picture, no third-party AI model involved. When the progress bar finishes, the download starts straight away."
+        }
+      ]
+    },
+    {
+      "id": "vertical-and-style",
+      "title": "Vertical 9:16 and caption styles",
+      "body": "The preset on this page fixes the format before you touch anything: vertical 9:16, the shape a phone screen plays in, so the video fills the whole screen on Instagram Reels with no black bars above or below. The caption look — how each line appears, moves and fades — comes from the template you pick, not from hand-picking fonts, so there is no styling step to get stuck on."
+    },
+    {
+      "id": "example",
+      "title": "A real render from this page",
+      "body": "Not a mock-up: the example below was produced by running the tool at the top of this page, with its own presets, before this page went live.",
+      "items": [
+        {
+          "title": "Before: the lines as pasted",
+          "body": "Plain pasted text sitting in the box — no styling, no captions, just lines."
+        },
+        {
+          "title": "After: a frame from the finished render",
+          "body": "The same lines in the finished vertical MP4: each line as a styled caption on the 9:16 frame, one after another, exactly the kind of video you make here."
+        }
+      ]
+    },
+    {
+      "id": "make-one-now",
+      "title": "Make one now",
+      "body": "You have seen the steps, the format and a real result — everything you need is already on screen at the [tool at the top of this page](#tool). Paste your lines, pick a template, and render your video."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I have to add audio?",
+      "answer": "No. This preset renders without audio — you set the length in seconds and the video runs for that time. Audio is optional here; it is there if you want it, not required."
+    },
+    {
+      "question": "What file do I get?",
+      "answer": "An MP4, vertical 9:16 — the format Instagram Reels plays, ready to upload as soon as the download lands."
+    },
+    {
+      "question": "Where does the render happen?",
+      "answer": "In your browser, on your own device. Your browser's own encoder assembles the MP4 locally; your text never leaves your device and no account is needed."
+    },
+    {
+      "question": "What if my text needs to be timed to a song?",
+      "answer": "Then use the [AI lyric video maker](/ai-lyric-video-maker/) instead: it takes your lyrics plus your audio track and times each line to the song as it plays. This page is for text videos that stand on their own."
+    }
+  ]
+}
