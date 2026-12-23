@@ -25,7 +25,21 @@
     {
       "id": "free-and-where-it-ends",
       "title": "Free, and where free ends",
-      "body": "Everything on this page is free to use. The free plan covers the whole maker: lyric videos, edited videos, and the MP4 download. The one thing free does not do is keep your projects after you close the tab; that is what the paid Pro archive adds, and it matters only if you come back to the same project across days or weeks. You do not sign in or hand over an email to finish one: the free path runs end to end in a single sitting. The details are on the [pricing page](/pricing/), and they never stand between you and the free tool."
+      "body": "Everything on this page is free to use, and no sign-in or email stands between you and the tool: the free path runs end to end in a single sitting.",
+      "items": [
+        {
+          "title": "What free covers",
+          "body": "The whole maker: lyric videos, edited videos, and the MP4 download."
+        },
+        {
+          "title": "What free does not do",
+          "body": "It does not keep your projects after you close the tab. That is what the paid Pro archive adds, and it matters only if you come back to the same project across days or weeks."
+        },
+        {
+          "title": "The details",
+          "body": "They are on the [pricing page](/pricing/), and they never stand between you and the free tool."
+        }
+      ]
     },
     {
       "id": "independent-tool",

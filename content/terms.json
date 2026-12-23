@@ -45,7 +45,17 @@
     {
       "id": "subscriptions",
       "title": "Subscriptions and cancelling",
-      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel. You can cancel at any time from your account menu: choose Manage subscription to open the billing portal, or write to us through the [contact form](/contact/) and we will cancel it for you. Cancelling keeps the benefits to the end of the period you paid for. Refunds follow the [refund policy](/refund-policy/) page."
+      "body": "Paid plans renew automatically for the period shown on the [pricing page](/pricing/) until you cancel; the table below shows the two ways to cancel and what each does.",
+      "table": {
+        "caption": "Cancelling and renewals, at a glance",
+        "columns": ["What you do", "What happens"],
+        "rows": [
+          { "cells": ["Cancel from your account menu — choose Manage subscription to open the billing portal", "Cancelling keeps the benefits to the end of the period you paid for"] },
+          { "cells": ["Or write to us through the [contact form](/contact/)", "We cancel it for you; benefits still run to the end of the period you paid for"] },
+          { "cells": ["Do nothing", "The plan renews automatically for the period shown on the pricing page until you cancel"] },
+          { "cells": ["Want your money back", "Refunds follow the [refund policy](/refund-policy/) page"] }
+        ]
+      }
     },
     {
       "id": "liability",

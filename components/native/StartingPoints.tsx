@@ -36,9 +36,9 @@ export default function StartingPoints({
     <figure className="starter-example" data-shipsite-example>
       <blockquote
         className="starter-phone"
-        aria-label="The sample lyrics rendered as a vertical 9:16 lyric video with the Dhol drop, 128 BPM beat and the Bold pop caption look"
+        aria-label="The sample lyrics rendered as a vertical 9:16 lyric video with the Dhol drop beat and the Bold pop caption look"
       >
-        <span className="starter-phone-chip">Dhol drop, 128 BPM · Bold pop</span>
+        <span className="starter-phone-chip">Dhol drop · Bold pop</span>
         {example.before.map((line) => (
           <span key={line}>{line}</span>
         ))}

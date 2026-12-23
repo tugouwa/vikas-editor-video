@@ -95,10 +95,10 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             ) : null}
           </Container>
         ) : null}
-        {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
+        {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         {galleryMedia ? (
           <figure className="home-gallery-strip">
             <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />

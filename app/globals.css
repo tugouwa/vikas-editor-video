@@ -302,7 +302,9 @@ button:not(:disabled) {
 /* Doc pages keep one reading measure: leads and their section heads share it. */
 .doc-head .lead,
 section.page-section .lead,
-section.page-section .ss-head {
+section.page-section .ss-head,
+section.page-section .starter-try p,
+section.page-section .starter-faq p {
   max-width: var(--reading);
 }
 /* FAQ keeps the container's left edge (not a centred 80ch column) while its items keep the reading measure. */
