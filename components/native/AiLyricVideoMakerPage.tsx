@@ -72,6 +72,14 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
           </p>
         </Container>
         <Faq items={content.faq} aside={<FaqFigure />} />
+        {content.dateModified ? (
+          <p className="page-updated">
+            Last updated{" "}
+            <time dateTime={content.dateModified}>
+              {new Date(`${content.dateModified}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })}
+            </time>
+          </p>
+        ) : null}
       </main>
       <SiteFooter path={route.path} />
     </>

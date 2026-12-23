@@ -38,18 +38,33 @@ body { font-family: var(--font-text); }
    the first thing a Tab press lands on. */
 .chrome-skip {
   position: absolute;
-  left: -9999px;
-  top: 12px;
-  z-index: 1000;
-}
-.chrome-skip:focus {
   left: 12px;
-  padding: 10px 16px;
+  top: 12px;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  z-index: 1000;
   border-radius: 10px;
   background: #f2a71b;
   color: #12100e;
   font-weight: 600;
   text-decoration: none;
+}
+/* The keyboard skip link: hidden with the clip pattern (never parked off
+   screen at a large negative offset) until it takes focus, then it is the
+   first thing a Tab press lands on. */
+.chrome-skip:focus {
+  width: auto;
+  height: auto;
+  padding: 10px 16px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
 }
 
 .page-updated {
@@ -718,7 +733,6 @@ p.lead + p.lead {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--background);
-  box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
 }
 .starter-phone-chip {
   align-self: center;

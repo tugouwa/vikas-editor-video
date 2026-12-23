@@ -98,7 +98,6 @@ export default function HomePage({ content, route }: NativeRouteProps) {
         {body.map((section) => (
           <CopySection key={section.id} section={section} />
         ))}
-        {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         {galleryMedia ? (
           <figure className="home-gallery-strip">
             <img src={galleryMedia.path} alt={galleryMedia.alt} loading="lazy" />
@@ -112,6 +111,7 @@ export default function HomePage({ content, route }: NativeRouteProps) {
             <a href="/vikesh-editor/">Vikesh Editor</a> · <a href="/vikash-editor/">Vikash Editor</a>
           </p>
         </Container>
+        {starter ? <StartingPoints section={starter} exampleCredit={t.exampleCredit} /> : null}
         <Faq items={content.faq} aside={<FaqFigure />} />
         {closing ? (
           <Closing
