@@ -914,11 +914,17 @@ main > .ss-section:not(.ss-band) + .home-gallery-strip { padding-block-start: 0;
 main > .page-related + .ss-section:not(.ss-band) { padding-block-start: 0; }
 main > .page-related + .ss-section.ss-band { padding-block-start: calc(var(--ss-section) / 2); }
 main > .doc-head + .ss-section:not(.ss-band) { padding-block-start: 0; }
+.ss-section:not(.ss-band) + .ss-section.ss-band { padding-block-start: calc(var(--ss-section) / 2); }
 /* A closing band after a section is a same-level pair too: the kit's adjacency
    rule excludes bands, so the pair is spaced by the previous block's bottom
-   token alone — but the band keeps half a token of its own padding so its
-   heading never sits on the background change (QA page-order finding). */
-.ss-section:not(.ss-band) + .ss-section.ss-band { padding-block-start: calc(var(--ss-section) / 2); }
+   token — and the band keeps a full token of its own padding so its heading
+   sits clearly below the background change (QA page-order finding, twice:
+   half a token still read as the heading starting on the boundary). These
+   selectors match the half-token rules above at equal specificity and come
+   after them, so the closing band wins in every position it appears in. */
+.ss-section:not(.ss-band) + .ss-section.ss-closing,
+main > .page-related + .ss-section.ss-closing,
+main > .ss-section.ss-closing { padding-block-start: var(--ss-section); }
 .page-related {
   margin: 0;
   padding: 0 0 var(--ss-section);
