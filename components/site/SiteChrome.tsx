@@ -85,6 +85,7 @@ export function SiteFooter({ config = siteConfig }: ChromeProps) {
         <span>© {new Date().getFullYear()} {config.brandName}</span>
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
+        <a href="/refund-policy/">Refund Policy</a>
       </div>
     </footer>
   );
