@@ -912,11 +912,13 @@ main > .home-gallery-strip {
 }
 main > .ss-section:not(.ss-band) + .home-gallery-strip { padding-block-start: 0; }
 main > .page-related + .ss-section:not(.ss-band) { padding-block-start: 0; }
-main > .page-related + .ss-section.ss-band { padding-block-start: 0; }
+main > .page-related + .ss-section.ss-band { padding-block-start: calc(var(--ss-section) / 2); }
 main > .doc-head + .ss-section:not(.ss-band) { padding-block-start: 0; }
-/* A closing band after a section is a same-level pair too: the kit's
-   adjacency rule excludes bands, so cancel the band's top padding here. */
-.ss-section:not(.ss-band) + .ss-section.ss-band { padding-block-start: 0; }
+/* A closing band after a section is a same-level pair too: the kit's adjacency
+   rule excludes bands, so the pair is spaced by the previous block's bottom
+   token alone — but the band keeps half a token of its own padding so its
+   heading never sits on the background change (QA page-order finding). */
+.ss-section:not(.ss-band) + .ss-section.ss-band { padding-block-start: calc(var(--ss-section) / 2); }
 .page-related {
   margin: 0;
   padding: 0 0 var(--ss-section);

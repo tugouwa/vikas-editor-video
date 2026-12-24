@@ -34,8 +34,8 @@ export default function InstagramTextVideoPage({ content, route }: NativeRoutePr
         <section id="tool" className="page-section ss-lines">
           <Container className="page-tool-wrap">
             <p className="lead">
-              This guide teaches the task; the maker itself lives on its own page — open it, paste
-              your lines, pick a template, and render there.
+              This guide teaches the task; the maker itself lives on its own page, and the button
+              below opens it.
             </p>
             <p>
               <a className="btn btn-primary" href="/">

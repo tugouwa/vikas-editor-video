@@ -2,7 +2,7 @@
   "title": "Instagram Text Video Generator — Vertical 9:16 MP4",
   "description": "Turn text lines into a vertical Instagram video: paste your lines, pick a style, and render a 9:16 MP4 right on the page in your browser. No install.",
   "h1": "Instagram Text Video Generator",
-  "heroText": "Paste your lines, pick a vertical template, set the length in seconds, and render — no audio needed. This guide walks those steps and hands you to the maker on its own page, so you can start the moment you are ready.",
+  "heroText": "Paste your lines, pick a vertical template, set the length in seconds, and render — no audio needed. One limit to know before you start: the render runs inside your browser tab, so keep the tab open until your download starts.",
   "ctas": [],
   "sections": [
     {
@@ -47,12 +47,12 @@
     {
       "id": "make-one-now",
       "title": "Make one now",
-      "body": "You have seen the steps, the format and a real result — the maker itself lives on [its own page](/), one tap away. Paste your lines, pick a template, and render your video."
+      "body": "You have seen the steps, the format and a real result — [open the maker](/) and make one now."
     },
     {
       "id": "start",
       "title": "Ready when you are",
-      "body": "The maker lives on its own page: open it, paste your lines, pick a template, and render there."
+      "body": "It runs in your browser on a phone as well as a computer — render one on the device you post from."
     }
   ],
   "faq": [
