@@ -62,7 +62,7 @@
     {
       "id": "what-free-does",
       "title": "What free actually does",
-      "body": "Everything here is a free lyric video maker: pasting lyrics, rendering and the MP4 download all run in your browser, on your device, with no account. While the render works you see a progress bar and an estimate, and the page stays usable meanwhile. The styling is automatic — the maker matches each lyric line to your audio and times it line by line as the song plays. That matching is the tool's own work, not a borrowed third-party AI model. If you ever want projects kept between sessions, the [pricing page](/pricing/) explains what Pro adds; nothing on this page asks for payment."
+      "body": "Everything here is a free lyric video maker: pasting lyrics, rendering and the MP4 download all run in your browser, on your device, with no account. While the render works you see a progress bar and an estimate, and the page stays usable meanwhile. The styling is automatic — the maker matches each lyric line to your audio and times it line by line as the song plays. That matching is the tool's own work, not a borrowed third-party AI model. If you ever want projects kept between sessions, the [pricing page](/pricing/) explains what Pro adds; nothing on this page asks for payment. The maker is the same one the [vikash editor](/) opens."
     },
     {
       "id": "make-one-now",
