@@ -33,8 +33,8 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
         <section id="tool" className="page-section ss-lines">
           <Container className="page-tool-wrap">
             <p className="lead">
-              This guide teaches the task; the maker itself lives on its own page — open it, pick a
-              template, paste your lyrics, and render your first video there.
+              This guide teaches the task; the maker itself lives on its own page, and the button
+              below opens it.
             </p>
             <p>
               <a className="btn btn-primary" href="/">
