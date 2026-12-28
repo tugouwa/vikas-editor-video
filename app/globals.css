@@ -1,5 +1,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Anybody:wght@600;700&family=Hanken+Grotesk:wght@400;600;700&display=swap");
 @import "tailwindcss";
+/* The layout kit's Tailwind names (text-display, spacing, widths): one line,
+   right after tailwindcss, purely additive. Without it the h1s that carry the
+   kit's text-display class render at Tailwind preflight's inherited 18px body
+   size with no margin — the "body-sized heading pressed against the header"
+   layout failure on /pricing/ and /contact/. */
+@import "./frame-theme.css";
 
 /* ---- token bridge ---------------------------------------------------
    The page classes below were written against the site's own token names;
@@ -803,6 +809,17 @@ p.lead + p.lead {
   .starter-example blockquote {
     justify-self: center;
   }
+}
+
+/* ---- native page heads ------------------------------------------------ */
+/* Tailwind preflight resets h1 to body type and margin 0. The two native
+   pages' heads carry their h1 with .text-display (the kit's display scale,
+   named by app/frame-theme.css) and open with one block of space between
+   the site header and the first heading — QA's rendered-layout finding on
+   /pricing/ and /contact/ measured the h1 body-sized and against the header. */
+.pricing-head,
+.contact-grid {
+  padding-block-start: var(--space-l-xl);
 }
 
 /* ---- pricing billing switch ----------------------------------------- */
