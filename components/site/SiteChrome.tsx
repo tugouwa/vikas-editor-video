@@ -83,9 +83,12 @@ export function SiteFooter({ config = siteConfig }: ChromeProps) {
       </div>
       <div className="chrome-inner chrome-smallprint">
         <span>© {new Date().getFullYear()} {config.brandName}</span>
-        <a href="/privacy/">Privacy</a>
+        {/* Legal links use the two short addresses (search console reported
+            the long ones unreachable): /privacy serves the privacy page and
+            /refund points at the refund policy. */}
+        <a href="/privacy">Privacy policy</a>
         <a href="/terms/">Terms</a>
-        <a href="/refund-policy/">Refund Policy</a>
+        <a href="/refund">Refund policy</a>
       </div>
     </footer>
   );

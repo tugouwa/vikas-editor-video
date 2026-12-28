@@ -33,6 +33,10 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund-policy/": RefundPolicyPage,
+  // Short spelling of the refund policy: a real exported alias page whose
+  // canonical points at /refund-policy/, so the footer's /refund link and
+  // the search-console spelling both answer 200 instead of 404.
+  "/refund/": RefundPolicyPage,
   "/terms/": TermsPage,
   "/vikash-editor/": VikashEditorPage,
   "/vikesh-editor/": VikeshEditorPage,
