@@ -215,6 +215,34 @@
       "lastModified": "2026-12-09"
     },
     {
+      "path": "/refund/",
+      "contentKey": "refund-policy",
+      "title": "Refund Policy — Vikas Editor Video",
+      "description": "When and how to ask Vikas Editor Video for a refund: wrong or duplicate charges, a tool that did not work, and how cancelling works.",
+      "index": false,
+      "canonical": "/refund-policy/",
+      "navLabel": "Refund Policy",
+      "role": "legal",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund-policy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "09ed1e130aad46c72aecd71bab14b2a46c68a82c9c8c44d284fe77849eebd62e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:c0ed8558d8d771ff3f33627835ac3fa89b5a97f113972b85bd9ae68e37f821d5",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-09"
+    },
+    {
       "path": "/vikash-editor/",
       "contentKey": "vikash-editor",
       "role": "landing_variant",
