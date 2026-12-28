@@ -658,19 +658,17 @@ p.lead + p.lead {
   margin-top: 14px;
 }
 
-/* The sample-lyrics action is a real button: same height and affordance as the
-   tool's controls, and the same width as the tool's primary action next to it
-   (one stacked group, one width). */
+/* The sample-lyrics action is a quiet link inside the lyrics hint line:
+   sample interactions read as "try this", never as one of the tool's own
+   controls, so the one main input path stays the customer's. */
 .tool-example {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-small);
-  background: var(--surface-2);
-  color: var(--text);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent, #f26b2a);
   font: inherit;
-  font-size: 15px;
+  text-decoration: underline;
+  cursor: pointer;
 }
 
 /* On narrow screens a page table's label column keeps its words on one line,

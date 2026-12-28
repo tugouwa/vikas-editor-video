@@ -460,7 +460,7 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     setPlaying(false);
     setPhase("done");
     drawFrame(0, true);
-  }, [beat.bpm, drawFrame, lyrics, lines.length, t]);
+  }, [beat.bpm, drawFrame, lengthSecs, lyrics, lines.length, t]);
 
   // A template click re-runs Make after the new beat and style are committed,
   // so the first screen renders that template's result straight away. The
@@ -828,6 +828,18 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
     [t],
   );
 
+  // The sample-lyrics action fills the lyrics and the asked length, then
+  // re-runs Make through the same template-nonce path the ready-made
+  // templates use: the summary, the timed lines and the canvas on the first
+  // screen show the sample's working output straight away, not the starter
+  // timing the page opened with.
+  const handleExample = useCallback(() => {
+    setLyrics(SAMPLE_LYRICS);
+    setLengthSecs("45");
+    if (error) setError(null);
+    setTemplateNonce((n) => n + 1);
+  }, [error]);
+
   const working = phase === "working" || phase === "recording";
   const linesReady = timelineRef.current.length;
 
@@ -848,7 +860,18 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             rows={5}
           />
           <p className="tool-hint">
-            {formatMessage(t.lineCount, { count: lines.length })} {t.lyricsHint}
+            {formatMessage(t.lineCount, { count: lines.length })} {t.lyricsHint}{" "}
+            {/* The sample interaction sits with the hint it fills, apart from
+                the customer's own controls, and re-runs Make so the
+                first-screen output shows the sample straight away. */}
+            <button
+              type="button"
+              className="tool-example"
+              data-shipsite-example
+              onClick={handleExample}
+            >
+              {t.exampleLabel}
+            </button>
           </p>
 
           <label htmlFor="vev-audio">{t.audioLabel}</label>
@@ -875,19 +898,6 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
             placeholder="30"
           />
           <p className="tool-hint">{t.lengthHint}</p>
-
-          <button
-            type="button"
-            className="tool-example"
-            data-shipsite-example
-            onClick={() => {
-              setLyrics(SAMPLE_LYRICS);
-              setLengthSecs("45");
-              if (error) setError(null);
-            }}
-          >
-            {t.exampleLabel}
-          </button>
 
           <div className="tool-row">
             <div>
