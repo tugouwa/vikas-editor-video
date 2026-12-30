@@ -68,6 +68,7 @@ export default function AiLyricVideoMakerPage({ content, route }: NativeRoutePro
             <strong>{t.relatedLabel}:</strong>{" "}
             <a href="/">Lyric Video Maker</a> · <a href="/pricing/">Pricing</a> ·{" "}
             <a href="/vikesh-editor/">Vikesh Editor</a> · <a href="/vikash-editor/">Vikash Editor</a> ·{" "}
+            <a href="/bikash-editor-video/">Bikash Editor</a> ·{" "}
             <a href="/instagram-text-video/">Instagram text video</a>
           </p>
         </Container>

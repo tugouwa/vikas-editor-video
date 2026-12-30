@@ -1,0 +1,92 @@
+{
+  "title": "Bikash Editor Video — Free Online Lyric Video Maker",
+  "description": "Searching the Bikash editor? This free online lyric video maker pastes your lyrics, times them to your song and downloads a vertical 9:16 MP4. No install.",
+  "h1": "Bikash Editor Video",
+  "heroText": "If you searched with the spelling \"Bikash\", you landed in the right place: the lyric video maker you were after is right here on this site. Paste your lyrics, add your song, and the tool times each line to the audio and hands you a finished vertical 9:16 MP4 — all inside your browser, with nothing to install. It is the same engine the Vikash editor page runs; only the spelling of the name you searched is different.",
+  "ctas": [
+    {
+      "label": "Open the lyric video maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "open-the-editor",
+      "title": "The editor is one click away",
+      "body": "This page does not keep a second tool behind it. The button above opens Vikas Editor Video's own lyric and subtitle video editor, and the first thing you meet there is the paste-lyrics box, exactly as on the homepage. Everything this page describes happens inside that one editor — no new tool is promised here, and nothing extra is asked of you on the way in."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How you make the video",
+      "body": "Four steps, none of which needs editing experience. You can do all of them on a phone, in one sitting, without learning any software.",
+      "items": [
+        {
+          "title": "Paste your lyrics",
+          "body": "Drop your lines into the paste box. Each line you paste becomes one caption in the finished video."
+        },
+        {
+          "title": "Add your song — or don't",
+          "body": "A track gives the captions exact timing to sing along with. Skip the audio and the lines still get an even rhythm, so the video reads cleanly on its own."
+        },
+        {
+          "title": "Pick a style",
+          "body": "You do not scroll through a template list: the tool matches a style theme from the words of your lyrics themselves."
+        },
+        {
+          "title": "Render and download",
+          "body": "The finished MP4 comes back through the browser, clean, with nothing stamped on the picture."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you download",
+      "body": "The download is a vertical MP4 sized for Reels, Shorts and WhatsApp status, so it fills a phone screen the way those apps expect. Captions are timed line by line rather than shown as one solid block, which is what keeps a lyric video readable while the song plays. The style theme comes from your own words, not a generic preset. And the whole render happens on your side of the screen: the encoding runs in your browser, so your lyrics and your audio stay on your device from paste to download."
+    },
+    {
+      "id": "free-and-where-it-ends",
+      "title": "Free, and where free ends",
+      "body": "Everything on this page is free to use, and no sign-in or email stands between you and the editor: the free path runs end to end in a single sitting.",
+      "items": [
+        {
+          "title": "What free covers",
+          "body": "The whole maker: pasting lyrics, adding audio, the style themes, and the MP4 download."
+        },
+        {
+          "title": "What free does not do",
+          "body": "It does not keep your project after you close the tab. That is what the paid Pro archive adds, and it matters only if you come back to the same project across days or weeks."
+        },
+        {
+          "title": "The details",
+          "body": "They are on the [pricing page](/pricing/), and they never stand between you and the free tool."
+        }
+      ]
+    },
+    {
+      "id": "independent-tool",
+      "title": "An independent tool",
+      "body": "Vikas Editor Video is an independent free tool. It is not made by, and not affiliated with, any creator named Bikash or Vikas, and it is not an official app. We built it for the style of video those searches point at; nothing here is connected to any creator's channel or team."
+    },
+    {
+      "id": "same-tool-other-spellings",
+      "title": "The same tool, other spellings",
+      "body": "The name travels through several spellings, and the site keeps a page for each — they all drive the same editor. If you searched \"Vikash\", the [Vikash editor page](/vikash-editor/) is that spelling's home; if you typed \"Vikesh\", the [Vikesh editor page](/vikesh-editor/) covers it. And if you would rather have the tool do the timing and styling for you from a prompt instead of pasting lyrics yourself, the [AI lyric video maker](/ai-lyric-video-maker/) is the same tool built around that way of working."
+    },
+    {
+      "id": "start-your-video",
+      "title": "Make your lyric video now",
+      "body": "Everything above was the introduction; the making happens in the editor. Open it, paste your lyrics into the box that greets you, add your song if you have it, and [make your lyric video](/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. There is no sign-up, no email and no account anywhere on the free path: you open the editor, paste your lyrics, and download the finished video."
+    },
+    {
+      "question": "Where is the step-by-step walkthrough?",
+      "answer": "On the homepage, next to the editor itself, so you can follow it while you work. This page is the introduction; the making happens on the editor page."
+    }
+  ]
+}

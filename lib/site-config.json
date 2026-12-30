@@ -287,6 +287,17 @@
       "navLabel": "Instagram text video",
       "lastModified": "2026-12-23",
       "canonical": "/instagram-text-video/"
+    },
+    {
+      "path": "/bikash-editor-video/",
+      "contentKey": "bikash-editor-video",
+      "role": "landing_variant",
+      "title": "Bikash Editor Video — Free Online Lyric Video Maker",
+      "description": "Searching the Bikash editor? This free online lyric video maker pastes your lyrics, times them to your song and downloads a vertical 9:16 MP4. No install.",
+      "index": true,
+      "navLabel": "Bikash Editor",
+      "lastModified": "2026-12-30",
+      "canonical": "/bikash-editor-video/"
     }
   ],
   "nav": [
@@ -1323,6 +1334,10 @@
         {
           "label": "Vikash Editor",
           "href": "/vikash-editor/"
+        },
+        {
+          "label": "Bikash Editor",
+          "href": "/bikash-editor-video/"
         }
       ]
     },
