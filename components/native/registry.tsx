@@ -13,6 +13,7 @@ import RefundPolicyPage from "./RefundPolicyPage";
 import TermsPage from "./TermsPage";
 import VikashEditorPage from "./VikashEditorPage";
 import VikeshEditorPage from "./VikeshEditorPage";
+import BikashEditorPage from "./BikashEditorPage";
 import AiLyricVideoMakerPage from "./AiLyricVideoMakerPage";
 import InstagramTextVideoPage from "./InstagramTextVideoPage";
 
@@ -40,6 +41,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/vikash-editor/": VikashEditorPage,
   "/vikesh-editor/": VikeshEditorPage,
+  "/bikash-editor-video/": BikashEditorPage,
   "/ai-lyric-video-maker/": AiLyricVideoMakerPage,
   "/instagram-text-video/": InstagramTextVideoPage,
 };

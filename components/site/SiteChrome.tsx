@@ -43,7 +43,10 @@ export function SiteHeader({ config = siteConfig, currentPath }: ChromeProps) {
           ))}
         </nav>
         <a className="btn btn-primary chrome-cta" href="/#maker">Make a lyric video</a>
-        <AccountArea layout="menu" />
+        {/* Wrapped so the shared small-screen rule can drop the header-row
+            account control on very narrow phones (it repeats in the menu
+            sheet below), leaving room for brand and menu button. */}
+        <span className="chrome-account"><AccountArea layout="menu" /></span>
         <details className="chrome-menu">
           <summary aria-label="Menu"><span aria-hidden="true">☰</span></summary>
           <div className="chrome-menu-sheet">

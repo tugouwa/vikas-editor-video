@@ -200,6 +200,10 @@ body { font-family: var(--font-text); }
   .chrome-menu-sheet {
     max-width: calc(100vw - 24px);
   }
+  /* On a 320px phone the header row only fits brand and menu button; the
+     account control (Sign in / avatar) repeats inside the menu sheet, so it
+     steps out of the row instead of covering the brand name. */
+  .chrome-account { display: none; }
 }
 
 .chrome-footer {
