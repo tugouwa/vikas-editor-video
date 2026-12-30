@@ -15,31 +15,21 @@ import { OfferCard, type PaywallOffer } from "@/components/Paywall";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import { capabilityRunners } from "@/lib/capabilities";
 import { track } from "@/lib/shipsite-events";
+import { BEATS, BEATS_PER_LINE, drawLyricFrame } from "./lyricCanvas.ts";
 
-type Beat = { id: string; label: string; bpm: number };
 type Style = { id: string; label: string };
 
-const BEATS: Beat[] = [
-  { id: "lofi-chai", label: "Lofi chai, 90 BPM", bpm: 90 },
-  { id: "dhol-drop", label: "Dhol drop, 128 BPM", bpm: 128 },
-  { id: "night-drive", label: "Night Drive, 100 BPM", bpm: 100 },
-];
 const STYLES: Style[] = [
   { id: "bold-pop", label: "Bold pop" },
   { id: "karaoke-fill", label: "Karaoke Fill" },
   { id: "clean-lines", label: "Clean Lines" },
 ];
-const BEATS_PER_LINE = 4;
 const TRIAL_KEY = "vev:free-export-used";
 // A starter lyric so the tool is never a blank box: the visitor edits it or
 // clears it: the Make button still explains itself when it is empty.
 const STARTER_LYRICS = "City lights are calling\nWe are not going home\nTonight the beat carries us";
 // Longer sample lines the example control loads: enough to time across bars.
 const SAMPLE_LYRICS = "City lights are calling out my name\nWe are not going home tonight\nThe bassline keeps the evening moving slow\nEvery corner hums a different song\nMorning finds us still wide awake\nThe last train left without a sound\nSo we dance until the floor gives way";
-
-const COLORS = { bg: "#12100e", ink: "#f5eee2", quiet: "#c9bfae", gold: "#f2a71b", bar: "#26211c" };
-const FONT_STACK = '"Public Sans", system-ui, sans-serif';
-const DISPLAY_STACK = '"Space Grotesk", system-ui, sans-serif';
 
 type Phase = "idle" | "working" | "done" | "recording" | "recorded";
 
@@ -224,83 +214,16 @@ export default function LyricVideoMaker({ strings: t, offer }: Props) {
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.fillStyle = COLORS.bg;
-      ctx.fillRect(0, 0, w, h);
-      // A quiet equalizer floor, moving with the beat: the tool's own pulse.
-      if (withBars) {
-        const barW = w / 14;
-        for (let i = 0; i < 14; i++) {
-          const pulse = Math.max(0, Math.sin(time * 2.2 + i * 1.7));
-          const bh = 6 + pulse * 26;
-          ctx.fillStyle = i % 4 === 0 ? COLORS.gold : COLORS.bar;
-          ctx.fillRect(i * barW + 4, h - bh - 18, barW - 8, bh);
-        }
-      }
-      const tl = timelineRef.current;
-      const seg = tl.find((s) => time >= s.start && time < s.end) ?? tl[tl.length - 1];
-      if (!seg) return;
-      const inSeg = (time - seg.start) / Math.max(0.001, seg.end - seg.start);
-      const fade = Math.min(1, Math.min(inSeg * 6, (1 - inSeg) * 6));
-      ctx.save();
-      ctx.globalAlpha = fade;
-      ctx.textAlign = "center";
-      const pad = 40;
-      const wrap = (text: string, max: number): string[] => {
-        const words = text.split(/\s+/);
-        const out: string[] = [];
-        let lineNow = "";
-        for (const word of words) {
-          const next = lineNow ? `${lineNow} ${word}` : word;
-          if (ctx.measureText(next).width > max && lineNow) {
-            out.push(lineNow);
-            lineNow = word;
-          } else {
-            lineNow = next;
-          }
-        }
-        if (lineNow) out.push(lineNow);
-        return out;
-      };
-      if (styleId === "bold-pop") {
-        ctx.font = `900 ${w / 9}px ${DISPLAY_STACK}`;
-        const wrapped = wrap(seg.line, w - pad * 2);
-        ctx.fillStyle = COLORS.ink;
-        wrapped.forEach((l, i) =>
-          ctx.fillText(l, w / 2, h / 2 - ((wrapped.length - 1) * w / 12) + i * (w / 11)),
-        );
-      } else if (styleId === "karaoke-fill") {
-        ctx.font = `700 ${w / 12}px ${FONT_STACK}`;
-        const wrapped = wrap(seg.line, w - pad * 2);
-        const lineH = w / 10;
-        const top = h / 2 - ((wrapped.length - 1) * lineH) / 2;
-        wrapped.forEach((l, i) => {
-          const y = top + i * lineH;
-          const width = ctx.measureText(l).width;
-          ctx.fillStyle = COLORS.quiet;
-          ctx.fillText(l, w / 2, y);
-          const shown = i === 0 ? Math.min(1, Math.max(0, inSeg * 2.2)) : 0;
-          if (shown > 0) {
-            ctx.save();
-            ctx.beginPath();
-            ctx.rect(w / 2 - width / 2, y - lineH * 0.9, width * shown, lineH);
-            ctx.clip();
-            ctx.fillStyle = COLORS.gold;
-            ctx.fillText(l, w / 2, y);
-            ctx.restore();
-          }
-        });
-      } else {
-        ctx.font = `500 ${w / 15}px ${FONT_STACK}`;
-        const wrapped = wrap(seg.line.toUpperCase(), w - pad * 2);
-        ctx.fillStyle = COLORS.ink;
-        (ctx as CanvasRenderingContext2D & { letterSpacing?: string }).letterSpacing = "2px";
-        wrapped.forEach((l, i) =>
-          ctx.fillText(l, w / 2, h / 2 - ((wrapped.length - 1) * w / 20) + i * (w / 17)),
-        );
-      }
-      ctx.restore();
+      // The frames come from the shared drawing module, the same code that
+      // renders the home page's tool example: the example shows real output.
+      drawLyricFrame(ctx, {
+        w: canvas.width,
+        h: canvas.height,
+        time,
+        withBars,
+        timeline: timelineRef.current,
+        styleId,
+      });
     },
     [styleId],
   );

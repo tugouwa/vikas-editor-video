@@ -750,12 +750,11 @@ p.lead + p.lead {
   gap: 24px 40px;
   align-items: center;
 }
-/* The phone shows the product's own result: the three sample lines rendered
-   as a vertical 9:16 caption stack, drawn in code — never a photograph. */
+/* The phone shows the product's own result: the sample lines rendered as a
+   vertical 9:16 caption stack, drawn by the maker's own canvas code in
+   components/native/lyricCanvas.ts — never a photograph. */
 .starter-example blockquote {
   margin: 0;
-  width: 208px;
-  aspect-ratio: 9 / 16;
   padding: 18px 14px;
   display: flex;
   flex-direction: column;
@@ -764,6 +763,10 @@ p.lead + p.lead {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--background);
+}
+.starter-frame {
+  display: block;
+  border-radius: 8px;
 }
 .starter-phone-chip {
   align-self: center;
@@ -775,16 +778,6 @@ p.lead + p.lead {
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: var(--accent);
-}
-.starter-example blockquote > span:not(.starter-phone-chip) {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  color: var(--text);
-}
-.starter-example blockquote > span:last-child {
   color: var(--accent);
 }
 .starter-after {
